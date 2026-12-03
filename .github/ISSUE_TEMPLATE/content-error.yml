@@ -1,0 +1,36 @@
+name: 内容勘误与学术反馈 / Content Issue
+description: 反馈星空心灵某个主义节点的引文、译者页码、事实定义或视频链接问题
+title: "[内容勘误] <节点 ID>：<简述问题>"
+labels: ["content-review"]
+body:
+  - type: input
+    id: node_id
+    attributes:
+      label: 节点 ID (Node ID)
+      description: 例如 existentialism:concept:bad-faith
+      placeholder: "existentialism:concept:bad-faith"
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: 问题类型
+      options:
+        - 原话 / 译文或页码出处不准确
+        - 定义 / 核心观点存在学术争议或笔误
+        - 视频失效或非官方权威频道
+        - 跨界关联建议 / 其他补充
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 具体说明
+      placeholder: 请描述需要修正的内容细节…
+    validations:
+      required: true
+  - type: textarea
+    id: source_ref
+    attributes:
+      label: 参考来源（原著版本 / 页码 / 权威百科链接）
+      placeholder: 请附上可核查的出版社、版本、页码或 SEP / APA 链接（如有）

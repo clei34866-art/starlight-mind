@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Manifest } from '@starlight/schema';
 import { TopHudBar } from '../components/TopHudBar';
+import { assetUrl } from '../utils/assetUrl';
 
 interface CoverPageProps {
   manifest: Manifest | null;
@@ -183,7 +184,7 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
         }}
       >
         <img
-          src="/media/wallpapers/psychoanalysis-poster.webp"
+          src={assetUrl('/media/wallpapers/psychoanalysis-poster.webp')}
           alt="深海冰山底图"
           className="h-full w-full object-cover object-bottom opacity-40 mix-blend-screen"
           style={{

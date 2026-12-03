@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { VisualConfig } from '@starlight/schema';
+import { assetUrl } from '../utils/assetUrl';
 
 interface WallpaperStageProps {
   visual: VisualConfig;
@@ -56,7 +57,7 @@ export function WallpaperStage({ visual, dimmed = false }: WallpaperStageProps) 
       {visual.video && (
         <>
           <img
-            src={visual.video.poster}
+            src={assetUrl(visual.video.poster)}
             alt={visual.video.caption ?? '背景静态底图'}
             className="absolute inset-0 h-full w-full object-cover transition-opacity duration-600"
             style={{
@@ -68,8 +69,8 @@ export function WallpaperStage({ visual, dimmed = false }: WallpaperStageProps) 
             <video
               ref={videoRef}
               key={visual.video.mp4}
-              src={visual.video.mp4}
-              poster={visual.video.poster}
+              src={assetUrl(visual.video.mp4)}
+              poster={assetUrl(visual.video.poster)}
               muted
               autoPlay
               loop

@@ -10,6 +10,7 @@ import type {
   UniverseBundle,
   WorldId,
 } from '@starlight/schema';
+import { assetUrl } from '../utils/assetUrl';
 
 export class StaticJsonProvider implements DataProvider {
   private manifestPromise: Promise<Manifest> | null = null;
@@ -19,7 +20,7 @@ export class StaticJsonProvider implements DataProvider {
   private fusePromise: Promise<Fuse<SearchEntry>> | null = null;
 
   private async fetchJson<T>(url: string): Promise<T> {
-    const res = await fetch(url);
+    const res = await fetch(assetUrl(url));
     if (!res.ok) {
       throw new Error(`Failed to load ${url}: HTTP ${res.status}`);
     }

@@ -50,7 +50,7 @@ export function App() {
   const openSearch = () => setSearchOpen(true);
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Suspense fallback={<RouteLoadingFallback />}>
         <Routes>
           <Route path="/" element={<CoverPage manifest={manifest} onOpenSearch={openSearch} />} />

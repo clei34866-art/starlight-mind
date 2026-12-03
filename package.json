@@ -15,10 +15,14 @@
     "dev:full": "node scripts/dev-full.mjs",
     "check:videos": "node scripts/check-videos.mjs",
     "typecheck": "npm run build --workspace=@starlight/schema && npm run typecheck --workspace=@starlight/bff && npm run typecheck --workspace=@starlight/web",
-    "build": "npm run validate:content && npm run build --workspace=@starlight/bff && npm run build --workspace=@starlight/web"
+    "build": "npm run validate:content && npm run build --workspace=@starlight/bff && npm run build --workspace=@starlight/web",
+    "build:pages": "npm run validate:content && npm run build --workspace=@starlight/web",
+    "deploy:pages": "node scripts/deploy-pages.mjs"
+  },
+  "optionalDependencies": {
+    "ffmpeg-static": "^5.2.0"
   },
   "devDependencies": {
-    "ffmpeg-static": "^5.2.0",
     "typescript": "^5.7.3"
   }
 }

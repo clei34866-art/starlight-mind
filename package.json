@@ -1,0 +1,24 @@
+{
+  "name": "starlight-mind",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "process:media": "node scripts/process-wallpapers.mjs",
+    "validate:content": "npm run build --workspace=@starlight/schema && node scripts/validate-content.mjs",
+    "dev": "npm run validate:content && npm run dev --workspace=@starlight/web",
+    "dev:bff": "npm run build --workspace=@starlight/schema && npm run dev --workspace=@starlight/bff",
+    "dev:full": "node scripts/dev-full.mjs",
+    "check:videos": "node scripts/check-videos.mjs",
+    "typecheck": "npm run build --workspace=@starlight/schema && npm run typecheck --workspace=@starlight/bff && npm run typecheck --workspace=@starlight/web",
+    "build": "npm run validate:content && npm run build --workspace=@starlight/bff && npm run build --workspace=@starlight/web"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,1073 @@
+{
+  "checkedAt": "2026-12-03T13:46:33.488Z",
+  "totalUniqueVideos": 58,
+  "okCount": 58,
+  "failCount": 0,
+  "results": [
+    {
+      "provider": "youtube",
+      "id": "H6LEcM0E0io",
+      "title": "The difference between classical and operant conditioning - Peggy Andover",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:classical-conditioning",
+        "behaviorism:figure:bf-skinner"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=H6LEcM0E0io",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1294,
+      "attempts": 1,
+      "oembedTitle": "The difference between classical and operant conditioning - Peggy Andover",
+      "authorName": "TED-Ed"
+    },
+    {
+      "provider": "youtube",
+      "id": "-6KzZKuQ1lk",
+      "title": "Classical conditioning: Neutral, conditioned, and unconditioned stimuli and responses | Khan Academy",
+      "channel": "khanacademymedicine",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:classical-conditioning",
+        "behaviorism:book:conditioned-reflexes"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=-6KzZKuQ1lk",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1178,
+      "attempts": 1,
+      "oembedTitle": "Classical conditioning: Neutral, conditioned, and unconditioned stimuli and responses | Khan Academy",
+      "authorName": "khanacademymedicine"
+    },
+    {
+      "provider": "youtube",
+      "id": "ut1zmfolM9E",
+      "title": "Operant conditioning: Positive-and-negative reinforcement and punishment | MCAT | Khan Academy",
+      "channel": "khanacademymedicine",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:operant-conditioning",
+        "behaviorism:book:behavior-of-organisms"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=ut1zmfolM9E",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 303,
+      "attempts": 1,
+      "oembedTitle": "Operant conditioning: Positive-and-negative reinforcement and punishment | MCAT | Khan Academy",
+      "authorName": "khanacademymedicine"
+    },
+    {
+      "provider": "youtube",
+      "id": "rCKK6r15fro",
+      "title": "4. Foundations: Skinner",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "behaviorism:concept:operant-conditioning",
+        "behaviorism:concept:radical-behaviorism",
+        "behaviorism:figure:bf-skinner",
+        "behaviorism:article:sep-behaviorism"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=rCKK6r15fro",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 342,
+      "attempts": 1,
+      "oembedTitle": "4. Foundations: Skinner",
+      "authorName": "YaleCourses"
+    },
+    {
+      "provider": "youtube",
+      "id": "6Ofbt16AJgg",
+      "title": "Operant conditioning: Schedules of reinforcement | Behavior | MCAT | Khan Academy",
+      "channel": "khanacademymedicine",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:reinforcement-schedules"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=6Ofbt16AJgg",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 310,
+      "attempts": 1,
+      "oembedTitle": "Operant conditioning: Schedules of reinforcement | Behavior | MCAT | Khan Academy",
+      "authorName": "khanacademymedicine"
+    },
+    {
+      "provider": "youtube",
+      "id": "kexFINXbJo4",
+      "title": "Operant conditioning: Shaping | Behavior | MCAT | Khan Academy",
+      "channel": "khanacademymedicine",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:extinction-and-shaping"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=kexFINXbJo4",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 308,
+      "attempts": 1,
+      "oembedTitle": "Operant conditioning: Shaping | Behavior | MCAT | Khan Academy",
+      "authorName": "khanacademymedicine"
+    },
+    {
+      "provider": "youtube",
+      "id": "qaOC_3KA3P8",
+      "title": "Classical conditioning: Extinction, spontaneous recovery, generalization, discrimination",
+      "channel": "khanacademymedicine",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:extinction-and-shaping",
+        "behaviorism:concept:stimulus-generalization"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=qaOC_3KA3P8",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 308,
+      "attempts": 1,
+      "oembedTitle": "Classical conditioning: Extinction, spontaneous recovery, generalization, discrimination",
+      "authorName": "khanacademymedicine"
+    },
+    {
+      "provider": "youtube",
+      "id": "SBrCPDC21f4",
+      "title": "Lec 9 | MIT 9.00SC Introduction to Psychology, Spring 2011",
+      "channel": "MIT OpenCourseWare",
+      "channelType": "university",
+      "nodeIds": [
+        "behaviorism:concept:law-of-effect",
+        "behaviorism:figure:ivan-pavlov",
+        "behaviorism:article:apa-behaviorism"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=SBrCPDC21f4",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 306,
+      "attempts": 1,
+      "oembedTitle": "Lec 9 | MIT 9.00SC Introduction to Psychology, Spring 2011",
+      "authorName": "MIT OpenCourseWare"
+    },
+    {
+      "provider": "youtube",
+      "id": "128Ts5r9NRE",
+      "title": "The Bobo Beatdown: Crash Course Psychology #12",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:observational-learning",
+        "behaviorism:figure:albert-bandura"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=128Ts5r9NRE",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 299,
+      "attempts": 1,
+      "oembedTitle": "The Bobo Beatdown: Crash Course Psychology #12",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "wf3-tRpmGmY",
+      "title": "Observational learning: Bobo doll experiment and social cognitive theory | MCAT | Khan Academy",
+      "channel": "khanacademymedicine",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:observational-learning",
+        "behaviorism:figure:albert-bandura",
+        "behaviorism:book:social-learning-theory"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=wf3-tRpmGmY",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 314,
+      "attempts": 1,
+      "oembedTitle": "Observational learning: Bobo doll experiment and social cognitive theory | MCAT | Khan Academy",
+      "authorName": "khanacademymedicine"
+    },
+    {
+      "provider": "youtube",
+      "id": "vCGtkDzELAI",
+      "title": "Determinism vs Free Will: Crash Course Philosophy #24",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:radical-behaviorism",
+        "behaviorism:book:beyond-freedom-and-dignity",
+        "existentialism:concept:radical-freedom",
+        "stoicism:concept:logos-and-nature",
+        "stoicism:figure:chrysippus"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=vCGtkDzELAI",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 839,
+      "attempts": 1,
+      "oembedTitle": "Determinism vs Free Will: Crash Course Philosophy #24",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "qG2SwE_6uVM",
+      "title": "How to Train a Brain: Crash Course Psychology #11",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:figure:ivan-pavlov",
+        "behaviorism:figure:john-watson",
+        "behaviorism:article:watson-1913-manifesto"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=qG2SwE_6uVM",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 295,
+      "attempts": 1,
+      "oembedTitle": "How to Train a Brain: Crash Course Psychology #11",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "YaDvRdLMkHs",
+      "title": "Existentialism: Crash Course Philosophy #16",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "existentialism:concept:existence-precedes-essence",
+        "existentialism:concept:angst",
+        "existentialism:concept:subjectivity",
+        "existentialism:figure:sartre",
+        "existentialism:book:existentialism-is-a-humanism",
+        "existentialism:article:sep-existentialism"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=YaDvRdLMkHs",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 342,
+      "attempts": 1,
+      "oembedTitle": "Existentialism: Crash Course Philosophy #16",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "H_tgqj9MU8M",
+      "title": "What is existentialism? | A-Z of ISMs Episode 5",
+      "channel": "BBC Ideas",
+      "channelType": "public_media",
+      "nodeIds": [
+        "existentialism:concept:existence-precedes-essence",
+        "existentialism:article:sep-existentialism"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=H_tgqj9MU8M",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 825,
+      "attempts": 1,
+      "oembedTitle": "What is existentialism? | A-Z of ISMs Episode 5 - BBC Ideas",
+      "authorName": "BBC Ideas"
+    },
+    {
+      "provider": "youtube",
+      "id": "iSfXdNIolQA",
+      "title": "PHILOSOPHY - Metaphysics: The Problem of Free Will [HD]",
+      "channel": "Wireless Philosophy",
+      "channelType": "university",
+      "nodeIds": [
+        "existentialism:concept:radical-freedom"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=iSfXdNIolQA",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 299,
+      "attempts": 1,
+      "oembedTitle": "PHILOSOPHY - Metaphysics: The Problem of Free Will [HD]",
+      "authorName": "Wireless Philosophy"
+    },
+    {
+      "provider": "youtube",
+      "id": "QoePDl14Eyc",
+      "title": "The philosophy of absurdism | What is the point of life? | A-Z of ISMs Episode 1",
+      "channel": "BBC Ideas",
+      "channelType": "public_media",
+      "nodeIds": [
+        "existentialism:concept:absurd",
+        "existentialism:book:myth-of-sisyphus",
+        "nihilism:concept:existential-nihilism"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=QoePDl14Eyc",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 315,
+      "attempts": 1,
+      "oembedTitle": "The philosophy of absurdism | What is the point of life? | A-Z of ISMs Episode 1 - BBC Ideas",
+      "authorName": "BBC Ideas"
+    },
+    {
+      "provider": "youtube",
+      "id": "vPtzpjC7TF4",
+      "title": "Is life meaningless? And other absurd questions",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "existentialism:concept:absurd",
+        "existentialism:article:sep-camus",
+        "nihilism:concept:existential-nihilism",
+        "nihilism:article:iep-nihilism"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=vPtzpjC7TF4",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 290,
+      "attempts": 1,
+      "oembedTitle": "Is life meaningless? And other absurd questions -  Nina Medvinskaya",
+      "authorName": "TED-Ed"
+    },
+    {
+      "provider": "youtube",
+      "id": "-lF-uMIfL6s",
+      "title": "22. Fear of death (Yale PHIL 176: Death)",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "existentialism:concept:being-towards-death",
+        "stoicism:concept:memento-mori",
+        "stoicism:book:on-the-shortness-of-life"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=-lF-uMIfL6s",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 314,
+      "attempts": 1,
+      "oembedTitle": "22. Fear of death",
+      "authorName": "YaleCourses"
+    },
+    {
+      "provider": "youtube",
+      "id": "Ws2Y2cWme8c",
+      "title": "The meaning of life according to Simone de Beauvoir",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "existentialism:concept:the-other",
+        "existentialism:figure:beauvoir",
+        "existentialism:book:the-second-sex"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=Ws2Y2cWme8c",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 300,
+      "attempts": 1,
+      "oembedTitle": "The meaning of life according to Simone de Beauvoir - Iseult Gillespie",
+      "authorName": "TED-Ed"
+    },
+    {
+      "provider": "youtube",
+      "id": "q4pDUxth5fQ",
+      "title": "The myth of Sisyphus - Alex Gendler",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "existentialism:figure:camus",
+        "existentialism:book:myth-of-sisyphus"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=q4pDUxth5fQ",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 319,
+      "attempts": 1,
+      "oembedTitle": "The myth of Sisyphus - Alex Gendler",
+      "authorName": "TED-Ed"
+    },
+    {
+      "provider": "youtube",
+      "id": "AMFkSM5bHMo",
+      "title": "PHILOSOPHY - The Good Life: Nietzsche [HD]",
+      "channel": "Wireless Philosophy",
+      "channelType": "university",
+      "nodeIds": [
+        "existentialism:figure:nietzsche",
+        "nihilism:concept:death-of-god",
+        "nihilism:concept:active-vs-passive-nihilism",
+        "nihilism:figure:friedrich-nietzsche",
+        "nihilism:book:gay-science"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=AMFkSM5bHMo",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 293,
+      "attempts": 1,
+      "oembedTitle": "PHILOSOPHY - The Good Life: Nietzsche [HD]",
+      "authorName": "Wireless Philosophy"
+    },
+    {
+      "provider": "youtube",
+      "id": "ALiZkclxdko",
+      "title": "14. Nietzsche on Power, Knowledge and Morality",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "nihilism:concept:death-of-god",
+        "nihilism:figure:friedrich-nietzsche",
+        "nihilism:book:on-the-genealogy-of-morality"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=ALiZkclxdko",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 299,
+      "attempts": 1,
+      "oembedTitle": "14. Nietzsche on Power, Knowledge and Morality",
+      "authorName": "YaleCourses"
+    },
+    {
+      "provider": "youtube",
+      "id": "FOoffXFpAlU",
+      "title": "Metaethics: Crash Course Philosophy #32",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "nihilism:concept:moral-nihilism",
+        "nihilism:book:ethics-inventing-right-and-wrong",
+        "nihilism:article:sep-moral-anti-realism"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=FOoffXFpAlU",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 298,
+      "attempts": 1,
+      "oembedTitle": "Metaethics: Crash Course Philosophy #32",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "MLKrmw906TM",
+      "title": "Cartesian Skepticism - Neo, Meet Rene: Crash Course Philosophy #5",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "nihilism:concept:epistemological-nihilism"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=MLKrmw906TM",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 305,
+      "attempts": 1,
+      "oembedTitle": "Cartesian Skepticism - Neo, Meet Rene: Crash Course Philosophy #5",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "xehTcQeqDWs",
+      "title": "PHILOSOPHY - Epistemology: Three Responses to Skepticism [HD]",
+      "channel": "Wireless Philosophy",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "nihilism:concept:epistemological-nihilism"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=xehTcQeqDWs",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 302,
+      "attempts": 1,
+      "oembedTitle": "PHILOSOPHY - Epistemology: Three Responses to Skepticism [HD]",
+      "authorName": "Wireless Philosophy"
+    },
+    {
+      "provider": "youtube",
+      "id": "2aEQDi2ZYCI",
+      "title": "Ethical dilemma: What makes life worth living? - Douglas MacLean",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "nihilism:concept:eternal-recurrence",
+        "nihilism:concept:meaning-crisis",
+        "nihilism:article:sep-life-meaning"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=2aEQDi2ZYCI",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 327,
+      "attempts": 1,
+      "oembedTitle": "Ethical dilemma: What makes life worth living? - Douglas MacLean",
+      "authorName": "TED-Ed"
+    },
+    {
+      "provider": "youtube",
+      "id": "mjQwedC1WzI",
+      "title": "Perspectives on Death: Crash Course Philosophy #17",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "nihilism:concept:cosmic-indifference"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=mjQwedC1WzI",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 298,
+      "attempts": 1,
+      "oembedTitle": "Perspectives on Death: Crash Course Philosophy #17",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "kXhJ3hHK9hQ",
+      "title": "The Meaning of Knowledge: Crash Course Philosophy #7",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "nihilism:concept:meaning-crisis"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=kXhJ3hHK9hQ",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 329,
+      "attempts": 1,
+      "oembedTitle": "The Meaning of Knowledge: Crash Course Philosophy #7",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "9FBxfd7DL3E",
+      "title": "The new era of positive psychology | Martin Seligman",
+      "channel": "TED",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:perma-model",
+        "positive-psychology:figure:martin-seligman",
+        "positive-psychology:book:flourish"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=9FBxfd7DL3E",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 295,
+      "attempts": 1,
+      "oembedTitle": "The new era of positive psychology | Martin Seligman",
+      "authorName": "TED"
+    },
+    {
+      "provider": "youtube",
+      "id": "7dep9KPWp3g",
+      "title": "20. The Good Life: Happiness",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "positive-psychology:concept:perma-model",
+        "positive-psychology:article:seligman-csikszentmihalyi-2000"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=7dep9KPWp3g",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 319,
+      "attempts": 1,
+      "oembedTitle": "20. The Good Life: Happiness",
+      "authorName": "YaleCourses"
+    },
+    {
+      "provider": "youtube",
+      "id": "fXIeFJCqsPs",
+      "title": "Mihaly Csikszentmihalyi: Flow, the secret to happiness",
+      "channel": "TED",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:flow",
+        "positive-psychology:figure:mihaly-csikszentmihalyi",
+        "positive-psychology:book:flow-book"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=fXIeFJCqsPs",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 303,
+      "attempts": 1,
+      "oembedTitle": "Mihaly Csikszentmihalyi: Flow, the secret to happiness",
+      "authorName": "TED"
+    },
+    {
+      "provider": "youtube",
+      "id": "0rIjFCNay2Q",
+      "title": "How to enter flow state",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:flow",
+        "positive-psychology:figure:mihaly-csikszentmihalyi"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=0rIjFCNay2Q",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 319,
+      "attempts": 1,
+      "oembedTitle": "How to enter flow state",
+      "authorName": "TED-Ed"
+    },
+    {
+      "provider": "youtube",
+      "id": "m4Ics03xzUQ",
+      "title": "How to increase your happiness",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:learned-optimism",
+        "positive-psychology:article:fredrickson-2001-broaden-build"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=m4Ics03xzUQ",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 302,
+      "attempts": 1,
+      "oembedTitle": "How to increase your happiness",
+      "authorName": "TED-Ed"
+    },
+    {
+      "provider": "youtube",
+      "id": "5JMNOKVeA9Q",
+      "title": "7. Flourishing and Attachment",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "positive-psychology:concept:resilience"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=5JMNOKVeA9Q",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 303,
+      "attempts": 1,
+      "oembedTitle": "7. Flourishing and Attachment",
+      "authorName": "YaleCourses"
+    },
+    {
+      "provider": "youtube",
+      "id": "_X0mgOOSpLU",
+      "title": "The power of believing that you can improve | Carol Dweck | TED",
+      "channel": "TED",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:growth-mindset",
+        "positive-psychology:figure:carol-dweck",
+        "positive-psychology:book:mindset"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=_X0mgOOSpLU",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 307,
+      "attempts": 1,
+      "oembedTitle": "The power of believing that you can improve | Carol Dweck | TED",
+      "authorName": "TED"
+    },
+    {
+      "provider": "youtube",
+      "id": "8KkKuTCFvzI",
+      "title": "What Makes a Good Life? Lessons from the Longest Study on Happiness | Robert Waldinger | TED",
+      "channel": "TED",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:character-strengths",
+        "positive-psychology:article:sep-well-being"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=8KkKuTCFvzI",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 316,
+      "attempts": 1,
+      "oembedTitle": "What Makes a Good Life? Lessons from the Longest Study on Happiness | Robert Waldinger | TED",
+      "authorName": "TED"
+    },
+    {
+      "provider": "youtube",
+      "id": "9hdSLiHaJz8",
+      "title": "The Power of Motivation: Crash Course Psychology #17",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:self-determination"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=9hdSLiHaJz8",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 325,
+      "attempts": 1,
+      "oembedTitle": "The Power of Motivation: Crash Course Psychology #17",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "gAMbkJk6gnE",
+      "title": "Feeling All the Feels: Crash Course Psychology #25",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:broaden-and-build",
+        "positive-psychology:figure:barbara-fredrickson"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=gAMbkJk6gnE",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 300,
+      "attempts": 1,
+      "oembedTitle": "Feeling All the Feels: Crash Course Psychology #25",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "juO4zxsjSjw",
+      "title": "Would winning the lottery make you happier? - Raj Raghunathan",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:figure:ed-diener",
+        "positive-psychology:article:apa-positive-psychology"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=juO4zxsjSjw",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 295,
+      "attempts": 1,
+      "oembedTitle": "Would winning the lottery make you happier? - Raj Raghunathan",
+      "authorName": "TED-Ed"
+    },
+    {
+      "provider": "youtube",
+      "id": "7emS3ye3cVU",
+      "title": "3. Foundations: Freud",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "psychoanalysis:concept:unconscious",
+        "psychoanalysis:concept:defense-mechanisms",
+        "psychoanalysis:figure:sigmund-freud",
+        "psychoanalysis:article:apa-psychoanalysis"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=7emS3ye3cVU",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 315,
+      "attempts": 1,
+      "oembedTitle": "3. Foundations: Freud",
+      "authorName": "YaleCourses"
+    },
+    {
+      "provider": "youtube",
+      "id": "jdawTFsCNtc",
+      "title": "Psychoanalytic theory | Behavior | MCAT | Khan Academy",
+      "channel": "khanacademymedicine",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:concept:unconscious",
+        "psychoanalysis:concept:id-ego-superego",
+        "psychoanalysis:book:ego-and-the-id",
+        "psychoanalysis:article:apa-psychoanalysis"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=jdawTFsCNtc",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 308,
+      "attempts": 1,
+      "oembedTitle": "Psychoanalytic theory | Behavior | MCAT | Khan Academy",
+      "authorName": "khanacademymedicine"
+    },
+    {
+      "provider": "youtube",
+      "id": "mUELAiHbCxc",
+      "title": "Rorschach and Freudians: Crash Course Psychology #21",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:concept:id-ego-superego",
+        "psychoanalysis:concept:defense-mechanisms",
+        "psychoanalysis:figure:carl-jung",
+        "psychoanalysis:article:sep-self-deception"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=mUELAiHbCxc",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 300,
+      "attempts": 1,
+      "oembedTitle": "Rorschach and Freudians: Crash Course Psychology #21",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "rMHus-0wFSo",
+      "title": "To Sleep, Perchance to Dream: Crash Course Psychology #9",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:concept:dream-work",
+        "psychoanalysis:book:interpretation-of-dreams"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=rMHus-0wFSo",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 814,
+      "attempts": 1,
+      "oembedTitle": "To Sleep, Perchance to Dream: Crash Course Psychology #9",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "2W85Dwxx218",
+      "title": "Why do we dream? - Amy Adkins",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:concept:dream-work",
+        "psychoanalysis:book:interpretation-of-dreams",
+        "psychoanalysis:article:sep-dreams"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=2W85Dwxx218",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 787,
+      "attempts": 1,
+      "oembedTitle": "Why do we dream? - Amy Adkins",
+      "authorName": "TED-Ed"
+    },
+    {
+      "provider": "youtube",
+      "id": "wuhJ-GkRRQc",
+      "title": "Psychological Disorders: Crash Course Psychology #28",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:concept:anxiety"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=wuhJ-GkRRQc",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 317,
+      "attempts": 1,
+      "oembedTitle": "Psychological Disorders: Crash Course Psychology #28",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "4wtl3q87Rn8",
+      "title": "19. What Happens When Things Go Wrong: Mental Illness, Part II",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "psychoanalysis:concept:anxiety"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=4wtl3q87Rn8",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 316,
+      "attempts": 1,
+      "oembedTitle": "19.  What Happens When Things Go Wrong: Mental Illness, Part II",
+      "authorName": "YaleCourses"
+    },
+    {
+      "provider": "youtube",
+      "id": "6nEL44QkL9w",
+      "title": "Getting Help - Psychotherapy: Crash Course Psychology #35",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:concept:transference"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=6nEL44QkL9w",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 318,
+      "attempts": 1,
+      "oembedTitle": "Getting Help - Psychotherapy: Crash Course Psychology #35",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "mKG-PEVYOR8",
+      "title": "History vs. Sigmund Freud - Todd Dufresne",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:figure:sigmund-freud"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=mKG-PEVYOR8",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 810,
+      "attempts": 1,
+      "oembedTitle": "History vs. Sigmund Freud - Todd Dufresne",
+      "authorName": "TED-Ed"
+    },
+    {
+      "provider": "youtube",
+      "id": "sUrV6oZ3zsk",
+      "title": "Measuring Personality: Crash Course Psychology #22",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:figure:carl-jung"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=sUrV6oZ3zsk",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 803,
+      "attempts": 1,
+      "oembedTitle": "Measuring Personality: Crash Course Psychology #22",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "LYi19-Vx6go",
+      "title": "How does the Rorschach inkblot test work? - Damion Searls",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:article:sep-self-deception"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=LYi19-Vx6go",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 310,
+      "attempts": 1,
+      "oembedTitle": "How does the Rorschach inkblot test work? - Damion Searls",
+      "authorName": "TED-Ed"
+    },
+    {
+      "provider": "youtube",
+      "id": "R9OCA6UFE-0",
+      "title": "The philosophy of Stoicism - Massimo Pigliucci",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "stoicism:concept:dichotomy-of-control",
+        "stoicism:figure:zeno-of-citium",
+        "stoicism:figure:seneca",
+        "stoicism:figure:marcus-aurelius",
+        "stoicism:article:sep-stoicism"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=R9OCA6UFE-0",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 317,
+      "attempts": 1,
+      "oembedTitle": "The philosophy of Stoicism - Massimo Pigliucci",
+      "authorName": "TED-Ed"
+    },
+    {
+      "provider": "youtube",
+      "id": "9EN8gs7D4tY",
+      "title": "8. Flourishing and Detachment",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "stoicism:concept:dichotomy-of-control",
+        "stoicism:concept:apatheia",
+        "stoicism:figure:epictetus",
+        "stoicism:book:enchiridion",
+        "stoicism:article:sep-epictetus"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=9EN8gs7D4tY",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 514,
+      "attempts": 1,
+      "oembedTitle": "8. Flourishing and Detachment",
+      "authorName": "YaleCourses"
+    },
+    {
+      "provider": "youtube",
+      "id": "PrvtOWEXDIQ",
+      "title": "Aristotle & Virtue Theory: Crash Course Philosophy #38",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "stoicism:concept:virtue-as-sole-good"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=PrvtOWEXDIQ",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 296,
+      "attempts": 1,
+      "oembedTitle": "Aristotle & Virtue Theory: Crash Course Philosophy #38",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "reZA81S0zfI",
+      "title": "9. Virtue and Habit I",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "stoicism:concept:virtue-as-sole-good"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=reZA81S0zfI",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 310,
+      "attempts": 1,
+      "oembedTitle": "9. Virtue and Habit I",
+      "authorName": "YaleCourses"
+    },
+    {
+      "provider": "youtube",
+      "id": "Ra1Dmz-5HjU",
+      "title": "What Is a Good Life?: Crash Course Philosophy #46",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "stoicism:concept:preferred-indifferents"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=Ra1Dmz-5HjU",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 302,
+      "attempts": 1,
+      "oembedTitle": "What Is a Good Life?: Crash Course Philosophy #46",
+      "authorName": "CrashCourse"
+    },
+    {
+      "provider": "youtube",
+      "id": "q6Kkq7xULSo",
+      "title": "5. The Well-Ordered Soul: Happiness and Harmony",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "stoicism:concept:preferred-indifferents"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=q6Kkq7xULSo",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 297,
+      "attempts": 1,
+      "oembedTitle": "5. The Well-Ordered Soul: Happiness and Harmony",
+      "authorName": "YaleCourses"
+    },
+    {
+      "provider": "youtube",
+      "id": "UEh5c1ZAbB0",
+      "title": "A stoic’s guide to happiness - BBC REEL",
+      "channel": "BBC Global",
+      "channelType": "public_media",
+      "nodeIds": [
+        "stoicism:concept:apatheia",
+        "stoicism:concept:premeditatio-malorum",
+        "stoicism:figure:marcus-aurelius",
+        "stoicism:article:sep-marcus-aurelius"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=UEh5c1ZAbB0",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 301,
+      "attempts": 1,
+      "oembedTitle": "A stoic’s guide to happiness - BBC REEL",
+      "authorName": "BBC Global"
+    },
+    {
+      "provider": "youtube",
+      "id": "C8yNxXAm7F4",
+      "title": "10. Virtue and Habit II",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "stoicism:article:sep-stoicism"
+      ],
+      "watchUrl": "https://www.youtube.com/watch?v=C8yNxXAm7F4",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 783,
+      "attempts": 1,
+      "oembedTitle": "10. Virtue and Habit II",
+      "authorName": "YaleCourses"
+    }
+  ]
+}

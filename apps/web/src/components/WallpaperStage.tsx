@@ -1,0 +1,100 @@
+import { useEffect, useRef, useState } from 'react';
+import type { VisualConfig } from '@starlight/schema';
+
+interface WallpaperStageProps {
+  visual: VisualConfig;
+  dimmed?: boolean;
+}
+
+export function WallpaperStage({ visual, dimmed = false }: WallpaperStageProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoReady, setVideoReady] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    setVideoReady(false);
+  }, [visual.video?.mp4]);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+
+    const syncPlayback = () => {
+      if (document.hidden || reducedMotion) {
+        v.pause();
+      } else {
+        void v.play().catch(() => {});
+      }
+    };
+
+    syncPlayback();
+    document.addEventListener('visibilitychange', syncPlayback);
+    return () => document.removeEventListener('visibilitychange', syncPlayback);
+  }, [reducedMotion, visual.video?.mp4]);
+
+  const fallbackGradient =
+    visual.world === 'sea'
+      ? `radial-gradient(ellipse 80% 70% at 72% 28%, ${visual.palette.secondary}, ${visual.palette.primary} 74%)`
+      : `radial-gradient(ellipse 75% 65% at 70% 35%, ${visual.palette.secondary}, ${visual.palette.primary} 76%)`;
+
+  const baseFilter = visual.videoFilter ?? 'contrast(1.04) brightness(0.95)';
+  const dimmedFilter = `${visual.videoFilter ? `${visual.videoFilter} ` : ''}brightness(0.75) saturate(0.85) blur(1.5px)`;
+
+  return (
+    <div
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden transition-opacity duration-600"
+      style={{ background: fallbackGradient }}
+    >
+      {visual.video && (
+        <>
+          <img
+            src={visual.video.poster}
+            alt={visual.video.caption ?? '背景静态底图'}
+            className="absolute inset-0 h-full w-full object-cover transition-opacity duration-600"
+            style={{
+              opacity: dimmed ? 0.22 : 0.94,
+              filter: dimmed ? dimmedFilter : baseFilter,
+            }}
+          />
+          {!reducedMotion && (
+            <video
+              ref={videoRef}
+              key={visual.video.mp4}
+              src={visual.video.mp4}
+              poster={visual.video.poster}
+              muted
+              autoPlay
+              loop
+              playsInline
+              preload="auto"
+              onCanPlay={() => setVideoReady(true)}
+              className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+              style={{
+                opacity: videoReady ? (dimmed ? 0.24 : 0.96) : 0,
+                filter: dimmed ? dimmedFilter : baseFilter,
+              }}
+            />
+          )}
+        </>
+      )}
+
+      {/* Directional readability scrim or radial graph vignette */}
+      <div
+        className="absolute inset-0 transition-opacity duration-600"
+        style={{
+          background: dimmed
+            ? 'radial-gradient(circle at 52% 50%, rgba(6, 10, 20, 0.56) 0%, rgba(4, 6, 13, 0.92) 82%)'
+            : `${visual.scrim}, linear-gradient(180deg, rgba(5,7,14,0.52) 0%, rgba(5,7,14,0) 22%, rgba(5,7,14,0) 76%, rgba(5,7,14,0.58) 100%)`,
+        }}
+      />
+    </div>
+  );
+}

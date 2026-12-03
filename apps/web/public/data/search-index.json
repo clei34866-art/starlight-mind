@@ -1,0 +1,2639 @@
+[
+  {
+    "id": "behaviorism:concept:classical-conditioning",
+    "slug": "classical-conditioning",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "concept",
+    "title": "经典条件反射",
+    "enTitle": "Classical Conditioning / Pavlovian Conditioning",
+    "definition": "将原本中性的信号刺激与能触发先天反射的无条件刺激反复配对，使个体学会对新信号产生条件反应。",
+    "pointsText": "刺激配对四要素：无条件刺激（US，如食物）自动引发无条件反应（UR），经反复配对后条件刺激（CS，如铃声）独自引发条件反应（CR）。 非自愿反射联结：个体并非靠权衡后果做出决定，而是神经系统在时序邻近下自动建立信号预期。 恐惧习得与脱敏：情绪反应同样遵循此规律，为后续系统脱敏与暴露疗法奠定实验基础。",
+    "tags": [
+      "经典条件反射",
+      "信号学习",
+      "跨世界桥",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:concept:operant-conditioning",
+    "slug": "operant-conditioning",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "concept",
+    "title": "操作性条件作用",
+    "enTitle": "Operant Conditioning / Instrumental Conditioning",
+    "definition": "有机体主动操作环境并由行为后果塑造习惯的学习过程，后果通过强化或惩罚改变后续行为概率。",
+    "pointsText": "强化增大概率：无论给予合意结果（正强化）或撤除厌恶刺激（负强化），核心判准都是让行为在未来更常出现。 惩罚抑制反应：施加厌恶刺激或收回原有奖励旨在压低特定反应频率，但常伴随回避或情绪副作用。 区别于经典反射：经典反射由先导信号被动唤起，操作作用则是有机体自主行动被环境反馈所选择。",
+    "tags": [
+      "操作性条件作用",
+      "正负强化",
+      "跨世界桥",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:concept:reinforcement-schedules",
+    "slug": "reinforcement-schedules",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "concept",
+    "title": "强化程序",
+    "enTitle": "Schedules of Reinforcement",
+    "definition": "决定奖励何时及以何频率发放的时间与次数规则，直接主宰习惯建立速度及中断奖励后维持多久。",
+    "pointsText": "连续 vs 间歇强化：每次均奖可加快初期学习，但偶发间歇强化更能塑造极难被消退瓦解的顽固习惯。 比率程序（FR/VR）：依反应次数给奖促使高频输出，其中不定比率（如老虎机机制）反应率极高且最耐消退。 时距程序（FI/VI）：依固定周期给奖常出现“期限临近才冲刺”的扇形曲线，不定间隔则维持平稳节奏。",
+    "tags": [
+      "强化程序",
+      "变比率强化",
+      "习惯维持",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:concept:extinction-and-shaping",
+    "slug": "extinction-and-shaping",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "concept",
+    "title": "消退与塑造",
+    "enTitle": "Extinction & Shaping by Successive Approximations",
+    "definition": "停止强化使旧反应逐步减退并可能短暂自发恢复，而强化渐近微步则能塑造原本罕见的复杂新技能。",
+    "pointsText": "消退并非彻底擦除：中断强化后旧行为频率下降前常先短暂反弹（消退爆发），日后未再训练仍可能自发恢复。 逐步逼近塑造法：不坐等复杂动作凭空出现，而是立即奖励朝目标迈近的一小步，再逐级抬高标准。 微步构建日常习惯：有效习惯养成强调拆解门槛并即时反馈，而非依赖抽象意志力硬撑一步到位。",
+    "tags": [
+      "行为塑造",
+      "消退",
+      "自发恢复"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:concept:law-of-effect",
+    "slug": "law-of-effect",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "concept",
+    "title": "效果律",
+    "enTitle": "Law of Effect",
+    "definition": "桑代克总结的基础学习律：伴随满意结果的反应与情境联结增强、更易重现，伴随烦扰结果的反应则趋于减弱。",
+    "pointsText": "盲目试误到筛选：迷箱里的猫起初胡乱抓挠，偶中机关脱困后，通向成功的多余无效动作随轮次急剧减少。 结果回溯塑形联结：学习不必先靠深思熟虑，现实后果本身就能筛选特定刺激情境下应保留哪条行动路径。 操作主义历史基石：早于斯金纳系统化前便以实证曲线揭示后果反作用机制，桑代克后期进一步强调强化主导效应。",
+    "tags": [
+      "效果律",
+      "试误学习",
+      "迷箱实验"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:concept:stimulus-generalization",
+    "slug": "stimulus-generalization",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "concept",
+    "title": "刺激泛化与分化",
+    "enTitle": "Stimulus Generalization & Discrimination",
+    "definition": "有机体倾向把习得反应迁移至相似新刺激（泛化），同时能学会识别微细差异并仅对特定线索作答（分化）。",
+    "pointsText": "泛化梯度决定迁移：新线索与原条件刺激越相似，唤起的反应强度越高，帮助个体在相似环境中举一反三。 过度泛化诱发泛焦虑：若创伤相关线索未经界定，类似场景均触发警报，常令反应扩散成广泛不适。 分化训练精准校准：仅强化特定特征线索而不强化相似干扰项，可教会有机体清晰辨别安全与危险信号。",
+    "tags": [
+      "泛化",
+      "分化",
+      "线索辨别"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:concept:observational-learning",
+    "slug": "observational-learning",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "concept",
+    "title": "观察学习与社会学习",
+    "enTitle": "Observational Learning / Social Learning",
+    "definition": "不必亲身挨罚或领赏，人仅通过观察他人示范行动及其所获结果，便能在认知编码后习得新行为模式。",
+    "pointsText": "突破直接试错限制：波波玩偶实验证实儿童观察成人举动后，即便未当场获得任何奖赏也能复现对应攻击或助人行为。 替代性强化机制：看到榜样行为受奖会提高模仿意愿，看到榜样受罚则抑制模仿，但行为表征其实已被记住。 从行为走向社会认知：班杜拉在注意、保持、复制与动机四阶段中引入期待与自我效能感，架起行为与认知间桥梁。",
+    "tags": [
+      "观察学习",
+      "替代强化",
+      "社会认知",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:concept:radical-behaviorism",
+    "slug": "radical-behaviorism",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "concept",
+    "title": "激进行为主义与环境决定",
+    "enTitle": "Radical Behaviorism",
+    "definition": "斯金纳提出的方法哲学立场：并非否认内心体验，而是把思想与感受也视作有待环境史解释的“私人行为”。",
+    "pointsText": "皮肤之内仍是自然界：感受、内心独白与念头客观存在，只是不能充当解释行为的“第一原因”。 拒绝幽灵式心理归因：指“因感到愤怒所以打人”是循环解释；临床介入应追问环境强化史如何塑成此反应。 重塑环境提升自主：通过改良物理与社会强化条件，而非空谈抽象意志，系统提升教育与协作质量。",
+    "tags": [
+      "激进行为主义",
+      "私人事件",
+      "跨世界桥",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:figure:ivan-pavlov",
+    "slug": "ivan-pavlov",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "figure",
+    "title": "伊万·巴甫洛夫",
+    "enTitle": "Ivan Petrovich Pavlov (1849–1936)",
+    "definition": "诺贝尔生理学奖得主与俄国神经生理学家，在消化实验意外中敏锐捕捉“心理性分泌”，揭示经典条件反射规律。",
+    "pointsText": "从消化腺转向大脑皮层：原初研究狗的胃液与唾液分泌机制，发现动物听见饲养员脚步便先流唾液，由此转向高级神经活动。 建立严格实验定量法：精确测量唾液滴数与反应潜伏期，证明联想学习完全可用客观生理指标反复检验。 影响现代行为干预：为系统消退、实验性神经症研究及后续行为心理治疗提供最早的神经反射范式。",
+    "tags": [
+      "巴甫洛夫",
+      "生理学",
+      "经典条件反射"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:figure:edward-thorndike",
+    "slug": "edward-thorndike",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "figure",
+    "title": "爱德华·桑代克",
+    "enTitle": "Edward Lee Thorndike (1874–1949)",
+    "definition": "美国比较心理学与教育心理学奠基人，自创迷箱装置首次将动物问题解决量化为“学习曲线”并提出效果律。",
+    "pointsText": "告别轶事崇拜转向测量：在实验室系统计时猫犬逃出机械迷箱的时间变化，反对仅凭零星宠物趣闻夸大动物拟人顿悟。 联结主义与试误学说：把学习刻画为情境与反应之间神经联结因成功脱困而逐步加固，随重复练习淘汰错误。 深耕教育迁移与测验：将其联结规律延展至课堂练习、阅读迁移测量与教育心理评估体系建设。",
+    "tags": [
+      "桑代克",
+      "迷箱实验",
+      "比较心理学"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "behaviorism:figure:john-watson",
+    "slug": "john-watson",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "figure",
+    "title": "约翰·华生",
+    "enTitle": "John Broadus Watson (1878–1958)",
+    "definition": "方法论行为主义宣言作者与学派奠基人，主张摒弃内省法，将心理学重建为预测与控制行为的自然科学。",
+    "pointsText": "1913 年演讲革命：批判内省报告无法独立复现，主张以可观察刺激与反应重建心理学客观基线。 环境主义育人宣言：曾宣称掌控婴儿成长环境即可将其塑造成任意专家，后转入消费者行为研究。 划界影响与历史局限：虽早期排斥内在认知过激，却确立了心理学严格的实证实验标准。",
+    "tags": [
+      "华生",
+      "行为主义宣言",
+      "方法论行为主义"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:figure:bf-skinner",
+    "slug": "bf-skinner",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "figure",
+    "title": "伯尔赫斯·斯金纳",
+    "enTitle": "Burrhus Frederic Skinner (1904–1990)",
+    "definition": "20 世纪最具影响力的操作条件作用大师与激进行为主义代表，发明斯金纳箱并系统绘制强化程序。",
+    "pointsText": "聚焦自发反应频率：用杠杆与啄键箱追踪有机体连续操作环境产生的频率变化曲线，让“行为后果塑形”清晰可见。 程序教学先驱：主张将复杂知识拆解为递进小步并配以即时反馈，奠基计算机辅助教学。 引发认知革命交锋：1957 年出版《言语行为》遭乔姆斯基犀利书评挑战，客观上催化了认知心理学与语言学转向。",
+    "tags": [
+      "斯金纳",
+      "斯金纳箱",
+      "操作行为分析"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:figure:edward-tolman",
+    "slug": "edward-tolman",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "figure",
+    "title": "爱德华·托尔曼",
+    "enTitle": "Edward Chace Tolman (1886–1959)",
+    "definition": "目的性行为主义先驱与认知革命关键桥梁，通过迷宫实验揭示大鼠在无直接奖励下依然能悄悄绘出内在空间地图。",
+    "pointsText": "潜伏学习颠覆纯粹强化论：未获食物奖赏的大鼠前期自由逛迷宫看似毫无长进，一旦放入食饵成绩瞬间追平全程受奖组。 引入“中介变量”理念：主张纯客观 S-R 模型需引入目的、预期与认知地图等可由行为推断的中间表征状态。 严谨而不狭隘的实验派：严守客观行为测量规范，同时果断把目的性空间思维迎回实验心理学。",
+    "tags": [
+      "托尔曼",
+      "潜伏学习",
+      "认知地图"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "behaviorism:figure:albert-bandura",
+    "slug": "albert-bandura",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "figure",
+    "title": "阿尔伯特·班杜拉",
+    "enTitle": "Albert Bandura (1925–2021)",
+    "definition": "社会认知理论创始人，将传统单一条件强化扩展为结合示范观察、三元交互决定论与自我效能感的现代学习体系。",
+    "pointsText": "波波玩偶经典实验：用可重复控制实验表明榜样示范直接改变儿童模仿表达，彻底打破“无奖惩不学习”教条。 自我效能感关键变量：人是否愿迎接困难不仅看外部赏罚预期，更取决于自己“能否做好这件事”的能力信念。 三元交互决定论：个人信念与认知、实际行为、外部社会环境三者双向互为因果，人既是环境产物也是主动塑造者。",
+    "tags": [
+      "班杜拉",
+      "自我效能感",
+      "社会认知论"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:book:conditioned-reflexes",
+    "slug": "conditioned-reflexes",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "book",
+    "title": "《条件反射》",
+    "enTitle": "Conditioned Reflexes: An Investigation of the Physiological Activity of the Cerebral Cortex (1927)",
+    "definition": "巴甫洛夫二十余年圣彼得堡实验室研究系统结集与英文权威首译本，完整公开经典条件反射实验程序与皮层机理解读。",
+    "pointsText": "系统梳理获得与消退：详述铃声、灯光乃至温和触觉如何转化为信号，又如何随停喂逐步消退、停歇后再度恢复。 揭示大脑抑制双机制：分析兴奋扩散与精细分化抑制在适应多变环境中的协同调节作用。 确立客观实验室规范：提供可严密控制隔音室、信号时序与分泌量测量的实验蓝图，至今仍写入每本心理学导论。",
+    "tags": [
+      "经典原著",
+      "巴甫洛夫",
+      "条件反射"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:book:animal-intelligence",
+    "slug": "animal-intelligence",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "book",
+    "title": "《动物智慧》",
+    "enTitle": "Animal Intelligence: Experimental Studies (1911)",
+    "definition": "桑代克汇编其博士阶段猫、犬、雏鸡迷箱系列实验的重磅专著，正式奠基比较实验心理学并系统阐发效果律与练习律。",
+    "pointsText": "首绘实测学习时间曲线：用连续试验逃脱秒数图像直觉呈现“缓慢渐变进步”，挑战当时流行的高阶推理顿悟假说。 归并早期实验三大报告：完整保留木栓开关迷箱尺寸、尝试次数及错误逐步削减的原始观察数据。 直接启发工具性学习：为后来华生和斯金纳以纯实验操作定义动物习得规律搭好关键跳板。",
+    "tags": [
+      "经典原著",
+      "桑代克",
+      "效果律"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "behaviorism:book:behaviorism-watson",
+    "slug": "behaviorism-watson",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "book",
+    "title": "《行为主义》",
+    "enTitle": "Behaviorism (1924 / rev. ed. 1930)",
+    "definition": "华生面向大众与学界撰写的系统科普宣言著作，用通俗例证阐释习惯养成、情绪条件化与极端环境塑形主张。",
+    "pointsText": "将思维拆解为潜语音：试图把默读与内在思考重构为喉舌肌肉微弱运动习惯，展现早期学派彻底客观化的企图。 情绪的早期学习塑造：讨论害怕、愤怒与亲近如何在幼年经历中通过简单关联配对扩散至具体对象。 推动公众育儿与科学讨论：虽部分激进结论在后来实证中遭修正，却极大扩展行为主义在北美社会文化中的声望。",
+    "tags": [
+      "经典原著",
+      "华生",
+      "环境塑形"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "behaviorism:book:behavior-of-organisms",
+    "slug": "behavior-of-organisms",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "book",
+    "title": "《有机体的行为》",
+    "enTitle": "The Behavior of Organisms: An Experimental Analysis (1938)",
+    "definition": "斯金纳奠定操作性条件作用科学版图的开山专著，划清反应性行为（S-型）与操作性行为（R-型）界限。",
+    "pointsText": "自动累积记录曲线：通过机械纸带连续记录按压杠杆时间戳，让动态行为速率清晰可见。 区分两类学习机制：阐明经典反射仅解释被动应答，多数日常技能属于后果强化的 R-型操作。 催生应用行为分析：书中所确立的基线对照、即时强化与消退分析至今仍是特教与临床法则。",
+    "tags": [
+      "经典原著",
+      "斯金纳",
+      "应用行为分析"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:book:beyond-freedom-and-dignity",
+    "slug": "beyond-freedom-and-dignity",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "book",
+    "title": "《超越自由与尊严》",
+    "enTitle": "Beyond Freedom and Dignity (1971)",
+    "definition": "斯金纳晚年面向社会哲学的激进专著，论证传统“自主人与个人尊严”叙事反常阻碍了科学的社会设计。",
+    "pointsText": "对自由感去神秘化：“不受强迫的感觉”多半源自避开显性惩罚而顺从隐蔽强化，人并非因果孤岛。 反思“全归自律”弊病：过度赞美内在尊严，反而令人怠于动手改良充满匮乏与误导的社会环境制度。 激起自由伦理大辩论：虽被批有技术控制风险，却迫使伦理学严肃重审环境设计对个体选择的权重。",
+    "tags": [
+      "经典原著",
+      "斯金纳",
+      "自由与决定"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:book:social-learning-theory",
+    "slug": "social-learning-theory",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "book",
+    "title": "《社会学习理论》",
+    "enTitle": "Social Learning Theory (1977)",
+    "definition": "班杜拉总结社会学习与榜样观察研究的总成专著，清晰界定示范学习四阶段与认知调节在人类习得中的核心地位。",
+    "pointsText": "梳理观察习得四环节：完整拆解注意焦点、符号记忆保持、动作复制输出及强化诱因动机四道心理工序。 区分“学到”与“表现出”：孩子即使学全了一套动作，若预计外在会受罚就不会做，说明强化往往管“表现”而非“学习”。 引领现代认知行为融合：为行为疗法吸纳信念改变、归因重建与榜样脱敏提供扎实理论根基。",
+    "tags": [
+      "经典原著",
+      "班杜拉",
+      "社会学习"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:article:sep-behaviorism",
+    "slug": "sep-behaviorism",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "article",
+    "title": "SEP: Behaviorism",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Behaviorism",
+    "definition": "斯坦福哲学百科全书行为主义旗舰词条，严谨区分方法论、心理学与分析行为主义并梳理当代哲学评价。",
+    "pointsText": "划清三重行为主义：辨析限制研究手段的方法论派、解释学习律的心理学派及语义还原的分析派。 厘清激进派心智观：解释为何斯金纳承认“私人事件”而不否认意识，将其纳入行为框架因果追溯。 均衡呈现支持与批评：综述乔姆斯基语言批判、感受质 (qualia) 争论及循证行为疗法的长远遗产。",
+    "tags": [
+      "SEP",
+      "斯坦福百科",
+      "行为主义哲学"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:article:watson-1913-manifesto",
+    "slug": "watson-1913-manifesto",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "article",
+    "title": "华生〈行为主义者眼中的心理学〉(1913)",
+    "enTitle": "John B. Watson, Psychology as the Behaviorist Views It (1913)",
+    "definition": "史称《行为主义宣言》的心理学分水岭名篇，公然向结构主义内省传统宣战，将学科目标确立为预测与控制行为。",
+    "pointsText": "批判意识内省不可重复：指出不同实验室观察者对同一体验给出矛盾报告，迫使心理学停留在哲学臆测阶段。 人兽连续研究同一律：主张人类与动物在学习法则上高度连续，从而打破必须依赖口头报告的研究束缚。 确立应用导向实证范式：宣称只要把心理科学改造成自然科学分支，法律、教育与临床均能直接受惠于规律控制。",
+    "tags": [
+      "原始论文",
+      "华生1913",
+      "心理学史"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:article:apa-behaviorism",
+    "slug": "apa-behaviorism",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "article",
+    "title": "APA: Behaviorism & Conditioning",
+    "enTitle": "APA Dictionary of Psychology: Behaviorism, Classical & Operant Conditioning",
+    "definition": "美国心理学会官方权威术语词典总览组合，以现代学科标准界定行为主义谱系及两类条件反射核心概念。",
+    "pointsText": "历史流派精准分型：按年代分梳古典行为主义、方法论派、新行为主义（托尔曼）与激进派。 双向区分主动与被动：用环境触发反射对比有机体操作后果塑形，防止日常术语混用。 连接当代循证治疗：指出极端的排斥意识论已退场，但条件律仍是暴露疗法与 CBT 核心。",
+    "tags": [
+      "APA词典",
+      "标准术语",
+      "循证治疗"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "behaviorism:article:tolman-cognitive-maps",
+    "slug": "tolman-cognitive-maps",
+    "ismId": "behaviorism",
+    "ismTitle": "行为主义",
+    "world": "sea",
+    "type": "article",
+    "title": "托尔曼〈大鼠与人的认知地图〉(1948)",
+    "enTitle": "Edward C. Tolman, Cognitive Maps in Rats and Men (1948)",
+    "definition": "新行为主义向认知科学转折的经典论文，基于迷宫实验首次系统论证动物建构内部空间认知地图的假说。",
+    "pointsText": "反驳电话交换机隐喻：大脑不是机械接通“刺激-反应”的接线板，而是主动绘制路线关系的控制室。 绕道选径实验取证：习惯通道突遭封闭时，大鼠能迅速改选此前未受奖却直指终点的替代新路。 警示狭窄地图与偏见：篇末还将动物实验延伸至人类社会，提醒高压恐惧会使人的视野压缩成偏执。",
+    "tags": [
+      "原始论文",
+      "托尔曼1948",
+      "认知革命桥梁"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "existentialism:concept:existence-precedes-essence",
+    "slug": "existence-precedes-essence",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "存在先于本质",
+    "enTitle": "Existence Precedes Essence",
+    "definition": "人并非预先按某种固定蓝图被制造出来，而是先投入世界存在，再通过自由选择塑造自己成为什么样的人。",
+    "pointsText": "反本质主义：世上没有预设的人性模板，人的价值不在出生前决定，而在行动中生成。 绝对责任：人在为自己做选择时，实际上也在树立所有人的价值尺度，无可推诿。 向未来敞开：人始终是未完成的“筹划”，不能用过去的标签或身份为自己开脱。",
+    "tags": [
+      "自由",
+      "人道主义",
+      "自我塑造"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:concept:radical-freedom",
+    "slug": "radical-freedom",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "绝对自由",
+    "enTitle": "Radical Freedom",
+    "definition": "人无法逃避选择的处境——哪怕拒绝做出选择，本身也是一种选择，且人必须独自承担由此带来的后果。",
+    "pointsText": "处境中的自由：自由不是随心所欲，而是在历史、身体与环境限制中仍拥有态度和行动的决断权。 无法豁免：神明、天性或时代潮流都无法替人做决定，推卸选择权本身就是逃避自由。 自由与重负共生：自由带来无限可能，也伴随无所依托的孤独与沉重责任。",
+    "tags": [
+      "自由",
+      "选择",
+      "责任"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:concept:bad-faith",
+    "slug": "bad-faith",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "自欺 (Bad Faith)",
+    "enTitle": "Bad Faith / Mauvaise Foi",
+    "definition": "人明明拥有自由选择的能力，却在自我欺骗中把自己当成受社会角色、天性或宿命支配的固定物件。",
+    "pointsText": "双重分裂的自我欺瞒：自欺并非被他人欺骗，而是意识向自身隐瞒了原本敞开的可能性。 角色物化（咖啡馆侍者）：过度扮演社会头衔与标准动作，借此假装“我别无选择”。 逃避责任的代价：虽然暂时缓解选择带来的焦虑，却让人丧失了本真生活的可能。",
+    "tags": [
+      "自欺",
+      "防御",
+      "本真性",
+      "自由"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "existentialism:concept:absurd",
+    "slug": "absurd",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "荒诞",
+    "enTitle": "The Absurd",
+    "definition": "荒诞并非世界本身荒谬，而是人类对秩序与意义的永恒渴望，撞上宇宙绝对沉默时产生的撕裂与张力。",
+    "pointsText": "关系性冲突：只有同时存在“追问意义的人”与“不予回答的世界”，荒诞才会诞生。 拒绝双重逃避：加缪既反对肉体自杀，也反对依靠宗教或乌托邦幻觉完成“哲学自杀”。 清醒反抗：看清生活没有预设答案后，依然全力生活、热爱当下，才是对荒诞的真正反抗。",
+    "tags": [
+      "荒诞",
+      "意义",
+      "反抗"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:concept:angst",
+    "slug": "angst",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "焦虑 (Angst)",
+    "enTitle": "Angst / Anxiety / Dread",
+    "definition": "不同于面对具体危险时的恐惧，存在主义焦虑是没有特定对象的精神悬空感，源于自由选择的无限深渊。",
+    "pointsText": "恐惧与焦虑之分：恐惧指向具体的外部威胁（如野兽），焦虑面对的却是“我能做任何决定”的虚无感。 自由的信号：站在悬崖边既怕坠落又意识到自己能主动跳下，这种眩晕恰恰证明人是自由的。 本真觉醒的契机：焦虑把人从日常从众的麻木中抽离出来，逼人直面自己的真实存在。",
+    "tags": [
+      "焦虑",
+      "自由",
+      "精神分析桥梁"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:concept:being-towards-death",
+    "slug": "being-towards-death",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "向死而生",
+    "enTitle": "Being-towards-Death / Sein zum Tode",
+    "definition": "死亡并非生命终点才发生的外在事件，而是人从诞生起就背负的有限边界，正视它能让人回到本真的当下。",
+    "pointsText": "不可替代的个体性：别人可以替你排队或工作，但谁也无法替你死；死亡让“我”成为不可替代的个体。 打破常人沉沦：日常琐事让人忘记时间尽头，常人话语（“人总是要死的”）掩盖了死亡的切身性。 有限激发决断：先行领会有限性，人才能辨别什么才真正值得投入生命。",
+    "tags": [
+      "死亡",
+      "本真性",
+      "时间性"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:concept:subjectivity",
+    "slug": "subjectivity",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "主体性",
+    "enTitle": "Subjectivity",
+    "definition": "人的真实存在无法被科学公式或外部标签穷尽，真理与意义必须经由个人内在的生命体验与决断去承担。",
+    "pointsText": "对抗客观化抹平：纯粹客观视角把人简化为样本或零件，遗漏了“此刻该如何活着”的第一人称发问。 激情与投入：克尔凯郭尔指出，人生关键命题不靠旁观推理验证，而靠个人全身心投入的激情。 主体间关联：萨特强调人的主体性并非封闭孤岛，人在选择自己时必然与他人和世界发生牵连。",
+    "tags": [
+      "主体性",
+      "真理",
+      "体验"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:concept:the-other",
+    "slug": "the-other",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "他者",
+    "enTitle": "The Other / L'Autre",
+    "definition": "他人的目光不仅照见我的存在，也可能把我钉死在某副面具里；真正成熟的共处源于彼此承认对方的自由。",
+    "pointsText": "目光的对象化：被他人注视时，人瞬间意识到自己成了别人眼中的一个“角色”或客体，从而产生羞耻与紧张。 “他人即地狱”的真义：地狱不是他人太坏，而是人放弃自主、完全活在他人评价里造成的自我囚禁。 互为主体：波伏娃主张突破支配与被支配，让两个自由主体在相互承认中共同创造空间。",
+    "tags": [
+      "他者",
+      "目光",
+      "关系"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:figure:sartre",
+    "slug": "sartre",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "让-保罗·萨特",
+    "enTitle": "Jean-Paul Sartre (1905–1980)",
+    "definition": "二十世纪存在主义最核心的旗手，用“存在先于本质”与“绝对自由”重新定义了现代人的道德责任。",
+    "pointsText": "人道主义重塑：人没有上帝赋予的固定本性，人的尊严恰恰在于自己替自己立法。 区分“自在”与“自为”：石头是封闭固定的“自在存在”，人则是不断否定现状、投向未来的“自为存在”。 介入时代的知识分子：拒绝躲进书斋，主张哲学家必须在现实政治与公共伦理中表态并担责。",
+    "tags": [
+      "萨特",
+      "法国",
+      "哲学家",
+      "自由"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:figure:camus",
+    "slug": "camus",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "阿尔贝·加缪",
+    "enTitle": "Albert Camus (1913–1960)",
+    "definition": "虽多次婉拒“存在主义者”标签，却以《西西弗神话》和《局外人》把“荒诞与清醒反抗”刻进了现代心灵。",
+    "pointsText": "荒诞的诊断：人生本无现成答案，但人执意追求秩序，二者的撞击造就了现代人的荒诞感。 反抗而非虚无：拒绝用“既然无意义就一切皆可”为暴行开脱，反抗应当守住人性的底线。 现世的充盈：在苦难与荒原之中，依然对阳光、海洋、友谊与创造保有滚烫的挚爱。",
+    "tags": [
+      "加缪",
+      "荒诞",
+      "反抗"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:figure:kierkegaard",
+    "slug": "kierkegaard",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "索伦·克尔凯郭尔",
+    "enTitle": "Søren Kierkegaard (1813–1855)",
+    "definition": "反抗体系哲学对个人生命的吞并，把“个体面对选择的孤独与信仰跳跃”推向现代思想舞台中央。",
+    "pointsText": "重估个体价值：严厉批评黑格尔式的宏大历史体系，认为“普遍理性”抹杀了具体的血肉个体。 人生三阶段：人生常在感官享乐的“审美阶段”、守规则尽义务的“伦理阶段”与终极投入的“宗教阶段”间跃迁。 非理性一跃：人生根本选择不能靠纯逻辑算出来，必须由个体承担风险纵身一跃。",
+    "tags": [
+      "克尔凯郭尔",
+      "先驱",
+      "焦虑"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "existentialism:figure:heidegger",
+    "slug": "heidegger",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "马丁·海德格尔",
+    "enTitle": "Martin Heidegger (1889–1976)",
+    "definition": "通过《存在与时间》追问“存在本身的意义”，深刻剖析了人类被抛入世、沉沦与本真觉醒的结构。",
+    "pointsText": "“此在”总是已在世界之中：人不是脱离环境的孤立大脑，而是始终与工具、他人和历史交织在一起的存在。 被抛性与筹划：我们无法选择自己的出生（被抛），但能主动决定如何面向未来展开生活（筹划）。 从“常人”中醒来：警惕盲从大众舆论与闲谈，经由焦虑与向死而生找回自己的决断。",
+    "tags": [
+      "海德格尔",
+      "此在",
+      "向死而生"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "existentialism:figure:beauvoir",
+    "slug": "beauvoir",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "西蒙娜·德·波伏娃",
+    "enTitle": "Simone de Beauvoir (1908–1986)",
+    "definition": "将存在主义带入性别、身体与伦理境遇，指出自由从来不是抽空条件的口号，而是相互承认的实践。",
+    "pointsText": "境遇中的自由：纠正早年萨特式的绝对自由观，强调社会制度、经济结构与性别偏见真实限制着选择的边界。 模棱两可的伦理：人既是自由主体又是血肉之躯，道德任务不是追求虚假的绝对纯洁，而是在具体处境中守护他人自由。 “第二性”的揭示：社会文化把男性设为普遍标准，却把女性建构为被定义的“他者”。",
+    "tags": [
+      "波伏娃",
+      "境遇",
+      "他者"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:figure:nietzsche",
+    "slug": "nietzsche",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "弗里德里希·尼采",
+    "enTitle": "Friedrich Nietzsche (1844–1900)",
+    "definition": "宣告传统形而上学与“上帝”终结后，呼唤个体走出虚无，自我创造价值并对生命热烈肯定。",
+    "pointsText": "“上帝死了”的诊断：不是庆祝无神论胜利，而是警示欧洲旧有道德根基崩塌后即将到来的虚无主义危机。 重估一切价值：反对盲从奴隶式或羊群式的平庸道德，主张从生命创造力出发重新建立价值。 命运之爱与永恒轮回：如果此生一分一秒都要无限次重演，你能否依然骄傲地对它说“是的”？",
+    "tags": [
+      "尼采",
+      "价值重估",
+      "虚无主义"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:book:existentialism-is-a-humanism",
+    "slug": "existentialism-is-a-humanism",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《存在主义是一种人道主义》",
+    "enTitle": "L'existentialisme est un humanisme (1946)",
+    "definition": "萨特 1945 年巴黎公开演讲的结集，是整个存在主义运动传播最广、最平易近人的核心宣言书。",
+    "pointsText": "正面回应两大批评：驳斥存在主义“令人绝望”“鼓吹自私”的指责，阐明其核心是行动与担当。 明确核心命题：系统给出“存在先于本质”与“主体性”的通俗定义，适合零基础读者入门。 个人选择连带全人类：每一次真实选择都在为人类勾勒“人应当成为什么样”的蓝图。",
+    "tags": [
+      "萨特",
+      "入门著作",
+      "自由"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:book:being-and-nothingness",
+    "slug": "being-and-nothingness",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《存在与虚无》",
+    "enTitle": "L'Être et le Néant (1943)",
+    "definition": "萨特最厚重的哲学奠基巨著，以现象学方法剖析意识、虚无、自欺、自由与人际关系的本质。",
+    "pointsText": "虚无由意识带入世界：正是人类能够“设想没有、提出质疑与否定现状”，自由才得以成为可能。 自欺的精密解剖：通过“咖啡馆侍者”等经典案例，揭露人如何在自我欺骗中逃避选择重负。 他人目光下的自我：系统论证“注视”如何把主体的自由冻结为他者眼中的客体形象。",
+    "tags": [
+      "萨特",
+      "现象学",
+      "自欺",
+      "自由"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "existentialism:book:myth-of-sisyphus",
+    "slug": "myth-of-sisyphus",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《西西弗神话》",
+    "enTitle": "Le Mythe de Sisyphe (1942)",
+    "definition": "加缪的荒诞哲学随笔集，探讨当生命失去既定终极意义时，人如何既不自杀也不欺骗自己地活着。",
+    "pointsText": "直面生命根本问题：开篇即提问“生命是否值得度过”，将哲学从学院书斋拉回肉身生死现场。 三大荒诞回应原则：反抗（不妥协）、自由（拒绝预设枷锁）、激情（追求体验的广度与强度）。 西西弗的幸福：在滚石周而复始的徒劳中，西西弗因清醒地藐视命运而高于自己的巨石。",
+    "tags": [
+      "加缪",
+      "荒诞",
+      "西西弗"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:book:being-and-time",
+    "slug": "being-and-time",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《存在与时间》",
+    "enTitle": "Sein und Zeit (1927)",
+    "definition": "二十世纪极具影响力的哲学著作，虽旨在追问“存在”，却对日常生存、畏与时间性作出了划时代分析。",
+    "pointsText": "人即“在世之在”：打破主客二分的传统认识论，人总是在使用事物与关联他人的实践中被理解。 沉沦与本真：人在“常人”的闲言碎语和好奇中分散自己，唯有经由“畏”与良知召唤才能回归本真。 时间性是存在视域：过去（被抛）、未来（筹划）与当下共同织就了人的生存结构。",
+    "tags": [
+      "海德格尔",
+      "时间",
+      "向死而生"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "existentialism:book:the-second-sex",
+    "slug": "the-second-sex",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《第二性》",
+    "enTitle": "Le Deuxième Sexe (1949)",
+    "definition": "存在主义哲学的里程碑巨著，首次用“主体与他者”的哲学框架全面拆解女性处境与自由解放之路。",
+    "pointsText": "拒绝生物决定论：解剖学差异并不自动导致社会不平等，决定地位的是人类历史对差异赋予的价值。 揭示“他者化”机制：在父权话语中，女性常被塑造成衬托男性主体性的客体或神话。 经济独立与相互承认：真正的解放不只是观念觉醒，还需要工作权利、社会结构改变与两性平等互认。",
+    "tags": [
+      "波伏娃",
+      "他者",
+      "自由"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:book:fear-and-trembling",
+    "slug": "fear-and-trembling",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《恐惧与颤栗》",
+    "enTitle": "Frygt og Bæven (1843)",
+    "definition": "克尔凯郭尔借亚伯拉罕献祭以撒的《圣经》故事，深刻叩问个人信仰决断与普遍伦理法则间的剧烈冲突。",
+    "pointsText": "伦理之外的孤绝处境：常规社会道德只能裁决“普遍情形”，却无法替人在生死抉择前代劳。 “信仰骑士”与“无限放弃骑士”：后者因绝望而抽离世界，前者却在看穿苦难后仍怀荒诞般的信任回到尘世。 不可言说的重担：真正的存在性决断往往无法向旁人完全解释清楚，个体必须独自承受颤栗。",
+    "tags": [
+      "克尔凯郭尔",
+      "抉择",
+      "信仰"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "existentialism:article:sep-existentialism",
+    "slug": "sep-existentialism",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "article",
+    "title": "SEP: Existentialism",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Existentialism",
+    "definition": "斯坦福哲学百科全书关于存在主义的权威总览词条，系统梳理了该思潮的历史语境、核心主题与当代延展。",
+    "pointsText": "界定核心母题：将“存在、自由、焦虑、死亡、本真性与荒诞”归纳为跨思想家共享的问题域。 历史与地域脉络：追溯从 19 世纪克尔凯郭尔、尼采到二战后法国存在主义风潮与全球回响。 严谨文献索引：附带全套一手原著书目与二手研究文献，是学术查证的最高可信入口。",
+    "tags": [
+      "SEP",
+      "百科综述",
+      "文献"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:article:sep-sartre",
+    "slug": "sep-sartre",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "article",
+    "title": "SEP: Jean-Paul Sartre",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Jean-Paul Sartre",
+    "definition": "系统考据萨特从现象学心理学、早期本体论到后期马克思主义与伦理转向的权威学术词条。",
+    "pointsText": "厘清思想分期：辨析早期《存在与虚无》绝对自由观与后期《辩证理性批判》历史实践观的演进。 精准概念界定：以哲学史标准界定自欺、自在/自为、他者凝视与介入文学。 纠偏常见误读：用原始文献还原“存在先于本质”与“他人即地狱”的准确哲学术语脉络。",
+    "tags": [
+      "SEP",
+      "萨特",
+      "文献"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "existentialism:article:sep-camus",
+    "slug": "sep-camus",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "article",
+    "title": "SEP: Albert Camus",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Albert Camus",
+    "definition": "全面评述加缪的荒诞哲学、反抗伦理及其与萨特决裂背后的政治哲学分歧。",
+    "pointsText": "澄清学派归属：详细说明加缪为何拒绝存在主义称号，以及其“荒诞—反抗”两部曲的思想定位。 伦理与政治张力：剖析《反抗者》中“反抗有度”原则与 1950 年代法国知识界大论战的脉络。 文学与哲学互证：对照《局外人》《鼠疫》与随笔专著，展示文学叙事如何承载哲学追问。",
+    "tags": [
+      "SEP",
+      "加缪",
+      "文献"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "existentialism:article:sep-kierkegaard",
+    "slug": "sep-kierkegaard",
+    "ismId": "existentialism",
+    "ismTitle": "存在主义",
+    "world": "sky",
+    "type": "article",
+    "title": "SEP: Kierkegaard",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Søren Kierkegaard",
+    "definition": "深入解析克尔凯郭尔化名写作策略、生存三阶段及对后世哲学与存在心理学的深远影响。",
+    "pointsText": "解读化名体例：提示读者不能简单把化名作者的观点直接等同于克尔凯郭尔本人主张，需结合“间接沟通”理解。 生存辩证法：梳理审美、伦理与宗教三种生命形态间的内在危机与跃迁机制。 心理学洞见：说明他对焦虑、绝望（《致死之疾》）与自我认同的分析如何启发后世心理治疗。",
+    "tags": [
+      "SEP",
+      "克尔凯郭尔",
+      "文献"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "nihilism:concept:existential-nihilism",
+    "slug": "existential-nihilism",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "存在虚无主义",
+    "enTitle": "Existential Nihilism",
+    "definition": "认为人类生命并不先天附带宇宙预设的终极目的、客观意义或神圣脚本，一切宏大意义均非外在既定。",
+    "pointsText": "否认先验宇宙目的：浩瀚宇宙并不会因为个体存在而改变法则，人类并非受某种超越蓝图眷顾的中心。 非即等于“生命无喜乐”：不存在客观宇宙脚本，不代表友谊、爱、美学体验或当下创造没有个人意义。 存在主义与虚无分水岭：承认基底悬空只是出发点——消极派沉溺冷漠放弃，创造派则在空旷处自定尺度。",
+    "tags": [
+      "存在虚无",
+      "无预设脚本",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:concept:death-of-god",
+    "slug": "death-of-god",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "上帝已死与价值重估",
+    "enTitle": "Death of God & Revaluation of Values",
+    "definition": "尼采并非发出得意宣言，而是冷静诊断现代人所依赖的超感官形而上与神学根基已然丧失文化公信力。",
+    "pointsText": "不是简单无神论口号：“上帝已死”意味着整座建立于他世许诺与绝对真理之上的旧价值体系失去了支撑权威。 清理旧尺度的必然危机：随着传统偶像坍塌，若无法产出站得住脚的新价值尺度，社会必将滑入深层失序。 召唤创造者重估价值：尼采呼吁告别借岸外神祇自欺，勇敢站在大地此刻亲手确立肯认生命的新尺度。",
+    "tags": [
+      "上帝已死",
+      "价值重估",
+      "跨世界桥",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:concept:active-vs-passive-nihilism",
+    "slug": "active-vs-passive-nihilism",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "积极虚无与消极虚无",
+    "enTitle": "Active vs. Passive Nihilism",
+    "definition": "尼采在晚期笔记中区分虚无症候的两种去向：弱化意志的“消极疲惫退缩”与锤碎旧偶像腾出空间的“积极清理”。",
+    "pointsText": "消极虚无即精神疲惫：看穿旧承诺破产后选择玩世不恭、犬儒冷嘲与沉溺麻醉，以躺平逃避建构责任。 积极虚无则是破旧前奏：清醒承认不再自欺，并把旧虚幻彻底推倒当作为新创造清扫废墟的必要力量。 尼采终究拒斥永久虚无：他研究虚无只为跨越而非停驻其中，将其视作生命哲学自我手术的过渡阶段。",
+    "tags": [
+      "积极虚无",
+      "消极虚无",
+      "自我超越",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:concept:moral-nihilism",
+    "slug": "moral-nihilism",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "道德虚无主义与错误理论",
+    "enTitle": "Moral Nihilism & Error Theory",
+    "definition": "元伦理学反实在论立场：世间并不存在独立于人类约定之外、如物理常数般客观悬空的“善恶事实”。",
+    "pointsText": "麦基“怪异性论证”：若客观道德属性存在且自带必须服从的命令魔力，它就会是宇宙中极难融入自然科学的奇异实体。 区分“价值无客观根基”与“随心为恶”：承认善恶并非宇宙先天预设，仍可基于同情、合作契约建立可靠公共守则。 揭示价值争论的起源：促使人们检验道德愤怒背后是否混杂了权力习惯、演化情感与历史偶发建制。",
+    "tags": [
+      "道德虚无",
+      "错误理论",
+      "元伦理学",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:concept:epistemological-nihilism",
+    "slug": "epistemological-nihilism",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "认识论虚无与激进怀疑",
+    "enTitle": "Epistemological Nihilism & Radical Skepticism",
+    "definition": "极端质疑人类感官与理性究竟能否确知客观外部世界存在与普遍真理，追问知识确信边界的哲学挑战。",
+    "pointsText": "源自古希腊三段疑难：早于现代哲人前，高尔吉亚已提出“无物存在、即使存在亦无法被认识、亦无法传达”。 感官欺骗与论证循环：任何试图证明自己理性可靠的前提，往往不得不同时预设理性自身已经可靠。 激发认识论精确自省：虽少有人真在生活中停步，却迫使科学哲学用可证伪、共识检验而非绝对无误定义知识。",
+    "tags": [
+      "认识论虚无",
+      "怀疑论",
+      "知识边界"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:concept:eternal-recurrence",
+    "slug": "eternal-recurrence",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "永恒轮回与命运之爱",
+    "enTitle": "Eternal Recurrence & Amor Fati",
+    "definition": "尼采设想的终极生活试金石：若你当下的欢笑、痛苦与平庸必须分毫不差重演无数次，你还会拥抱此刻吗？",
+    "pointsText": "重估选择重量的思想实验：不一定要当作物理学宇宙猜想，它像一面澄澈镜子把人从凑合度日中惊醒。 爱命运 (Amor Fati)：超越仅在顺境里感恩的廉价姿态，甚至把厄运、悲剧与伤口也整体接纳为生命雕塑自身的一笔。 跨越虚无深渊的出口：当人不再以彼岸来世作为当下痛苦的救赎债票，时间本身就在此时此地获得神圣性。",
+    "tags": [
+      "永恒轮回",
+      "命运之爱",
+      "跨世界桥",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:concept:cosmic-indifference",
+    "slug": "cosmic-indifference",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "宇宙漠然与哲学悲观主义",
+    "enTitle": "Cosmic Indifference & Philosophical Pessimism",
+    "definition": "承认自然宇宙无视个体痛苦与愿望，人受永不枯竭的盲目生命意志驱策并在匮乏与无聊间反复摆荡。",
+    "pointsText": "欲望满足的钟摆规律：叔本华指出愿望受阻即生痛苦，一旦满足又迅即坠入空虚厌倦，快乐往往只是痛苦的短暂缺席。 不假修饰直面存在实相：拒绝用廉价目的论安慰自己“受苦必有神圣回馈”，反而以此唤醒对世间一切有情众生的同情。 审美静观与克己解脱：人唯独在暂时卸下占有欲念的纯艺术凝视与共情中，方得片刻摆脱意志奴役。",
+    "tags": [
+      "宇宙漠然",
+      "悲观主义",
+      "欲望钟摆"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:concept:meaning-crisis",
+    "slug": "meaning-crisis",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "现代意义危机与虚无克服",
+    "enTitle": "Crisis of Meaning & Overcoming Nihilism",
+    "definition": "传统宗教秩序退潮与工具理性膨胀之后，现代人在极高物质丰裕下普遍面对方向感缺失与价值悬空难题。",
+    "pointsText": "祛魅世界的代价：科学精确回答“世界如何运转”，却无法自动产出“我为何要如此去爱与活着”的价值回答。 伪意义麻醉与真实面对：消费狂欢与回音室沉迷往往用高频刺激掩盖意义空洞，一旦安静便陷入深层焦灼。 虚无之后的心理与哲学重建：正视既定意义缺席，反而迫使个体与社区学会靠韧性投入、公共关怀与诚实创造撑起锚点。",
+    "tags": [
+      "意义危机",
+      "世界祛魅",
+      "跨世界桥"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:figure:gorgias",
+    "slug": "gorgias",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "高尔吉亚",
+    "enTitle": "Gorgias of Leontini (c. 483–375 BCE)",
+    "definition": "古希腊智者派雄辩大师，在奇书《论非存在》中提出颠覆常识的三连否定论证，常被追认为古典虚无思潮远祖。",
+    "pointsText": "存在、认知与语言三层斩断：论证即便有物存在也不可能被清晰认知，即便认知也因词物隔绝无法精准传达给他人。 修辞与语言构建力：若客观绝对真理无法直接握住，人类公共生活更显露语言说服与叙事建构的重要性。 归谬法训练哲学免疫：是否彻底认信其否定尚存学界争论，但其悖论迫使柏拉图与亚里士多德深化存在论辩护。",
+    "tags": [
+      "高尔吉亚",
+      "智者派",
+      "古典怀疑"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "nihilism:figure:friedrich-jacobi",
+    "slug": "friedrich-jacobi",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "弗里德里希·雅可比",
+    "enTitle": "Friedrich Heinrich Jacobi (1743–1819)",
+    "definition": "德国反启蒙哲人与哲学“虚无主义”关键定名者，批判纯粹理性体系演进到极端终将吞噬神圣信仰与自由本身。",
+    "pointsText": "最早将“虚无主义”带入哲学争论：1799 年《致费希特信》直接指控德国观念论把一切外在实在化为“我”之投影即为虚无。 警惕机械理性自噬：主张纯粹逻辑推理追问到底，必然消解人格上帝、自由意志并剩下苍白的决定论真空。 主张以直觉确信抗衡：认为道德自由与日常感知的真实感，根植于先于推论证明的直接信念体验。",
+    "tags": [
+      "雅可比",
+      "词源先驱",
+      "反理性自噬"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "nihilism:figure:ivan-turgenev",
+    "slug": "ivan-turgenev",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "伊万·屠格涅夫",
+    "enTitle": "Ivan Sergeyevich Turgenev (1818–1883)",
+    "definition": "19 世纪俄国现实主义巨匠，凭借小说《父与子》塑造巴扎罗夫，使“虚无主义者”一词跨出哲学圈传遍欧洲。",
+    "pointsText": "定格代际精神裂谷：刻画崇尚自然科学解剖却嘲笑旧贵族礼教与权威的年轻一代。 批判与同情并存：既展现巴扎罗夫清醒诚实，也不回避虚无者在爱与死前的崩溃。 重塑词义文化传播：使该词自学院术语转为指称“否认现成权威、唯信实证”的态度。",
+    "tags": [
+      "屠格涅夫",
+      "俄国文学",
+      "父与子"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "nihilism:figure:arthur-schopenhauer",
+    "slug": "arthur-schopenhauer",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "阿图尔·叔本华",
+    "enTitle": "Arthur Schopenhauer (1788–1860)",
+    "definition": "欧洲现代悲观主义核心代表，揭露隐藏于理性假面下的盲目“生命意志”，并深刻启迪尼采及后世存在主义。",
+    "pointsText": "逆转理性主义傲慢：抗衡黑格尔进步观，直指世界核心是盲目非理性冲动 (Will) 的永恒焦灼。 同情伦理取代抽象律令：一切生命同受意志煎熬，道德真正源头在于看破自我壁垒后的慈悲。 艺术静观缓解煎熬：推崇音乐与悲剧能让观者短暂脱离占有欲，触及宁静审美心境。",
+    "tags": [
+      "叔本华",
+      "生命意志",
+      "哲学悲观"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "nihilism:figure:friedrich-nietzsche",
+    "slug": "friedrich-nietzsche",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "弗里德里希·尼采",
+    "enTitle": "Friedrich Wilhelm Nietzsche (1844–1900)",
+    "definition": "近代西方思想最具震慑力的虚无主义诊断师与克服者，剖析旧信仰坍塌并号召个体亲手成为价值创造者。",
+    "pointsText": "谱系法拆解道德神坛：揭示所谓普世善恶常生发于权力格局与“怨恨心理学”的历史演变。 诊断而非兜售绝望：视永久性虚无为欧洲必须穿过的精神高烧，绝非自甘堕落宣传者。 自我超越 (Self-Overcoming)：摆脱从众叹息，把混乱遭遇锻炼成风格独特的生命作品。",
+    "tags": [
+      "尼采",
+      "价值重估",
+      "克服虚无"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:figure:emil-cioran",
+    "slug": "emil-cioran",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "埃米尔·齐奥朗",
+    "enTitle": "Emil Cioran (1911–1995)",
+    "definition": "20 世纪罗马尼亚裔法语箴言家，长期深受严重失眠折磨后写下透骨澄明的存在怀疑随笔，在清醒失落中探寻美学慰藉。",
+    "pointsText": "清醒失眠逼出存在透视：在人人熟睡的暗夜独自直面无常与宇宙冷寂，拒绝一切敷衍人心的制度与乐观修辞。 以语言锋利缓解生存重负：自言若无把绝望打磨成简洁犀利格言的能力，人很难承受过分透明的现实重压。 怀疑者的意外温和：虽文字如剃刀般解剖虚幻野心，却主张清醒看淡执念能令人更宽容对待他人有限与脆弱。",
+    "tags": [
+      "齐奥朗",
+      "法语箴言",
+      "失眠透视"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "nihilism:book:fathers-and-sons",
+    "slug": "fathers-and-sons",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《父与子》",
+    "enTitle": "Fathers and Sons (Ottsy i deti, 1862)",
+    "definition": "屠格涅夫刻画两代俄国知识分子信念碰撞的长篇巨著，通过青年医学生巴扎罗夫将“虚无主义者”推上时代舞台。",
+    "pointsText": "全盘质询既定传统权威：主角巴扎罗夫宣称只相信解剖青蛙可见的实证科学，唾弃浪漫主义艺术与贵族礼仪。 理智傲慢碰壁于真实情感：这位坚称世上不存在神秘爱情的彻底怀疑者，却在爱上奥金佐娃时遭遇内心规则坍塌。 跨时代的精神对照镜：揭示纯粹破除旧秩序不能凭空建出新意义，青年反叛在摧毁陈腐之外仍要面对爱与死。",
+    "tags": [
+      "经典原著",
+      "父与子",
+      "巴扎罗夫"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "nihilism:book:world-as-will-and-representation",
+    "slug": "world-as-will-and-representation",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《作为意志和表象的世界》",
+    "enTitle": "The World as Will and Representation (1818 / 1844)",
+    "definition": "叔本华毕生哲学巅峰，融汇康德认识论、印度《奥义书》智慧与悲剧美学，深刻解剖理性背后无穷欲念的根源。",
+    "pointsText": "世界之双重面相：表面看去是一切受因果时空框定的“表象”（表层），本质上却是永不安歇的盲目“意志”。 拆解快乐错觉与焦虑来源：凡渴望即源自匮乏，满足只会开启下一个新欲念循环，唯克制占有欲可减损内耗。 哲学美学的救赎通道：阐明唯独音乐最直接诉说世界内在律动而不借用日常物象，赋予绝境以无功利静观解脱。",
+    "tags": [
+      "经典原著",
+      "意志与表象",
+      "叔本华"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "nihilism:book:gay-science",
+    "slug": "gay-science",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《快乐的科学》",
+    "enTitle": "The Gay Science (Die fröhliche Wissenschaft, 1882)",
+    "definition": "尼采充满诗意、警句与生命肯定的关键转折名著，既发出“上帝已死”震撼警钟又首次提出“永恒轮回”。",
+    "pointsText": "狂人提灯于白昼市场（§125）：以震撼寓言说明当时连无神论者自己都尚未真正体认失去绝对支撑究竟意味何等震荡。 重审苦痛的孕育之力：提出痛苦并非纯粹减分项，许多深邃透彻的哲学清醒恰恰来自穿过漫长苦冬的康复体验。 首次亮出永恒轮回拷问（§341）：用魔鬼现身预言人生每瞬都将无限重演，把平庸犹豫逼出答案。",
+    "tags": [
+      "经典原著",
+      "快乐的科学",
+      "永恒轮回"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:book:on-the-genealogy-of-morality",
+    "slug": "on-the-genealogy-of-morality",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《道德的谱系》",
+    "enTitle": "On the Genealogy of Morality (Zur Genealogie der Moral, 1887)",
+    "definition": "尼采最富体系性的伦理学三论，通过语源学和心理分析拆解“道德并非天生神圣，而是历史斗争产物”。",
+    "pointsText": "主人与奴隶道德两分：揭示善恶判断诞生于强弱张力，弱者将无力克制重塑为“谦卑美德”。 内疚与坏良心起源：阐明攻击冲动被社会压抑转而内向鞭挞自身后，如何锻造出自我厌恶。 拆解禁欲主义理想：点破连对“绝对客观真理”的狂热崇拜，也常延续着彼岸自我否定影子。",
+    "tags": [
+      "经典原著",
+      "道德谱系",
+      "尼采"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:book:ethics-inventing-right-and-wrong",
+    "slug": "ethics-inventing-right-and-wrong",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《伦理学：发明对与错》",
+    "enTitle": "Ethics: Inventing Right and Wrong (J. L. Mackie, 1977)",
+    "definition": "现代元伦理学奠基名著，直言不存在独立于人类创造的客观价值，却认真论证我们必须共同“发明”道德规则。",
+    "pointsText": "跨文化相对性观察：伦理分歧更宜解释为人类各自建构的生活方式，而非有人看错了“宇宙法则”。 著名的道德错误理论：人们断言“偷窃客观上错了”暗含客观属性预设，但这一本体论前提不成立。 否定客观性≠毁掉伦理：承认价值由人类基于互相脆弱合作而发明，才更聚焦如何建好制度。",
+    "tags": [
+      "经典原著",
+      "麦基",
+      "错误理论"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:book:on-the-heights-of-despair",
+    "slug": "on-the-heights-of-despair",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《在绝望之巅》",
+    "enTitle": "On the Heights of Despair (Pe culmile disperării, 1934)",
+    "definition": "齐奥朗二十二岁饱受顽固失眠煎熬写下的激情处女作，以如火如刀的抒情散文刻画年轻灵魂失去意义幻觉后的撕裂。",
+    "pointsText": "极痛之中逼问终极幻觉：拒绝温吞体系推演，直接写人被无休止苦痛与清醒逼迫至语言悬崖时的真实战栗。 讽刺庸常生活的麻醉剂：指出多数人不是真正解决了意义问题，而是靠忙碌、琐碎社交与习惯遗忘维持表层安全。 悲观抒情里的反抗微光：正是将绝望推向极致并赋予形式美感本身，成为活下去的一道奇怪盾牌。",
+    "tags": [
+      "经典原著",
+      "齐奥朗",
+      "绝望随笔"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "nihilism:article:iep-nihilism",
+    "slug": "iep-nihilism",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "article",
+    "title": "IEP: Nihilism",
+    "enTitle": "Internet Encyclopedia of Philosophy: Nihilism",
+    "definition": "权威同侪评议哲学百科全书虚无主义旗舰专篇，清晰划分存在、认识、政治与道德四种虚无主义形态与俄罗斯文学流变。",
+    "pointsText": "五重学术分型正本清源：细拆哲学、存在、道德、认识论与俄国政治革新思潮下的虚无语义，杜绝“一锅烩”滥用。 厘清尼采被长期误读之处：点明尼采不是歌颂毁灭的代言人，恰恰预警欧洲必须先直面虚无方得跨越它。 连接当代流行文化诊断：审视工业现代性、科学主义与意义剥离感在当代艺术及焦虑体验中的长久投射。",
+    "tags": [
+      "IEP",
+      "百科专篇",
+      "虚无谱系"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:article:sep-moral-anti-realism",
+    "slug": "sep-moral-anti-realism",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "article",
+    "title": "SEP: Moral Anti-Realism",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Moral Anti-Realism",
+    "definition": "斯坦福哲学百科全书元伦理学权威词条，精密辨析道德错误理论、非认知表达论与现代道德虚无诸辩护。",
+    "pointsText": "区分两大反实在论：非认知派视道德判断为态度指令；错误理论承认想陈述事实，但该事实不存在。 废除主义 vs 虚构主义：若客观善恶为假，我们应停用道德语词，还是将其作为合作约定保留？ 高精度元伦理图谱：为理解“价值没有神授绝对基础后世界会怎样”提供最严密的分析哲学澄清。",
+    "tags": [
+      "SEP",
+      "道德反实在论",
+      "元伦理学"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:article:sep-life-meaning",
+    "slug": "sep-life-meaning",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "article",
+    "title": "SEP: The Meaning of Life",
+    "enTitle": "Stanford Encyclopedia of Philosophy: The Meaning of Life",
+    "definition": "综述分析哲学界如何回应“虚无与意义危机”的前沿词条，对比超自然主义、主观满足论与客观自然主义。",
+    "pointsText": "拆解虚无三步论证：回应“人生太渺小、终必死亡且无外在绝对保障所以一切无意义”的现代推理。 主观 vs 客观意义张力：纯靠主观快乐易陷入“玩弹珠也能高度有意义”反例；结合真善美创造更稳健。 证明世俗意义可能：即使宇宙终将冷寂，人的爱、探索与助人依然能在有限历程里扎实成立。",
+    "tags": [
+      "SEP",
+      "生命意义",
+      "分析哲学"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "nihilism:article:sep-schopenhauer",
+    "slug": "sep-schopenhauer",
+    "ismId": "nihilism",
+    "ismTitle": "虚无主义",
+    "world": "sky",
+    "type": "article",
+    "title": "SEP: Arthur Schopenhauer",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Arthur Schopenhauer",
+    "definition": "斯坦福哲学百科全书叔本华权威词条，深入阐释为何这位 19 世纪哲学家率先宣称宇宙根本核心并不受理性主宰。",
+    "pointsText": "定位哲学悲观与亚洲汇流：详解他如何嫁接康德物自体与佛学、《奥义书》，以破除西方盲目理性中心主义。 厘清艺术与克己两步解脱：从短暂忘我观画听乐，进一步转向以普遍慈悲弱化自私贪爱之根本痛苦机制。 显影对百年思想深远震波：点明瓦格纳、尼采、弗洛伊德、维特根斯坦乃至陀思妥耶夫斯基均直接受其深层震撼。",
+    "tags": [
+      "SEP",
+      "叔本华",
+      "非理性主义"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "positive-psychology:concept:perma-model",
+    "slug": "perma-model",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "concept",
+    "title": "PERMA 幸福模型",
+    "enTitle": "PERMA Model of Well-Being",
+    "definition": "塞利格曼提出的繁荣五维框架，将幸福拆解为积极情绪、全身心投入、关系、意义与成就。",
+    "pointsText": "超越单一快乐感受：兴盛不止追求感官愉悦，更依赖投入、关系、意义与胜任成就。 五大可培育支柱：积极情绪 (P)、投入 (E)、人际关系 (R)、意义 (M) 与成就 (A) 均独立可测。 由修补转向滋养：从减轻抑郁症状转向培育使生命充盈的正向心理要素。",
+    "tags": [
+      "PERMA",
+      "繁荣",
+      "幸福测量",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:concept:flow",
+    "slug": "flow",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "concept",
+    "title": "心流",
+    "enTitle": "Flow / Optimal Experience",
+    "definition": "全神贯注投入一项挑战与自身技能恰好匹配的活动时进入的最优意识状态，自我感暂隐而时间飞逝。",
+    "pointsText": "挑战与技能黄金区：任务过易令人倦怠，过难诱发焦虑；唯难度略高于当前能力才触发高度专注的心流。 清晰目标与即时反馈：活动本身持续回传微小胜负或音符正误信号，让人立刻调校动作而不分神自我评判。 自成目的的回报：快乐不是事后奖赏而是沉浸本身，高心流体验常发生于全情创造、演奏、编程与攀登之中。",
+    "tags": [
+      "心流",
+      "专注",
+      "最优体验",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:concept:learned-optimism",
+    "slug": "learned-optimism",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "concept",
+    "title": "习得性乐观与归因风格",
+    "enTitle": "Learned Optimism & Explanatory Style",
+    "definition": "通过训练自己察觉并修正遇到挫折时的解释习惯，将无助自责转化为局部、暂时与可行动的建设性视角。",
+    "pointsText": "三条归因维度（3P）：乐观者倾向将挫折视作暂时的、局部的且非个人固有缺陷，把好运看作自身与普遍能力的延展。 乐观并非盲目鸡汤：核心在于“有理有据的反驳”，用 ABCDE 认知检视取代灾难化或永久化消极自我对话。 可经由练习重塑：从早期动物“习得性无助”研究逆向提炼，证明应对顺逆的归因习惯可通过后天训练重构。",
+    "tags": [
+      "习得性乐观",
+      "归因风格",
+      "反驳练习",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:concept:resilience",
+    "slug": "resilience",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "concept",
+    "title": "心理韧性与创伤后成长",
+    "enTitle": "Resilience & Post-Traumatic Growth",
+    "definition": "面对重大挫折、丧失或高压逆境时的复原与调适能力，有时伴随对关系、意义与个人力量的深层重塑。",
+    "pointsText": "韧性不是毫无痛感：真正适应并非否认苦难麻木硬抗，而是在波动冲击中借助支持系统与灵活应对稳住重心。 并非人人都应硬夸创伤：创伤后成长是部分人经由痛苦重建价值排序后的真实变化，不应强行要求受苦者感恩磨难。 跨世界呼应古代操练：现代心理韧性建构与斯多葛主义“逆境预演”在认知预期缓冲层面形成跨时空映照。",
+    "tags": [
+      "心理韧性",
+      "创伤后成长",
+      "跨世界桥",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:concept:growth-mindset",
+    "slug": "growth-mindset",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "concept",
+    "title": "成长型思维",
+    "enTitle": "Growth Mindset",
+    "definition": "相信智力与核心能力并非出生即封顶的固定标签，而是可以经由刻意策略练习、有效反馈与坚持逐步拓展。",
+    "pointsText": "两种内隐能力观：固定型思维视错误为“证明我笨”的耻辱，成长型思维将卡壳看作大脑重建突触的信号。 夸努力过程胜于夸聪明：盲目赞美“你真聪明”会让人畏惧挑战，鼓励具体投入方法与复盘更能培育内在耐挫力。 警惕误用成只问态度：真成长思维包含寻找合适策略、请求协助与有效反馈，而非空喊“再努力一点”自我消耗。",
+    "tags": [
+      "成长型思维",
+      "能力可塑",
+      "教育反馈"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:concept:character-strengths",
+    "slug": "character-strengths",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "concept",
+    "title": "品格优势与美德 (VIA)",
+    "enTitle": "Character Strengths and Virtues (VIA)",
+    "definition": "彼得森与塞利格曼跨文化梳理的 6 大核心美德与 24 项优势谱系，主张发挥标志优势可获持久满足。",
+    "pointsText": "构建正向健康语言：相对疾病分类手册，VIA 旨在建立可观察的人格健康正向量表。 六类核心美德框架：涵盖智慧、勇气、仁爱、公正、节制与超越六类，下分 24 项优势。 运用而非空谈优势：比起死盯短板，在工作与关系中有意识运用标志优势更点燃活力。",
+    "tags": [
+      "品格优势",
+      "VIA分类",
+      "跨世界桥"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:concept:self-determination",
+    "slug": "self-determination",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "concept",
+    "title": "自我决定论",
+    "enTitle": "Self-Determination Theory (SDT)",
+    "definition": "德西与瑞安创立的动机理论，指出人类内在生长动力立基于自主感、胜任感与关系归属三大基本心理需要。",
+    "pointsText": "三大心理营养素：自主（感到行动发自本心）、胜任（掌控并突破任务）与归属（与人真实联结）缺一不可。 内在动机的“挤出效应”：对本来发自兴趣的探索施以机械物质奖惩或严密监视，反易削弱内在热情。 从外在强迫到认同内化：人可通过价值认同将社会要求内化为主动选择，实现兼顾社会职责与自由本真感。",
+    "tags": [
+      "自我决定论",
+      "内在动机",
+      "跨世界桥",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:concept:broaden-and-build",
+    "slug": "broaden-and-build",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "concept",
+    "title": "积极情绪的拓展与建构",
+    "enTitle": "Broaden-and-Build Theory of Positive Emotions",
+    "definition": "弗雷德里克森阐明喜悦、敬畏与感恩并非瞬间享乐副产品，而是拓宽认知视野并长期积淀身心适应资源的关键机制。",
+    "pointsText": "对比负面情绪的“窄化”：恐惧与愤怒把注意聚焦于逃生或攻击的单一通道；积极情绪则打开想象与探索边界。 短暂情绪积淀持久资本：看似无目的的好奇玩耍与感恩分享，日积月累出体能、认知创造力与可靠社会支持网络。 “消解效应”加速复原：轻度愉悦体验还能帮助经受压力后的心血管唤醒更快回落基线，缓冲负性耗竭。",
+    "tags": [
+      "拓展与建构",
+      "积极情绪",
+      "心理资源"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:figure:martin-seligman",
+    "slug": "martin-seligman",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "figure",
+    "title": "马丁·塞利格曼",
+    "enTitle": "Martin E. P. Seligman (1942–)",
+    "definition": "现代积极心理学运动发起人，从早期“习得性无助”转向研究乐观可塑性、品格优势与 PERMA 幸福框架。",
+    "pointsText": "1998 年 APA 就职演讲转折：呼吁心理学走出只诊治病痛的单一模式，把“让普通人生活得更有价值”同等列入学科核心使命。 从无助到乐观的学术跨越：年轻时揭示不可控打击会诱导被动放弃，随后反思为何仍有部分被试未被击垮。 推动跨学科实证整合：带领多所大学把幸福测量、学校抗逆力课程与临床干预纳入可检验临床试验架构。",
+    "tags": [
+      "塞利格曼",
+      "积极心理学之父",
+      "PERMA"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:figure:mihaly-csikszentmihalyi",
+    "slug": "mihaly-csikszentmihalyi",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "figure",
+    "title": "米哈里·契克森米哈赖",
+    "enTitle": "Mihaly Csikszentmihalyi (1934–2021)",
+    "definition": "心流理论与积极心理学共同奠基人，终身探索艺术家、棋手、外科医生及普通劳动者沉浸于创造时的内在奖赏。",
+    "pointsText": "经历二战后探寻“真满足”：童年亲历战乱物资匮乏却发现有些人凭借精神投入保持完整，激发他研究最优体验。 首创经验取样法 (ESM)：让被试随身携带传呼机随机记录当下所做所感，实时采集海量日常专注数据。 反对被动消遣取代主动创造：揭示散漫无结构闲暇常感空虚，而调动技能迎难而上的主动投入反而孕育深度幸福。",
+    "tags": [
+      "契克森米哈赖",
+      "心流",
+      "经验取样"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:figure:barbara-fredrickson",
+    "slug": "barbara-fredrickson",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "figure",
+    "title": "芭芭拉·弗雷德里克森",
+    "enTitle": "Barbara L. Fredrickson (1964–)",
+    "definition": "当代情绪心理学核心学者，创立积极情绪拓展与建构理论，揭示微小的正向感受怎样改写思维广度与生理韧性。",
+    "pointsText": "回应传统情绪演化难题：解释为何愉快、爱与好奇不直接触发“战斗或逃跑”，依然在自然选择中保留演化价值。 实验室实证注意广度：用全局—局部视觉测验证明微弱愉悦情绪即可拓宽人的视野范围与联想弹性。 微时刻之爱与正念联结：晚近聚焦日常生活里彼此真诚注视与善意共鸣的微小瞬间，证明关系连接塑造身心健康。",
+    "tags": [
+      "弗雷德里克森",
+      "拓展建构",
+      "情绪科学"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:figure:carol-dweck",
+    "slug": "carol-dweck",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "figure",
+    "title": "卡罗尔·德韦克",
+    "enTitle": "Carol S. Dweck (1946–)",
+    "definition": "斯坦福发展与社会心理学家，用数十年课堂实验区分“表现证明型”与“学习成长型”目标取向。",
+    "pointsText": "源于无助差异的追问：观察同等聪明孩子遇难题后表现迥异，揭示能力观背后的心理机制。 “尚未完成”(Not Yet)：用“尚未达标”取代零分定性，传递能力尚在生长中的信息。 严防“假成长思维”：纠偏只喊努力口号却不讲策略、不接纳情绪的流行误读。",
+    "tags": [
+      "德韦克",
+      "成长型思维",
+      "斯坦福"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:figure:christopher-peterson",
+    "slug": "christopher-peterson",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "figure",
+    "title": "克里斯托弗·彼得森",
+    "enTitle": "Christopher Peterson (1950–2012)",
+    "definition": "积极心理学品格分类联合开创者，主持编纂《品格优势与美德》并留下著名精炼结语“他人即重要”。",
+    "pointsText": "构建正向精神健康字典：跨越亚里士多德、儒家、佛教等古今传统文献梳理共通美德，筑牢 VIA 24 项优势分类体系。 主张心理学回归温暖人际：多次提醒所有实证因子分析最终都指向一个核心真理——良善人际连结最能支撑幸福。 坚守严密实证与幽默谦逊：反对浮夸成功学承诺，坚持以可重复调查与长期追踪校准每一条正向干预建议。",
+    "tags": [
+      "彼得森",
+      "VIA分类",
+      "关系即幸福"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "positive-psychology:figure:ed-diener",
+    "slug": "ed-diener",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "figure",
+    "title": "埃德·迪纳",
+    "enTitle": "Ed Diener (1946–2021)",
+    "definition": "人称“幸福博士”，首次建立“主观幸福感”(SWB) 科学测量规范并考察财富、文化与气质对满意度的影响。",
+    "pointsText": "主观幸福感三分结构：清晰界定认知维度的“生活满意度”加上情感维度的“较多积极情感”与“较少消极情感”。 跨越享乐跑步机与基线：发现收入越过基本温饱线后边际幸福递减显著，紧密社交与可控目标权重更大。 兼顾文化比较视域：揭示个人主义与集体主义社会中，人际和谐、自尊与生活意义对幸福贡献比例各有侧重。",
+    "tags": [
+      "埃德迪纳",
+      "主观幸福感",
+      "跨文化幸福"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:book:flow-book",
+    "slug": "flow-book",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "book",
+    "title": "《心流：最优体验心理学》",
+    "enTitle": "Flow: The Psychology of Optimal Experience (1990)",
+    "definition": "契克森米哈赖集三十年实验采样之大成代表作，系统阐述心流八大特征与如何主动秩序化意识经验。",
+    "pointsText": "对抗心理熵混乱：闲暇若无明确注意锚点极易滑向涣散烦躁（心理熵），设立心流结构能令意识自我整序。 勾勒最优体验特征：包括专一注意、行动与意识融合、明确反馈、失去时间感以及掌控感无虞担心失控。 日常万物皆可成契机：不仅限于极致竞技或艺术，连专注谈话、走路乃至日常家务也能改造为蕴含心流的创造。",
+    "tags": [
+      "经典原著",
+      "心流",
+      "心理熵"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:book:learned-optimism-book",
+    "slug": "learned-optimism-book",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "book",
+    "title": "《习得性乐观》",
+    "enTitle": "Learned Optimism: How to Change Your Mind and Your Life (1991)",
+    "definition": "塞利格曼从认知疗法与抑郁预防实验中凝练的开创名著，系统给出测算归因分数并练习认知反驳的实操法。",
+    "pointsText": "由习得性无助反推解法：在经历不可控打击引发泛化无力感前，个体如何解释坏事件直接决定了韧性还是崩溃。 提供日常自我反驳步骤：用理性证据质询自己悲观断言中的最坏可能，把绝对化灾难拆成有限可解的问题。 界定何时不该“盲目乐观”：明确指出飞行安全、外科风险决策时需用适度审慎现实主义，而非一概正念打气。",
+    "tags": [
+      "经典原著",
+      "乐观训练",
+      "塞利格曼"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "positive-psychology:book:flourish",
+    "slug": "flourish",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "book",
+    "title": "《持续的幸福》",
+    "enTitle": "Flourish: A Visionary New Understanding of Happiness and Well-Being (2011)",
+    "definition": "塞利格曼发表自我修正代表作，告别早年单一“真实幸福感”满意量表，提出包含意义与成就的 PERMA 五维繁荣观。",
+    "pointsText": "修正早期重情绪轻投入局限：承认单靠自我打分“现在多快乐”，会遗漏那些艰辛却充满意义与成就的深层人类追求。 确立 PERMA 为学科新纲：把积极关系、深沉意义和胜任成就置于同等地位，使教育与临床目标更立体完整。 记录韧性教育大规模推广：详解宾大抗逆力课程在学校与军旅压力预防中的一线经验反思。",
+    "tags": [
+      "经典原著",
+      "PERMA",
+      "繁荣心理学"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:book:character-strengths-virtues",
+    "slug": "character-strengths-virtues",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "book",
+    "title": "《品格优势与美德》",
+    "enTitle": "Character Strengths and Virtues: A Handbook and Classification (2004)",
+    "definition": "彼得森与塞利格曼耗时多年合著的大型分类参考全书，为心理健康界确立与疾病手册对称的人格强项实证标准。",
+    "pointsText": "跨三大千年文化圈考辨：汇总儒家、道家、古希腊哲学及印度传统对道德品格的经典界定，筛选出跨文化核心美德。 24 项优势的严格入围标准：须符合全球普遍珍视、日常践行本身即有回馈且不为剥夺他人幸福而存在等十余条准则。 区分禀赋天赋与道德优势：乐感、短跑属中性才能，而公平、善良、审慎与宽恕则是后天可以涵养的品格。",
+    "tags": [
+      "经典原著",
+      "美德词典",
+      "VIA手册"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "positive-psychology:book:mindset",
+    "slug": "mindset",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "book",
+    "title": "《终身成长》",
+    "enTitle": "Mindset: The New Psychology of Success (2006)",
+    "definition": "德韦克面向公众的系统代表作，依托课堂、体育界与团队实证揭示“固定 vs 成长”两套信念怎样分岔人生路径。",
+    "pointsText": "解读挫败感的关键分化：把困难解读为“我天生不行”会让人回避学习；看成“方法尚待升级”则激发探索尝试。 重塑亲子与教练反馈语言：阐明赞美努力路径、策略调整与求助勇气远比贴“神童”标签更有长久护航力量。 团队心理安全的观念基石：当组织容许试错与诚实汇报缺陷，整个团队才能在迭代学习中超越个人天分总和。",
+    "tags": [
+      "经典原著",
+      "成长思维",
+      "德韦克"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:book:positivity",
+    "slug": "positivity",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "book",
+    "title": "《积极情绪的力量》",
+    "enTitle": "Positivity: Groundbreaking Research Reveals How to Embrace the Hidden Strength of Positive Emotions (2009)",
+    "definition": "弗雷德里克森将十年“拓展与建构”实验成果写进日常实践的代表作，探索温和正向情绪如何构建长期复原资本。",
+    "pointsText": "辨析十类核心正向体验：详述喜悦、感恩、宁静、兴趣、希望、敬畏、爱等如何拓展思维广度、缓解紧张唤醒。 日常真实正向比强颜欢笑重要：刻意压抑难过贴假笑毫无益处，微小而真诚的好奇、感恩与共情才驱动持久韧性。 螺旋上升的正向复原力：温和积极情绪促成更大胆灵活的应对行为，反过来持续积累未来度过危机的心理资源。",
+    "tags": [
+      "经典原著",
+      "积极情绪",
+      "弗雷德里克森"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "positive-psychology:article:seligman-csikszentmihalyi-2000",
+    "slug": "seligman-csikszentmihalyi-2000",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "article",
+    "title": "〈积极心理学导论〉(2000)",
+    "enTitle": "Martin E. P. Seligman & Mihaly Csikszentmihalyi, Positive Psychology: An Introduction (2000)",
+    "definition": "标志着现代积极心理学学科正式启幕的新千年纲领名篇，将研究划分为主观、个体特质与良善共同体三层次。",
+    "pointsText": "三层面学科建构地图：主观层面关注幸福满足；个体层面探究爱、勇气与坚毅；群体层面研究公民德性与包容制度。 回应战后偏重病症失衡：反省心理学在二战后几乎退化成专治损伤的“受害者科学”，倡导均衡恢复健康成长实证。 与普通励志书划界：声明必须坚持可证伪、纵向追踪与对照实验等科学方法检验每一条幸福主张。",
+    "tags": [
+      "原始论文",
+      "新千年纲领",
+      "学科奠基"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:article:fredrickson-2001-broaden-build",
+    "slug": "fredrickson-2001-broaden-build",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "article",
+    "title": "弗雷德里克森〈积极情绪的作用〉(2001)",
+    "enTitle": "Barbara L. Fredrickson, The Broaden-and-Build Theory of Positive Emotions (2001)",
+    "definition": "以演化心理学与实验室证据确立“拓展—建构”理论的里程碑论文，论证积极情绪既拓宽当下思维又储蓄长远适应资本。",
+    "pointsText": "确立“拓展假设”实验范式：证明激发温和喜悦或兴趣显著扩大个体的视觉注意全局度与行为可能性清单。 验证“消解假说”复原速率：高压演讲焦虑之后播放自然平静短片组的心血管指标明显比中性组更快回归基线。 长远螺旋积累心理韧性：把一闪而过的喜悦与严肃探讨人类韧性、创造力及社会适应连结到同一机制里。",
+    "tags": [
+      "原始论文",
+      "拓展假设",
+      "消解效应"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:article:sep-well-being",
+    "slug": "sep-well-being",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "article",
+    "title": "SEP: Well-Being",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Well-Being",
+    "definition": "斯坦福哲学百科全书探讨“何为好生活”的旗舰词条，系统对比快乐论、欲望满足论与客观清单理论。",
+    "pointsText": "厘清哲学对话基准：区分纯粹感官快感与亚里士多德式实现潜能与美德的繁荣。 “体验机器”思想实验：借诺齐克快乐模拟舱之问揭示真实成就与关系无法仅靠快感替代。 照亮 PERMA 哲学源头：解释为何心理学者把意义、真实关系与德性纳入幸福维度。",
+    "tags": [
+      "SEP",
+      "好生活",
+      "福祉哲学"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "positive-psychology:article:apa-positive-psychology",
+    "slug": "apa-positive-psychology",
+    "ismId": "positive-psychology",
+    "ismTitle": "积极心理学",
+    "world": "sea",
+    "type": "article",
+    "title": "APA: Positive Psychology & Happiness",
+    "enTitle": "APA Dictionary of Psychology: Positive Psychology, Happiness & Subjective Well-Being",
+    "definition": "美国心理学会官方术语词典总览组合，界定积极心理学与主观幸福感等核心测量界线，防止与庸俗成功学混同。",
+    "pointsText": "严守科学实证定义边界：明确该分支探究支撑个人与共同体兴盛的优势与条件，必须依据心理学对照验证。 区分快乐情绪与生活满意：避免把“一时心情不错”等价于长期“生活值得而充盈”的稳态幸福。 连接当代循证干预应用：关联感恩日志、优势发挥、正念呼吸及以科学为基础的健康行为转变模型。",
+    "tags": [
+      "APA词典",
+      "标准术语",
+      "循证幸福"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "psychoanalysis:concept:unconscious",
+    "slug": "unconscious",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "concept",
+    "title": "潜意识",
+    "enTitle": "The Unconscious / Das Unbewusste",
+    "definition": "意识水面之下持续运转的心智动力领域，汇聚被压抑的记忆、冲动与情感并在暗中牵引日常言行。",
+    "pointsText": "地形模型三层：心灵划分为意识、前意识与潜意识，大量冲突深埋于前两者无法直接触及的深水区。 非静态仓库：潜意识里的愿望并非沉睡废料，而是时刻试图通过口误、梦境与症状绕过稽查重返意识。 去中心化心灵观：与笛卡尔式的完全理性主体不同，弗洛伊德认为自觉意识只是冰山露出的微小一角。",
+    "tags": [
+      "潜意识",
+      "地形模型",
+      "压抑",
+      "冰山"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "psychoanalysis:concept:id-ego-superego",
+    "slug": "id-ego-superego",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "concept",
+    "title": "本我、自我与超我",
+    "enTitle": "Structural Model: Id, Ego & Superego",
+    "definition": "弗洛伊德后期人格结构三元组，将心理冲突描述为原始本能冲动、现实调节功能与内化道德规范的持续博弈。",
+    "pointsText": "本我遵循快乐原则：承载体内的盲目冲动与欲望，只求即时释放满足，不顾逻辑矛盾或现实代价。 自我遵循现实原则：夹在外界环境、本我欲望与严苛超我之间，负责感知判断、延迟满足并协调平衡。 超我源于权威内化：凝聚父母与社会准则化成的良心与自我理想，以羞耻感与内疚感监督自我行动。",
+    "tags": [
+      "本我",
+      "自我",
+      "超我",
+      "人格结构"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "psychoanalysis:concept:defense-mechanisms",
+    "slug": "defense-mechanisms",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "concept",
+    "title": "防御机制",
+    "enTitle": "Defense Mechanisms",
+    "definition": "自我在面对本能冲动与严苛超我引发的剧痛焦虑时，于无意识层面自动启动的扭曲或掩饰现实策略。",
+    "pointsText": "自动而非蓄意作假：不同于清醒时的刻意说谎，防御在意识觉察之前即完成对威胁念头的隔离。 常见机制谱系：包含将痛苦记忆推入深水的压抑、把自身欲望归因于他人的投射及冷静空谈化的理智化。 双刃剑效应：短期维系人格平衡以防崩溃，但僵化过度则会耗竭精力、扭曲亲密关系与现实判断。",
+    "tags": [
+      "防御机制",
+      "压抑",
+      "投射",
+      "安娜·弗洛伊德"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "psychoanalysis:concept:dream-work",
+    "slug": "dream-work",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "concept",
+    "title": "梦的工作与显隐梦",
+    "enTitle": "Dream-Work: Manifest & Latent Content",
+    "definition": "无意识愿望为避开睡眠审查，通过凝缩与移置将真实欲望改写为荒诞显梦故事的加密转译过程。",
+    "pointsText": "显梦与隐梦之分：醒来记住的画面只是伪装后的“显梦”，其下隐藏被压抑的情感冲突（“隐梦”）。 凝缩与移置：多个念头压缩成一个荒谬形象，重要情绪转嫁到无关琐事上，让人醒后难以一眼识破本意。 睡眠的守卫者：即使在伴随不安情绪的梦中，心灵仍试图以扭曲意象给躁动冲动提供微弱出口。",
+    "tags": [
+      "梦的解析",
+      "显梦",
+      "隐梦",
+      "凝缩",
+      "移置"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "psychoanalysis:concept:anxiety",
+    "slug": "anxiety",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "concept",
+    "title": "信号焦虑",
+    "enTitle": "Signal Anxiety / Angst",
+    "definition": "自我在觉察到被压抑欲望即将冲破防线或早期依恋面临丧失时，主动发出以动员防御机制的内部预警。",
+    "pointsText": "后期理论转向：早期弗洛伊德认为压抑制造焦虑；1926 年修正为自我先触发小剂量焦虑，再唤醒防御。 三类焦虑来源：面对外部危险的现实焦虑、怕本我失控的神经症焦虑与违背超我准则的道德内疚焦虑。 与存在眩晕对话：存在哲学视焦虑为自由敞开的眩晕，精神分析则循线索追索其背后的潜意识危险记忆。",
+    "tags": [
+      "焦虑",
+      "信号焦虑",
+      "防御机制",
+      "跨世界"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "psychoanalysis:concept:transference",
+    "slug": "transference",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "concept",
+    "title": "移情与自由联想",
+    "enTitle": "Transference & Free Association",
+    "definition": "自由联想敞开潜意识碎片，移情则让来访者将早年重要关系的情感模板无意识重演于分析室此刻。",
+    "pointsText": "基本规则（自由联想）：请来访者不加审查地说出脑中闪过的一切杂念，借此暂时松动理性防御的筛选。 移情重演而非回忆：过去对父母的依赖、怨恨或期待被投射到分析师身上，使隐秘历史变成可触摸的现场。 修通与转化契机：分析工作并非顺从或拒斥移情，而是在安全抱持中看清这套旧脚本并获得重新选择的自由。",
+    "tags": [
+      "移情",
+      "自由联想",
+      "心理治疗",
+      "修通"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "psychoanalysis:concept:collective-unconscious",
+    "slug": "collective-unconscious",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "concept",
+    "title": "集体无意识与原型",
+    "enTitle": "Collective Unconscious & Archetypes",
+    "definition": "荣格提出的超个体心灵深层结构，承载全人类跨文化共享的原型模式，而非仅仅来自个人被压抑经验。",
+    "pointsText": "个人与集体之分：个人潜意识存放自身遗忘与压抑内容，更深处的集体无意识则属于人类共有的心理遗传。 原型作为空形式：阴影、阿尼玛/阿尼姆斯与自性等并非现成画面，而是组织人类应对命运意象的普遍倾向。 个性化旅程：健康成长重在把被否定投射的“阴影”纳入意识，使整个人格趋向分裂之后的整合。",
+    "tags": [
+      "集体无意识",
+      "原型",
+      "阴影",
+      "荣格"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "psychoanalysis:concept:object-relations",
+    "slug": "object-relations",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "concept",
+    "title": "客体关系与过渡性客体",
+    "enTitle": "Object Relations & Transitional Object",
+    "definition": "古典驱力转向关系联结的临床革命，探讨婴幼儿内化照料者形象及借过渡性客体迈向独立的心灵过程。",
+    "pointsText": "从本能转向关系：心灵成长的根本动力不仅是发泄躯体欲望，更是寻求并与真实及内在化的人建立依恋。 克莱因的两种心理位置：从非黑即白的偏执分裂位走向哀悼整合、能承载爱恨交织的抑郁位。 过渡空间与小毯子：温尼科特指出安抚物既是母亲的替代也是自身创造，在主观幻想与客观现实之间架桥。",
+    "tags": [
+      "客体关系",
+      "过渡性客体",
+      "克莱因",
+      "温尼科特"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "psychoanalysis:figure:sigmund-freud",
+    "slug": "sigmund-freud",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "figure",
+    "title": "西格蒙德·弗洛伊德",
+    "enTitle": "Sigmund Freud (1856–1939)",
+    "definition": "奥地利神经学家与精神分析创立者，系统揭示潜意识动力、梦境工作与人格内部冲突对人类心智的塑造。",
+    "pointsText": "谈话疗法起点：从催眠转向自由联想，奠定了通过倾听语言裂缝与回忆创伤开展现代心理治疗的框架。 两次深层拓扑：先后提出意识/前意识/潜意识模型及本我/自我/超我结构模型，贯穿一生自我修正理论。 跨学科震撼：使人类不得不直面理性并非心灵全部的主宰，深远改写现代心理学、文学与哲学。",
+    "tags": [
+      "弗洛伊德",
+      "创始人",
+      "潜意识",
+      "维也纳"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "psychoanalysis:figure:carl-jung",
+    "slug": "carl-jung",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "figure",
+    "title": "卡尔·古斯塔夫·荣格",
+    "enTitle": "Carl Gustav Jung (1875–1961)",
+    "definition": "瑞士精神科医师与分析心理学创立者，突破泛性驱力框架，提出集体无意识、原型与心理类型理论。",
+    "pointsText": "与弗洛伊德分道扬镳：拒绝将一切心理能量还原为性力，转而重视灵性追寻、神话象征与中年后人格整合。 内外向心理类型：确立外倾与内倾两种能量取向及思维/情感/感觉/直觉四功能，影响深远。 共时性与阴影整合：主张疗愈不仅在于挖掘童年创伤，更在于承认自己不愿示人的暗面并走向完整性。",
+    "tags": [
+      "荣格",
+      "分析心理学",
+      "原型",
+      "心理类型"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "psychoanalysis:figure:anna-freud",
+    "slug": "anna-freud",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "figure",
+    "title": "安娜·弗洛伊德",
+    "enTitle": "Anna Freud (1895–1982)",
+    "definition": "儿童精神分析先驱与自我心理学重要奠基人，将临床观察焦点从盲目本我移向精密运转的自我防御机制。",
+    "pointsText": "系统梳理防御谱系：清晰界定压抑、反向形成、升华、投射与向攻击者认同等十余种自我防卫模式。 发展线视野：用儿童游戏与观察弥补纯言语自由联想限制，关注成长阶段中真实能力与情感任务的演变。 连接治疗与教育：把精神分析洞见引入二战战时托儿所与汉普斯特德临床诊所，重塑儿童养育评估。",
+    "tags": [
+      "安娜·弗洛伊德",
+      "自我心理学",
+      "防御机制",
+      "儿童分析"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "psychoanalysis:figure:melanie-klein",
+    "slug": "melanie-klein",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "figure",
+    "title": "梅兰妮·克莱因",
+    "enTitle": "Melanie Klein (1882–1960)",
+    "definition": "客体关系学派核心奠基人，创立儿童游戏分析技术，将潜意识幻想与依恋冲突的起源推至生命最早数月。",
+    "pointsText": "以游戏替代自由联想：发现两三岁幼儿通过摆弄小玩具呈现出的破坏与修复幻想，同样表达深层无意识。 偏执分裂与抑郁位置：婴儿早先将同一母亲劈分为“全好/全坏”乳房，随后逐步整合为一个立体的真实对象。 嫉羡与感恩动力：深刻剖析早期内疚、修复愿望与内摄认同如何成为终身审美与爱的能力之根基。",
+    "tags": [
+      "克莱因",
+      "客体关系",
+      "游戏分析",
+      "心理位置"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "psychoanalysis:figure:donald-winnicott",
+    "slug": "donald-winnicott",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "figure",
+    "title": "唐纳德·温尼科特",
+    "enTitle": "Donald W. Winnicott (1896–1971)",
+    "definition": "英国儿科医师与独立学派精神分析师，提出足够好的母亲、过渡空间及真自体与假自体等温润临床概念。",
+    "pointsText": "足够好的母亲与抱持：恰到好处的共情与渐进失调比完美无缺更重要，让孩子学会独处与自我安抚。 真自体与顺从的假自体：当照料环境屡屡强加意志，婴儿会筑起过度讨好的假外壳来保护脆嫩的真实核。 游戏与创造性生活：将文化、艺术与心理治疗视作发生于主客观交界“潜在空间”里的创造性游戏。",
+    "tags": [
+      "温尼科特",
+      "足够好的母亲",
+      "真自体",
+      "过渡空间"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "psychoanalysis:figure:jacques-lacan",
+    "slug": "jacques-lacan",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "figure",
+    "title": "雅克·拉康",
+    "enTitle": "Jacques Lacan (1901–1981)",
+    "definition": "法国精神分析家与哲学思想家，借结构主义语言学提出“重返弗洛伊德”及想象界、象征界与实在界三界。",
+    "pointsText": "潜意识像语言一样结构化：将弗洛伊德梦的凝缩与移置对应至修辞学隐喻和转喻，打破生物本能还原论。 镜像阶段误认：婴儿在镜中首次获得统整幻象，却也将“我”建立在一个外在于自身且异化的虚像上。 大他者与欲望欠缺：主体被卷入先在的语言象征秩序，欲望永远朝向难以填满的缺失本身不断滑动。",
+    "tags": [
+      "拉康",
+      "镜像阶段",
+      "三界",
+      "语言学"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "psychoanalysis:book:interpretation-of-dreams",
+    "slug": "interpretation-of-dreams",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "book",
+    "title": "《梦的解析》",
+    "enTitle": "Die Traumdeutung (1899/1900)",
+    "definition": "弗洛伊德奠定精神分析理论大厦的开山之作，首次从潜意识愿望满足与心理审查角度解码人类梦境机制。",
+    "pointsText": "确立无意识心理学：借助梦、清醒白日与精神官能症共用同一转化规则，证明普通人也有运作的潜意识。 解剖四种梦的工作：系统阐明凝缩、移置、形象化表现与二度修饰如何把危险念头伪装为离奇片段。 首次呈现地形图景：在第七章提出意识—前意识—潜意识心理装置，开启 20 世纪深层心理学纪元。",
+    "tags": [
+      "经典原著",
+      "梦的解析",
+      "弗洛伊德",
+      "潜意识"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "psychoanalysis:book:ego-and-the-id",
+    "slug": "ego-and-the-id",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "book",
+    "title": "《自我与本我》",
+    "enTitle": "Das Ich und das Es (1923)",
+    "definition": "弗洛伊德后期人格结构模型确立之作，指出自我自身部分亦处于无意识状态，并正式命名超我。",
+    "pointsText": "补齐地形模型缺陷：发现压抑主体即“自我”的抗拒往往也在不自知中发动，无法简单归入清醒意识层。 一仆侍三主：描绘自我艰难斡旋于本我汹涌驱动、现实限制以及超我严厉道德审视之间的孤危处境。 无意识内疚感来源：揭示许多来访者看似阻碍康复的自我惩罚，实则源于深层内化的严酷良知。",
+    "tags": [
+      "经典原著",
+      "自我与本我",
+      "结构模型"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "psychoanalysis:book:civilization-and-its-discontents",
+    "slug": "civilization-and-its-discontents",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "book",
+    "title": "《文明及其不满》",
+    "enTitle": "Das Unbehagen in der Kultur (1930)",
+    "definition": "弗洛伊德将精神分析推向社会历史诊察的晚期巨著，探讨现代文明秩序与个体本能压抑之间不可调和的代价。",
+    "pointsText": "以压抑换取安全：社会要求成员克制攻击性与直接占有冲动，人从而用自由宣泄换来了秩序保障，却感莫名烦闷。 内疚感的文化机制：文明将原本指向外界的攻击能量折回内部化为超我自责，使越自律之人越感隐痛。 爱欲与死欲对峙：描绘追求联结创造的生本能与趋向瓦解毁灭的死本能在历史长河中的永恒博弈。",
+    "tags": [
+      "经典原著",
+      "文化哲学",
+      "内疚感",
+      "生与死本能"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "psychoanalysis:book:ego-and-mechanisms-of-defense",
+    "slug": "ego-and-mechanisms-of-defense",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "book",
+    "title": "《自我与防御机制》",
+    "enTitle": "Das Ich und die Abwehrmechanismen (1936)",
+    "definition": "安娜·弗洛伊德奠定当代自我心理学基石的代表作，精密建构了常见防御机制的临床识别与分类清单。",
+    "pointsText": "将防御带回临床前沿：改变早期分析单纯挖掘本我冲动的习惯，主张优先观察自我如何阻断联想。 定义经典防御形态：清晰辨析孤立、反向形成、合理化、退行以及青少年应对矛盾冲突的禁欲与理智化。 向攻击者认同：阐明弱者面对持续压迫威胁时，会无意识模仿施害者姿态从而缓解无力恐惧。",
+    "tags": [
+      "经典原著",
+      "防御机制",
+      "安娜·弗洛伊德"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "psychoanalysis:book:archetypes-collective-unconscious",
+    "slug": "archetypes-collective-unconscious",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "book",
+    "title": "《原型与集体无意识》",
+    "enTitle": "The Archetypes and the Collective Unconscious (1959)",
+    "definition": "系统汇总荣格三十年象征研究的核心文集，阐释阴影、人格面具、阿尼玛与曼陀罗等普遍心灵意象。",
+    "pointsText": "剥除虚假人格面具：个体必须穿透为迎合社会而戴上的面具角色，直面背后被自己否定的内在阴影。 核心整合符号（自性）：借东西方炼金术、神话与曼陀罗几何图像，辨认深层心理渴求整合的内在罗盘。 经验先验交汇：证明跨文化童话和失序妄想中反复浮现着并非学自书本的人类共通意象语法。",
+    "tags": [
+      "经典原著",
+      "荣格",
+      "原型",
+      "阴影"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "psychoanalysis:book:playing-and-reality",
+    "slug": "playing-and-reality",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "book",
+    "title": "《游戏与现实》",
+    "enTitle": "Playing and Reality (1971)",
+    "definition": "温尼科特晚期思想结晶之作，围绕过渡性客体、潜在空间与真自体探索人类创造性生存的心理学源头。",
+    "pointsText": "第三地带（潜在空间）：在纯粹内心幻想与冷硬外在客观世界之间，划出一片容许创造力生长的安全缓冲域。 客体的使用与存留：婴儿借幻想破坏母亲仍见其安然无恙，方能跨越自恋掌控，确认对方作为真实他人而存在。 治疗即学会共同游戏：如果来访者丧失游戏的能力，治疗师首要任务是陪其重新走进那个可以自由探索的区域。",
+    "tags": [
+      "经典原著",
+      "温尼科特",
+      "潜在空间",
+      "游戏"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "psychoanalysis:article:apa-psychoanalysis",
+    "slug": "apa-psychoanalysis",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "article",
+    "title": "APA: Psychoanalysis",
+    "enTitle": "APA Dictionary of Psychology: Psychoanalysis",
+    "definition": "美国心理学会官方权威术语词典总览条目，以现代学科史标准界定古典精神分析理论与临床诊疗界线。",
+    "pointsText": "三层规范定义：既指探究潜意识的心理学理论、深入挖掘潜意识冲突的方法，也是特定频次的临床治疗技术。 核心机制串联：简要关联自由联想、阻抗、移情、反移情与童年早期情感体验五大经典临床枢纽。 区分当代演进：清晰辨析经典弗洛伊德体系与后期新精神分析、动力学心理治疗之间的概念传承与差异。",
+    "tags": [
+      "APA",
+      "权威词典",
+      "文献"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "psychoanalysis:article:sep-lacan",
+    "slug": "sep-lacan",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "article",
+    "title": "SEP: Jacques Lacan",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Jacques Lacan",
+    "definition": "斯坦福哲学百科关于拉康的权威学术词条，系统剖析三界理论、镜像阶段以及精神分析与欧陆哲学之交汇。",
+    "pointsText": "跨越医学与哲学：考证拉康如何借助黑格尔、海德格尔及索绪尔重塑精神分析主体的当代哲学坐标。 精密界定三界拓扑：梳理想象界的自恋镜像、象征界的能指链律法与实在界无法被象征化之创伤内核。 厘清欲望与享乐：对比生物学需求、向他者倾诉的要求以及永远错位的欲望（对象 a），纠正通俗误读。",
+    "tags": [
+      "SEP",
+      "拉康",
+      "欧陆哲学",
+      "文献"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "psychoanalysis:article:sep-dreams",
+    "slug": "sep-dreams",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "article",
+    "title": "SEP: Dreams & Dreaming",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Dreams and Dreaming",
+    "definition": "斯坦福哲学百科全书睡眠与梦研究总览条目，在当代认知科学与心智哲学视野中审视弗洛伊德解梦传统。",
+    "pointsText": "意识哲学视角中的梦：检验梦境体验究竟属于真实知觉还是生动的想象建构，探讨清醒梦中的主体觉知。 定位精神分析解梦地位：梳理《梦的解析》如何在二十世纪与当代实证神经科学、情绪调节假说展开对话与争议。 连接深层认知图景：引导读者在实证科学批判与诗意隐喻意义之间维持冷静辨别，而非盲从神秘解梦。",
+    "tags": [
+      "SEP",
+      "梦研究",
+      "心智哲学",
+      "文献"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "psychoanalysis:article:sep-self-deception",
+    "slug": "sep-self-deception",
+    "ismId": "psychoanalysis",
+    "ismTitle": "精神分析",
+    "world": "sea",
+    "type": "article",
+    "title": "SEP: Self-Deception",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Self-Deception",
+    "definition": "深入对比无意识心理防御、意向分裂论与萨特式存在自欺的斯坦福学术词条，沟通心理学与哲学核心命题。",
+    "pointsText": "破解自我欺骗悖论：人如何同时身为“施骗者”知道真相又作为“受骗者”信以为真？条理对比多种心智拆分模型。 联结精神分析机制：说明弗洛伊德式压抑和情感偏向如何解释动机驱动的无意识证据遮蔽与选择性盲区。 跨世界桥接论证：呈现精神分析“保护脆弱自我”与存在主义“推卸自由责任”在人类自我欺瞒问题上的交锋。",
+    "tags": [
+      "SEP",
+      "自我欺骗",
+      "防御",
+      "跨世界"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:concept:dichotomy-of-control",
+    "slug": "dichotomy-of-control",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "控制二分法",
+    "enTitle": "Dichotomy of Control / Ta Eph' Hēmin",
+    "definition": "清晰划定“取决于我们之事”与“不取决于我们之事”的界线，将全部心力收回自己可控的判断与态度。",
+    "pointsText": "内在主权区：只有自己的信念、意图、欲望方向与对事物的评价才真正由我做主，他人无法强夺。 外在不可控区：名声、财富、他人眼光、身体无常乃至过去已发生之事，皆受多重外因牵制，强求必生焦虑。 自由即认清边界：停止与不可控结果角力并非消极退缩，而是把精力精准集中于此刻唯一能耕耘的行动品质。",
+    "tags": [
+      "控制二分法",
+      "主权",
+      "爱比克泰德",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:concept:virtue-as-sole-good",
+    "slug": "virtue-as-sole-good",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "美德即唯一之善",
+    "enTitle": "Virtue (Aretē) as the Sole Good",
+    "definition": "斯多葛伦理基石命题：唯有智慧、勇敢、节制与正义四种品格是善，其余皆非幸福必要条件。",
+    "pointsText": "四主德体系：智慧（辨真善）、勇气（守原则）、节制（驭欲望）与正义（公允待人）构成圆满灵魂。 自足的幸福 (Eudaimonia)：外物可被命运夺走，唯独内在品格只要主体持守便永不可夺，美德本身足以成就善好人生。 内在一致性：背叛原则以换取利禄便已先受损，真正伤害一个人的唯有自己的恶行。",
+    "tags": [
+      "四主德",
+      "至善",
+      "幸福",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:concept:preferred-indifferents",
+    "slug": "preferred-indifferents",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "可取的无差别物",
+    "enTitle": "Preferred Indifferents / Proēgmena",
+    "definition": "区分“绝对善恶”与“相对偏好”，承认健康、温饱与友谊虽非道德至善，在合乎美德前提下仍值得优先选择。",
+    "pointsText": "纠正苦行误解：斯多葛派并非否定物质健康或安居生活，只是坚持它们属于可失去的“材料”，绝不可为之牺牲正直。 三类价值排序：在伦理善（美德）与恶（恶习）之外，将外在境遇划为“可取物”“不可取物”及纯无差别物。 有保留的投入：象射箭手一样尽全力瞄准靶心，却把脱靶与否交还风向，以清醒平静接纳最终结果。",
+    "tags": [
+      "价值论",
+      "无差别物",
+      "射箭手之喻"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:concept:apatheia",
+    "slug": "apatheia",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "宁静无扰 (Apatheia)",
+    "enTitle": "Apatheia & Rational Emotions (Eupatheiai)",
+    "definition": "并非压抑成麻木石头，而是借由纠正错误认知，从狂怒、贪惧等非理性激情中解脱出来，安住清明泰然之心。",
+    "pointsText": "情绪即误判：斯多葛派认为破坏性激情源于大脑做出了“某种身外损失是绝对灾难”的错误同意判断。 区别于冷血压抑：拒绝的是迷乱失控的狂情，同时肯定伴随理性的健康情感——喜悦、审慎与善意关爱 (Eupatheiai)。 暂停反应空隙：在刺激撞击感官与下意识回击之间留出一道反思间隙，主动撤回盲目情绪同意。",
+    "tags": [
+      "情绪调节",
+      "理性判断",
+      "跨世界桥",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:concept:logos-and-nature",
+    "slug": "logos-and-nature",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "逻各斯与顺应自然",
+    "enTitle": "Logos & Living According to Nature",
+    "definition": "宇宙充满内在理性秩序（逻各斯），人通过顺应自然法则并善用理性，与整体世界协调同行。",
+    "pointsText": "秩序与相容自由：即便外缘依必然因果链展开，人对事件抱持何种评价与品格回应仍发自自身主权。 爱你的命运 (Amor Fati)：从“愿望世界迁就私欲”转向“意愿一切已发生之事按本然发生”，化阻力为修炼素材。 整体与部分意识：人作为宇宙理性全体的一部分，抱怨厄运无异于局部对抗全身。",
+    "tags": [
+      "逻各斯",
+      "顺应自然",
+      "相容论",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:concept:premeditatio-malorum",
+    "slug": "premeditatio-malorum",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "逆境预演",
+    "enTitle": "Premeditatio Malorum",
+    "definition": "预先在平静时刻清醒设想丧失、冒犯、疾病与失败等坏情况，借此消解突发打击的恐慌并倍加珍惜眼前所拥。",
+    "pointsText": "预先拆除惊骇：灾难最可怕之处往往在于“我从未料到它会降临在我头上”，预先演练可拿走命运的突袭优势。 非悲观焦虑沉溺：只用理性温和审视最坏情景及自己的应对底气，随即放下执念回到当下日常，不自寻烦恼。 唤醒感恩体验：短暂想象失去挚爱、健康或安稳居所，反而让人在重返现实此刻时生出深沉感激。",
+    "tags": [
+      "心理操练",
+      "逆境",
+      "心理韧性",
+      "跨世界桥"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:concept:oikeiosis-cosmopolitanism",
+    "slug": "oikeiosis-cosmopolitanism",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "亲和与世界公民",
+    "enTitle": "Oikeiōsis & Cosmopolitanism",
+    "definition": "人出于天然自我保存出发，借助理性推己及人地把同心圆从自己、家人不断向外扩展直至全人类共同体。",
+    "pointsText": "希埃罗克勒斯的同心圆：内圈是自我与亲友，次圈是邻里邦国，伦理修炼的任务是主动把最外圈的陌生人逐层拉近。 超越城邦狭隘归属：无论生为皇帝抑或曾为奴隶，凡具备理性者皆隶属同一个跨越国界与等级的宇宙城邦。 入世尽责而非避世：斯多葛派强调个人平静绝不是独善其身，恰恰要求人在公共职务、家庭与社会正义中稳健担当。",
+    "tags": [
+      "世界主义",
+      "同心圆",
+      "公共责任"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "stoicism:concept:memento-mori",
+    "slug": "memento-mori",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "concept",
+    "title": "铭记终有一死",
+    "enTitle": "Memento Mori & Impermanence",
+    "definition": "直视生命每分每秒都在流逝且死期随时可能到来，用有限边界逼退虚荣计较、拖延推诿与对永恒的妄想。",
+    "pointsText": "死亡不是远方终点：塞涅卡指出死亡每时每刻都在发生，已经过去的时间此刻就已属于死亡所有。 校准行动优先级：当你提醒自己随时可能退出舞台，琐碎嫉妒、谄媚虚名与无意义争吵瞬间显露荒谬。 拥抱当下此时：不再把“真正开始生活”推迟到未来某日，而将今天视作完整一生的缩影并诚恳活透。",
+    "tags": [
+      "有限性",
+      "死亡",
+      "当下",
+      "入门路径"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:figure:zeno-of-citium",
+    "slug": "zeno-of-citium",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "季蒂昂的芝诺",
+    "enTitle": "Zeno of Citium (c. 334–262 BCE)",
+    "definition": "雅典“画廊学派”创始人，相传海难失财后定居雅典学哲，确立顺应自然即美德之核心纲领。",
+    "pointsText": "莫与埃利亚芝诺混淆：源自塞浦路斯季蒂昂，创立希腊化时期影响最深远的实践哲学派别，与提出运动悖论者并非同一人。 学派名之由来：不在闭塞园宅授课，而是选在雅典广场“彩绘柱廊”（Stoa Poikilē）面向大众开放讨论。 三科喻如沃田：将逻辑比作护田篱笆、自然哲学比作沃土树木、伦理学比作甘美果实。",
+    "tags": [
+      "创派宗师",
+      "彩绘柱廊",
+      "古希腊"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:figure:chrysippus",
+    "slug": "chrysippus",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "克律西波斯",
+    "enTitle": "Chrysippus of Soli (c. 279–206 BCE)",
+    "definition": "早期斯多葛第三任掌门与集大成者，以命题逻辑严密论证情绪认知本质及因果与责任相容。",
+    "pointsText": "命题逻辑先驱：在词项逻辑之外独立开创含条件联结词的命题推理体系，为学派筑起严密理论骨架。 灵魂一元与误判：主张情绪不是灵魂另一头野兽，而是理性自身作出了匆忙错误的价值判断。 圆柱体喻论证自由：下坡的圆柱固然需要外力推动，如何滚动源自自身圆度——同理人应对品格负责。",
+    "tags": [
+      "命题逻辑",
+      "圆柱体喻",
+      "认知情绪论"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:figure:seneca",
+    "slug": "seneca",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "塞涅卡",
+    "enTitle": "Lucius Annaeus Seneca (c. 4 BCE–65 CE)",
+    "definition": "罗马帝国时期最重要拉丁斯多葛哲人、政治家与剧作家，擅长以犀利散文书简解剖时间焦虑、愤怒与财富执念。",
+    "pointsText": "直面权位与人性矛盾：身处尼禄宫廷巨富高位却深思贫瘠与死亡，自称不是完美圣贤而是和读者一同治病的病人。 时间是最珍贵财产：人极吝啬守卫土地钱财却任由琐事与攀比盗走大把光阴，点明不是寿命太短而是浪费过多。 心理练笔艺术：晚间睡前如公正法官般复盘“今日治好了哪处缺点、何处还可以更好”，形成每日精神体检习惯。",
+    "tags": [
+      "罗马斯多葛",
+      "时间观",
+      "书简文学"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:figure:musonius-rufus",
+    "slug": "musonius-rufus",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "穆索尼乌斯·鲁福斯",
+    "enTitle": "Gaius Musonius Rufus (c. 30–100 CE)",
+    "definition": "被称为“罗马的苏格拉底”、爱比克泰德之师，坚持哲学不在清谈学理而在饮食起居、公民流放与性别平等中的笃行。",
+    "pointsText": "身教重于词章辩论：认为反复在生活磨练中锻炼习惯远比背诵三段论命题更能真正改变灵魂软弱。 主张女性同受哲学教育：在古罗马男权环境下明确倡导女性同样具备理性与四主德，应当与男性平等习得哲学。 坦然面对流放与俭朴：虽遭政局流放至荒岛仍照常讲学不辍，论证外在地域流亡夺不走人呼吸同一片天地的自由。",
+    "tags": [
+      "罗马的苏格拉底",
+      "性别平等",
+      "生活笃行"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "stoicism:figure:epictetus",
+    "slug": "epictetus",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "爱比克泰德",
+    "enTitle": "Epictetus (c. 50–135 CE)",
+    "definition": "曾为罗马奴隶却以自由心智享誉后世的斯多葛大师，确立控制二分法并深刻启发当代认知行为疗法。",
+    "pointsText": "从奴籍走向精神主权：早年腿跛且身受主子奴役，获释后毕生直击核心命题——真正的奴役不在铁链而在欲念恐惧。 严格检视内心印象：教导学生像关卡哨兵般拦截第一瞬间扑来的表象，逼问其是否属于自己意志可控之事。 现代 CBT 先驱：埃利斯与贝克明确指出，理情行为疗法（REBT）与 CBT 的情绪认知归因模型直接脱胎于爱比克泰德。",
+    "tags": [
+      "控制二分法",
+      "精神自由",
+      "CBT先驱"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:figure:marcus-aurelius",
+    "slug": "marcus-aurelius",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "figure",
+    "title": "马可·奥勒留",
+    "enTitle": "Marcus Aurelius (121–180 CE)",
+    "definition": "罗马帝国五贤帝最后一位哲学家皇帝，在多瑙河畔战乱与瘟疫压力下深夜执笔自省，写就《沉思录》实践内在宁静。",
+    "pointsText": "从奴隶师承学做公民：幼年受读奴隶出身的爱比克泰德讲义，终生警惕皇帝紫袍与宫廷谄媚把人腐蚀为暴君。 随时可退回的内在城堡：人不必遁入深山或远海寻找安静，任何片刻只要重整心智判断便能退回内心的宁静堡垒。 障碍本身即道路：拒绝因外部挫折停滞道德行动，将阻挡在前方的困境转化成锻炼耐心、公正与智慧的绝佳教材。",
+    "tags": [
+      "哲学家皇帝",
+      "内在城堡",
+      "自省"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:book:enchiridion",
+    "slug": "enchiridion",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《手册》",
+    "enTitle": "Enchiridion / The Handbook (c. 125 CE)",
+    "definition": "历史学家阿里安从爱比克泰德课堂讲义中精炼摘录的五十三则实战箴言手册，字如“随手佩带的短匕”。",
+    "pointsText": "名副其实的随身武器：希腊文原义意指“放在手边的工具”，供旅途中遭遇恐惧或屈辱时随时取出来稳住判断。 开篇定调二分铁律：全书第 1 章直接点破可控与不可控界线，奠定两千年来践行斯多葛原则的最简练入门路线。 由知转行的训练诀窍：涵盖如何应对恶评、丢失亲爱之人、宴席克制与临终告别等极具体微处的生活操练提示。",
+    "tags": [
+      "经典原著",
+      "爱比克泰德",
+      "手册"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:book:discourses",
+    "slug": "discourses",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《谈话录》",
+    "enTitle": "Diatribai / Discourses (c. 108 CE)",
+    "definition": "阿里安忠实速记的爱比克泰德校园日常问答实录，以极鲜活口语与苏格拉底式追问拆解学生心头的执迷与借口。",
+    "pointsText": "比《手册》更具血肉：现存四卷完整呈现大师或幽默讥讽、或切中要害的课堂交锋，而非干瘪的清规教条汇编。 生活即是伦理体操：把抱怨天气、考试失利、官职升迁或邻里纠纷统统看作锻炼理性肌肉的奥林匹克赛场。 三门操练功课：围绕节制欲望、履行公共责任与审慎评判表象这三重训练，构造清晰的道德自修进阶路径。",
+    "tags": [
+      "经典原著",
+      "课堂问答",
+      "三重操练"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "stoicism:book:meditations",
+    "slug": "meditations",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《沉思录》",
+    "enTitle": "Ta eis heauton / Meditations (c. 170–180 CE)",
+    "definition": "马可·奥勒留原无意发表的十二卷私人笔记，记录一位帝王在军帐中驯服怒气与虚荣的自修日志。",
+    "pointsText": "私密真诚的自勉语气：书名希腊原意为“写给自己的书”，正因不打算出版示人而绝少矫饰。 以铭谢与自省开篇：先感恩师友塑造自己，随即每日反复将眼前名利还原为短暂尘埃以破除迷恋。 战乱中的公共慈悲：面临战乱、背叛与瘟疫阴影，仍坚持对人类理性与共同体义务负起责任。",
+    "tags": [
+      "经典原著",
+      "马可·奥勒留",
+      "私人日志"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "stoicism:book:letters-from-a-stoic",
+    "slug": "letters-from-a-stoic",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《致卢基里乌斯书简》",
+    "enTitle": "Epistulae Morales ad Lucilium (c. 65 CE)",
+    "definition": "塞涅卡晚年退隐后致友人的百廿四封道德书信集，将高深哲学化作日常可感的生活劝慰。",
+    "pointsText": "温和精准的思想陪伴：常由一件日常小事或先哲名句切入，自然展开对友谊、人群喧嚣与独处修养的探讨。 警惕未来拖延幻觉：敲醒“等忙完这阵再好好生活”的借口，劝友将每天活成完整的一生般从容。 接纳衰老与内心自由：坦言暮年体力衰减却欣喜心灵澄明不受物欲奴役，示范晚年尊严。",
+    "tags": [
+      "经典原著",
+      "道德书简",
+      "塞涅卡"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "stoicism:book:on-the-shortness-of-life",
+    "slug": "on-the-shortness-of-life",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《论生命之短暂》",
+    "enTitle": "De Brevitate Vitae (c. 49 CE)",
+    "definition": "塞涅卡献给忙于公务之岳父的犀利长论，戳破人类“抱怨年寿匆匆实则随意挥霍时间”的自欺悖论。",
+    "pointsText": "人有钱极抠，时间却任人白拿：人们绝不许陌生人偷占半寸土地，却轻易把最不可再生的整天光阴耗在无聊应酬里。 只是活着不等于真正生活：追逐升迁的忙碌者如海上盲目绕圈的水手，岁数虽老却未必真正清醒活过几天。 唯哲思可拓展生命厚度：主动把过去交给清醒回忆、当下交给全神投入、通过阅读与先贤灵魂同行方得无限宽阔。",
+    "tags": [
+      "经典原著",
+      "时间焦虑",
+      "哲学生活"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:book:on-anger",
+    "slug": "on-anger",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "book",
+    "title": "《论愤怒》",
+    "enTitle": "De Ira / On Anger (c. 41–52 CE)",
+    "definition": "古典伦理学最系统深入解剖愤怒机制的三卷专著，反驳亚里士多德“适度愤怒有益于勇气”的观点，提出温柔解毒药。",
+    "pointsText": "愤怒即短暂狂乱：一旦给复仇冲动打开城门，理性便无法精准控制在半途刹车，人会沦为情绪的盲目工具。 与亚里士多德商榷：行动的勇气与维护正义并不需要借助血脉偾张的狂怒作为燃料，冷静而坚定的决断更可靠有力。 三大实操停火法：拉开时间缓冲、审视自己也曾犯过相同过失、并在怒意燃起后主动松缓语速与紧绷面部。",
+    "tags": [
+      "经典原著",
+      "愤怒疗法",
+      "情绪控制"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "stoicism:article:sep-stoicism",
+    "slug": "sep-stoicism",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "article",
+    "title": "SEP: Stoicism",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Stoicism",
+    "definition": "斯坦福哲学百科全书斯多葛主义全新旗舰词条，从物理宇宙论、逻辑认识论与道德心理学全景重构这一体系。",
+    "pointsText": "三学科有机一体：打破只摘名言警句的碎片化误解，展示为何其伦理学建立在因果秩序与认知同意理论之上。 精析心智同意机制：详细考察印象 (phantasia)、同意 (synkatathesis) 与激情生成间的精密哲学论证步骤。 附完整文献索引：覆盖早期斯多葛残篇 (SVF) 到当代规范伦理学研究的最权威学术导航。",
+    "tags": [
+      "SEP",
+      "斯坦福百科",
+      "斯多葛总论"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:article:sep-epictetus",
+    "slug": "sep-epictetus",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "article",
+    "title": "SEP: Epictetus",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Epictetus",
+    "definition": "著名古典学者撰写的爱比克泰德权威词条，深入阐明“取决于我”的道德选择力 (Prohairesis)。",
+    "pointsText": "厘清 Prohairesis 核心：爱比克泰德捍卫的并非冷漠退避，而是人自由运用表象、独立判断的主体人格。 剖析三重实践功课：还原从欲求节制、人伦责任履行到防备草率判断间严密递进的教学体系。 历史语境严谨纠偏：将其自由观放回希腊化传统与人格尊严史中考证，澄清庸俗心理学化误读。",
+    "tags": [
+      "SEP",
+      "爱比克泰德",
+      "Prohairesis"
+    ],
+    "hasVideo": true
+  },
+  {
+    "id": "stoicism:article:sep-seneca",
+    "slug": "sep-seneca",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "article",
+    "title": "SEP: Seneca",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Seneca",
+    "definition": "系统重估罗马哲学家塞涅卡哲学原创性的斯坦福学术词条，厘清其时间心理学、情绪疗法与道德进步观。",
+    "pointsText": "打破“二流文人”偏见：证明塞涅卡以书简和悲剧文学进行的并非浅薄格言堆砌，而是深具洞察的罗马伦理心理学探索。 剖析灵魂弱点与渐进进步：精准刻画尚未抵达完美“圣贤”却在挣扎行进中的现代“进步者”如何练习自我诚实。 审视自然哲学与天意：说明其《自然问题》对宇宙壮丽与人类傲慢的反思如何服务于平静心境的培养。",
+    "tags": [
+      "SEP",
+      "塞涅卡",
+      "拉丁哲学"
+    ],
+    "hasVideo": false
+  },
+  {
+    "id": "stoicism:article:sep-marcus-aurelius",
+    "slug": "sep-marcus-aurelius",
+    "ismId": "stoicism",
+    "ismTitle": "斯多葛主义",
+    "world": "sky",
+    "type": "article",
+    "title": "SEP: Marcus Aurelius",
+    "enTitle": "Stanford Encyclopedia of Philosophy: Marcus Aurelius",
+    "definition": "聚焦马可·奥勒留《沉思录》哲学论证结构的权威百科词条，揭示私人写作作为“灵性修习”的独特哲思形式。",
+    "pointsText": "解读写作即自我操练：剖析马可如何借清晨与深夜手记不断把宇宙整体视角及万物无常感烙印成下意识直觉。 自然整体与社会义务：说明他如何反复把“神圣理性整体”推导出“人类生来就当彼此合作”的皇帝社会责任意识。 连接当代心灵治疗：对照现代读者追求的心智韧性与存在焦虑，解释为何这部战地随笔两千年后仍直击人心。",
+    "tags": [
+      "SEP",
+      "马可·奥勒留",
+      "灵性修习"
+    ],
+    "hasVideo": true
+  }
+]

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
+  BookMarked,
   BookOpen,
   Compass,
   Film,
@@ -38,7 +39,8 @@ const EXPLORE_LINKS = [
   { to: '/timeline', label: '人物时间线与谱系', icon: History },
   { to: '/cinema', label: '主义影单与场景', icon: Film },
   { to: '/quiz', label: '自测与间隔闪卡', icon: Trophy },
-  { to: '/quotes', label: '名句墙与术语词典', icon: Quote },
+  { to: '/quotes', label: '思想名句墙', icon: Quote },
+  { to: '/glossary', label: '核心术语词典', icon: BookMarked },
   { to: '/my-stars', label: '个人星图与导出', icon: Sparkles },
 ];
 

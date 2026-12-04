@@ -11,10 +11,11 @@ import {
   Waves,
 } from 'lucide-react';
 import type { IsmData, KnowledgeNode, Manifest, WorldId } from '@starlight/schema';
-import { Button, Card, ProgressBar, Tag } from '../ui';
+import { Button, Card, ProgressBar, Tabs, Tag } from '../ui';
 import { TopHudBar } from './TopHudBar';
 import { WallpaperStage } from './WallpaperStage';
 import { useUserStore } from '../store/useUserStore';
+import { READING_PATHS_V2 } from '../data/readingPathsV2';
 import { pickTenMinutePrimer } from '../utils/ismHelpers';
 
 interface IsmHeroShellProps {
@@ -32,6 +33,7 @@ const WORLD_ORDER: Record<WorldId, Record<string, number>> = {
 export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShellProps) {
   const navigate = useNavigate();
   const [bursting, setBursting] = useState(false);
+  const [pathLevel, setPathLevel] = useState<'beginner' | 'intermediate' | 'primary'>('beginner');
   const visitedNodeIds = useUserStore((s) => s.visitedNodeIds);
 
   const worldIsms = useMemo(() => {
@@ -204,7 +206,13 @@ export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShel
                 variant="text"
                 world={world}
                 size="lg"
-                onClick={handleQuickScroll}
+                onClick={() => {
+                  if (document.getElementById('primer-section')) {
+                    handleQuickScroll();
+                  } else {
+                    navigate(`/quick/${ism.id}`);
+                  }
+                }}
                 leftIcon={<Compass className="h-4 w-4" />}
               >
                 10 分钟速览
@@ -357,55 +365,97 @@ export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShel
           </section>
         )}
 
-        {/* Bottom Reading Path Progress */}
-        <section className="mt-14 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <h2 className="font-serif-display text-[20px] font-bold text-[var(--text-primary)]">
-                推荐入门路径与探索进度
-              </h2>
-              <p className="mt-1 text-[14px] text-[var(--text-muted)]">
-                按顺序阅读核心节点，实时同步点亮你的星空 / 深海星图。
-              </p>
-            </div>
-            <div className="w-full sm:w-64">
-              <ProgressBar
-                value={litCount}
-                max={ism.nodes.length}
-                world={world}
-                label={`已点亮 ${litCount} / ${ism.nodes.length}`}
-              />
-            </div>
-          </div>
+        {/* Bottom Reading Path 2.0 Progress (Beginner / Intermediate / Primary Tiers) */}
+        {(() => {
+          const v2Paths = READING_PATHS_V2[ism.id] ?? [];
+          const activePathObj =
+            v2Paths.find((p) => p.level === pathLevel) ?? v2Paths[0];
+          const byId = new Map(ism.nodes.map((n) => [n.id, n]));
+          const activeStepNodes = activePathObj
+            ? activePathObj.stepIds
+                .map((id) => byId.get(id))
+                .filter((n): n is KnowledgeNode => Boolean(n))
+            : readingNodes;
 
-          {readingNodes.length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-2.5">
-              {readingNodes.map((node, idx) => {
-                const lit = Boolean(visitedNodeIds[node.id]);
-                return (
-                  <button
-                    key={node.id}
-                    type="button"
-                    onClick={() => navigate(`/${world}/${ism.id}/node/${node.slug}`)}
-                    className={`inline-flex cursor-pointer items-center gap-2 rounded-[8px] border px-3 py-2 text-[14px] transition ${
-                      lit
-                        ? isSea
-                          ? 'border-[var(--accent-sea-border)] bg-[var(--accent-sea-soft)] text-[var(--text-primary)]'
-                          : 'border-[var(--accent-sky-border)] bg-[var(--accent-sky-soft)] text-[var(--text-primary)]'
-                        : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
-                    }`}
+          return (
+            <section className="mt-14 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6">
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                <div>
+                  <h2 className="font-serif-display text-[20px] font-bold text-[var(--text-primary)]">
+                    分阶阅读路径与探索进度
+                  </h2>
+                  <p className="mt-1 text-[14px] text-[var(--text-muted)]">
+                    {activePathObj
+                      ? `${activePathObj.title} · ${activePathObj.subtitle}`
+                      : '按顺序阅读核心节点，实时同步点亮你的星图。'}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button
+                    variant="secondary"
+                    world={world}
+                    size="sm"
+                    onClick={() => navigate(`/quick/${ism.id}`)}
+                    rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
                   >
-                    <span className="font-mono text-[12px] text-[var(--text-muted)]">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span>{node.title}</span>
-                    {lit && <Star className="h-3.5 w-3.5 fill-current text-[var(--status-success)]" />}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </section>
+                    10 分钟长图页
+                  </Button>
+                  <div className="w-full sm:w-56">
+                    <ProgressBar
+                      value={litCount}
+                      max={ism.nodes.length}
+                      world={world}
+                      label={`已点亮 ${litCount} / ${ism.nodes.length}`}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {v2Paths.length > 0 && (
+                <div className="mt-4">
+                  <Tabs<'beginner' | 'intermediate' | 'primary'>
+                    world={world}
+                    value={pathLevel}
+                    onChange={setPathLevel}
+                    items={v2Paths.map((p) => ({
+                      id: p.level,
+                      label: p.levelLabel,
+                      count: p.stepIds.length,
+                    }))}
+                  />
+                </div>
+              )}
+
+              {activeStepNodes.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-2.5">
+                  {activeStepNodes.map((node, idx) => {
+                    const lit = Boolean(visitedNodeIds[node.id]);
+                    return (
+                      <button
+                        key={node.id}
+                        type="button"
+                        onClick={() => navigate(`/${world}/${ism.id}/node/${node.slug}`)}
+                        className={`inline-flex cursor-pointer items-center gap-2 rounded-[8px] border px-3 py-2 text-[14px] transition ${
+                          lit
+                            ? isSea
+                              ? 'border-[var(--accent-sea-border)] bg-[var(--accent-sea-soft)] text-[var(--text-primary)]'
+                              : 'border-[var(--accent-sky-border)] bg-[var(--accent-sky-soft)] text-[var(--text-primary)]'
+                            : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+                        }`}
+                      >
+                        <span className="font-mono text-[12px] text-[var(--text-muted)]">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span>{node.title}</span>
+                        {lit && <Star className="h-3.5 w-3.5 fill-current text-[var(--status-success)]" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          );
+        })()}
       </main>
     </div>
   );

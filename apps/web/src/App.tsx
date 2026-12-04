@@ -24,6 +24,18 @@ const LabPage = lazy(() =>
 const DesignSystemPage = lazy(() =>
   import('./pages/DesignSystemPage').then((m) => ({ default: m.DesignSystemPage })),
 );
+const BooksPage = lazy(() =>
+  import('./pages/BooksPage').then((m) => ({ default: m.BooksPage })),
+);
+const QuickGuidePage = lazy(() =>
+  import('./pages/QuickGuidePage').then((m) => ({ default: m.QuickGuidePage })),
+);
+const QuotesPage = lazy(() =>
+  import('./pages/QuotesPage').then((m) => ({ default: m.QuotesPage })),
+);
+const GlossaryPage = lazy(() =>
+  import('./pages/GlossaryPage').then((m) => ({ default: m.GlossaryPage })),
+);
 const SearchModal = lazy(() =>
   import('./components/SearchModal').then((m) => ({ default: m.SearchModal })),
 );
@@ -84,6 +96,11 @@ export function App() {
           <Route path="/design-system" element={<DesignSystemPage />} />
           <Route path="/universe" element={<UniversePage manifest={manifest} onOpenSearch={openSearch} />} />
           <Route path="/lab" element={<LabPage manifest={manifest} onOpenSearch={openSearch} />} />
+          <Route path="/books" element={<BooksPage manifest={manifest} onOpenSearch={openSearch} />} />
+          <Route path="/quick" element={<Navigate to="/quick/existentialism" replace />} />
+          <Route path="/quick/:ismId" element={<QuickGuidePage manifest={manifest} onOpenSearch={openSearch} />} />
+          <Route path="/quotes" element={<QuotesPage manifest={manifest} onOpenSearch={openSearch} />} />
+          <Route path="/glossary" element={<GlossaryPage manifest={manifest} onOpenSearch={openSearch} />} />
 
           <Route path="/sky" element={<Navigate to="/sky/existentialism" replace />} />
           <Route path="/sky/:ismId" element={<SkyHeroPage manifest={manifest} onOpenSearch={openSearch} />} />

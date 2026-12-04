@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import type { Manifest } from '@starlight/schema';
 import { GraphPageSkeleton, HeroPageSkeleton, SubPageSkeleton } from './components/PageSkeletons';
+import { WorldTransition } from './components/WorldTransition';
 import { dataProvider } from './data/provider';
 import { CoverPage } from './pages/CoverPage';
 import { useUserStore } from './store/useUserStore';
@@ -176,6 +177,7 @@ export function App() {
           <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
         </Suspense>
       )}
+      <WorldTransition />
       <ToastHost />
     </BrowserRouter>
   );

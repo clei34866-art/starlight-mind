@@ -1,13 +1,17 @@
 import type { ReactNode } from 'react';
-import { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
+  AlertCircle,
+  BookOpen,
   Check,
   Download,
   ExternalLink,
+  GitCompare,
   Play,
+  Square,
   Star,
-  X,
+  Volume2,
 } from 'lucide-react';
 import {
   countBodyCharacters,
@@ -20,11 +24,18 @@ import {
 import { ambientAudio } from '../audio/ambientAudio';
 import { dataProvider } from '../data/provider';
 import { useUserStore } from '../store/useUserStore';
+import { Drawer, Tag, useToastStore } from '../ui';
+import { assetUrl } from '../utils/assetUrl';
+import {
+  buildAnkiCsv,
+  buildObsidianMarkdownBundle,
+  triggerFileDownload,
+} from '../utils/exportNotes';
 
 interface NodeCardDrawerProps {
   ism: IsmData;
-  node: KnowledgeNode;
-  compact: boolean;
+  node: KnowledgeNode | null;
+  compact?: boolean;
   topOffsetClass?: string;
   extraActionBar?: ReactNode;
   onClose: () => void;
@@ -32,10 +43,10 @@ interface NodeCardDrawerProps {
 }
 
 const TYPE_BADGE: Record<KnowledgeNode['type'], string> = {
-  concept: '● 核心概念',
-  figure: '□ 代表人物',
-  book: '◇ 经典著作',
-  article: '▤ 权威文献',
+  concept: '核心概念',
+  figure: '代表人物',
+  book: '经典著作',
+  article: '权威文献',
 };
 
 const CHANNEL_BADGE: Record<'university' | 'public_media' | 'education_nonprofit', string> = {
@@ -44,43 +55,78 @@ const CHANNEL_BADGE: Record<'university' | 'public_media' | 'education_nonprofit
   education_nonprofit: '教育公益频道',
 };
 
+interface ExtendedQuoteFields {
+  translator?: string;
+  edition?: string;
+  page?: string;
+  paraphrase?: boolean;
+}
+
+interface ExtendedNodeGovernance {
+  review?: {
+    status?: 'ai_draft' | 'verified';
+    reviewer?: string;
+    reviewedAt?: string;
+    notes?: string;
+  };
+}
+
 export function NodeCardDrawer({
   ism,
   node,
-  compact,
-  topOffsetClass = 'top-3',
+  compact = false,
+  topOffsetClass = 'md:top-4',
   extraActionBar,
   onClose,
   onNavigateNode,
 }: NodeCardDrawerProps) {
+  const navigate = useNavigate();
+  const pushToast = useToastStore((s) => s.push);
+
   const [related, setRelated] = useState<RelatedNodeSummary[]>([]);
   const [activeVideoIdx, setActiveVideoIdx] = useState(0);
   const [playingVideoIdx, setPlayingVideoIdx] = useState<number | null>(null);
   const [resolvingVideoIdx, setResolvingVideoIdx] = useState<number | null>(null);
   const [resolvedVideo, setResolvedVideo] = useState<ResolvedVideoResult | null>(null);
+  const [speaking, setSpeaking] = useState(false);
   const resolveSeqRef = useRef(0);
 
-  const visited = useUserStore((s) => Boolean(s.visitedNodeIds[node.id]));
-  const isFav = useUserStore((s) => s.favorites.includes(node.id));
+  const nodeId = node?.id ?? '';
+  const visited = useUserStore((s) => (nodeId ? Boolean(s.visitedNodeIds[nodeId]) : false));
+  const isFav = useUserStore((s) => (nodeId ? s.favorites.includes(nodeId) : false));
   const toggleFavorite = useUserStore((s) => s.toggleFavorite);
-  const savedNote = useUserStore((s) => s.notes[node.id]?.text ?? '');
-  const savedAt = useUserStore((s) => s.notes[node.id]?.updatedAt);
+  const savedNote = useUserStore((s) => (nodeId ? s.notes[nodeId]?.text ?? '' : ''));
+  const savedAt = useUserStore((s) => (nodeId ? s.notes[nodeId]?.updatedAt : undefined));
   const saveNote = useUserStore((s) => s.saveNote);
-  const exportNotesMarkdown = useUserStore((s) => s.exportNotesMarkdown);
+  const notesMap = useUserStore((s) => s.notes);
 
   const [draftNote, setDraftNote] = useState(savedNote);
 
   useEffect(() => {
     setDraftNote(savedNote);
-  }, [node.id, savedNote]);
+  }, [nodeId, savedNote]);
+
+  const stopSpeech = () => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setSpeaking(false);
+  };
 
   useEffect(() => {
+    stopSpeech();
+    if (!node) {
+      setRelated([]);
+      return;
+    }
+
     resolveSeqRef.current += 1;
     setActiveVideoIdx(0);
     setPlayingVideoIdx(null);
     setResolvingVideoIdx(null);
     setResolvedVideo(null);
     ambientAudio.duckForVideo(false);
+
     let cancelled = false;
     void dataProvider.getRelatedNodes(ism.id, node.id).then((list) => {
       if (!cancelled) setRelated(list);
@@ -88,12 +134,44 @@ export function NodeCardDrawer({
     return () => {
       cancelled = true;
       ambientAudio.duckForVideo(false);
+      stopSpeech();
     };
-  }, [ism.id, node.id]);
+  }, [ism.id, node]);
+
+  const nodesLookup = useMemo(() => {
+    const map = new Map<string, { ismTitle: string; node: KnowledgeNode }>();
+    for (const n of ism.nodes) {
+      map.set(n.id, { ismTitle: ism.title, node: n });
+    }
+    return map;
+  }, [ism.nodes, ism.title]);
+
+  const handleToggleSpeech = () => {
+    if (!node) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      pushToast('当前浏览器不支持语音朗读', 'warning');
+      return;
+    }
+    if (speaking) {
+      stopSpeech();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(
+      `${node.title}。${node.definition} 核心观点：${node.points.join('。')} 原话摘录：${node.quote.text}`,
+    );
+    utterance.lang = 'zh-CN';
+    utterance.rate = 0.98;
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+    setSpeaking(true);
+    window.speechSynthesis.speak(utterance);
+  };
 
   const handlePlayVideo = async (videoIdx: number, video: VideoAttachment) => {
-    const provider = video.youtubeId ? 'youtube' : video.bilibiliBvid ? 'bilibili' : null;
-    const id = video.youtubeId ?? video.bilibiliBvid;
+    // Prefer Bilibili official source first for reliable domestic access, fallback to YouTube
+    const provider = video.bilibiliBvid ? 'bilibili' : video.youtubeId ? 'youtube' : null;
+    const id = video.bilibiliBvid ?? video.youtubeId;
     if (!provider || !id) return;
 
     const seq = ++resolveSeqRef.current;
@@ -109,10 +187,21 @@ export function NodeCardDrawer({
     ambientAudio.duckForVideo(res.status === 'ok' && Boolean(res.embedUrl));
   };
 
+  if (!node) {
+    return (
+      <Drawer open={false} onClose={onClose} world={ism.world} testId="node-card-drawer">
+        <div />
+      </Drawer>
+    );
+  }
+
   const isSea = ism.world === 'sea';
   const bodyLen = countBodyCharacters(node.definition, node.points);
   const stepIndex = ism.readingPath?.steps.indexOf(node.id) ?? -1;
   const currentVideo = node.videos[activeVideoIdx] ?? null;
+  const quoteExtra = node.quote as typeof node.quote & ExtendedQuoteFields;
+  const gov = (node as KnowledgeNode & ExtendedNodeGovernance).review;
+  const isVerified = gov?.status === 'verified';
 
   const handleNoteChange = (val: string) => {
     setDraftNote(val);
@@ -127,135 +216,206 @@ export function NodeCardDrawer({
     });
   };
 
-  const handleDownloadMd = () => {
-    const blob = new Blob([exportNotesMarkdown()], { type: 'text/markdown;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'starlight-mind-notes.md';
-    a.click();
-    URL.revokeObjectURL(url);
+  const handleDownloadObsidian = () => {
+    const targetNotes = notesMap[node.id]
+      ? [notesMap[node.id]]
+      : [
+          {
+            nodeId: node.id,
+            slug: node.slug,
+            ismId: ism.id,
+            ismTitle: ism.title,
+            world: ism.world,
+            nodeTitle: node.title,
+            text: draftNote.trim() || `> ${node.definition}`,
+            updatedAt: new Date().toISOString(),
+          },
+        ];
+    const md = buildObsidianMarkdownBundle(targetNotes, nodesLookup);
+    triggerFileDownload(`${node.slug}-obsidian.md`, md, 'text/markdown;charset=utf-8');
+    pushToast('已导出 Obsidian 双链笔记', 'success');
   };
 
-  return (
-    <motion.aside
-      key={node.id}
-      data-testid="node-card-drawer"
-      initial={{ opacity: 0, x: 36 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: 24 }}
-      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed bottom-3 right-3 ${topOffsetClass} z-30 flex flex-col overflow-hidden rounded-2xl border border-white/14 border-t-2 bg-[#0b0f1a]/93 shadow-[-20px_20px_70px_rgba(0,0,0,0.65)] backdrop-blur-2xl ${
-        isSea ? 'border-t-[#5ce1e6]/70' : 'border-t-[#e4b363]/70'
-      }`}
-      style={{ width: compact ? 416 : 472 }}
-    >
-      {/* Fixed Header */}
-      <div className={`shrink-0 border-b border-white/8 ${compact ? 'px-4 pb-3 pt-3.5' : 'px-5 pb-3.5 pt-5'}`}>
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full border border-white/12 bg-white/5 px-2.5 py-0.5 text-[11px] text-[#b9c3d4]">
-              {TYPE_BADGE[node.type]}
-            </span>
-            {visited && (
-              <span
-                className={`rounded-full border px-2.5 py-0.5 text-[11px] ${
-                  isSea
-                    ? 'border-[#5ce1e6]/45 bg-[#5ce1e6]/14 text-[#bff6fa]'
-                    : 'border-[#e4b363]/45 bg-[#e4b363]/14 text-[#f7dfb2]'
-                }`}
-              >
-                ★ 已点亮
-              </span>
-            )}
-            {stepIndex >= 0 && (
-              <span className="rounded-full border border-white/12 bg-white/5 px-2 py-0.5 text-[11px] text-[#b9c3d4]">
-                入门路径 {stepIndex + 1}
-              </span>
-            )}
-          </div>
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => toggleFavorite(node.id)}
-              aria-label={isFav ? '取消收藏' : '收藏节点'}
-              data-testid="favorite-toggle-btn"
-              className={`grid h-7 w-7 cursor-pointer place-items-center rounded-lg border transition ${
-                isFav
-                  ? isSea
-                    ? 'border-[#5ce1e6]/45 bg-[#5ce1e6]/14 text-[#5ce1e6]'
-                    : 'border-[#e4b363]/45 bg-[#e4b363]/14 text-[#e4b363]'
-                  : 'border-white/10 bg-white/5 text-[#b9c3d4] hover:text-white'
-              }`}
-            >
-              <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-current' : ''}`} />
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="关闭卡片"
-              data-testid="close-drawer-btn"
-              className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg border border-white/10 bg-white/5 text-[#b9c3d4] hover:text-white"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
+  const handleDownloadAnki = () => {
+    const csv = buildAnkiCsv([{ ismId: ism.id, ismTitle: ism.title, node }], notesMap);
+    triggerFileDownload(`${node.slug}-anki.csv`, csv, 'text/csv;charset=utf-8');
+    pushToast('已导出 Anki 记忆卡片 CSV', 'success');
+  };
 
-        <h2
-          className={`font-serif-display mt-2.5 font-bold tracking-wide text-[#f5f2eb] ${
-            compact ? 'text-[24px] leading-tight' : 'text-[29px] leading-tight'
-          }`}
-        >
-          {node.title}
-        </h2>
-        <div className="mt-1 text-[11.5px] uppercase tracking-[0.08em] text-[#7c89a0]">{node.enTitle}</div>
-        {extraActionBar && <div className="mt-3">{extraActionBar}</div>}
+  const issueReportUrl = `https://github.com/clei34866-art/starlight-mind/issues/new?template=content-error.yml&node_id=${encodeURIComponent(node.id)}&title=${encodeURIComponent(`[内容纠错] ${ism.title} · ${node.title}`)}`;
+
+  const headerTitle = (
+    <div>
+      <div className="flex flex-wrap items-center gap-2">
+        <Tag tone={isSea ? 'sea' : 'sky'}>{TYPE_BADGE[node.type]}</Tag>
+        {stepIndex >= 0 && <Tag tone="neutral">推荐路径 #{stepIndex + 1}</Tag>}
+        {visited && <Tag tone="success">已点亮</Tag>}
       </div>
+      <h2 className="font-serif-display mt-2 text-[24px] font-bold leading-snug text-[var(--text-primary)]">
+        {node.title}
+      </h2>
+      {node.enTitle && (
+        <p className="mt-0.5 font-mono text-[12px] tracking-[0.04em] text-[var(--text-muted)]">
+          {node.enTitle}
+        </p>
+      )}
+    </div>
+  );
 
-      {/* Scrollable Body */}
-      <div className={`thin-scroll min-h-0 flex-1 overflow-y-auto ${compact ? 'space-y-3 px-4 py-3' : 'space-y-4 px-5 py-4'}`}>
-        {/* One-line Definition */}
-        <div
-          className={`rounded-xl border-l-2 px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[#f4efe4] ${
-            isSea ? 'border-[#5ce1e6] bg-[#5ce1e6]/8' : 'border-[#e4b363] bg-[#e4b363]/8'
-          }`}
-        >
-          {node.definition}
-        </div>
+  const headerExtra = (
+    <div className="mt-3 flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        data-testid="drawer-favorite-btn"
+        onClick={() => toggleFavorite(node.id)}
+        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 py-1.5 text-[13px] transition ${
+          isFav
+            ? isSea
+              ? 'border-[var(--accent-sea-border)] bg-[var(--accent-sea-soft)] text-[var(--accent-sea)]'
+              : 'border-[var(--accent-sky-border)] bg-[var(--accent-sky-soft)] text-[var(--accent-sky)]'
+            : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+        }`}
+      >
+        <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-current' : ''}`} />
+        <span>{isFav ? '已收藏' : '收藏卡片'}</span>
+      </button>
 
-        {/* Max 3 Core Points */}
-        <div>
-          <div className="mb-2 flex items-center justify-between text-[11px] tracking-[0.1em] text-[#7c89a0]">
-            <span>核心观点（{node.points.length} 条）</span>
-            <span className={`font-mono ${isSea ? 'text-[#5ce1e6]/80' : 'text-[#e4b363]/80'}`}>
-              正文 {bodyLen} / 200 字
-            </span>
+      <button
+        type="button"
+        onClick={handleToggleSpeech}
+        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 py-1.5 text-[13px] transition ${
+          speaking
+            ? 'border-[var(--status-success)]/45 bg-[var(--status-success)]/15 text-[var(--status-success)]'
+            : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+        }`}
+      >
+        {speaking ? <Square className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+        <span>{speaking ? '停止朗读' : '朗读卡片'}</span>
+      </button>
+
+      <button
+        type="button"
+        onClick={() => navigate(`/compare?a=${encodeURIComponent(node.id)}`)}
+        className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-[13px] text-[var(--text-secondary)] transition hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+      >
+        <GitCompare className="h-3.5 w-3.5" />
+        <span>概念对照</span>
+      </button>
+
+      {extraActionBar && <div className="w-full pt-1">{extraActionBar}</div>}
+    </div>
+  );
+
+  return (
+    <Drawer
+      open={Boolean(node)}
+      onClose={() => {
+        stopSpeech();
+        onClose();
+      }}
+      title={headerTitle}
+      headerExtra={headerExtra}
+      world={ism.world}
+      desktopWidthPx={compact ? 430 : 480}
+      topOffsetClass={topOffsetClass}
+      testId="node-card-drawer"
+    >
+      <div className="space-y-6 pb-4">
+        {/* 1. 核心定义 */}
+        <section>
+          <div className="mb-1.5 flex items-center justify-between text-[13px] font-medium text-[var(--text-muted)]">
+            <span>核心定义</span>
+            <span className="font-mono text-[12px]">正文 {bodyLen} / 200 字</span>
           </div>
-          <ol className="space-y-1.5">
+          <p className="text-[16px] leading-[1.7] text-[var(--text-primary)]">{node.definition}</p>
+        </section>
+
+        {/* 2. 三条核心观点 */}
+        <section>
+          <div className="mb-2 text-[13px] font-medium text-[var(--text-muted)]">
+            核心观点（{node.points.length} 条）
+          </div>
+          <ol className="space-y-2">
             {node.points.map((pt, idx) => (
-              <li key={idx} className="flex gap-2.5 text-[12.8px] leading-relaxed text-[#b9c3d4]">
-                <span className={`mt-0.5 shrink-0 font-mono text-[11px] ${isSea ? 'text-[#5ce1e6]' : 'text-[#e4b363]'}`}>
+              <li key={idx} className="flex gap-3 text-[15px] leading-[1.65] text-[var(--text-secondary)]">
+                <span
+                  className={`mt-0.5 shrink-0 font-mono text-[12px] font-semibold ${
+                    isSea ? 'text-[var(--accent-sea)]' : 'text-[var(--accent-sky)]'
+                  }`}
+                >
                   0{idx + 1}
                 </span>
                 <span>{pt}</span>
               </li>
             ))}
           </ol>
-        </div>
+        </section>
 
-        {/* Authentic Quote */}
-        <blockquote className="rounded-xl border border-white/8 bg-white/3 px-3.5 py-2.5">
-          <p className="font-serif-display text-[13.5px] leading-relaxed text-[#efe8d8]">“{node.quote.text}”</p>
-          <footer className="mt-1.5 text-right text-[11px] text-[#7c89a0]">—— {node.quote.attribution}</footer>
-        </blockquote>
+        {/* 3. 原话摘录 */}
+        <section>
+          <div className="mb-2 flex items-center justify-between text-[13px] font-medium text-[var(--text-muted)]">
+            <span>原话与思想引文</span>
+            {quoteExtra.paraphrase && <Tag tone="warning">意译 / 转述归整</Tag>}
+          </div>
+          <blockquote className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3.5">
+            <p className="font-serif-display text-[15px] leading-[1.7] text-[var(--text-primary)]">
+              “{node.quote.text}”
+            </p>
+            <footer className="mt-2 space-y-0.5 text-right text-[13px] text-[var(--text-muted)]">
+              <div>—— {node.quote.attribution}</div>
+              {(quoteExtra.translator || quoteExtra.edition || quoteExtra.page) && (
+                <div className="text-[13px] text-[var(--text-secondary)]">
+                  {[
+                    quoteExtra.translator ? `译者：${quoteExtra.translator}` : '',
+                    quoteExtra.edition ? `版本：${quoteExtra.edition}` : '',
+                    quoteExtra.page ? `页码：${quoteExtra.page}` : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </div>
+              )}
+            </footer>
+          </blockquote>
+        </section>
 
-        {/* Official Video Facade */}
-        <div>
-          <div className="mb-1.5 flex items-center justify-between text-[11px] tracking-[0.1em] text-[#7c89a0]">
-            <span>精选学习视频（Facade 懒加载）</span>
+        {/* 4. 相关节点 */}
+        {related.length > 0 && (
+          <section>
+            <div className="mb-2 flex items-center justify-between text-[13px] font-medium text-[var(--text-muted)]">
+              <span>相关节点（{related.length}）</span>
+              <button
+                type="button"
+                onClick={() => navigate(`/compare?a=${encodeURIComponent(node.id)}`)}
+                className="cursor-pointer text-[13px] text-[var(--text-secondary)] underline-offset-2 hover:text-[var(--text-primary)] hover:underline"
+              >
+                打开双栏对照
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {related.map(({ node: rNode }) => (
+                <button
+                  key={rNode.id}
+                  type="button"
+                  onClick={() => onNavigateNode(rNode)}
+                  className={`cursor-pointer rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1 text-[13px] text-[var(--text-secondary)] transition ${
+                    isSea
+                      ? 'hover:border-[var(--accent-sea-border)] hover:text-[var(--accent-sea)]'
+                      : 'hover:border-[var(--accent-sky-border)] hover:text-[var(--accent-sky)]'
+                  }`}
+                >
+                  {rNode.title}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 5. 精选学习视频（B站官方源优先，其次 YouTube 标注需境外网络） */}
+        <section>
+          <div className="mb-2 flex items-center justify-between text-[13px] font-medium text-[var(--text-muted)]">
+            <span>精选学习视频</span>
             {node.videos.length > 1 && (
-              <div className="flex gap-1">
+              <div className="flex gap-1.5">
                 {node.videos.map((v, i) => (
                   <button
                     key={v.title}
@@ -268,12 +428,12 @@ export function NodeCardDrawer({
                       setResolvedVideo(null);
                       ambientAudio.duckForVideo(false);
                     }}
-                    className={`cursor-pointer rounded px-1.5 py-0.5 text-[10.5px] ${
+                    className={`cursor-pointer rounded-[4px] px-2 py-0.5 text-[13px] ${
                       i === activeVideoIdx
                         ? isSea
-                          ? 'bg-[#5ce1e6]/20 text-[#bff6fa]'
-                          : 'bg-[#e4b363]/20 text-[#f6dfb2]'
-                        : 'bg-white/5 text-[#7c89a0] hover:text-white'
+                          ? 'bg-[var(--accent-sea-soft)] text-[var(--accent-sea)]'
+                          : 'bg-[var(--accent-sky-soft)] text-[var(--accent-sky)]'
+                        : 'bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     视频 {i + 1}
@@ -284,10 +444,10 @@ export function NodeCardDrawer({
           </div>
 
           {currentVideo ? (
-            <div className="overflow-hidden rounded-xl border border-white/12 bg-[#070b14]">
+            <div className="overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               {playingVideoIdx === activeVideoIdx ? (
                 resolvingVideoIdx === activeVideoIdx ? (
-                  <div className="flex aspect-video w-full items-center justify-center bg-[#060a14] text-[12px] text-[#b9c3d4]">
+                  <div className="flex aspect-video w-full items-center justify-center bg-[#060a14] text-[14px] text-[#b9c3d4]">
                     正在校验并解析官方播放器…
                   </div>
                 ) : resolvedVideo?.status === 'ok' && resolvedVideo.embedUrl ? (
@@ -306,40 +466,36 @@ export function NodeCardDrawer({
                     data-testid="video-fallback-panel"
                     className="flex aspect-video w-full flex-col items-center justify-center gap-2.5 bg-[#070b16] px-4 text-center"
                   >
-                    <p className="text-[12.5px] font-medium text-[#f5f2eb]">
-                      内嵌播放器暂时不可用，请直接前往原站或站外检索观看
+                    <p className="text-[14px] font-medium text-[#f5f2eb]">
+                      内嵌播放器暂时不可用，请前往原站或站外官方检索观看
                     </p>
                     {resolvedVideo?.reason && (
-                      <p className="line-clamp-2 text-[11px] text-[#7c89a0]">{resolvedVideo.reason}</p>
+                      <p className="line-clamp-2 text-[13px] text-[#98a6bd]">{resolvedVideo.reason}</p>
                     )}
                     <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                       <a
                         href={
                           resolvedVideo?.watchUrl ??
-                          (currentVideo.youtubeId
-                            ? `https://www.youtube.com/watch?v=${currentVideo.youtubeId}`
-                            : `https://www.bilibili.com/video/${currentVideo.bilibiliBvid}`)
+                          (currentVideo.bilibiliBvid
+                            ? `https://www.bilibili.com/video/${currentVideo.bilibiliBvid}`
+                            : `https://www.youtube.com/watch?v=${currentVideo.youtubeId}`)
                         }
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11.5px] ${
-                          isSea
-                            ? 'border-[#5ce1e6]/45 bg-[#5ce1e6]/16 text-[#bff6fa] hover:bg-[#5ce1e6]/25'
-                            : 'border-[#e4b363]/45 bg-[#e4b363]/16 text-[#f6dfb2] hover:bg-[#e4b363]/25'
-                        }`}
+                        className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/8 px-3.5 py-1.5 text-[13px] text-[#f5f2eb] hover:bg-white/15"
                       >
                         <span>前往原站播放</span>
-                        <ExternalLink className="h-3 w-3" />
+                        <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                       {currentVideo.bilibiliSearchKeyword && (
                         <a
                           href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(currentVideo.bilibiliSearchKeyword)}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11.5px] text-[#b9c3d4] hover:text-white"
+                          className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[13px] text-[#b9c3d4] hover:text-white"
                         >
                           <span>B 站官方检索</span>
-                          <ExternalLink className="h-3 w-3" />
+                          <ExternalLink className="h-3.5 w-3.5" />
                         </a>
                       )}
                     </div>
@@ -350,27 +506,27 @@ export function NodeCardDrawer({
                   type="button"
                   data-testid="video-facade-play-btn"
                   onClick={() => void handlePlayVideo(activeVideoIdx, currentVideo)}
-                  className="group relative flex h-[152px] w-full cursor-pointer flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0b1222] via-[#121d33] to-[#070b14] p-3 text-left"
+                  className="group relative flex h-[160px] w-full cursor-pointer flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0b1222] via-[#121d33] to-[#070b14] p-3.5 text-left"
                 >
                   {ism.visual.video?.poster && (
                     <img
-                      src={ism.visual.video.poster}
+                      src={assetUrl(ism.visual.video.poster)}
                       alt={currentVideo.title}
-                      className="absolute inset-0 h-full w-full object-cover opacity-32 transition duration-500 group-hover:scale-105 group-hover:opacity-42"
+                      className="absolute inset-0 h-full w-full object-cover opacity-32 transition duration-500 group-hover:scale-105 group-hover:opacity-44"
                     />
                   )}
-                  <div className="relative z-10 flex w-full items-center justify-between text-[11px]">
+                  <div className="relative z-10 flex w-full items-center justify-between gap-2 text-[13px]">
                     <span
-                      className={`rounded-full border bg-[#080c16]/80 px-2.5 py-0.5 ${
+                      className={`rounded-full border bg-[#080c16]/85 px-2.5 py-0.5 ${
                         isSea
-                          ? 'border-[#5ce1e6]/35 text-[#bff6fa]'
-                          : 'border-[#e4b363]/35 text-[#f6dfb2]'
+                          ? 'border-[#5ce1e6]/40 text-[#bff6fa]'
+                          : 'border-[#e4b363]/40 text-[#f6dfb2]'
                       }`}
                     >
                       {CHANNEL_BADGE[currentVideo.channelType]} · {currentVideo.channel}
                     </span>
                     {currentVideo.duration && (
-                      <span className="rounded bg-black/70 px-1.5 py-0.5 font-mono text-[#dce3ef]">
+                      <span className="rounded bg-black/75 px-2 py-0.5 font-mono text-[12px] text-[#dce3ef]">
                         {currentVideo.duration}
                       </span>
                     )}
@@ -379,102 +535,82 @@ export function NodeCardDrawer({
                   <div
                     className={`relative z-10 grid h-11 w-11 place-items-center self-center rounded-full border backdrop-blur transition group-hover:scale-110 ${
                       isSea
-                        ? 'border-[#b9f7fa]/80 bg-[#5ce1e6]/25 text-[#ebfeff] shadow-[0_0_24px_rgba(92,225,230,0.35)]'
-                        : 'border-[#f7e1b2]/80 bg-[#e4b363]/25 text-[#fff6e0] shadow-[0_0_24px_rgba(228,179,99,0.35)]'
+                        ? 'border-[#b9f7fa]/80 bg-[#5ce1e6]/25 text-[#ebfeff]'
+                        : 'border-[#f7e1b2]/80 bg-[#e4b363]/25 text-[#fff6e0]'
                     }`}
                   >
                     <Play className="ml-0.5 h-4 w-4 fill-current" />
                   </div>
 
-                  <div className="relative z-10 line-clamp-1 text-[12.5px] font-medium text-[#f5f2eb] drop-shadow">
+                  <div className="relative z-10 line-clamp-1 text-[14px] font-medium text-[#f5f2eb] drop-shadow">
                     {currentVideo.title}
                   </div>
                 </button>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/8 bg-white/3 px-2.5 py-1.5 text-[11px]">
-                <div className="flex items-center gap-1.5">
-                  <span
-                    className={`rounded border px-2 py-0.5 ${
-                      isSea
-                        ? 'border-[#5ce1e6]/35 bg-[#5ce1e6]/14 text-[#bff6fa]'
-                        : 'border-[#e4b363]/35 bg-[#e4b363]/14 text-[#f6dfb2]'
-                    }`}
-                  >
-                    YouTube 官方源
-                  </span>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-2 text-[13px]">
+                <div className="flex flex-wrap items-center gap-2">
+                  {currentVideo.bilibiliBvid ? (
+                    <Tag tone={isSea ? 'sea' : 'sky'}>B站官方公开课</Tag>
+                  ) : (
+                    <>
+                      <Tag tone="neutral">YouTube 官方源</Tag>
+                      <Tag tone="warning">需境外网络</Tag>
+                    </>
+                  )}
                   {currentVideo.bilibiliSearchKeyword && (
                     <a
                       href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(currentVideo.bilibiliSearchKeyword)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[#b9c3d4] hover:bg-white/8 hover:text-white"
+                      className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[13px] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
                     >
                       <span>B 站官方检索</span>
-                      <ExternalLink className="h-2.5 w-2.5" />
+                      <ExternalLink className="h-3 w-3" />
                     </a>
                   )}
                 </div>
-                {currentVideo.youtubeId && (
+
+                {(currentVideo.bilibiliBvid || currentVideo.youtubeId) && (
                   <a
-                    href={`https://www.youtube.com/watch?v=${currentVideo.youtubeId}`}
+                    href={
+                      currentVideo.bilibiliBvid
+                        ? `https://www.bilibili.com/video/${currentVideo.bilibiliBvid}`
+                        : `https://www.youtube.com/watch?v=${currentVideo.youtubeId}`
+                    }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[#7c89a0] hover:text-[#f5f2eb]"
+                    className="inline-flex items-center gap-1 text-[13px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   >
                     <span>原站打开</span>
-                    <ExternalLink className="h-2.5 w-2.5" />
+                    <ExternalLink className="h-3 w-3" />
                   </a>
                 )}
               </div>
             </div>
           ) : (
-            <div className="rounded-xl border border-white/8 bg-white/3 px-3.5 py-2.5 text-[12px] text-[#7c89a0]">
-              该节点暂未收录高校/公共媒体官方视频，请直接阅读下方原著与 SEP 百科出处。
+            <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-[14px] text-[var(--text-muted)]">
+              该节点暂未收录公开课视频，建议直接阅读下方原典书目与权威学术条目。
             </div>
           )}
-        </div>
+        </section>
 
-        {/* 1-Hop Related Nodes */}
-        {related.length > 0 && (
-          <div>
-            <div className="mb-1.5 text-[11px] tracking-[0.1em] text-[#7c89a0]">
-              关联星链（{related.length}）
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {related.map(({ node: rNode }) => (
-                <button
-                  key={rNode.id}
-                  type="button"
-                  onClick={() => onNavigateNode(rNode)}
-                  className={`cursor-pointer rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11.5px] text-[#b9c3d4] transition ${
-                    isSea
-                      ? 'hover:border-[#5ce1e6]/45 hover:text-[#cbf9fc]'
-                      : 'hover:border-[#e4b363]/45 hover:text-[#fae6b8]'
-                  }`}
-                >
-                  {rNode.title}
-                </button>
-              ))}
-            </div>
+        {/* 6. 权威出处 */}
+        <section>
+          <div className="mb-2 flex items-center gap-1.5 text-[13px] font-medium text-[var(--text-muted)]">
+            <BookOpen className="h-3.5 w-3.5" />
+            <span>权威出处与文献来源</span>
           </div>
-        )}
-
-        {/* Authoritative Citations */}
-        <div>
-          <div className="mb-1.5 text-[11px] tracking-[0.1em] text-[#7c89a0]">权威出处与文献来源</div>
-          <ul className="space-y-1 text-[11.5px] leading-relaxed text-[#7c89a0]">
+          <ul className="space-y-1.5 text-[13px] leading-[1.6] text-[var(--text-muted)]">
             {node.sources.map((src, i) => (
-              <li key={i} className="flex items-start gap-1.5">
-                <span>{i + 1}.</span>
+              <li key={i} className="flex items-start gap-2">
+                <span className="font-mono text-[12px]">{i + 1}.</span>
                 {src.url ? (
                   <a
                     href={src.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1 text-[#b9c3d4] underline decoration-white/20 underline-offset-2 ${
-                      isSea ? 'hover:text-[#5ce1e6]' : 'hover:text-[#e4b363]'
-                    }`}
+                    className="inline-flex items-center gap-1 text-[var(--text-secondary)] underline decoration-[var(--border-subtle)] underline-offset-2 hover:text-[var(--text-primary)]"
                   >
                     <span>{src.citation}</span>
                     <ExternalLink className="h-3 w-3 shrink-0" />
@@ -485,44 +621,77 @@ export function NodeCardDrawer({
               </li>
             ))}
           </ul>
-        </div>
+        </section>
 
-        {/* Inline Embedded Card Notes */}
-        <div>
-          <div className="mb-1.5 flex items-center justify-between text-[11px] tracking-[0.1em] text-[#7c89a0]">
-            <span>内嵌笔记（自动存本地）</span>
-            <button
-              type="button"
-              onClick={handleDownloadMd}
-              className={`inline-flex cursor-pointer items-center gap-1 hover:underline ${
-                isSea ? 'text-[#5ce1e6]' : 'text-[#e4b363]'
-              }`}
-            >
-              <Download className="h-3 w-3" />
-              <span>导出 MD</span>
-            </button>
+        {/* 7. 个人笔记与 Obsidian / Anki 导出 */}
+        <section>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[13px] font-medium text-[var(--text-muted)]">
+            <span>个人学习笔记（本地保存）</span>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={handleDownloadObsidian}
+                className="inline-flex cursor-pointer items-center gap-1 text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Obsidian .md</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadAnki}
+                className="inline-flex cursor-pointer items-center gap-1 text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Anki .csv</span>
+              </button>
+            </div>
           </div>
-          <div className="rounded-xl border border-white/10 bg-[#050810]/75 p-2.5">
+
+          <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
             <textarea
               data-testid="node-note-input"
               value={draftNote}
               onChange={(e) => handleNoteChange(e.target.value)}
-              rows={2}
-              placeholder="在此写下关于该概念或引文的个人思考…"
-              className="w-full resize-none bg-transparent text-[12.5px] leading-relaxed text-[#dce3ef] placeholder-[#7c89a0]/70 outline-none"
+              rows={3}
+              placeholder="写下你的疑问、生活联想或对原话的批注…"
+              className="w-full resize-none bg-transparent text-[14px] leading-[1.65] text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none"
             />
-            <div className="mt-1.5 flex items-center justify-between border-t border-white/6 pt-1.5 text-[10.5px] text-[#7c89a0]">
-              <span className="inline-flex items-center gap-1">
-                <Check className={`h-3 w-3 ${isSea ? 'text-[#5ce1e6]' : 'text-[#e4b363]'}`} />
+            <div className="mt-2 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2 text-[13px] text-[var(--text-muted)]">
+              <span className="inline-flex items-center gap-1.5">
+                <Check
+                  className={`h-3.5 w-3.5 ${
+                    isSea ? 'text-[var(--accent-sea)]' : 'text-[var(--accent-sky)]'
+                  }`}
+                />
                 {savedAt
                   ? `已本地保存 · ${new Date(savedAt).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}`
-                  : '本地 Schema v1 自动持久化'}
+                  : '内容自动保存至本地'}
               </span>
-              <span>纯文本跟随当前节点</span>
             </div>
           </div>
-        </div>
+        </section>
+
+        {/* 8. 底部治理栏：审核徽章 & 报告错误 */}
+        <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[13px]">
+          <div className="flex items-center gap-2">
+            {isVerified ? (
+              <Tag tone="success">已人工审核 · {gov?.reviewedAt ?? '已校订'}</Tag>
+            ) : (
+              <Tag tone="warning">AI 整理，待审核</Tag>
+            )}
+          </div>
+          <a
+            href={issueReportUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
+          >
+            <AlertCircle className="h-3.5 w-3.5" />
+            <span>报告错误</span>
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </footer>
       </div>
-    </motion.aside>
+    </Drawer>
   );
 }

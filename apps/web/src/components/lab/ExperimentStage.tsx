@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Check,
   Sparkles,
   Waves,
@@ -20,11 +21,13 @@ import {
   STOIC_REACTION_OPTIONS,
   type ExperimentOption,
 } from '../../lab/experimentsData';
+import type { NodeLookupEntry } from '../../lab/posterRenderer';
 import type { LabAnswers } from '../../lab/scoringEngine';
 
 interface ExperimentStageProps {
   stepIndex: number;
   answers: LabAnswers;
+  nodeLookup?: Record<string, NodeLookupEntry>;
   onChangeAnswers: (updater: (prev: LabAnswers) => LabAnswers) => void;
   onStepChange: (nextStep: number) => void;
   onFinish: () => void;
@@ -86,10 +89,12 @@ function OptionGrid({
 export function ExperimentStage({
   stepIndex,
   answers,
+  nodeLookup = {},
   onChangeAnswers,
   onStepChange,
   onFinish,
 }: ExperimentStageProps) {
+  const navigate = useNavigate();
   const meta = EXPERIMENTS_META[stepIndex];
   const isSky = meta.world === 'sky';
   const leverSeqRef = useRef(0);
@@ -214,12 +219,9 @@ export function ExperimentStage({
       </div>
 
       {/* Main Experiment Stage Card */}
-      <motion.section
+      <section
         key={meta.id}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.28 }}
-        className={`rounded-3xl border border-white/14 bg-[#070b15]/86 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-2xl ${
+        className={`rounded-3xl border border-white/14 bg-[#070b15]/88 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-2xl md:p-6 ${
           isSky ? 'border-t-2 border-t-[#e4b363]/65' : 'border-t-2 border-t-[#5ce1e6]/65'
         }`}
       >
@@ -551,13 +553,40 @@ export function ExperimentStage({
           )}
         </div>
 
+        {/* What this station teaches + direct links to anchor concepts */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-black/25 px-4 py-3 text-[13px]">
+          <div className="flex flex-wrap items-center gap-2 text-[#b9c3d4]">
+            <BookOpen className="h-4 w-4 text-[#e4b363]" />
+            <span className="font-medium text-[#f5f2eb]">这站在讲什么：</span>
+            <span>{meta.ismTitle}核心模型，点击可直达对应知识节点</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {meta.anchorNodeIds.map((nid) => {
+              const entry = nodeLookup[nid];
+              const slug = entry?.slug ?? nid.split(':').pop() ?? '';
+              const ismId = entry?.ismId ?? meta.ismId;
+              const world = entry?.world ?? meta.world;
+              return (
+                <button
+                  key={nid}
+                  type="button"
+                  onClick={() => navigate(`/${world}/${ismId}/node/${slug}`)}
+                  className="cursor-pointer rounded-full border border-white/15 bg-white/6 px-3 py-1 text-[13px] text-[#dce3ef] transition hover:border-[#e4b363]/60 hover:text-white"
+                >
+                  {entry ? entry.title : slug}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Footer Controls */}
-        <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+        <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
           <button
             type="button"
             disabled={stepIndex === 0}
             onClick={() => onStepChange(stepIndex - 1)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/12 bg-white/5 px-4 py-2 text-[12.5px] text-[#b9c3d4] transition hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/12 bg-white/5 px-4 py-2 text-[13px] text-[#b9c3d4] transition hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>上一站</span>
@@ -568,7 +597,7 @@ export function ExperimentStage({
               type="button"
               data-testid="lab-next-btn"
               onClick={() => onStepChange(stepIndex + 1)}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-5 py-2 text-[13px] font-medium transition ${
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-5 py-2 text-[14px] font-medium transition ${
                 isSky
                   ? 'border-[#e4b363]/60 bg-[#e4b363]/20 text-[#f6dfb2] hover:bg-[#e4b363]/30'
                   : 'border-[#5ce1e6]/60 bg-[#5ce1e6]/20 text-[#bff6fa] hover:bg-[#5ce1e6]/30'
@@ -582,14 +611,14 @@ export function ExperimentStage({
               type="button"
               data-testid="lab-finish-btn"
               onClick={onFinish}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e4b363]/70 bg-gradient-to-r from-[#e4b363]/25 via-[#f5f2eb]/15 to-[#5ce1e6]/25 px-6 py-2 text-[13.5px] font-semibold text-[#f6f3ec] shadow-[0_0_28px_rgba(92,225,230,0.22)] transition hover:scale-[1.02]"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e4b363]/70 bg-gradient-to-r from-[#e4b363]/25 via-[#f5f2eb]/15 to-[#5ce1e6]/25 px-6 py-2 text-[14px] font-semibold text-[#f6f3ec] shadow-[0_0_28px_rgba(92,225,230,0.22)] transition hover:scale-[1.02]"
             >
               <Sparkles className="h-4 w-4 text-[#e4b363]" />
               <span>生成个人双界星海坐标</span>
             </button>
           )}
         </div>
-      </motion.section>
+      </section>
     </div>
   );
 }

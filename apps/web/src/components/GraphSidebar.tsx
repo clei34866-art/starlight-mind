@@ -7,6 +7,7 @@ import {
   Download,
   FileUp,
   Filter,
+  Menu,
   NotebookPen,
   Pin,
   PinOff,
@@ -16,9 +17,15 @@ import {
   Sparkles,
   Star,
   Waves,
+  X,
 } from 'lucide-react';
 import type { IsmData, KnowledgeNode, ManifestIsmSummary, NodeType } from '@starlight/schema';
 import { useUserStore } from '../store/useUserStore';
+import {
+  buildAnkiCsv,
+  buildObsidianMarkdownBundle,
+  triggerFileDownload,
+} from '../utils/exportNotes';
 
 interface GraphSidebarProps {
   ism: IsmData;
@@ -41,16 +48,6 @@ const NODE_TYPE_META: { type: NodeType; label: string; glyph: string }[] = [
   { type: 'article', label: '文献', glyph: '▤' },
 ];
 
-function triggerDownload(filename: string, content: string, mime: string) {
-  const blob = new Blob([content], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
 export function GraphSidebar({
   ism,
   allIsms,
@@ -66,6 +63,7 @@ export function GraphSidebar({
 }: GraphSidebarProps) {
   const navigate = useNavigate();
   const [hovered, setHovered] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [panelTab, setPanelTab] = useState<'explore' | 'favorites' | 'notes'>('explore');
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -75,12 +73,11 @@ export function GraphSidebar({
   const visitedNodeIds = useUserStore((s) => s.visitedNodeIds);
   const favorites = useUserStore((s) => s.favorites);
   const notes = useUserStore((s) => s.notes);
-  const exportNotesMarkdown = useUserStore((s) => s.exportNotesMarkdown);
   const exportBackupJson = useUserStore((s) => s.exportBackupJson);
   const importBackupJson = useUserStore((s) => s.importBackupJson);
 
   const isSea = ism.world === 'sea';
-  const expanded = hovered || sidebarPinned;
+  const expanded = hovered || sidebarPinned || mobileOpen;
   const litCount = ism.nodes.filter((n) => Boolean(visitedNodeIds[n.id])).length;
   const totalCount = ism.nodes.length || 1;
   const pct = Math.round((litCount / totalCount) * 100);
@@ -107,25 +104,64 @@ export function GraphSidebar({
   }, new Map());
 
   const handleExportMd = () => {
-    triggerDownload('starlight-mind-notes.md', exportNotesMarkdown(), 'text/markdown;charset=utf-8');
-    setStatusMsg('已导出 Markdown 笔记');
+    const noteList = Object.values(notes);
+    if (noteList.length === 0) {
+      setStatusMsg('暂无笔记可导出');
+      setTimeout(() => setStatusMsg(null), 2500);
+      return;
+    }
+    const content = buildObsidianMarkdownBundle(noteList);
+    triggerFileDownload('starlight-mind-obsidian.md', content, 'text/markdown;charset=utf-8');
+    setStatusMsg('已导出 Obsidian 双链笔记');
+    setTimeout(() => setStatusMsg(null), 2500);
+  };
+
+  const handleExportAnki = () => {
+    const csv = buildAnkiCsv(
+      ism.nodes.map((node) => ({ ismId: ism.id, ismTitle: ism.title, node })),
+      notes,
+    );
+    triggerFileDownload(`starlight-${ism.id}-anki.csv`, csv, 'text/csv;charset=utf-8');
+    setStatusMsg(`已导出 ${ism.title} Anki 卡片`);
     setTimeout(() => setStatusMsg(null), 2500);
   };
 
   const handleExportJson = () => {
-    triggerDownload('starlight-mind-backup.json', exportBackupJson(), 'application/json;charset=utf-8');
+    triggerFileDownload('starlight-mind-backup.json', exportBackupJson(), 'application/json;charset=utf-8');
     setStatusMsg('已备份全部进度与笔记');
     setTimeout(() => setStatusMsg(null), 2500);
   };
 
   return (
-    <aside
-      data-testid="graph-sidebar"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="fixed bottom-3 left-3 top-3 z-30 flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0a0e19]/88 shadow-2xl backdrop-blur-2xl transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-      style={{ width: expanded ? 268 : 48 }}
-    >
+    <>
+      {!mobileOpen && (
+        <button
+          type="button"
+          aria-label="展开侧边导航与筛选面板"
+          onClick={() => setMobileOpen(true)}
+          className="fixed left-3 top-4 z-30 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-[#0a0e19]/88 text-[#f5f2eb] shadow-lg backdrop-blur-xl md:hidden"
+        >
+          <Menu className="h-4 w-4" />
+        </button>
+      )}
+
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-25 bg-black/55 backdrop-blur-xs md:hidden"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        data-testid="graph-sidebar"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        className={`fixed bottom-3 left-3 top-3 z-30 flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0a0e19]/92 shadow-2xl backdrop-blur-2xl transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          mobileOpen ? 'flex' : 'hidden md:flex'
+        }`}
+        style={{ width: expanded ? 276 : 48 }}
+      >
       {!expanded ? (
         /* Collapsed 48px Rail */
         <div className="flex h-full flex-col items-center py-3.5">
@@ -175,10 +211,10 @@ export function GraphSidebar({
           </div>
         </div>
       ) : (
-        /* Expanded 268px Frosted Panel */
-        <div className="flex h-full w-[268px] flex-col p-3.5">
+        /* Expanded 276px Frosted Panel */
+        <div className="flex h-full w-[276px] flex-col p-3.5">
           {/* Header actions */}
-          <div className="flex items-center justify-between border-b border-white/8 pb-2.5 text-[12px]">
+          <div className="flex items-center justify-between border-b border-white/8 pb-2.5 text-[13px]">
             <button
               type="button"
               onClick={() => navigate(`/${ism.world}/${ism.id}`)}
@@ -187,18 +223,28 @@ export function GraphSidebar({
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>返回大屏</span>
             </button>
-            <button
-              type="button"
-              onClick={() => setSidebarPinned(!sidebarPinned)}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-[#7c89a0] hover:text-[#f5f2eb]"
-            >
-              {sidebarPinned ? (
-                <Pin className={`h-3 w-3 ${isSea ? 'text-[#5ce1e6]' : 'text-[#e4b363]'}`} />
-              ) : (
-                <PinOff className="h-3 w-3" />
-              )}
-              <span>{sidebarPinned ? '已固定' : '移出收起'}</span>
-            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSidebarPinned(!sidebarPinned)}
+                className="hidden cursor-pointer items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[13px] text-[#7c89a0] hover:text-[#f5f2eb] md:inline-flex"
+              >
+                {sidebarPinned ? (
+                  <Pin className={`h-3 w-3 ${isSea ? 'text-[#5ce1e6]' : 'text-[#e4b363]'}`} />
+                ) : (
+                  <PinOff className="h-3 w-3" />
+                )}
+                <span>{sidebarPinned ? '已固定' : '移出收起'}</span>
+              </button>
+              <button
+                type="button"
+                aria-label="关闭侧栏"
+                onClick={() => setMobileOpen(false)}
+                className="grid h-7 w-7 cursor-pointer place-items-center rounded-md border border-white/10 bg-white/5 text-[#b9c3d4] md:hidden"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
 
           {/* Ism Progress Header */}
@@ -485,28 +531,37 @@ export function GraphSidebar({
           {/* Footer export & backup */}
           <div className="mt-2.5 border-t border-white/8 pt-2.5">
             {statusMsg && (
-              <div className={`mb-1.5 text-center text-[11px] ${isSea ? 'text-[#5ce1e6]' : 'text-[#e4b363]'}`}>
+              <div className={`mb-1.5 text-center text-[13px] ${isSea ? 'text-[#5ce1e6]' : 'text-[#e4b363]'}`}>
                 {statusMsg}
               </div>
             )}
-            <div className="flex items-center gap-1.5 text-[11px]">
+            <div className="flex items-center gap-1.5 text-[13px]">
               <button
                 type="button"
                 onClick={handleExportMd}
+                title="导出 Obsidian 双链 Markdown"
                 className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-lg border py-1.5 ${
                   isSea
                     ? 'border-[#5ce1e6]/35 bg-[#5ce1e6]/10 text-[#bff6fa] hover:bg-[#5ce1e6]/18'
                     : 'border-[#e4b363]/35 bg-[#e4b363]/10 text-[#f6dfb2] hover:bg-[#e4b363]/18'
                 }`}
               >
-                <Download className="h-3 w-3" />
-                <span>导出 MD</span>
+                <Download className="h-3.5 w-3.5" />
+                <span>Obsidian</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleExportAnki}
+                title="导出 Anki CSV 记忆卡"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[#b9c3d4] hover:text-white"
+              >
+                <span>Anki</span>
               </button>
               <button
                 type="button"
                 onClick={handleExportJson}
                 title="导出全量进度+收藏+笔记 JSON 备份"
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-[#b9c3d4] hover:text-white"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[#b9c3d4] hover:text-white"
               >
                 <span>备份</span>
               </button>
@@ -514,9 +569,10 @@ export function GraphSidebar({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 title="导入 JSON 备份"
+                aria-label="导入 JSON 备份"
                 className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-[#b9c3d4] hover:text-white"
               >
-                <FileUp className="h-3 w-3" />
+                <FileUp className="h-3.5 w-3.5" />
               </button>
               <input
                 ref={fileInputRef}
@@ -537,5 +593,6 @@ export function GraphSidebar({
         </div>
       )}
     </aside>
+    </>
   );
 }

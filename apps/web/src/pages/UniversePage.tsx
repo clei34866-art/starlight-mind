@@ -57,9 +57,25 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
   const [toNodeId, setToNodeId] = useState<string>('nihilism:concept:eternal-recurrence');
   const [pathActive, setPathActive] = useState(false);
 
-  // Historical Timeline Scrubber state
+  // Timeline & Left Panels (auto-collapsed when right drawer opens so 3D viewport >= 60%)
   const [sliderVal, setSliderVal] = useState(100);
   const [timelinePlaying, setTimelinePlaying] = useState(false);
+  const [timelineOpen, setTimelineOpen] = useState(false);
+
+  // Mobile (< 768px) defaults to 2D explorer list to avoid GPU stutter; desktop defaults to 3D
+  const [viewMode, setViewMode] = useState<'3d' | '2d'>(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? '2d' : '3d',
+  );
+  const [listWorldFilter, setListWorldFilter] = useState<'all' | WorldId>('all');
+
+  // First-visit 3-step onboarding overlay
+  const [onboardingOpen, setOnboardingOpen] = useState(() => {
+    try {
+      return localStorage.getItem('starlight-universe-onboarded-v2') !== '1';
+    } catch {
+      return false;
+    }
+  });
 
   // Camera & Personal Beacon state
   const [activePreset, setActivePreset] = useState<'overview' | 'sky' | 'sea' | 'bridges' | 'profile'>('overview');
@@ -79,6 +95,24 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  const dismissOnboarding = () => {
+    setOnboardingOpen(false);
+    try {
+      localStorage.setItem('starlight-universe-onboarded-v2', '1');
+    } catch {
+      // ignore storage failure
+    }
+  };
+
+  // Auto-collapse left drawers and timeline when any right inspector opens (ensures 3D >= 60% width)
+  useEffect(() => {
+    if (selectedNodeId || selectedHubIsmId || selectedBridgeId) {
+      setPathPanelOpen(false);
+      setBridgePanelOpen(false);
+      setTimelineOpen(false);
+    }
+  }, [selectedNodeId, selectedHubIsmId, selectedBridgeId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -260,27 +294,167 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
     setTimelinePlaying((p) => !p);
   };
 
+  const handleResetOverview = () => {
+    setSelectedNodeId(null);
+    setSelectedHubIsmId(null);
+    setSelectedBridgeId(null);
+    setPathActive(false);
+    setActivePreset('overview');
+    issueCamera({ kind: 'overview' });
+  };
+
+  const rightOverlayActive = Boolean(selectedUniverseNode || selectedHubData || selectedBridgeData);
+
   return (
     <main className="relative h-screen w-screen overflow-hidden bg-[#040812]">
       <TopHudBar mode="universe" activeWorld={horizonWorld} onOpenSearch={onOpenSearch} />
 
-      {/* 3D Star-Sea Canvas */}
+      {/* 3D Star-Sea Canvas OR Mobile/Opt-in 2D Explorer List */}
       {graph ? (
-        <StarSea3DCanvas
-          graph={graph}
-          activeYear={activeYear}
-          selectedNodeId={selectedNodeId}
-          selectedHubIsmId={selectedHubIsmId}
-          selectedBridgeId={selectedBridgeId}
-          activePath={activePath}
-          labResult={labResult}
-          showPersonalProfile={showPersonalProfile}
-          cameraCommand={cameraCommand}
-          onSelectNode={handleSelectNode}
-          onSelectHub={handleSelectHub}
-          onSelectBridge={handleSelectBridge}
-          onCameraHorizonChange={setHorizonWorld}
-        />
+        viewMode === '3d' ? (
+          <StarSea3DCanvas
+            graph={graph}
+            activeYear={activeYear}
+            selectedNodeId={selectedNodeId}
+            selectedHubIsmId={selectedHubIsmId}
+            selectedBridgeId={selectedBridgeId}
+            activePath={activePath}
+            labResult={labResult}
+            showPersonalProfile={showPersonalProfile}
+            cameraCommand={cameraCommand}
+            onSelectNode={handleSelectNode}
+            onSelectHub={handleSelectHub}
+            onSelectBridge={handleSelectBridge}
+            onCameraHorizonChange={setHorizonWorld}
+          />
+        ) : (
+          <div
+            data-testid="universe-2d-fallback"
+            className="thin-scroll h-full w-full overflow-y-auto px-4 pb-24 pt-24 md:px-10 md:pt-28"
+          >
+            <div className="mx-auto max-w-[1040px] space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/12 bg-[#070b15]/88 p-4">
+                <div>
+                  <h1 className="font-serif-display text-[22px] font-bold text-[#f6f3ec]">
+                    双界星海 · 2D 全景索引
+                  </h1>
+                  <p className="mt-0.5 text-[13px] text-[#b9c3d4]">
+                    {graph.nodes.length} 个双界节点 · {graph.bridges.length} 条跨思想星桥（已为移动端默认优化，可随时切换 3D）
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {(
+                    [
+                      ['all', '全部'],
+                      ['sky', '哲学星空'],
+                      ['sea', '心理深海'],
+                    ] as const
+                  ).map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setListWorldFilter(id)}
+                      className={`cursor-pointer rounded-full border px-3 py-1 text-[13px] transition ${
+                        listWorldFilter === id
+                          ? 'border-[#e4b363]/60 bg-[#e4b363]/16 text-[#f6dfb2]'
+                          : 'border-white/12 bg-white/5 text-[#b9c3d4] hover:text-white'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    data-testid="toggle-3d-view-btn"
+                    onClick={() => setViewMode('3d')}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#5ce1e6]/50 bg-[#5ce1e6]/16 px-3.5 py-1 text-[13px] font-medium text-[#bff6fa] hover:bg-[#5ce1e6]/25"
+                  >
+                    <Compass className="h-3.5 w-3.5" />
+                    <span>切换 3D 视图</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {bundle?.isms
+                  .filter((ism) => listWorldFilter === 'all' || ism.world === listWorldFilter)
+                  .map((ism) => {
+                    const isSeaIsm = ism.world === 'sea';
+                    return (
+                      <section
+                        key={ism.id}
+                        className="rounded-2xl border border-white/12 bg-[#070b15]/85 p-4"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div>
+                            <div
+                              className={`text-[13px] ${isSeaIsm ? 'text-[#5ce1e6]' : 'text-[#e4b363]'}`}
+                            >
+                              {isSeaIsm ? '深海心理学' : '星空哲学'}
+                            </div>
+                            <h2 className="font-serif-display text-[20px] font-bold text-[#f6f3ec]">
+                              {ism.title}
+                            </h2>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => navigate(`/${ism.world}/${ism.id}/graph`)}
+                            className="cursor-pointer rounded-full border border-white/12 bg-white/5 px-3 py-1 text-[13px] text-[#dce3ef] hover:text-white"
+                          >
+                            2D 图谱
+                          </button>
+                        </div>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {ism.nodes.map((node) => (
+                            <button
+                              key={node.id}
+                              type="button"
+                              onClick={() => handleSelectNode(node.id)}
+                              className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[13px] transition ${
+                                isSeaIsm
+                                  ? 'border-[#5ce1e6]/25 bg-[#5ce1e6]/8 text-[#dce3ef] hover:border-[#5ce1e6]/60'
+                                  : 'border-[#e4b363]/25 bg-[#e4b363]/8 text-[#dce3ef] hover:border-[#e4b363]/60'
+                              }`}
+                            >
+                              {node.title}
+                            </button>
+                          ))}
+                        </div>
+                      </section>
+                    );
+                  })}
+              </div>
+
+              <section className="rounded-2xl border border-white/12 bg-[#070b15]/85 p-4">
+                <h2 className="font-serif-display mb-3 text-[18px] font-bold text-[#f6f3ec]">
+                  跨界星桥导览（{groupedBridges.cross.length}）
+                </h2>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  {groupedBridges.cross.map((br) => {
+                    const fNode = graph.nodesById.get(br.fromNodeId);
+                    const tNode = graph.nodesById.get(br.targetNodeId);
+                    if (!fNode || !tNode) return null;
+                    return (
+                      <button
+                        key={br.id}
+                        type="button"
+                        onClick={() => handleSelectBridge(br.id)}
+                        className="cursor-pointer rounded-xl border border-[#e4b363]/30 bg-[#e4b363]/8 p-3 text-left transition hover:border-[#e4b363]/70"
+                      >
+                        <div className="text-[14px] font-medium text-[#f5f2eb]">
+                          {fNode.title} {br.bidirectional ? '⇄' : '→'} {tNode.title}
+                        </div>
+                        <div className="mt-1 line-clamp-1 text-[13px] text-[#b9c3d4]">
+                          {br.relation}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            </div>
+          </div>
+        )
       ) : (
         <div className="flex h-full w-full items-center justify-center text-sm text-[#b9c3d4]">
           {loadError ? (
@@ -296,30 +470,63 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
         </div>
       )}
 
-      {/* Top-Left Museum Telemetry & Shortest Path Finder */}
-      {graph && (
-        <section className="pointer-events-none fixed left-6 top-[78px] z-20 flex w-[328px] flex-col gap-2.5">
+      {/* Top-Left Museum Telemetry & Shortest Path Finder (only shown in 3D mode & collapses when right inspector opens) */}
+      {graph && viewMode === '3d' && !rightOverlayActive && (
+        <section className="pointer-events-none fixed left-3 right-3 top-[76px] z-20 flex flex-col gap-2.5 md:left-6 md:right-auto md:w-[376px]">
           <div
             data-testid="universe-stats"
-            className="pointer-events-auto flex items-center justify-between rounded-2xl border border-white/12 bg-[#070b15]/80 px-4 py-2.5 backdrop-blur-xl"
+            className="pointer-events-auto flex items-center justify-between gap-2 rounded-2xl border border-white/12 bg-[#070b15]/84 px-4 py-2.5 backdrop-blur-xl"
           >
-            <div>
-              <div className="text-[11px] tracking-[0.14em] text-[#7c89a0]">双界全息坐标宇宙</div>
-              <div className="mt-0.5 font-mono text-[12.5px] text-[#f5f2eb]">
+            <div className="min-w-0">
+              <div className="text-[13px] font-medium text-[#b9c3d4]">双界全息坐标宇宙</div>
+              <div className="mt-0.5 whitespace-nowrap font-mono text-[12.5px] text-[#f5f2eb]">
                 6 大主义 · <span className="text-[#e4b363]">{graph.nodes.length}</span> 节点 ·{' '}
                 <span className="text-[#5ce1e6]">{graph.bridges.length}</span> 条星桥
               </div>
             </div>
-            <span
-              className={`rounded-full border px-2 py-0.5 text-[10.5px] ${
-                horizonWorld === 'sky'
-                  ? 'border-[#e4b363]/40 bg-[#e4b363]/14 text-[#f6dfb2]'
-                  : 'border-[#5ce1e6]/40 bg-[#5ce1e6]/14 text-[#bff6fa]'
-              }`}
-            >
-              {horizonWorld === 'sky' ? '↑ 星空视域' : '↓ 深海视域'}
-            </span>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                data-testid="toggle-2d-view-btn"
+                onClick={() => setViewMode('2d')}
+                className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-white/15 bg-white/6 px-2.5 py-0.5 text-[13px] text-[#dce3ef] hover:text-white"
+              >
+                2D 列表
+              </button>
+              <span
+                className={`shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[13px] ${
+                  horizonWorld === 'sky'
+                    ? 'border-[#e4b363]/40 bg-[#e4b363]/14 text-[#f6dfb2]'
+                    : 'border-[#5ce1e6]/40 bg-[#5ce1e6]/14 text-[#bff6fa]'
+                }`}
+              >
+                {horizonWorld === 'sky' ? '星空' : '深海'}
+              </span>
+            </div>
           </div>
+
+          {onboardingOpen && (
+            <div
+              data-testid="universe-onboarding-card"
+              className="pointer-events-auto rounded-2xl border border-[#e4b363]/40 bg-[#070b15]/92 p-3.5 text-[13px] text-[#dce3ef] shadow-xl backdrop-blur-xl"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-semibold text-[#f6dfb2]">3D 星海探索指南（3 步）</span>
+                <button
+                  type="button"
+                  onClick={dismissOnboarding}
+                  className="cursor-pointer text-[13px] text-[#b9c3d4] hover:text-white"
+                >
+                  知道了
+                </button>
+              </div>
+              <ol className="mt-2 space-y-1 text-[13px] text-[#b9c3d4]">
+                <li>1. 拖拽旋转、滚轮缩放穿行星空与深海</li>
+                <li>2. 点击任意星辰展开知识卡并点亮坐标</li>
+                <li>3. 展开下方「跨界星桥」发现哲学与心理学共鸣</li>
+              </ol>
+            </div>
+          )}
 
           {/* Personal Coordinate Banner when D -> A Lab Result Exists */}
           {labResult && showPersonalProfile && (
@@ -656,180 +863,193 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
         </section>
       )}
 
-      {/* Bottom-Left Camera Presets & Profile Toggle */}
-      <nav
-        aria-label="三维视角预设"
-        className="pointer-events-auto fixed bottom-5 left-6 z-20 flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/12 bg-[#070b15]/82 p-1.5 backdrop-blur-xl"
-      >
-        <button
-          type="button"
-          data-testid="preset-overview"
-          onClick={() => {
-            setActivePreset('overview');
-            issueCamera({ kind: 'overview' });
-          }}
-          className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[12px] transition ${
-            activePreset === 'overview'
-              ? 'bg-white/15 text-[#f5f2eb]'
-              : 'text-[#b9c3d4] hover:bg-white/6 hover:text-white'
-          }`}
+      {/* Bottom-Left Camera Presets & 回到全景 */}
+      {viewMode === '3d' && (
+        <nav
+          aria-label="三维视角预设"
+          className="pointer-events-auto fixed bottom-4 left-3 z-20 flex max-w-[calc(100vw-24px)] flex-wrap items-center gap-1 rounded-2xl border border-white/12 bg-[#070b15]/86 p-1.5 backdrop-blur-xl md:bottom-5 md:left-6"
         >
-          <Compass className="h-3.5 w-3.5" />
-          <span>全景双界</span>
-        </button>
-
-        <button
-          type="button"
-          data-testid="preset-sky"
-          onClick={() => {
-            setActivePreset('sky');
-            issueCamera({ kind: 'sky' });
-          }}
-          className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[12px] transition ${
-            activePreset === 'sky'
-              ? 'border border-[#e4b363]/40 bg-[#e4b363]/16 text-[#f6dfb2]'
-              : 'text-[#b9c3d4] hover:bg-white/6 hover:text-white'
-          }`}
-        >
-          <Sparkles className="h-3.5 w-3.5 text-[#e4b363]" />
-          <span>仰望星空</span>
-        </button>
-
-        <button
-          type="button"
-          data-testid="preset-sea"
-          onClick={() => {
-            setActivePreset('sea');
-            issueCamera({ kind: 'sea' });
-          }}
-          className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[12px] transition ${
-            activePreset === 'sea'
-              ? 'border border-[#5ce1e6]/40 bg-[#5ce1e6]/16 text-[#bff6fa]'
-              : 'text-[#b9c3d4] hover:bg-white/6 hover:text-white'
-          }`}
-        >
-          <Waves className="h-3.5 w-3.5 text-[#5ce1e6]" />
-          <span>潜入深海</span>
-        </button>
-
-        <button
-          type="button"
-          data-testid="preset-bridges"
-          onClick={() => {
-            setActivePreset('bridges');
-            issueCamera({ kind: 'bridges' });
-          }}
-          className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[12px] transition ${
-            activePreset === 'bridges'
-              ? 'bg-white/15 text-[#f5f2eb]'
-              : 'text-[#b9c3d4] hover:bg-white/6 hover:text-white'
-          }`}
-        >
-          <span>星桥海平</span>
-        </button>
-
-        {labResult ? (
           <button
             type="button"
-            data-testid="preset-profile"
-            onClick={() => {
-              const nextShow = !showPersonalProfile || activePreset !== 'profile';
-              setShowPersonalProfile(nextShow);
-              if (nextShow) {
-                setActivePreset('profile');
-                issueCamera({ kind: 'profile' });
-              }
-            }}
-            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border px-3 text-[12px] transition ${
-              showPersonalProfile
-                ? 'border-[#e4b363]/55 bg-[#e4b363]/20 text-[#f6dfb2]'
-                : 'border-white/12 bg-white/5 text-[#b9c3d4] hover:text-white'
+            data-testid="preset-overview"
+            onClick={handleResetOverview}
+            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[13px] transition ${
+              activePreset === 'overview' && !rightOverlayActive
+                ? 'bg-white/15 text-[#f5f2eb]'
+                : 'text-[#b9c3d4] hover:bg-white/6 hover:text-white'
             }`}
           >
-            <span>✦ 我的坐标</span>
+            <Compass className="h-3.5 w-3.5" />
+            <span>回到全景</span>
           </button>
-        ) : (
+
           <button
             type="button"
-            onClick={() => navigate('/lab')}
-            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-[#5ce1e6]/35 bg-[#5ce1e6]/12 px-3 text-[12px] text-[#bff6fa] transition hover:bg-[#5ce1e6]/22"
+            data-testid="preset-sky"
+            onClick={() => {
+              setActivePreset('sky');
+              issueCamera({ kind: 'sky' });
+            }}
+            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[13px] transition ${
+              activePreset === 'sky'
+                ? 'border border-[#e4b363]/40 bg-[#e4b363]/16 text-[#f6dfb2]'
+                : 'text-[#b9c3d4] hover:bg-white/6 hover:text-white'
+            }`}
           >
-            <span>◈ 测出个人坐标</span>
+            <Sparkles className="h-3.5 w-3.5 text-[#e4b363]" />
+            <span>星空</span>
           </button>
-        )}
-      </nav>
 
-      {/* Bottom Historical Timeline Scrubber (shifts safely left when right Card Drawer is open) */}
-      {graph && (
-        <div
-          className={`pointer-events-auto fixed bottom-5 z-20 flex w-[410px] items-center gap-3 rounded-2xl border border-white/12 bg-[#070b15]/84 px-4 py-2.5 backdrop-blur-xl transition-all duration-300 ${
-            selectedUniverseNode
-              ? compact
-                ? 'right-[444px]'
-                : 'right-[500px]'
-              : selectedBridgeData
-                ? 'right-[448px]'
-                : 'right-6'
-          }`}
-        >
           <button
             type="button"
-            data-testid="timeline-toggle"
-            aria-label={timelinePlaying ? '暂停时间轴' : '播放思想时间轴'}
-            onClick={handleTogglePlayTimeline}
-            className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-xl border border-[#e4b363]/35 bg-[#e4b363]/14 text-[#f6dfb2] transition hover:bg-[#e4b363]/25"
+            data-testid="preset-sea"
+            onClick={() => {
+              setActivePreset('sea');
+              issueCamera({ kind: 'sea' });
+            }}
+            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[13px] transition ${
+              activePreset === 'sea'
+                ? 'border border-[#5ce1e6]/40 bg-[#5ce1e6]/16 text-[#bff6fa]'
+                : 'text-[#b9c3d4] hover:bg-white/6 hover:text-white'
+            }`}
           >
-            {timelinePlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+            <Waves className="h-3.5 w-3.5 text-[#5ce1e6]" />
+            <span>深海</span>
           </button>
 
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="inline-flex items-center gap-1 font-medium text-[#f5f2eb]">
-                <History className="h-3 w-3 text-[#e4b363]" />
-                <span>{formatHistoricalYear(activeYear)}</span>
-                <span className="text-[#7c89a0]">· {activeEra.shortLabel}</span>
-              </span>
-              <span data-testid="timeline-unlocked-count" className="font-mono text-[#5ce1e6]">
-                {unlockedCount} / {graph.nodes.length}
-              </span>
-            </div>
-            <input
-              type="range"
-              data-testid="timeline-slider"
-              aria-label="思想演化时间轴"
-              min={0}
-              max={100}
-              step={1}
-              value={Math.round(sliderVal)}
-              onChange={(e) => {
-                setTimelinePlaying(false);
-                setSliderVal(Number(e.target.value));
-              }}
-              className="mt-1 h-1.5 w-full cursor-pointer accent-[#e4b363]"
-            />
-          </div>
+          <button
+            type="button"
+            data-testid="preset-bridges"
+            onClick={() => {
+              setActivePreset('bridges');
+              issueCamera({ kind: 'bridges' });
+            }}
+            className={`hidden h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[13px] transition sm:inline-flex ${
+              activePreset === 'bridges'
+                ? 'bg-white/15 text-[#f5f2eb]'
+                : 'text-[#b9c3d4] hover:bg-white/6 hover:text-white'
+            }`}
+          >
+            <span>星桥海平</span>
+          </button>
 
-          {sliderVal < 100 && (
+          {labResult ? (
             <button
               type="button"
-              title="全部点亮"
+              data-testid="preset-profile"
+              onClick={() => {
+                const nextShow = !showPersonalProfile || activePreset !== 'profile';
+                setShowPersonalProfile(nextShow);
+                if (nextShow) {
+                  setActivePreset('profile');
+                  issueCamera({ kind: 'profile' });
+                }
+              }}
+              className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border px-3 text-[13px] transition ${
+                showPersonalProfile
+                  ? 'border-[#e4b363]/55 bg-[#e4b363]/20 text-[#f6dfb2]'
+                  : 'border-white/12 bg-white/5 text-[#b9c3d4] hover:text-white'
+              }`}
+            >
+              <span>我的坐标</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => navigate('/lab')}
+              className="hidden h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-[#5ce1e6]/35 bg-[#5ce1e6]/12 px-3 text-[13px] text-[#bff6fa] transition hover:bg-[#5ce1e6]/22 sm:inline-flex"
+            >
+              <span>测出个人坐标</span>
+            </button>
+          )}
+        </nav>
+      )}
+
+      {/* Collapsed-by-default Historical Timeline Button / Scrubber */}
+      {graph && viewMode === '3d' && !rightOverlayActive && (
+        !timelineOpen ? (
+          <button
+            type="button"
+            data-testid="timeline-expand-btn"
+            onClick={() => setTimelineOpen(true)}
+            className="pointer-events-auto fixed bottom-5 right-6 z-20 hidden cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-[#070b15]/86 px-4 py-2 text-[13px] text-[#f5f2eb] backdrop-blur-xl transition hover:border-[#e4b363]/55 md:inline-flex"
+          >
+            <History className="h-4 w-4 text-[#e4b363]" />
+            <span>播放思想史</span>
+          </button>
+        ) : (
+          <div className="pointer-events-auto fixed bottom-5 right-6 z-20 flex w-[410px] items-center gap-3 rounded-2xl border border-white/12 bg-[#070b15]/88 px-4 py-2.5 backdrop-blur-xl">
+            <button
+              type="button"
+              data-testid="timeline-toggle"
+              aria-label={timelinePlaying ? '暂停时间轴' : '播放思想时间轴'}
+              onClick={handleTogglePlayTimeline}
+              className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-xl border border-[#e4b363]/35 bg-[#e4b363]/14 text-[#f6dfb2] transition hover:bg-[#e4b363]/25"
+            >
+              {timelinePlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+            </button>
+
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between text-[13px]">
+                <span className="inline-flex items-center gap-1 font-medium text-[#f5f2eb]">
+                  <History className="h-3.5 w-3.5 text-[#e4b363]" />
+                  <span>{formatHistoricalYear(activeYear)}</span>
+                  <span className="text-[#7c89a0]">· {activeEra.shortLabel}</span>
+                </span>
+                <span data-testid="timeline-unlocked-count" className="font-mono text-[12px] text-[#5ce1e6]">
+                  {unlockedCount} / {graph.nodes.length}
+                </span>
+              </div>
+              <input
+                type="range"
+                data-testid="timeline-slider"
+                aria-label="思想演化时间轴"
+                min={0}
+                max={100}
+                step={1}
+                value={Math.round(sliderVal)}
+                onChange={(e) => {
+                  setTimelinePlaying(false);
+                  setSliderVal(Number(e.target.value));
+                }}
+                className="mt-1 h-1.5 w-full cursor-pointer accent-[#e4b363]"
+              />
+            </div>
+
+            {sliderVal < 100 && (
+              <button
+                type="button"
+                title="全部点亮"
+                onClick={() => {
+                  setTimelinePlaying(false);
+                  setSliderVal(yearToSlider(2026));
+                }}
+                className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-xl border border-white/12 bg-white/5 text-[#b9c3d4] hover:text-white"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+              </button>
+            )}
+
+            <button
+              type="button"
+              aria-label="收起时间轴"
               onClick={() => {
                 setTimelinePlaying(false);
-                setSliderVal(yearToSlider(2026));
+                setTimelineOpen(false);
               }}
               className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-xl border border-white/12 bg-white/5 text-[#b9c3d4] hover:text-white"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <X className="h-3.5 w-3.5" />
             </button>
-          )}
-        </div>
+          </div>
+        )
       )}
 
       {/* Selected Star-Bridge Dual-World Dialogue Card */}
       {selectedBridgeData && !selectedUniverseNode && (
         <aside
           data-testid="bridge-dialogue-card"
-          className="fixed bottom-5 right-3 top-[78px] z-30 flex w-[424px] flex-col overflow-hidden rounded-2xl border border-white/14 border-t-2 border-t-[#e4b363]/70 bg-[#0b0f1a]/93 shadow-[-20px_20px_70px_rgba(0,0,0,0.68)] backdrop-blur-2xl"
+          className="fixed inset-x-3 bottom-3 top-20 z-30 flex flex-col overflow-hidden rounded-2xl border border-white/14 border-t-2 border-t-[#e4b363]/70 bg-[#0b0f1a]/95 shadow-[-20px_20px_70px_rgba(0,0,0,0.68)] backdrop-blur-2xl md:inset-x-auto md:bottom-5 md:right-3 md:top-[78px] md:w-[424px]"
         >
           <div className="shrink-0 border-b border-white/8 px-5 pb-3.5 pt-4">
             <div className="flex items-center justify-between">
@@ -985,7 +1205,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
 
       {/* Selected Hub Floating Quick Card */}
       {selectedHubData && !selectedUniverseNode && (
-        <aside className="fixed right-6 top-[78px] z-20 w-[340px] rounded-2xl border border-white/14 bg-[#0b0f1a]/90 p-5 shadow-2xl backdrop-blur-2xl">
+        <aside className="fixed inset-x-3 top-20 z-20 rounded-2xl border border-white/14 bg-[#0b0f1a]/92 p-5 shadow-2xl backdrop-blur-2xl md:inset-x-auto md:right-6 md:top-[78px] md:w-[340px]">
           <div className="flex items-start justify-between">
             <div>
               <span
@@ -1043,7 +1263,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
           ism={selectedIsmData}
           node={selectedUniverseNode.rawNode}
           compact={compact}
-          topOffsetClass="top-[78px]"
+          topOffsetClass="md:top-[78px]"
           extraActionBar={
             <div className="flex flex-wrap items-center gap-1.5">
               <button

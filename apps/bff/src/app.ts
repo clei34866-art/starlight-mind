@@ -100,7 +100,7 @@ export function createApp(store: ContentStore, videoResolver: VideoResolver) {
       if (!Number.isFinite(n) || n < 1) {
         return c.json({ error: `Invalid limit "${limitRaw}"` }, 400);
       }
-      limit = Math.min(50, Math.floor(n));
+      limit = Math.min(200, Math.floor(n));
     }
 
     return c.json(store.search(q, { world, limit }));

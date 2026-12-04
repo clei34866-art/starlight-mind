@@ -1,10 +1,13 @@
+import QRCode from 'qrcode';
 import type { WorldId } from '@starlight/schema';
-import type { LabResult } from '../store/useUserStore';
+import type { SharedLabProfile } from './urlCodec';
 
 export interface NodeLookupEntry {
   title: string;
   ismTitle: string;
   world: WorldId;
+  ismId?: string;
+  slug?: string;
 }
 
 const ISM_SHORT_NAMES: Record<string, string> = {
@@ -45,10 +48,20 @@ function wrapText(
   return lines;
 }
 
-export function renderCoordinatePoster(
-  result: LabResult,
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+export async function renderCoordinatePoster(
+  result: SharedLabProfile,
   nodeLookup: Record<string, NodeLookupEntry>,
-): string {
+  shareUrl?: string,
+): Promise<string> {
   const W = 1080;
   const H = 1520;
   const canvas = document.createElement('canvas');
@@ -105,10 +118,10 @@ export function renderCoordinatePoster(
   ctx.strokeRect(36, 36, W - 72, H - 72);
 
   // Header Badge
-  ctx.fillStyle = 'rgba(228, 179, 99, 0.88)';
-  ctx.font = '600 20px "Noto Sans SC", "Microsoft YaHei UI", sans-serif';
+  ctx.fillStyle = 'rgba(228, 179, 99, 0.9)';
+  ctx.font = '600 22px "Noto Sans SC", "Microsoft YaHei UI", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('STARLIGHT MIND · 个人双界思想坐标图', W / 2, 102);
+  ctx.fillText('STARLIGHT MIND · 个人精神坐标海报', W / 2, 102);
 
   // Archetype Title
   ctx.fillStyle = '#f6f3ec';
@@ -124,12 +137,12 @@ export function renderCoordinatePoster(
   const seaName = ISM_SHORT_NAMES[result.topSeaIsmId] ?? result.topSeaIsmId;
   ctx.fillStyle = '#f6dfb2';
   ctx.font = '600 24px "Noto Sans SC", sans-serif';
-  ctx.fillText(`↑ 天穹锚点：${skyName}    ×    ↓ 深海潜层：${seaName}`, W / 2, 294);
+  ctx.fillText(`哲学星空主峰：${skyName}    ×    心理深海潜流：${seaName}`, W / 2, 294);
 
   // Horizon hairline behind radar center
   const radarCx = W / 2;
-  const radarCy = 602;
-  const radarR = 196;
+  const radarCy = 592;
+  const radarR = 190;
 
   const horizonGrad = ctx.createLinearGradient(80, radarCy, W - 80, radarCy);
   horizonGrad.addColorStop(0, 'rgba(92, 225, 230, 0)');
@@ -222,54 +235,77 @@ export function renderCoordinatePoster(
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
   ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.roundRect(84, 882, W - 168, 174, 20);
+  ctx.roundRect(84, 868, W - 168, 166, 20);
   ctx.fill();
   ctx.stroke();
 
   ctx.fillStyle = '#f5f2eb';
-  ctx.font = '600 27px "Noto Serif SC", serif';
+  ctx.font = '600 26px "Noto Serif SC", serif';
   ctx.textAlign = 'center';
   const quoteLines = wrapText(ctx, result.tensionQuote.text, W - 240);
   quoteLines.slice(0, 2).forEach((ln, idx) => {
-    ctx.fillText(ln, W / 2, 944 + idx * 42);
+    ctx.fillText(ln, W / 2, 926 + idx * 42);
   });
 
   ctx.fillStyle = 'rgba(185, 195, 212, 0.72)';
   ctx.font = '400 20px "Noto Sans SC", sans-serif';
-  ctx.fillText(`—— ${result.tensionQuote.attribution}`, W / 2, 1028);
+  ctx.fillText(`—— ${result.tensionQuote.attribution}`, W / 2, 1008);
 
-  // Recommended 5-Star Path Box
+  // Recommended 5-Star Path Box (Left Footer Area)
   ctx.textAlign = 'left';
   ctx.fillStyle = '#bff6fa';
   ctx.font = '600 22px "Noto Sans SC", sans-serif';
-  ctx.fillText('✦ 为你点亮的 5 颗双界导览星辰', 96, 1118);
+  ctx.fillText('为你点亮的 5 步延展阅读坐标', 84, 1094);
 
   result.recommendedNodeIds.slice(0, 5).forEach((nodeId, idx) => {
     const meta = nodeLookup[nodeId];
-    const rowY = 1168 + idx * 46;
+    const rowY = 1144 + idx * 44;
     const isSky = meta ? meta.world === 'sky' : idx < 2;
-    ctx.fillStyle = isSky ? 'rgba(228,179,99,0.9)' : 'rgba(92,225,230,0.9)';
+    ctx.fillStyle = isSky ? '#e4b363' : '#5ce1e6';
     ctx.font = '600 20px "JetBrains Mono", monospace';
-    ctx.fillText(`0${idx + 1}`, 96, rowY);
+    ctx.fillText(`0${idx + 1}`, 84, rowY);
 
     ctx.fillStyle = '#f5f2eb';
     ctx.font = '600 22px "Noto Sans SC", sans-serif';
-    ctx.fillText(meta ? meta.title : nodeId, 148, rowY);
+    ctx.fillText(meta ? meta.title : nodeId, 134, rowY);
 
-    ctx.textAlign = 'right';
     ctx.fillStyle = 'rgba(185,195,212,0.72)';
-    ctx.font = '400 19px "Noto Sans SC", sans-serif';
-    ctx.fillText(meta ? meta.ismTitle : '', W - 96, rowY);
-    ctx.textAlign = 'left';
+    ctx.font = '400 18px "Noto Sans SC", sans-serif';
+    ctx.fillText(meta ? meta.ismTitle : '', 520, rowY);
   });
 
-  // Footer Telemetry
+  // Scannable QR Code Card (Bottom Right)
+  if (shareUrl) {
+    try {
+      const qrDataUrl = await QRCode.toDataURL(shareUrl, {
+        width: 180,
+        margin: 1,
+        color: { dark: '#070b1a', light: '#f6f3ec' },
+      });
+      const qrImg = await loadImage(qrDataUrl);
+      if (qrImg) {
+        ctx.fillStyle = '#f6f3ec';
+        ctx.beginPath();
+        ctx.roundRect(W - 268, 1110, 184, 212, 16);
+        ctx.fill();
+
+        ctx.drawImage(qrImg, W - 256, 1122, 160, 160);
+        ctx.fillStyle = '#070b1a';
+        ctx.textAlign = 'center';
+        ctx.font = '600 16px "Noto Sans SC", sans-serif';
+        ctx.fillText('扫码对比或查看星图', W - 176, 1308);
+      }
+    } catch {
+      // ignore QR encode error gracefully
+    }
+  }
+
+  // Disclaimer Footer (No technical debug vector string)
   ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(185, 195, 212, 0.55)';
-  ctx.font = '400 18px "JetBrains Mono", monospace';
-  const [x3, y3, z3] = result.position3D;
+  ctx.fillStyle = 'rgba(185, 195, 212, 0.65)';
+  ctx.font = '400 19px "Noto Sans SC", sans-serif';
   ctx.fillText(
-    `3D COORD (${x3.toFixed(1)}, ${y3.toFixed(1)}, ${z3.toFixed(1)})  ·  STARLIGHT MIND 双界知识星海`,
+    '仅供自我探索与哲学心理学思辨参考 · 非专业心理测评  ·  STARLIGHT MIND',
     W / 2,
     1448,
   );

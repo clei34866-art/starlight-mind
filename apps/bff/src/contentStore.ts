@@ -269,7 +269,7 @@ export class ContentStore {
   search(query: string, opts?: { world?: WorldId; limit?: number }): SearchEntry[] {
     const snap = this.requireSnapshot();
     const trimmed = query.trim();
-    const limit = Math.max(1, Math.min(opts?.limit ?? 24, 50));
+    const limit = Math.max(1, Math.min(opts?.limit ?? 24, 200));
 
     if (!trimmed) {
       return (opts?.world

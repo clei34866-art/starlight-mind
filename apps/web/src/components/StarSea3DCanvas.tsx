@@ -351,7 +351,7 @@ export function StarSea3DCanvas({
           vec3 goldHint = vec3(0.89, 0.70, 0.39);
           vec3 col = mix(deepCol, cyanRim, rings * 0.22 + fine * 0.08);
           col = mix(col, goldHint, (1.0 - smoothstep(0.0, 48.0, dist)) * 0.12);
-          float alpha = edgeFade * (0.14 + rings * 0.07);
+          float alpha = edgeFade * (0.08 + rings * 0.04);
           gl_FragColor = vec4(col, alpha);
         }
       `,
@@ -366,7 +366,7 @@ export function StarSea3DCanvas({
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0x8adff0,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.04,
       side: THREE.DoubleSide,
       depthWrite: false,
     });
@@ -1035,8 +1035,13 @@ export function StarSea3DCanvas({
     const tmpVec = new THREE.Vector3();
     const pathNodeOrder = new Map<string, number>();
     let rafId = 0;
+    let disposed = false;
 
     const animate = () => {
+      if (disposed || document.hidden) {
+        rafId = 0;
+        return;
+      }
       rafId = requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
@@ -1175,14 +1180,19 @@ export function StarSea3DCanvas({
       edgeColorAttr.needsUpdate = true;
 
       // Update 15 Volumetric Gradient Bridges + Braided Sister Tubes + Horizon Piercing Ripples
+      const activeFocusNode = hovId ?? selNode;
       for (const bv of bridgeVisuals) {
         const unlocked = bv.bridge.minYear <= curYear;
         const onBridgePath = curPath?.bridgeIds.has(bv.bridge.id) ?? false;
-        const isActiveBridge = activeBridgeId === bv.bridge.id;
+        const isAttachedToNode =
+          activeFocusNode !== null &&
+          (bv.bridge.fromNodeId === activeFocusNode || bv.bridge.targetNodeId === activeFocusNode);
+        const isActiveBridge = activeBridgeId === bv.bridge.id || isAttachedToNode;
 
-        let opacity = unlocked ? (bv.bridge.isCrossWorld ? 0.92 : 0.62) : 0.06;
-        if (hasPath) opacity = onBridgePath ? 1.0 : 0.08;
-        else if (activeBridgeObj && !isActiveBridge) opacity = 0.24;
+        let opacity = unlocked ? 0.15 : 0.04;
+        if (hasPath) opacity = onBridgePath ? 1.0 : 0.06;
+        else if (isActiveBridge) opacity = 1.0;
+        else if (activeBridgeObj) opacity = 0.09;
 
         const hl = isActiveBridge || onBridgePath ? 1.0 : 0.0;
         bv.tubeMat.uniforms.uTime.value = elapsed;
@@ -1191,12 +1201,12 @@ export function StarSea3DCanvas({
 
         if (bv.sisterMat) {
           bv.sisterMat.uniforms.uTime.value = elapsed;
-          bv.sisterMat.uniforms.uOpacity.value = opacity * 0.8;
+          bv.sisterMat.uniforms.uOpacity.value = opacity * 0.85;
           bv.sisterMat.uniforms.uHighlight.value = hl;
         }
         if (bv.rippleMat) {
           bv.rippleMat.uniforms.uTime.value = elapsed;
-          bv.rippleMat.uniforms.uOpacity.value = unlocked ? opacity : 0;
+          bv.rippleMat.uniforms.uOpacity.value = unlocked ? (isActiveBridge || onBridgePath ? 0.95 : 0.18) : 0;
           bv.rippleMat.uniforms.uHighlight.value = hl;
         }
       }
@@ -1370,64 +1380,80 @@ export function StarSea3DCanvas({
           ctx.fillText(text, proj.x, proj.y - 16);
         }
 
-        // Priority 3: 6 Ism Cluster Headers
+        // Priority 3: 6 Ism Cluster Headers (26px serif, pill-less floating typography)
         for (const hv of hubVisuals) {
           const proj = projectToScreen(hv.hub.position);
           if (!proj) continue;
           const unlocked = hv.hub.historicalYear <= curYear;
           const text = hv.hub.title;
-          ctx.font = '700 14px "Noto Serif SC", serif';
-          const tw = ctx.measureText(text).width + 18;
-          if (!canPlace(proj.x, proj.y - 22, tw, 24, false)) continue;
+          ctx.font = '700 26px "Noto Serif SC", serif';
+          const tw = ctx.measureText(text).width + 14;
+          if (!canPlace(proj.x, proj.y - 28, tw, 30, true)) continue;
 
-          ctx.globalAlpha = unlocked ? (hasPath ? 0.55 : 0.94) : 0.3;
-          ctx.fillStyle = 'rgba(6, 10, 20, 0.72)';
-          ctx.strokeStyle = `${hv.hub.accent}88`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.roundRect(proj.x - tw / 2, proj.y - 34, tw, 24, 12);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = hv.hub.world === 'sky' ? '#f6dfb2' : '#bff6fa';
+          ctx.save();
+          ctx.globalAlpha = unlocked ? (hasPath ? 0.55 : 0.96) : 0.35;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(text, proj.x, proj.y - 22);
-          ctx.globalAlpha = 1;
+          ctx.lineWidth = 4.5;
+          ctx.strokeStyle = 'rgba(4, 8, 18, 0.88)';
+          ctx.strokeText(text, proj.x, proj.y - 28);
+          ctx.fillStyle = hv.hub.world === 'sky' ? '#f6dfb2' : '#bff6fa';
+          ctx.fillText(text, proj.x, proj.y - 28);
+          ctx.restore();
         }
 
-        // Priority 4: Nearby Core Concepts when zoomed in or ambiently visible
+        // Priority 4: Nearby Core Concepts visible only when zoomed in close (depth <= 115, >= 13px floor)
         const nearbyConcepts: Array<{ nv: NodeVisual; x: number; y: number; depth: number }> = [];
         for (const [id, nv] of nodeVisuals.entries()) {
           if (nv.node.type !== 'concept') continue;
           if (nv.node.historicalYear > curYear) continue;
           if (id === selNode || id === hovId || pathSet?.has(id)) continue;
           const proj = projectToScreen(nv.node.position);
-          if (!proj || proj.depth > 155) continue;
+          if (!proj || proj.depth > 115) continue;
           nearbyConcepts.push({ nv, ...proj });
         }
         nearbyConcepts.sort((a, b) => a.depth - b.depth);
         let placedConcepts = 0;
         for (const item of nearbyConcepts) {
-          if (placedConcepts >= 16) break;
-          ctx.font = '400 11px "Noto Sans SC", sans-serif';
-          const tw = ctx.measureText(item.nv.node.title).width + 8;
-          if (!canPlace(item.x, item.y - 12, tw, 16, false)) continue;
+          if (placedConcepts >= 14) break;
+          ctx.font = '400 13px "Noto Sans SC", sans-serif';
+          const tw = ctx.measureText(item.nv.node.title).width + 10;
+          if (!canPlace(item.x, item.y - 14, tw, 18, false)) continue;
           placedConcepts += 1;
-          ctx.fillStyle = hasPath ? 'rgba(185,195,212,0.28)' : 'rgba(235, 242, 252, 0.72)';
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = 'rgba(4, 8, 18, 0.86)';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(item.nv.node.title, item.x, item.y - 12);
+          ctx.strokeText(item.nv.node.title, item.x, item.y - 14);
+          ctx.fillStyle = hasPath ? 'rgba(185,195,212,0.34)' : 'rgba(235, 242, 252, 0.78)';
+          ctx.fillText(item.nv.node.title, item.x, item.y - 14);
         }
 
         ctx.restore();
       }
     };
 
-    animate();
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else if (!disposed && !rafId) {
+        clock.getDelta();
+        animate();
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    if (!document.hidden) {
+      animate();
+    }
 
     return () => {
-      cancelAnimationFrame(rafId);
+      disposed = true;
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
       controls.removeEventListener('start', onControlsStart);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);

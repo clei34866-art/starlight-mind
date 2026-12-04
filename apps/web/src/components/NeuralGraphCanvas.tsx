@@ -171,9 +171,14 @@ export function NeuralGraphCanvas({
     moved: boolean;
   }>({ mode: null, startX: 0, startY: 0, startPanX: 0, startPanY: 0, moved: false });
   const hoveredIdRef = useRef<string | null>(null);
+  const focusedNodeIdRef = useRef<string | null>(null);
   const hoveredEdgeRef = useRef<GraphEdge | null>(null);
   const burstStartRef = useRef<number>(performance.now());
   const redrawRef = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    focusedNodeIdRef.current = null;
+  }, [centerId]);
 
   useEffect(() => {
     zoomRef.current = zoomMultiplier;
@@ -430,8 +435,11 @@ export function NeuralGraphCanvas({
 
         const pa = posOf(a);
         const pb = posOf(b);
+        const activeFocusId = hoveredIdRef.current ?? focusedNodeIdRef.current;
         const isSelEdge = selectedNodeId && (e.from === selectedNodeId || e.to === selectedNodeId);
-        const isHovEdge = hoveredEdgeRef.current === e;
+        const isHovEdge =
+          hoveredEdgeRef.current === e ||
+          (activeFocusId !== null && (e.from === activeFocusId || e.to === activeFocusId));
 
         ctx.save();
         if (dimFilter) ctx.globalAlpha = 0.08;
@@ -458,16 +466,19 @@ export function NeuralGraphCanvas({
           const bothLit =
             (a.kind === 'center' || Boolean(visitedNodeIds[a.id])) &&
             (b.kind === 'center' || Boolean(visitedNodeIds[b.id]));
-          ctx.strokeStyle = bothLit
-            ? isSea
-              ? 'rgba(92, 225, 230, 0.44)'
-              : 'rgba(228, 179, 99, 0.40)'
-            : isSea
-              ? 'rgba(92, 225, 230, 0.22)'
-              : e.kind === 'belong'
-                ? 'rgba(176, 196, 232, 0.22)'
-                : 'rgba(150, 174, 214, 0.16)';
-          ctx.lineWidth = (bothLit ? 1.45 : 1.05) * effScale;
+          if (e.kind === 'related' && !bothLit) {
+            ctx.strokeStyle = isSea ? 'rgba(92, 225, 230, 0.15)' : 'rgba(168, 190, 228, 0.15)';
+            ctx.lineWidth = 1.0 * effScale;
+          } else {
+            ctx.strokeStyle = bothLit
+              ? isSea
+                ? 'rgba(92, 225, 230, 0.42)'
+                : 'rgba(228, 179, 99, 0.38)'
+              : isSea
+                ? 'rgba(92, 225, 230, 0.24)'
+                : 'rgba(176, 196, 232, 0.24)';
+            ctx.lineWidth = (bothLit ? 1.45 : 1.05) * effScale;
+          }
         }
         ctx.stroke();
         ctx.restore();
@@ -533,20 +544,44 @@ export function NeuralGraphCanvas({
         ctx.lineWidth = 1.2 * effScale;
         ctx.stroke();
 
-        ctx.font = `500 ${Math.round(12 * effScale)}px "Noto Sans SC", sans-serif`;
+        ctx.font = `500 ${Math.max(13, Math.round(13 * effScale))}px "Noto Sans SC", sans-serif`;
         ctx.fillStyle = isSea ? '#fae0aa' : '#80ecef';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText(`↗ ${ln.label}`, pt.x + 12 * effScale, pt.y - 5 * effScale);
-        ctx.font = `400 ${Math.round(10.5 * effScale)}px "Noto Sans SC", sans-serif`;
-        ctx.fillStyle = isSea ? 'rgba(250, 224, 170, 0.72)' : 'rgba(128, 236, 239, 0.72)';
+        ctx.fillText(`↗ ${ln.label}`, pt.x + 12 * effScale, pt.y - 6 * effScale);
+        ctx.font = `400 ${Math.max(13, Math.round(13 * effScale))}px "Noto Sans SC", sans-serif`;
+        ctx.fillStyle = isSea ? 'rgba(250, 224, 170, 0.78)' : 'rgba(128, 236, 239, 0.78)';
         ctx.fillText(
           `跨世界星桥 · ${ln.crossLink.targetWorld === 'sea' ? '深海世界' : '星空世界'}`,
           pt.x + 12 * effScale,
-          pt.y + 11 * effScale,
+          pt.y + 13 * effScale,
         );
         ctx.restore();
       }
+
+      // Occupied label bounding boxes for collision avoidance across zoom levels
+      const isDistant = zoomRef.current < 0.8;
+      const occupiedLabelBoxes: Array<{ x1: number; y1: number; x2: number; y2: number }> = [];
+      const claimLabelBox = (
+        lx: number,
+        ly: number,
+        tw: number,
+        th: number,
+        align: CanvasTextAlign,
+        force: boolean,
+      ) => {
+        const x1 = align === 'left' ? lx - 3 : align === 'right' ? lx - tw - 3 : lx - tw / 2 - 3;
+        const x2 = x1 + tw + 6;
+        const y1 = ly - th / 2 - 2;
+        const y2 = ly + th / 2 + 2;
+        if (!force) {
+          for (const b of occupiedLabelBoxes) {
+            if (!(x2 < b.x1 || x1 > b.x2 || y2 < b.y1 || y1 > b.y2)) return false;
+          }
+        }
+        occupiedLabelBoxes.push({ x1, y1, x2, y2 });
+        return true;
+      };
 
       // Draw center & knowledge nodes
       for (const ln of layout.list) {
@@ -581,10 +616,13 @@ export function NeuralGraphCanvas({
             ctx.fill();
           }
 
-          ctx.font = `700 ${Math.round(18 * effScale)}px "Noto Serif SC", serif`;
+          const centerFontSize = Math.max(18, Math.round(18 * effScale));
+          ctx.font = `700 ${centerFontSize}px "Noto Serif SC", serif`;
           ctx.fillStyle = '#f5f2eb';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
+          const ctw = ctx.measureText(ln.label).width;
+          claimLabelBox(p.x, p.y + 39 * effScale, ctw, centerFontSize + 4, 'center', true);
           ctx.fillText(ln.label, p.x, p.y + 30 * effScale);
           ctx.restore();
           continue;
@@ -596,11 +634,12 @@ export function NeuralGraphCanvas({
         const isSelected = selectedNodeId === n.id;
         const isNeighbor = !selectedNodeId || neighbors.has(n.id);
         const isHovered = hoveredIdRef.current === n.id;
+        const isFocused = focusedNodeIdRef.current === n.id;
         const isLit = Boolean(visitedNodeIds[n.id]);
 
         const alpha = !visibleByFilter
           ? 0.12
-          : isSelected || isHovered
+          : isSelected || isHovered || isFocused
             ? 1
             : isNeighbor
               ? 1
@@ -609,8 +648,8 @@ export function NeuralGraphCanvas({
         ctx.save();
         ctx.globalAlpha = alpha;
 
-        const r = ln.r * effScale * (isHovered ? 1.15 : 1);
-        if (isSelected || isHovered) {
+        const r = ln.r * effScale * (isHovered || isFocused ? 1.15 : 1);
+        if (isSelected || isHovered || isFocused) {
           ctx.drawImage(
             isSea ? sprites.cyan : sprites.amber,
             p.x - 62 * effScale,
@@ -636,11 +675,15 @@ export function NeuralGraphCanvas({
           );
         }
 
-        if (isSelected) {
+        if (isSelected || isFocused) {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, r + 9 * effScale, 0, Math.PI * 2);
-          ctx.strokeStyle = isSea ? 'rgba(92, 225, 230, 0.8)' : 'rgba(228, 179, 99, 0.8)';
-          ctx.lineWidth = 1.5 * effScale;
+          ctx.arc(p.x, p.y, r + (isFocused ? 11 : 9) * effScale, 0, Math.PI * 2);
+          ctx.strokeStyle = isFocused
+            ? '#ffffff'
+            : isSea
+              ? 'rgba(92, 225, 230, 0.85)'
+              : 'rgba(228, 179, 99, 0.85)';
+          ctx.lineWidth = (isFocused ? 2 : 1.5) * effScale;
           ctx.stroke();
         }
 
@@ -728,37 +771,43 @@ export function NeuralGraphCanvas({
           ctx.fillText(String(stepNum), sx, sy + 0.5 * effScale);
         }
 
-        // Radial label orientation prevents adjacent label clashes
-        const normAng = ((ln.angleDeg % 360) + 360) % 360;
-        let align: CanvasTextAlign = 'center';
-        let lx = p.x;
-        let ly = p.y + r + 11 * effScale;
-        if (normAng > 290 || normAng < 70) {
-          align = 'left';
-          lx = p.x + r + 9 * effScale;
-          ly = p.y;
-        } else if (normAng > 110 && normAng < 250) {
-          align = 'right';
-          lx = p.x - r - 9 * effScale;
-          ly = p.y;
-        } else if (normAng >= 250 && normAng <= 290) {
-          align = 'center';
-          lx = p.x;
-          ly = p.y - r - 11 * effScale;
-        }
+        // Zoom-level LOD + collision-avoided node labels (>= 13px Chinese floor)
+        const priorityShow = isSelected || isHovered || isFocused;
+        if (!isDistant || priorityShow) {
+          const normAng = ((ln.angleDeg % 360) + 360) % 360;
+          let align: CanvasTextAlign = 'center';
+          let lx = p.x;
+          let ly = p.y + r + 12 * effScale;
+          if (normAng > 290 || normAng < 70) {
+            align = 'left';
+            lx = p.x + r + 9 * effScale;
+            ly = p.y;
+          } else if (normAng > 110 && normAng < 250) {
+            align = 'right';
+            lx = p.x - r - 9 * effScale;
+            ly = p.y;
+          } else if (normAng >= 250 && normAng <= 290) {
+            align = 'center';
+            lx = p.x;
+            ly = p.y - r - 12 * effScale;
+          }
 
-        const fSize = Math.max(
-          10,
-          Math.round((isSelected ? 14 : ln.ring === 1 ? 12.5 : ln.ring === 2 ? 12 : 11) * effScale),
-        );
-        ctx.font = `${isSelected || isLit ? 600 : 400} ${fSize}px "Noto Sans SC", sans-serif`;
-        ctx.textAlign = align;
-        ctx.textBaseline = 'middle';
-        ctx.lineWidth = 3 * effScale;
-        ctx.strokeStyle = 'rgba(5, 8, 16, 0.88)';
-        ctx.strokeText(n.title, lx, ly);
-        ctx.fillStyle = isSelected ? '#fff6e0' : isLit ? '#f3ecd8' : '#b7c4da';
-        ctx.fillText(n.title, lx, ly);
+          const fSize = Math.max(
+            13,
+            Math.round((isSelected || isFocused ? 15 : ln.ring === 1 ? 14 : 13) * effScale),
+          );
+          ctx.font = `${priorityShow || isLit ? 600 : 400} ${fSize}px "Noto Sans SC", sans-serif`;
+          const tw = ctx.measureText(n.title).width;
+          if (claimLabelBox(lx, ly, tw, fSize + 2, align, priorityShow)) {
+            ctx.textAlign = align;
+            ctx.textBaseline = 'middle';
+            ctx.lineWidth = 3 * effScale;
+            ctx.strokeStyle = 'rgba(5, 8, 16, 0.88)';
+            ctx.strokeText(n.title, lx, ly);
+            ctx.fillStyle = priorityShow ? '#fff6e0' : isLit ? '#f3ecd8' : '#b7c4da';
+            ctx.fillText(n.title, lx, ly);
+          }
+        }
 
         ctx.restore();
       }
@@ -849,7 +898,53 @@ export function NeuralGraphCanvas({
       <canvas
         ref={canvasRef}
         data-testid="neural-graph-canvas"
-        className="block h-full w-full"
+        tabIndex={0}
+        aria-label={`${centerLabel} 知识网络图，使用 Tab 或方向键切换节点，Enter 打开详情，Esc 清除`}
+        className="block h-full w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+        onKeyDown={(e) => {
+          const visible = layout.list.filter((ln) => {
+            if (ln.kind !== 'node' || !ln.node) return false;
+            if (activeTypes && !activeTypes.has(ln.node.type)) return false;
+            if (videoOnly && ln.node.videos.length === 0) return false;
+            return true;
+          });
+          if (visible.length === 0) return;
+
+          if (e.key === 'Tab' || e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            const step = e.shiftKey ? -1 : 1;
+            const curIdx = visible.findIndex((ln) => ln.id === (focusedNodeIdRef.current ?? selectedNodeId));
+            const nextIdx =
+              curIdx === -1
+                ? e.shiftKey
+                  ? visible.length - 1
+                  : 0
+                : (curIdx + step + visible.length) % visible.length;
+            focusedNodeIdRef.current = visible[nextIdx].id;
+            redrawRef.current();
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const curIdx = visible.findIndex((ln) => ln.id === (focusedNodeIdRef.current ?? selectedNodeId));
+            const nextIdx = curIdx <= 0 ? visible.length - 1 : curIdx - 1;
+            focusedNodeIdRef.current = visible[nextIdx].id;
+            redrawRef.current();
+          } else if (e.key === 'Enter' && focusedNodeIdRef.current) {
+            e.preventDefault();
+            const hit = layout.byId.get(focusedNodeIdRef.current);
+            if (hit?.node) onSelectNode?.(hit.node);
+          } else if (e.key === 'Escape') {
+            focusedNodeIdRef.current = null;
+            redrawRef.current();
+            onClearSelection?.();
+            e.currentTarget.blur();
+          }
+        }}
+        onBlur={() => {
+          if (focusedNodeIdRef.current) {
+            focusedNodeIdRef.current = null;
+            redrawRef.current();
+          }
+        }}
         onPointerDown={(e) => {
           const hit = hitTest(e.clientX, e.clientY);
           e.currentTarget.setPointerCapture(e.pointerId);

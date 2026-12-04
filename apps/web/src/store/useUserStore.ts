@@ -68,7 +68,6 @@ interface PersistedUserState {
 
 interface UserStore extends PersistedUserState {
   ambientSoundEnabled: boolean;
-  sidebarPinned: boolean;
   setTheme: (theme: ThemeMode) => void;
   markVisited: (nodeId: string) => void;
   toggleFavorite: (nodeId: string) => void;
@@ -80,7 +79,6 @@ interface UserStore extends PersistedUserState {
   clearLabResult: () => void;
   setAmbientSoundEnabled: (enabled: boolean) => void;
   toggleAmbientSound: () => void;
-  setSidebarPinned: (pinned: boolean) => void;
   exportNotesMarkdown: () => string;
   exportBackupJson: () => string;
   importBackupJson: (raw: string) => { ok: boolean; error?: string };
@@ -103,7 +101,6 @@ export const useUserStore = create<UserStore>()(
       studyDates: [],
       labResult: null,
       ambientSoundEnabled: false,
-      sidebarPinned: false,
 
       setTheme: (theme) => set({ theme }),
 
@@ -217,7 +214,6 @@ export const useUserStore = create<UserStore>()(
       setAmbientSoundEnabled: (enabled) => set({ ambientSoundEnabled: enabled }),
       toggleAmbientSound: () =>
         set((state) => ({ ambientSoundEnabled: !state.ambientSoundEnabled })),
-      setSidebarPinned: (pinned) => set({ sidebarPinned: pinned }),
 
       exportNotesMarkdown: () => {
         const notes = Object.values(get().notes);
@@ -313,6 +309,11 @@ export const useUserStore = create<UserStore>()(
         studyDates: state.studyDates,
         labResult: state.labResult,
       }),
+      merge: (persistedState, currentState) => {
+        const clean = { ...(persistedState as Record<string, unknown> | undefined) };
+        delete clean.sidebarPinned;
+        return { ...currentState, ...clean };
+      },
     },
   ),
 );

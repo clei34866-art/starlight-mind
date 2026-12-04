@@ -9,6 +9,7 @@ import type {
   ReadingPath,
   WorldId,
 } from '@starlight/schema';
+import { consumeHeroBurst, type BurstSeedPoint } from '../utils/burstBridge';
 
 export interface PreviewGraphNode {
   id: string;
@@ -213,6 +214,8 @@ export function NeuralGraphCanvas({
   const hoveredEdgeRef = useRef<GraphEdge | null>(null);
   const burstStartRef = useRef<number>(performance.now());
   const burstEaseRef = useRef<number>(1);
+  const burstSeedsRef = useRef<Map<string, BurstSeedPoint>>(new Map());
+  const animPhaseRef = useRef<number>(0);
   const renderedHitsRef = useRef<RenderedHit[]>([]);
   const lastPointerUpTsRef = useRef<number>(0);
   const redrawRef = useRef<() => void>(() => {});
@@ -275,6 +278,12 @@ export function NeuralGraphCanvas({
       const ry = ringRadius[n.ring] * factor * 0.94;
       const bx = Math.cos(rad) * rx;
       const by = Math.sin(rad) * ry;
+      const magRadius: Record<NodeType, number> = {
+        concept: 9,
+        figure: 7,
+        book: 5,
+        article: 3.5,
+      };
       list.push({
         id: n.id,
         kind: 'node',
@@ -287,7 +296,7 @@ export function NeuralGraphCanvas({
         baseY: by,
         x: bx,
         y: by,
-        r: n.ring === 1 ? 11 : n.ring === 2 ? 10 : 9,
+        r: magRadius[n.type],
       });
     }
 
@@ -328,9 +337,22 @@ export function NeuralGraphCanvas({
     return { list, byId };
   }, [centerId, centerLabel, nodes, crossWorldLinks]);
 
-  // Burst entrance animation on ism mount
+  // Burst entrance animation on ism mount (links Hero burst sparks -> graph node positions)
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ismId = centerId.replace(/^ism:/, '');
+    const payload = reduced ? null : consumeHeroBurst(ismId);
+    const seedMap = new Map<string, BurstSeedPoint>();
+    if (payload && payload.points.length > 0) {
+      let idx = 0;
+      for (const ln of layout.list) {
+        if (ln.kind === 'node') {
+          seedMap.set(ln.id, payload.points[idx % payload.points.length]);
+          idx += 1;
+        }
+      }
+    }
+    burstSeedsRef.current = seedMap;
     burstStartRef.current = reduced ? performance.now() - 1000 : performance.now();
     if (reduced) {
       redrawRef.current();
@@ -343,19 +365,39 @@ export function NeuralGraphCanvas({
       redrawRef.current();
       if (elapsed < 720) {
         raf = requestAnimationFrame(step);
+      } else {
+        burstSeedsRef.current = new Map();
       }
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [centerId]);
+  }, [centerId, layout]);
+
+  // Ambient flow ticker for selected-edge light pulses & deep-sea rising bubbles
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+    if (!selectedNodeId && world !== 'sea') return;
+
+    let raf = 0;
+    const tick = (ts: number) => {
+      animPhaseRef.current = ts * 0.001;
+      redrawRef.current();
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [selectedNodeId, world]);
 
   const sprites = useMemo(() => {
     if (typeof document === 'undefined') return null;
     return {
-      amber: createGlowSprite('228, 179, 99', 160),
-      softBlue: createGlowSprite('138, 176, 232', 120),
-      cyan: createGlowSprite('92, 225, 230', 150),
-      mint: createGlowSprite('110, 243, 214', 120),
+      amber: createGlowSprite('242, 196, 109', 160),
+      warmWhite: createGlowSprite('243, 234, 216', 120),
+      softBlue: createGlowSprite('176, 194, 224', 110),
+      cyan: createGlowSprite('111, 214, 210', 160),
+      mint: createGlowSprite('111, 214, 210', 125),
     };
   }, []);
 
@@ -433,19 +475,29 @@ export function NeuralGraphCanvas({
       const frameHits: RenderedHit[] = [];
 
       const isSea = world === 'sea';
+      const phase = animPhaseRef.current;
+      const isNarrowMobile = w < 768;
 
-      // Ambient star dust / plankton
-      for (const d of bgDust) {
-        ctx.beginPath();
-        ctx.arc(d.nx * w, d.ny * h, d.r, 0, Math.PI * 2);
+      // Ambient star dust (Sky) / gentle rising bubbles (Sea)
+      for (let di = 0; di < bgDust.length; di++) {
+        const d = bgDust[di];
         if (isSea) {
-          ctx.fillStyle = `rgba(92, 225, 230, ${d.a})`;
+          const rise = (d.ny - phase * (0.012 + (di % 4) * 0.004)) % 1;
+          const by = (rise < 0 ? rise + 1 : rise) * h;
+          const bx = d.nx * w + Math.sin(phase * 0.9 + di) * 4;
+          ctx.beginPath();
+          ctx.arc(bx, by, d.r * 1.15, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(111, 214, 210, ${d.a * 0.65})`;
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
         } else {
+          ctx.beginPath();
+          ctx.arc(d.nx * w, d.ny * h, d.r * 0.9, 0, Math.PI * 2);
           ctx.fillStyle = d.warm
-            ? `rgba(228, 179, 99, ${d.a})`
-            : `rgba(220, 232, 250, ${d.a})`;
+            ? `rgba(242, 196, 109, ${d.a * 0.75})`
+            : `rgba(236, 230, 216, ${d.a * 0.65})`;
+          ctx.fill();
         }
-        ctx.fill();
       }
 
       // Faint orbital rings
@@ -453,17 +505,31 @@ export function NeuralGraphCanvas({
         ctx.save();
         ctx.beginPath();
         ctx.arc(cx, cy, rVal * effScale * burstEase, 0, Math.PI * 2);
-        ctx.strokeStyle = isSea ? 'rgba(92, 225, 230, 0.08)' : 'rgba(180, 200, 235, 0.065)';
-        ctx.lineWidth = 1;
-        if (rVal === 392) ctx.setLineDash([3, 6]);
+        ctx.strokeStyle = isSea ? 'rgba(111, 214, 210, 0.06)' : 'rgba(255, 255, 255, 0.045)';
+        ctx.lineWidth = 0.75;
+        if (rVal === 392) ctx.setLineDash([2, 6]);
         ctx.stroke();
         ctx.restore();
       }
 
-      const posOf = (ln: LayoutNode) => ({
-        x: cx + ln.x * effScale * burstEase,
-        y: cy + ln.y * effScale * burstEase,
-      });
+      const posOf = (ln: LayoutNode) => {
+        const tx = cx + ln.x * effScale;
+        const ty = cy + ln.y * effScale;
+        if (burstEase >= 0.999) {
+          return { x: tx, y: ty };
+        }
+        const seed = burstSeedsRef.current.get(ln.id);
+        if (seed) {
+          return {
+            x: seed.x + (tx - seed.x) * burstEase,
+            y: seed.y + (ty - seed.y) * burstEase,
+          };
+        }
+        return {
+          x: cx + ln.x * effScale * burstEase,
+          y: cy + ln.y * effScale * burstEase,
+        };
+      };
 
       const isNodeVisibleByFilter = (ln: LayoutNode) => {
         if (ln.kind !== 'node' || !ln.node) return true;
@@ -481,8 +547,9 @@ export function NeuralGraphCanvas({
         }
       }
 
-      // Edges
-      for (const e of edges) {
+      // Edges: 0.75px solid / 0.5px dashed, 25% default opacity; flowing light dot on selected edges
+      for (let ei = 0; ei < edges.length; ei++) {
+        const e = edges[ei];
         const a = layout.byId.get(e.from);
         const b = layout.byId.get(e.to);
         if (!a || !b) continue;
@@ -499,50 +566,61 @@ export function NeuralGraphCanvas({
           hoveredEdgeRef.current === e ||
           (activeFocusId !== null && (e.from === activeFocusId || e.to === activeFocusId));
 
+        const ctrlX = (pa.x + pb.x) / 2;
+        const ctrlY =
+          (pa.y + pb.y) / 2 +
+          (isSea
+            ? (e.kind === 'related' ? -18 : 14) * effScale + Math.sin(phase * 1.1 + ei) * 3.5
+            : 0);
+
         ctx.save();
-        if (dimFilter) ctx.globalAlpha = 0.08;
+        if (dimFilter) ctx.globalAlpha = 0.06;
         ctx.beginPath();
         if (isSea) {
-          const mx = (pa.x + pb.x) / 2;
-          const my = (pa.y + pb.y) / 2 + (e.kind === 'related' ? -18 : 14) * effScale;
           ctx.moveTo(pa.x, pa.y);
-          ctx.quadraticCurveTo(mx, my, pb.x, pb.y);
+          ctx.quadraticCurveTo(ctrlX, ctrlY, pb.x, pb.y);
         } else {
           ctx.moveTo(pa.x, pa.y);
           ctx.lineTo(pb.x, pb.y);
         }
         if (e.kind === 'related') {
-          ctx.setLineDash([5 * effScale, 5 * effScale]);
+          ctx.setLineDash([3, 4]);
         }
         if (isSelEdge || isHovEdge) {
-          ctx.strokeStyle = isSea ? 'rgba(92, 225, 230, 0.90)' : 'rgba(228, 179, 99, 0.88)';
-          ctx.lineWidth = 1.9 * effScale;
+          ctx.strokeStyle = isSea ? 'rgba(111, 214, 210, 0.82)' : 'rgba(242, 196, 109, 0.82)';
+          ctx.lineWidth = 1.25;
         } else if (selectedNodeId) {
-          ctx.strokeStyle = isSea ? 'rgba(92, 225, 230, 0.08)' : 'rgba(164, 186, 224, 0.09)';
-          ctx.lineWidth = 1 * effScale;
+          ctx.strokeStyle = isSea ? 'rgba(111, 214, 210, 0.08)' : 'rgba(255, 255, 255, 0.07)';
+          ctx.lineWidth = e.kind === 'related' ? 0.5 : 0.75;
         } else {
-          const bothLit =
-            (a.kind === 'center' || Boolean(visitedNodeIds[a.id])) &&
-            (b.kind === 'center' || Boolean(visitedNodeIds[b.id]));
-          if (e.kind === 'related' && !bothLit) {
-            ctx.strokeStyle = isSea ? 'rgba(92, 225, 230, 0.15)' : 'rgba(168, 190, 228, 0.15)';
-            ctx.lineWidth = 1.0 * effScale;
-          } else {
-            ctx.strokeStyle = bothLit
-              ? isSea
-                ? 'rgba(92, 225, 230, 0.42)'
-                : 'rgba(228, 179, 99, 0.38)'
-              : isSea
-                ? 'rgba(92, 225, 230, 0.24)'
-                : 'rgba(176, 196, 232, 0.24)';
-            ctx.lineWidth = (bothLit ? 1.45 : 1.05) * effScale;
-          }
+          ctx.strokeStyle = isSea ? 'rgba(111, 214, 210, 0.25)' : 'rgba(255, 255, 255, 0.25)';
+          ctx.lineWidth = e.kind === 'related' ? 0.5 : 0.75;
         }
         ctx.stroke();
+
+        // Flowing light dot traveling along selected edges
+        if (isSelEdge && !dimFilter) {
+          const t = (phase * 0.42 + ei * 0.19) % 1;
+          let lx: number;
+          let ly: number;
+          if (isSea) {
+            const mt = 1 - t;
+            lx = mt * mt * pa.x + 2 * mt * t * ctrlX + t * t * pb.x;
+            ly = mt * mt * pa.y + 2 * mt * t * ctrlY + t * t * pb.y;
+          } else {
+            lx = pa.x + (pb.x - pa.x) * t;
+            ly = pa.y + (pb.y - pa.y) * t;
+          }
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          ctx.arc(lx, ly, 2.4, 0, Math.PI * 2);
+          ctx.fillStyle = isSea ? '#c8fffc' : '#fff2cf';
+          ctx.fill();
+        }
         ctx.restore();
       }
 
-      // Recommended reading path trail
+      // Recommended reading path trail (subtle hairline accent)
       if (highlightPath && readingPath && !selectedNodeId) {
         const trail = [centerId, ...readingPath.steps]
           .map((id) => layout.byId.get(id))
@@ -555,75 +633,104 @@ export function NeuralGraphCanvas({
             if (idx === 0) ctx.moveTo(p.x, p.y);
             else ctx.lineTo(p.x, p.y);
           });
-          ctx.strokeStyle = isSea ? 'rgba(92, 225, 230, 0.55)' : 'rgba(228, 179, 99, 0.56)';
-          ctx.lineWidth = 2.1 * effScale;
+          ctx.strokeStyle = isSea ? 'rgba(111, 214, 210, 0.34)' : 'rgba(242, 196, 109, 0.36)';
+          ctx.lineWidth = 1.25;
           ctx.stroke();
           ctx.restore();
         }
       }
 
-      // Cross-world star bridge
+      // N3 · Cross-World Light Pillar (vertical gradient beam toward Sea bottom / Sky top)
       for (const ln of layout.list) {
         if (ln.kind !== 'cross' || !ln.crossLink) continue;
         const src = layout.byId.get(ln.crossLink.fromNodeId);
         if (!src) continue;
         const ps = posOf(src);
-        const pt = posOf(ln);
+        const rawPt = posOf(ln);
+        // Clamp pillar cleanly inside [leftInset + 40, w - rightInset - 150]
+        const pt = {
+          x: Math.min(Math.max(leftInsetPx + 50, rawPt.x), w - rightInsetPx - 140),
+          y: Math.min(Math.max(96, rawPt.y), h - 130),
+        };
         const isHov = hoveredIdRef.current === ln.id;
+        const targetIsSea = ln.crossLink.targetWorld === 'sea';
+        const beamRgb = targetIsSea ? '111, 214, 210' : '242, 196, 109';
+        const beamHex = targetIsSea ? '#6fd6d2' : '#f2c46d';
+        const beamEndY = targetIsSea ? h : 0;
 
         ctx.save();
-        ctx.globalAlpha = selectedNodeId ? 0.35 : 0.94;
+        ctx.globalAlpha = selectedNodeId && !isHov ? 0.42 : 1;
+
+        // Subtle dashed tether from source node to pillar anchor
         ctx.beginPath();
         ctx.moveTo(ps.x, ps.y);
-        ctx.quadraticCurveTo(
-          (ps.x + pt.x) / 2 + 22 * effScale,
-          (ps.y + pt.y) / 2 - 12 * effScale,
-          pt.x,
-          pt.y,
-        );
-        ctx.setLineDash([6 * effScale, 5 * effScale]);
-        ctx.strokeStyle = isSea ? 'rgba(228, 179, 99, 0.78)' : 'rgba(92, 225, 230, 0.76)';
-        ctx.lineWidth = (isHov ? 2.2 : 1.6) * effScale;
+        ctx.lineTo(pt.x, pt.y);
+        ctx.setLineDash([2, 4]);
+        ctx.strokeStyle = `rgba(${beamRgb}, ${isHov ? 0.72 : 0.36})`;
+        ctx.lineWidth = 0.85;
         ctx.stroke();
         ctx.setLineDash([]);
 
-        ctx.drawImage(
-          isSea ? sprites.amber : sprites.cyan,
-          pt.x - 32 * effScale,
-          pt.y - 32 * effScale,
-          64 * effScale,
-          64 * effScale,
+        // Vertical luminous gradient pillar
+        const beamW = isHov ? 22 : 14;
+        const beamGrad = ctx.createLinearGradient(pt.x, pt.y, pt.x, beamEndY);
+        beamGrad.addColorStop(0, `rgba(${beamRgb}, ${isHov ? 0.65 : 0.48})`);
+        beamGrad.addColorStop(0.55, `rgba(${beamRgb}, ${isHov ? 0.28 : 0.16})`);
+        beamGrad.addColorStop(1, `rgba(${beamRgb}, 0.03)`);
+        ctx.fillStyle = beamGrad;
+        ctx.fillRect(
+          pt.x - beamW / 2,
+          Math.min(pt.y, beamEndY),
+          beamW,
+          Math.abs(beamEndY - pt.y),
         );
+
+        // Inner bright filament line
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, (isHov ? 8 : 6.5) * effScale, 0, Math.PI * 2);
-        ctx.fillStyle = isSea ? '#e4b363' : '#5ce1e6';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.7)';
-        ctx.lineWidth = 1.2 * effScale;
+        ctx.moveTo(pt.x, pt.y);
+        ctx.lineTo(pt.x, beamEndY);
+        ctx.strokeStyle = `rgba(${beamRgb}, ${isHov ? 0.9 : 0.58})`;
+        ctx.lineWidth = isHov ? 1.5 : 1;
         ctx.stroke();
 
-        ctx.font = `600 ${Math.max(13, Math.round(13 * effScale))}px "Noto Sans SC", sans-serif`;
-        ctx.fillStyle = isSea ? '#fae0aa' : '#90f2f5';
+        // Anchor focal star
+        ctx.drawImage(
+          targetIsSea ? sprites.cyan : sprites.amber,
+          pt.x - 24,
+          pt.y - 24,
+          48,
+          48,
+        );
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, isHov ? 4.5 : 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = beamHex;
+        ctx.fill();
+
+        // Editorial label beside pillar
+        const labelY = targetIsSea ? Math.min(pt.y + 42, h - 88) : Math.max(pt.y - 36, 68);
+        const dirText = targetIsSea ? '↓ 深海' : '↑ 星空';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        const crossTitle = `↗ ${ln.label}`;
-        const crossSub = `跨世界星桥 · ${ln.crossLink.targetWorld === 'sea' ? '深海世界' : '星空世界'}`;
-        const w1 = ctx.measureText(crossTitle).width;
-        ctx.fillText(crossTitle, pt.x + 12 * effScale, pt.y - 6 * effScale);
-        ctx.font = `500 ${Math.max(13, Math.round(13 * effScale))}px "Noto Sans SC", sans-serif`;
-        ctx.fillStyle = isSea ? 'rgba(250, 224, 170, 0.90)' : 'rgba(160, 242, 245, 0.90)';
-        const w2 = ctx.measureText(crossSub).width;
-        ctx.fillText(crossSub, pt.x + 12 * effScale, pt.y + 13 * effScale);
+        ctx.font = '500 10.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = beamHex;
+        const w1 = ctx.measureText(dirText).width;
+        ctx.fillText(dirText, pt.x + 14, labelY);
+
+        ctx.font = '500 12.5px "Noto Serif SC", serif';
+        ctx.fillStyle = `rgba(${beamRgb}, ${isHov ? 1 : 0.88})`;
+        const w2 = ctx.measureText(ln.label).width;
+        ctx.fillText(ln.label, pt.x + 14, labelY + 17);
+
         frameHits.push({
           node: ln,
           px: pt.x,
           py: pt.y,
-          hitR: Math.max(28, 18 * effScale),
+          hitR: 28,
           labelBox: {
-            x1: pt.x + 8 * effScale,
-            y1: pt.y - 16 * effScale,
-            x2: pt.x + 16 * effScale + Math.max(w1, w2),
-            y2: pt.y + 23 * effScale,
+            x1: pt.x - 14,
+            y1: Math.min(pt.y - 12, labelY - 12),
+            x2: pt.x + 18 + Math.max(w1, w2, 24),
+            y2: Math.max(pt.y + 60, labelY + 30),
           },
           visible: true,
         });
@@ -631,7 +738,9 @@ export function NeuralGraphCanvas({
       }
 
       // Occupied label bounding boxes for collision avoidance across zoom levels
-      const isDistant = zoomRef.current < 0.8;
+      const isDistant = zoomRef.current < 0.75;
+      const showArticleByZoom =
+        zoomRef.current > 1.2 || (activeTypes?.size === 1 && activeTypes.has('article'));
       const occupiedLabelBoxes: LabelRect[] = [];
       const claimLabelBox = (
         lx: number,
@@ -655,47 +764,49 @@ export function NeuralGraphCanvas({
         return rect;
       };
 
-      // Draw center & knowledge nodes
+      // Draw center & knowledge nodes using 4-Tier Stellar Magnitude System
       for (const ln of layout.list) {
         if (ln.kind === 'cross') continue;
         const p = posOf(ln);
 
         if (ln.kind === 'center') {
           ctx.save();
+          const pulse = isSea ? 1 + Math.sin(phase * 1.4) * 0.08 : 1;
+          const haloSize = 152 * effScale * pulse;
           ctx.drawImage(
             isSea ? sprites.cyan : sprites.amber,
-            p.x - 84 * effScale,
-            p.y - 84 * effScale,
-            168 * effScale,
-            168 * effScale,
+            p.x - haloSize / 2,
+            p.y - haloSize / 2,
+            haloSize,
+            haloSize,
           );
           ctx.beginPath();
-          ctx.arc(p.x, p.y, 25 * effScale, 0, Math.PI * 2);
-          ctx.fillStyle = isSea ? 'rgba(92, 225, 230, 0.16)' : 'rgba(228, 179, 99, 0.16)';
+          ctx.arc(p.x, p.y, 16 * effScale, 0, Math.PI * 2);
+          ctx.fillStyle = isSea ? 'rgba(111, 214, 210, 0.16)' : 'rgba(242, 196, 109, 0.14)';
           ctx.fill();
-          ctx.strokeStyle = isSea ? 'rgba(92, 225, 230, 0.75)' : 'rgba(228, 179, 99, 0.75)';
-          ctx.lineWidth = 1.5 * effScale;
+          ctx.strokeStyle = isSea ? 'rgba(111, 214, 210, 0.65)' : 'rgba(242, 196, 109, 0.65)';
+          ctx.lineWidth = 1;
           ctx.stroke();
 
           if (isSea) {
             ctx.beginPath();
-            ctx.arc(p.x, p.y, 9 * effScale, 0, Math.PI * 2);
-            ctx.fillStyle = '#c5fbff';
+            ctx.arc(p.x, p.y, 7.5 * effScale, 0, Math.PI * 2);
+            ctx.fillStyle = '#d4fbf8';
             ctx.fill();
           } else {
-            drawStarBurst(ctx, p.x, p.y, 13 * effScale, 5 * effScale, 4);
-            ctx.fillStyle = '#f8e3b8';
+            drawStarBurst(ctx, p.x, p.y, 11 * effScale, 4.2 * effScale, 4);
+            ctx.fillStyle = '#f2c46d';
             ctx.fill();
           }
 
-          const centerFontSize = Math.max(18, Math.round(18 * effScale));
-          ctx.font = `700 ${centerFontSize}px "Noto Serif SC", serif`;
-          ctx.fillStyle = '#f5f2eb';
+          const centerFontSize = Math.max(16, Math.round(18 * effScale));
+          ctx.font = `700 ${centerFontSize}px "Noto Serif SC", "Songti SC", serif`;
+          ctx.fillStyle = '#f5f0e6';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
           const ctw = ctx.measureText(ln.label).width;
-          claimLabelBox(p.x, p.y + 39 * effScale, ctw, centerFontSize + 4, 'center', true);
-          ctx.fillText(ln.label, p.x, p.y + 30 * effScale);
+          claimLabelBox(p.x, p.y + 32 * effScale, ctw, centerFontSize + 4, 'center', true);
+          ctx.fillText(ln.label, p.x, p.y + 24 * effScale);
           ctx.restore();
           continue;
         }
@@ -708,183 +819,197 @@ export function NeuralGraphCanvas({
         const isHovered = hoveredIdRef.current === n.id;
         const isFocused = focusedNodeIdRef.current === n.id;
         const isLit = Boolean(visitedNodeIds[n.id]);
+        const priorityShow = isSelected || isHovered || isFocused;
 
-        const alpha = !visibleByFilter
-          ? 0.16
-          : isSelected || isHovered || isFocused || isNeighbor
+        // Node visual magnitude alpha (no scale jump on hover; brightness & glow only)
+        const baseMagAlpha =
+          n.type === 'concept'
+            ? 0.96
+            : n.type === 'figure'
+              ? 0.88
+              : n.type === 'book'
+                ? 0.62
+                : 0.44;
+        const nodeAlpha = !visibleByFilter
+          ? 0.10
+          : priorityShow
             ? 1
-            : 0.62;
+            : selectedNodeId
+              ? isNeighbor
+                ? Math.min(1, baseMagAlpha + 0.1)
+                : 0.34
+              : isLit
+                ? Math.min(1, baseMagAlpha + 0.12)
+                : baseMagAlpha;
 
         ctx.save();
-        ctx.globalAlpha = alpha;
+        ctx.globalAlpha = nodeAlpha;
 
-        const r = ln.r * effScale * (isHovered || isFocused ? 1.15 : 1);
+        const r = Math.max(3, ln.r * Math.max(0.76, effScale));
+        const jellyfishPulse = isSea ? 1 + Math.sin(phase * 1.6 + ln.angleDeg) * 0.1 : 1;
+
+        // Glow halos strictly following Stellar Magnitude & single-focal-light principle
         if (isSelected || isHovered || isFocused) {
+          const hs = 96 * Math.max(0.75, effScale) * jellyfishPulse;
           ctx.drawImage(
             isSea ? sprites.cyan : sprites.amber,
-            p.x - 62 * effScale,
-            p.y - 62 * effScale,
-            124 * effScale,
-            124 * effScale,
+            p.x - hs / 2,
+            p.y - hs / 2,
+            hs,
+            hs,
           );
-        } else if (isLit) {
+        } else if (n.type === 'concept' && !selectedNodeId) {
+          const hs = (isLit ? 64 : 46) * Math.max(0.75, effScale) * jellyfishPulse;
           ctx.drawImage(
-            isSea ? sprites.mint : sprites.amber,
-            p.x - 36 * effScale,
-            p.y - 36 * effScale,
-            72 * effScale,
-            72 * effScale,
+            isSea ? sprites.cyan : sprites.amber,
+            p.x - hs / 2,
+            p.y - hs / 2,
+            hs,
+            hs,
           );
-        } else {
+        } else if (n.type === 'figure' && (isLit || !selectedNodeId)) {
+          const hs = 36 * Math.max(0.75, effScale);
           ctx.drawImage(
-            sprites.softBlue,
-            p.x - 24 * effScale,
-            p.y - 24 * effScale,
-            48 * effScale,
-            48 * effScale,
+            isSea ? sprites.mint : sprites.warmWhite,
+            p.x - hs / 2,
+            p.y - hs / 2,
+            hs,
+            hs,
           );
         }
 
+        // Crisp focus / selection orbital ring
         if (isSelected || isFocused) {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, r + (isFocused ? 11 : 9) * effScale, 0, Math.PI * 2);
-          ctx.strokeStyle = isFocused
-            ? '#ffffff'
+          ctx.arc(p.x, p.y, r + 7 * Math.max(0.8, effScale), 0, Math.PI * 2);
+          ctx.strokeStyle = isFocused && !isSelected
+            ? 'rgba(255, 255, 255, 0.9)'
             : isSea
-              ? 'rgba(92, 225, 230, 0.85)'
-              : 'rgba(228, 179, 99, 0.85)';
-          ctx.lineWidth = (isFocused ? 2 : 1.5) * effScale;
+              ? 'rgba(111, 214, 210, 0.85)'
+              : 'rgba(242, 196, 109, 0.85)';
+          ctx.lineWidth = 1.25;
           ctx.stroke();
         }
 
-        const fill = isSelected
-          ? '#fde6b6'
-          : isLit
-            ? isSea
-              ? '#72f2e8'
-              : '#e4b363'
-            : isSea
-              ? '#1e4663'
-              : '#344666';
-        const stroke = isSelected
-          ? '#ffffff'
-          : isLit
-            ? isSea
-              ? '#d4ffff'
-              : '#f6dfb0'
-            : 'rgba(202, 222, 248, 0.82)';
-
-        ctx.fillStyle = fill;
-        ctx.strokeStyle = stroke;
-        ctx.lineWidth = (isLit || isSelected ? 1.5 : 1.1) * effScale;
-
+        // Stellar Magnitude body rendering
         if (n.type === 'concept') {
+          // Mag 1: bright focal star circle (--star / --accent-sea)
           ctx.beginPath();
           ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = isSelected
+            ? '#fff3d4'
+            : isSea
+              ? '#6fd6d2'
+              : '#f2c46d';
           ctx.fill();
-          ctx.stroke();
         } else if (n.type === 'figure') {
-          drawRoundedRect(ctx, p.x - r * 0.9, p.y - r * 0.9, r * 1.8, r * 1.8, 4 * effScale);
+          // Mag 2: warm white circle (#f3ead8)
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = isSelected
+            ? '#ffffff'
+            : isSea
+              ? '#d4f5f4'
+              : '#f3ead8';
           ctx.fill();
-          ctx.stroke();
         } else if (n.type === 'book') {
+          // Mag 3: smaller muted diamond
           drawDiamond(ctx, p.x, p.y, r * 1.15);
+          ctx.fillStyle = isSelected
+            ? isSea
+              ? '#6fd6d2'
+              : '#f2c46d'
+            : '#cfc8b8';
           ctx.fill();
-          ctx.stroke();
         } else {
-          drawRoundedRect(ctx, p.x - r * 1.05, p.y - r * 0.75, r * 2.1, r * 1.5, 2.5 * effScale);
-          ctx.fill();
-          ctx.stroke();
-        }
-
-        if (isLit) {
+          // Mag 4: pinpoint dim star dot (article)
           ctx.beginPath();
-          ctx.arc(p.x, p.y, 2.3 * effScale, 0, Math.PI * 2);
-          ctx.fillStyle = '#fffaf0';
-          ctx.fill();
-        }
-
-        if (n.videos.length > 0) {
-          const bx = p.x + r * 0.95;
-          const by = p.y + r * 0.85;
-          ctx.beginPath();
-          ctx.arc(bx, by, 5.1 * effScale, 0, Math.PI * 2);
-          ctx.fillStyle = '#0c1322';
-          ctx.fill();
-          ctx.strokeStyle = isLit ? '#e4b363' : 'rgba(185, 195, 212, 0.75)';
-          ctx.lineWidth = 1 * effScale;
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(bx - 1.5 * effScale, by - 2.3 * effScale);
-          ctx.lineTo(bx + 2.4 * effScale, by);
-          ctx.lineTo(bx - 1.5 * effScale, by + 2.3 * effScale);
-          ctx.closePath();
-          ctx.fillStyle = isLit ? '#e4b363' : '#c9d4e8';
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = priorityShow
+            ? isSea
+              ? '#6fd6d2'
+              : '#f2c46d'
+            : '#cfc8b8';
           ctx.fill();
         }
 
-        const stepNum = highlightPath && !selectedNodeId ? stepIndexMap.get(n.id) : undefined;
-        if (stepNum) {
-          const sx = p.x - r * 1.15;
-          const sy = p.y - r * 1.05;
+        // Tiny bright core dot for visited (lit) stars
+        if (isLit && n.type !== 'article') {
           ctx.beginPath();
-          ctx.arc(sx, sy, 7.2 * effScale, 0, Math.PI * 2);
-          ctx.fillStyle = '#18130a';
+          ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
           ctx.fill();
-          ctx.strokeStyle = '#e4b363';
-          ctx.lineWidth = 1.1 * effScale;
-          ctx.stroke();
-          ctx.font = `700 ${Math.round(9.5 * effScale)}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = '#f8dea8';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(String(stepNum), sx, sy + 0.5 * effScale);
         }
 
-        // Zoom-level LOD + collision-avoided node labels (>= 13.5px Chinese floor & crisp outer contrast)
-        const priorityShow = isSelected || isHovered || isFocused;
+        // Label visibility by Stellar Magnitude:
+        // - Mag 4 (article): hidden by default; shown on hover / selected / focused / filter='article' / zoom > 1.2
+        // - Mobile (< 768px): hide Mag 3 & Mag 4 labels unless selected / focused
+        const allowLabelByMagnitude =
+          priorityShow ||
+          (n.type === 'article'
+            ? !isNarrowMobile && showArticleByZoom
+            : n.type === 'book'
+              ? !isNarrowMobile && !isDistant
+              : !isDistant);
+
         let drawnLabelBox: LabelRect | null = null;
-        if (!isDistant || priorityShow) {
+        if (allowLabelByMagnitude) {
           const normAng = ((ln.angleDeg % 360) + 360) % 360;
           let align: CanvasTextAlign = 'center';
           let lx = p.x;
-          let ly = p.y + r + 12 * effScale;
+          let ly = p.y + r + 13 * Math.max(0.85, effScale);
           if (normAng > 290 || normAng < 70) {
             align = 'left';
-            lx = p.x + r + 9 * effScale;
+            lx = p.x + r + 9 * Math.max(0.85, effScale);
             ly = p.y;
           } else if (normAng > 110 && normAng < 250) {
             align = 'right';
-            lx = p.x - r - 9 * effScale;
+            lx = p.x - r - 9 * Math.max(0.85, effScale);
             ly = p.y;
           } else if (normAng >= 250 && normAng <= 290) {
             align = 'center';
             lx = p.x;
-            ly = p.y - r - 12 * effScale;
+            ly = p.y - r - 12 * Math.max(0.85, effScale);
           }
 
+          const baseFont =
+            n.type === 'concept'
+              ? 14
+              : n.type === 'figure'
+                ? 13
+                : n.type === 'book'
+                  ? 12
+                  : 11.5;
           const fSize = Math.max(
-            13.5,
-            Math.round((isSelected || isFocused ? 15.5 : ln.ring === 1 ? 14.5 : 13.5) * effScale),
+            11.5,
+            Math.round((priorityShow ? baseFont + 1 : baseFont) * Math.max(0.88, Math.min(1.06, effScale))),
           );
-          ctx.font = `${priorityShow || isLit ? 600 : 500} ${fSize}px "Noto Sans SC", sans-serif`;
+          ctx.font = `${priorityShow ? 700 : n.type === 'concept' ? 600 : 400} ${fSize}px "Noto Serif SC", "Songti SC", serif`;
           const tw = ctx.measureText(n.title).width;
           const rect = claimLabelBox(lx, ly, tw, fSize + 2, align, priorityShow);
           if (rect) {
             drawnLabelBox = rect;
-            ctx.globalAlpha = !visibleByFilter ? 0.28 : priorityShow || isLit || isNeighbor ? 1 : 0.88;
+            // 3-tier label brightness: selected 100% / neighbor 85% / others 45%
+            const labelAlpha = !visibleByFilter
+              ? 0.16
+              : priorityShow
+                ? 1.0
+                : selectedNodeId
+                  ? isNeighbor
+                    ? 0.85
+                    : 0.45
+                  : n.type === 'concept'
+                    ? 0.92
+                    : n.type === 'figure'
+                      ? 0.78
+                      : 0.50;
+            ctx.globalAlpha = labelAlpha;
             ctx.textAlign = align;
             ctx.textBaseline = 'middle';
-            ctx.lineWidth = 3.5 * effScale;
-            ctx.strokeStyle = 'rgba(4, 7, 16, 0.94)';
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = 'rgba(5, 7, 15, 0.92)';
             ctx.strokeText(n.title, lx, ly);
-            ctx.fillStyle = priorityShow
-              ? '#ffffff'
-              : isLit
-                ? '#fff0cb'
-                : isNeighbor
-                  ? '#e2ebf8'
-                  : '#d5e1f4';
+            ctx.fillStyle = priorityShow ? '#ffffff' : '#ece6d8';
             ctx.fillText(n.title, lx, ly);
           }
         }
@@ -893,7 +1018,7 @@ export function NeuralGraphCanvas({
           node: ln,
           px: p.x,
           py: p.y,
-          hitR: Math.max(28, (ln.r + 14) * Math.max(0.85, effScale)),
+          hitR: Math.max(26, (ln.r + 14) * Math.max(0.85, effScale)),
           labelBox: drawnLabelBox,
           visible: visibleByFilter,
         });

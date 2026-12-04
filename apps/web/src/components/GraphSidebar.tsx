@@ -9,8 +9,6 @@ import {
   Filter,
   Menu,
   NotebookPen,
-  Pin,
-  PinOff,
   Play,
   Route,
   Search,
@@ -42,10 +40,10 @@ interface GraphSidebarProps {
 }
 
 const NODE_TYPE_META: { type: NodeType; label: string; glyph: string }[] = [
-  { type: 'concept', label: '概念', glyph: '○' },
-  { type: 'figure', label: '人物', glyph: '□' },
-  { type: 'book', label: '著作', glyph: '◇' },
-  { type: 'article', label: '文献', glyph: '▤' },
+  { type: 'concept', label: '一等 · 概念', glyph: '●' },
+  { type: 'figure', label: '二等 · 人物', glyph: '●' },
+  { type: 'book', label: '三等 · 著作', glyph: '◆' },
+  { type: 'article', label: '四等 · 文献', glyph: '·' },
 ];
 
 export function GraphSidebar({
@@ -68,8 +66,6 @@ export function GraphSidebar({
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const sidebarPinned = useUserStore((s) => s.sidebarPinned);
-  const setSidebarPinned = useUserStore((s) => s.setSidebarPinned);
   const visitedNodeIds = useUserStore((s) => s.visitedNodeIds);
   const favorites = useUserStore((s) => s.favorites);
   const notes = useUserStore((s) => s.notes);
@@ -77,7 +73,7 @@ export function GraphSidebar({
   const importBackupJson = useUserStore((s) => s.importBackupJson);
 
   const isSea = ism.world === 'sea';
-  const expanded = hovered || sidebarPinned || mobileOpen;
+  const expanded = hovered || mobileOpen;
   const litCount = ism.nodes.filter((n) => Boolean(visitedNodeIds[n.id])).length;
   const totalCount = ism.nodes.length || 1;
   const pct = Math.round((litCount / totalCount) * 100);
@@ -224,23 +220,14 @@ export function GraphSidebar({
               <span>返回大屏</span>
             </button>
             <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setSidebarPinned(!sidebarPinned)}
-                className="hidden cursor-pointer items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[13px] text-[#7c89a0] hover:text-[#f5f2eb] md:inline-flex"
-              >
-                {sidebarPinned ? (
-                  <Pin className={`h-3 w-3 ${isSea ? 'text-[#5ce1e6]' : 'text-[#e4b363]'}`} />
-                ) : (
-                  <PinOff className="h-3 w-3" />
-                )}
-                <span>{sidebarPinned ? '已固定' : '移出收起'}</span>
-              </button>
+              <span className="label-mono hidden text-[10px] text-[var(--text-muted)] md:inline">
+                HOVER RAIL
+              </span>
               <button
                 type="button"
                 aria-label="关闭侧栏"
                 onClick={() => setMobileOpen(false)}
-                className="grid h-7 w-7 cursor-pointer place-items-center rounded-md border border-white/10 bg-white/5 text-[#b9c3d4] md:hidden"
+                className="grid h-7 w-7 cursor-pointer place-items-center rounded-full border border-white/10 bg-white/5 text-[#b9c3d4] md:hidden"
               >
                 <X className="h-3.5 w-3.5" />
               </button>

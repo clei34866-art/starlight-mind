@@ -6,6 +6,9 @@
   --color-bg-panel: var(--bg-panel);
   --color-bg-hover: var(--bg-hover);
   --color-border-subtle: var(--border-subtle);
+  --color-star: var(--star);
+  --color-star-dim: var(--star-dim);
+  --color-star-ghost: var(--star-ghost);
   --color-accent-sky: var(--accent-sky);
   --color-accent-sea: var(--accent-sea);
   --color-text-primary: var(--text-primary);
@@ -14,10 +17,10 @@
   --color-status-success: var(--status-success);
   --color-status-warning: var(--status-warning);
   --color-status-error: var(--status-error);
-  --radius-tag: 4px;
-  --radius-control: 8px;
-  --radius-card: 16px;
-  --radius-drawer: 24px;
+  --radius-tag: var(--radius-tag);
+  --radius-control: var(--radius-control);
+  --radius-card: var(--radius-card);
+  --radius-drawer: var(--radius-drawer);
 }
 
 html,
@@ -40,8 +43,24 @@ body,
   font-family: var(--font-serif);
 }
 
-.font-mono-num {
+.font-mono-num,
+.num {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.hairline {
+  height: 1px;
+  width: 100%;
+  background-color: var(--border-subtle);
 }
 
 .reading-measure {
@@ -49,9 +68,14 @@ body,
   line-height: var(--leading-body);
 }
 
-/* Strictly capped 3 glow rules per Design System 3.1 */
+/* Single focal light glow utilities */
+.glow-star,
 .glow-node-active {
   box-shadow: var(--glow-sky);
+}
+
+.glow-sea-star {
+  box-shadow: var(--glow-sea);
 }
 
 .glow-cta-hover:hover {
@@ -59,7 +83,7 @@ body,
 }
 
 .glow-bridge-lit {
-  filter: drop-shadow(0 0 8px rgba(92, 225, 230, 0.45));
+  filter: drop-shadow(0 0 8px rgba(111, 214, 210, 0.45));
 }
 
 /* Custom slim scrollbar */

@@ -1,15 +1,15 @@
 :root,
 [data-theme='sky'] {
-  /* Core Dual-World Backgrounds (4-step ramp: bg -> surface -> hover -> border) */
-  --bg-sky: #070b1a;
-  --surface-sky: #0d1329;
-  --hover-sky: #141d3b;
-  --border-sky: rgba(255, 255, 255, 0.12);
+  /* Core Dual-World Backgrounds (Atlas Observatory v2) */
+  --bg-sky: #05070f;
+  --surface-sky: rgba(14, 18, 34, 0.72);
+  --hover-sky: rgba(255, 255, 255, 0.04);
+  --border-sky: rgba(255, 255, 255, 0.07);
 
-  --bg-sea: #04131c;
-  --surface-sea: #091e2b;
-  --hover-sea: #102b3d;
-  --border-sea: rgba(255, 255, 255, 0.12);
+  --bg-sea: #020d14;
+  --surface-sea: rgba(6, 23, 34, 0.72);
+  --hover-sea: rgba(111, 214, 210, 0.05);
+  --border-sea: rgba(255, 255, 255, 0.07);
 
   /* Active Semantic Surface Aliases (Sky Default) */
   --bg-canvas: var(--bg-sky);
@@ -17,24 +17,29 @@
   --bg-hover: var(--hover-sky);
   --border-subtle: var(--border-sky);
 
-  /* Dual Accents (≤ 5% screen budget) */
-  --accent-sky: #e4b363;
-  --accent-sky-soft: rgba(228, 179, 99, 0.14);
-  --accent-sky-border: rgba(228, 179, 99, 0.36);
+  /* Three-tier Starlight Gold (only --star may glow) */
+  --star: #f2c46d;
+  --star-dim: #b8955a;
+  --star-ghost: rgba(242, 196, 109, 0.10);
 
-  --accent-sea: #5ce1e6;
-  --accent-sea-soft: rgba(92, 225, 230, 0.14);
-  --accent-sea-border: rgba(92, 225, 230, 0.36);
+  /* Dual Accents */
+  --accent-sky: var(--star);
+  --accent-sky-soft: var(--star-ghost);
+  --accent-sky-border: rgba(242, 196, 109, 0.28);
 
-  /* 3-Tier Typography Contrast (WCAG AA checked; muted only for >= 14px) */
-  --text-primary: rgba(255, 255, 255, 0.92);
-  --text-secondary: rgba(255, 255, 255, 0.68);
-  --text-muted: rgba(255, 255, 255, 0.50);
-  --text-on-accent: #070b1a;
+  --accent-sea: #6fd6d2;
+  --accent-sea-soft: rgba(111, 214, 210, 0.10);
+  --accent-sea-border: rgba(111, 214, 210, 0.28);
+
+  /* 3-Tier Typography Contrast (WCAG AA checked) */
+  --text-primary: rgba(245, 240, 230, 0.94);
+  --text-secondary: rgba(236, 230, 216, 0.68);
+  --text-muted: rgba(220, 214, 200, 0.48);
+  --text-on-accent: #05070f;
 
   /* Status Colors (strictly 1 each) */
   --status-success: #34d399;
-  --status-warning: #fbbf24;
+  --status-warning: #f2c46d;
   --status-error: #f87171;
 
   /* Typography Families */
@@ -42,18 +47,18 @@
   --font-sans: 'Noto Sans SC', 'HarmonyOS Sans SC', 'Inter', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'Cascadia Mono', ui-monospace, monospace;
 
-  /* Strict Type Scale: 12 (en-only) / 13 / 15 / 17 / 20 / 24 / 32 / 48 / 72 / 120 */
-  --text-en: 12px;
+  /* Converged Atlas Type Scale: 11 (en mono) / 13 / 15 / 17 / 20 (quote) / 24 / 48 / 96 */
+  --text-en: 11px;
   --text-xs: 13px;
   --text-sm: 15px;
   --text-base: 17px;
   --text-lg: 20px;
   --text-xl: 24px;
-  --text-2xl: 32px;
+  --text-2xl: 24px;
   --text-3xl: 48px;
-  --text-4xl: 72px;
-  --text-display: 120px;
-  --leading-body: 1.7;
+  --text-4xl: 48px;
+  --text-display: 96px;
+  --leading-body: 1.72;
   --measure-reading: 36em;
 
   /* Spacing Scale: 4 / 8 / 16 / 24 / 32 / 48 / 80 / 128 */
@@ -66,11 +71,12 @@
   --space-20: 80px;
   --space-32: 128px;
 
-  /* Radii: 4 (tag) / 8 (control) / 16 (card) / 24 (drawer) */
-  --radius-tag: 4px;
-  --radius-control: 8px;
-  --radius-card: 16px;
-  --radius-drawer: 24px;
+  /* Uniform Control Height & Atlas Radii */
+  --control-h: 36px;
+  --radius-tag: 9999px;
+  --radius-control: 9999px;
+  --radius-card: 0px;
+  --radius-drawer: 0px;
 
   /* Motion: 120 / 200 / 320 / 600 */
   --duration-fast: 120ms;
@@ -79,9 +85,9 @@
   --duration-cinematic: 600ms;
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  /* Controlled Glow Tokens (used in strictly 3 places) */
-  --glow-sky: 0 0 24px rgba(228, 179, 99, 0.28);
-  --glow-sea: 0 0 24px rgba(92, 225, 230, 0.28);
+  /* Controlled Glow Tokens (single focal light per viewport) */
+  --glow-sky: 0 0 24px rgba(242, 196, 109, 0.28);
+  --glow-sea: 0 0 24px rgba(111, 214, 210, 0.28);
 }
 
 [data-theme='sea'] {
@@ -93,28 +99,32 @@
 
 [data-theme='paper'] {
   --bg-sky: #f6f3ec;
-  --surface-sky: #ffffff;
-  --hover-sky: #ede8dc;
-  --border-sky: rgba(18, 24, 38, 0.14);
+  --surface-sky: rgba(255, 255, 255, 0.88);
+  --hover-sky: rgba(18, 24, 38, 0.05);
+  --border-sky: rgba(18, 24, 38, 0.12);
 
   --bg-sea: #eff5f6;
-  --surface-sea: #ffffff;
-  --hover-sea: #e2eff1;
-  --border-sea: rgba(14, 116, 144, 0.18);
+  --surface-sea: rgba(255, 255, 255, 0.88);
+  --hover-sea: rgba(14, 116, 144, 0.06);
+  --border-sea: rgba(14, 116, 144, 0.14);
 
   --bg-canvas: #f6f3ec;
-  --bg-panel: #ffffff;
-  --bg-hover: #ede8dc;
-  --border-subtle: rgba(18, 24, 38, 0.14);
+  --bg-panel: rgba(255, 255, 255, 0.88);
+  --bg-hover: rgba(18, 24, 38, 0.05);
+  --border-subtle: rgba(18, 24, 38, 0.12);
 
   /* Darkened high-contrast accents for >= 4.5:1 AA legibility on paper */
-  --accent-sky: #9a6510;
-  --accent-sky-soft: rgba(154, 101, 16, 0.10);
-  --accent-sky-border: rgba(154, 101, 16, 0.35);
+  --star: #8a5a08;
+  --star-dim: #734c0a;
+  --star-ghost: rgba(138, 90, 8, 0.09);
 
-  --accent-sea: #0e7490;
-  --accent-sea-soft: rgba(14, 116, 144, 0.10);
-  --accent-sea-border: rgba(14, 116, 144, 0.35);
+  --accent-sky: #8a5a08;
+  --accent-sky-soft: rgba(138, 90, 8, 0.09);
+  --accent-sky-border: rgba(138, 90, 8, 0.30);
+
+  --accent-sea: #0b667f;
+  --accent-sea-soft: rgba(11, 102, 127, 0.09);
+  --accent-sea-border: rgba(11, 102, 127, 0.30);
 
   --text-primary: rgba(18, 24, 38, 0.92);
   --text-secondary: rgba(18, 24, 38, 0.68);
@@ -122,9 +132,9 @@
   --text-on-accent: #ffffff;
 
   --status-success: #047857;
-  --status-warning: #b45309;
+  --status-warning: #9a5b08;
   --status-error: #b91c1c;
 
-  --glow-sky: 0 4px 16px rgba(154, 101, 16, 0.14);
-  --glow-sea: 0 4px 16px rgba(14, 116, 144, 0.14);
+  --glow-sky: 0 4px 16px rgba(138, 90, 8, 0.14);
+  --glow-sea: 0 4px 16px rgba(11, 102, 127, 0.14);
 }

@@ -36,6 +36,12 @@ const QuotesPage = lazy(() =>
 const GlossaryPage = lazy(() =>
   import('./pages/GlossaryPage').then((m) => ({ default: m.GlossaryPage })),
 );
+const ComparePage = lazy(() =>
+  import('./pages/ComparePage').then((m) => ({ default: m.ComparePage })),
+);
+const TimelinePage = lazy(() =>
+  import('./pages/TimelinePage').then((m) => ({ default: m.TimelinePage })),
+);
 const SearchModal = lazy(() =>
   import('./components/SearchModal').then((m) => ({ default: m.SearchModal })),
 );
@@ -101,6 +107,8 @@ export function App() {
           <Route path="/quick/:ismId" element={<QuickGuidePage manifest={manifest} onOpenSearch={openSearch} />} />
           <Route path="/quotes" element={<QuotesPage manifest={manifest} onOpenSearch={openSearch} />} />
           <Route path="/glossary" element={<GlossaryPage manifest={manifest} onOpenSearch={openSearch} />} />
+          <Route path="/compare" element={<ComparePage manifest={manifest} onOpenSearch={openSearch} />} />
+          <Route path="/timeline" element={<TimelinePage manifest={manifest} onOpenSearch={openSearch} />} />
 
           <Route path="/sky" element={<Navigate to="/sky/existentialism" replace />} />
           <Route path="/sky/:ismId" element={<SkyHeroPage manifest={manifest} onOpenSearch={openSearch} />} />

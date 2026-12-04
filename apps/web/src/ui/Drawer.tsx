@@ -9,11 +9,20 @@ export interface DrawerProps {
   world?: 'sky' | 'sea';
   desktopWidthPx?: number;
   topOffsetClass?: string;
+  headerActions?: ReactNode;
   headerExtra?: ReactNode;
   testId?: string;
   scrollKey?: string;
   children: ReactNode;
 }
+
+type SheetTier = 'peek' | 'mid' | 'full';
+
+const SHEET_HEIGHT_CLASS: Record<SheetTier, string> = {
+  peek: 'h-[35vh]',
+  mid: 'h-[70vh]',
+  full: 'h-[96vh]',
+};
 
 export function Drawer({
   open,
@@ -21,13 +30,13 @@ export function Drawer({
   title,
   world = 'sky',
   desktopWidthPx = 468,
-  topOffsetClass = 'md:top-[76px]',
+  headerActions,
   headerExtra,
   testId = 'ui-drawer',
   scrollKey,
   children,
 }: DrawerProps) {
-  const [sheetMode, setSheetMode] = useState<'half' | 'full'>('half');
+  const [sheetTier, setSheetTier] = useState<SheetTier>('mid');
   const [dragStartY, setDragStartY] = useState<number | null>(null);
   const [canScrollDown, setCanScrollDown] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -40,7 +49,7 @@ export function Drawer({
 
   useEffect(() => {
     if (!open) return;
-    setSheetMode('half');
+    setSheetTier('mid');
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -65,69 +74,81 @@ export function Drawer({
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, [open, scrollKey, sheetMode, checkScroll]);
+  }, [open, scrollKey, sheetTier, checkScroll]);
 
   if (!open) return null;
 
-  const accentTopBorder =
-    world === 'sea' ? 'border-t-2 border-t-[var(--accent-sea)]' : 'border-t-2 border-t-[var(--accent-sky)]';
+  const isSea = world === 'sea';
+  const mobileTopAccent = isSea
+    ? 'border-t-2 border-t-[var(--accent-sea)] md:border-t-0'
+    : 'border-t-2 border-t-[var(--star)] md:border-t-0';
+
+  const cycleTier = () => {
+    setSheetTier((cur) => (cur === 'peek' ? 'mid' : cur === 'mid' ? 'full' : 'peek'));
+  };
 
   return (
     <aside
       data-testid={testId}
       role="dialog"
       aria-modal="false"
-      className={`fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden rounded-t-[24px] border border-[var(--border-subtle)] bg-[var(--bg-panel)]/95 shadow-2xl backdrop-blur-2xl transition-[height] duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] md:inset-x-auto md:bottom-4 md:right-4 ${topOffsetClass} md:h-auto md:rounded-[24px] ${accentTopBorder} ${
-        sheetMode === 'full' ? 'h-[92vh]' : 'h-[58vh]'
-      }`}
+      className={`fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden rounded-t-[20px] border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/94 shadow-2xl backdrop-blur-xl transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] md:inset-x-auto md:bottom-0 md:right-0 md:top-0 md:h-auto md:rounded-none md:border-l md:border-l-[var(--border-subtle)] ${mobileTopAccent} ${SHEET_HEIGHT_CLASS[sheetTier]}`}
       style={{
         width: typeof window !== 'undefined' && window.innerWidth >= 768 ? desktopWidthPx : undefined,
       }}
     >
-      {/* Mobile drag / snap bar (hidden on desktop) */}
+      {/* Mobile 3-tier draggable bottom sheet handle (35% / 70% / 96%) */}
       <div
-        className="flex shrink-0 items-center justify-between border-b border-[var(--border-subtle)] px-4 py-2 md:hidden"
+        className="flex shrink-0 touch-none items-center justify-between border-b border-[var(--border-subtle)] px-4 py-2 md:hidden"
         onTouchStart={(e) => setDragStartY(e.touches[0]?.clientY ?? null)}
         onTouchEnd={(e) => {
           if (dragStartY === null) return;
           const endY = e.changedTouches[0]?.clientY ?? dragStartY;
           const delta = endY - dragStartY;
           setDragStartY(null);
-          if (delta < -40) setSheetMode('full');
-          else if (delta > 50 && sheetMode === 'full') setSheetMode('half');
-          else if (delta > 70 && sheetMode === 'half') onClose();
+          if (delta < -38) {
+            setSheetTier((cur) => (cur === 'peek' ? 'mid' : 'full'));
+          } else if (delta > 38) {
+            if (sheetTier === 'full') setSheetTier('mid');
+            else if (sheetTier === 'mid') setSheetTier('peek');
+            else onClose();
+          }
         }}
       >
         <button
           type="button"
-          onClick={() => setSheetMode((m) => (m === 'half' ? 'full' : 'half'))}
-          aria-label={sheetMode === 'half' ? '展开全屏卡片' : '收起至半屏'}
-          className="mx-auto flex items-center gap-1.5 rounded-[4px] px-3 py-1 text-[13px] text-[var(--text-secondary)]"
+          onClick={cycleTier}
+          aria-label={sheetTier === 'full' ? '收起抽屉高度' : '展开抽屉高度'}
+          className="mx-auto flex items-center gap-2 rounded-full px-3 py-1 text-[12px] text-[var(--text-muted)]"
         >
-          <span className="h-1 w-8 rounded-full bg-[var(--text-muted)]" />
-          {sheetMode === 'half' ? (
-            <ChevronUp className="h-4 w-4" strokeWidth={1.5} />
+          <span className="h-1 w-9 rounded-full bg-[var(--text-muted)]/60" />
+          {sheetTier === 'full' ? (
+            <ChevronDown className="h-3.5 w-3.5" strokeWidth={1.5} />
           ) : (
-            <ChevronDown className="h-4 w-4" strokeWidth={1.5} />
+            <ChevronUp className="h-3.5 w-3.5" strokeWidth={1.5} />
           )}
         </button>
       </div>
 
-      {/* Desktop / Shared Header */}
-      {(title || headerExtra) && (
-        <div className="shrink-0 border-b border-[var(--border-subtle)] px-5 pb-3 pt-3.5">
+      {/* Editorial Flush Header */}
+      {(title || headerExtra || headerActions) && (
+        <div className="shrink-0 border-b border-[var(--border-subtle)] px-6 pb-4 pt-5">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">{title}</div>
-            <IconButton
-              aria-label="关闭抽屉"
-              size="sm"
-              data-testid="close-drawer-btn"
-              onClick={onClose}
-            >
-              <X className="h-4 w-4" strokeWidth={1.5} />
-            </IconButton>
+            <div className="flex shrink-0 items-center gap-1">
+              {headerActions}
+              <IconButton
+                aria-label="关闭抽屉"
+                size="sm"
+                data-testid="close-drawer-btn"
+                onClick={onClose}
+                className="border-transparent"
+              >
+                <X className="h-4 w-4" strokeWidth={1.5} />
+              </IconButton>
+            </div>
           </div>
-          {headerExtra && <div className="mt-2.5">{headerExtra}</div>}
+          {headerExtra && <div className="mt-3">{headerExtra}</div>}
         </div>
       )}
 
@@ -137,20 +158,20 @@ export function Drawer({
           ref={scrollRef}
           data-testid="drawer-scroll-body"
           onScroll={checkScroll}
-          className="thin-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-3.5 [scrollbar-gutter:stable]"
+          className="thin-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-4 [scrollbar-gutter:stable]"
         >
           {children}
         </div>
 
         {canScrollDown && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center bg-gradient-to-t from-[var(--bg-panel)] via-[var(--bg-panel)]/95 to-transparent pb-2 pt-5">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center bg-gradient-to-t from-[var(--bg-canvas)] via-[var(--bg-canvas)]/92 to-transparent pb-3 pt-6">
             <button
               type="button"
               data-testid="drawer-scroll-more-btn"
               onClick={() => {
                 scrollRef.current?.scrollBy({ top: 260, behavior: 'smooth' });
               }}
-              className="pointer-events-auto inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-0.5 text-[12px] text-[var(--text-secondary)] shadow-md transition hover:text-[var(--text-primary)]"
+              className="pointer-events-auto inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 px-3.5 text-[12px] text-[var(--text-secondary)] shadow-md transition hover:text-[var(--text-primary)]"
             >
               <ArrowDown className="h-3 w-3" />
               <span>向下滚动查看更多</span>

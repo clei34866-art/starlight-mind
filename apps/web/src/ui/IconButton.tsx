@@ -18,10 +18,10 @@ export function IconButton({
   return (
     <button
       type="button"
-      className={`inline-flex cursor-pointer items-center justify-center rounded-[8px] border transition duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-sky)] disabled:cursor-not-allowed disabled:opacity-45 ${
+      className={`inline-flex cursor-pointer items-center justify-center rounded-full border transition duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--star)] disabled:cursor-not-allowed disabled:opacity-45 ${
         active
           ? 'border-[var(--accent-sky-border)] bg-[var(--accent-sky-soft)] text-[var(--text-primary)]'
-          : 'border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+          : 'border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
       } ${dim} ${className}`}
       {...props}
     >

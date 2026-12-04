@@ -1,0 +1,130 @@
+:root,
+[data-theme='sky'] {
+  /* Core Dual-World Backgrounds (4-step ramp: bg -> surface -> hover -> border) */
+  --bg-sky: #070b1a;
+  --surface-sky: #0d1329;
+  --hover-sky: #141d3b;
+  --border-sky: rgba(255, 255, 255, 0.12);
+
+  --bg-sea: #04131c;
+  --surface-sea: #091e2b;
+  --hover-sea: #102b3d;
+  --border-sea: rgba(255, 255, 255, 0.12);
+
+  /* Active Semantic Surface Aliases (Sky Default) */
+  --bg-canvas: var(--bg-sky);
+  --bg-panel: var(--surface-sky);
+  --bg-hover: var(--hover-sky);
+  --border-subtle: var(--border-sky);
+
+  /* Dual Accents (≤ 5% screen budget) */
+  --accent-sky: #e4b363;
+  --accent-sky-soft: rgba(228, 179, 99, 0.14);
+  --accent-sky-border: rgba(228, 179, 99, 0.36);
+
+  --accent-sea: #5ce1e6;
+  --accent-sea-soft: rgba(92, 225, 230, 0.14);
+  --accent-sea-border: rgba(92, 225, 230, 0.36);
+
+  /* 3-Tier Typography Contrast (WCAG AA checked; muted only for >= 14px) */
+  --text-primary: rgba(255, 255, 255, 0.92);
+  --text-secondary: rgba(255, 255, 255, 0.68);
+  --text-muted: rgba(255, 255, 255, 0.50);
+  --text-on-accent: #070b1a;
+
+  /* Status Colors (strictly 1 each) */
+  --status-success: #34d399;
+  --status-warning: #fbbf24;
+  --status-error: #f87171;
+
+  /* Typography Families */
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+  --font-sans: 'Noto Sans SC', 'HarmonyOS Sans SC', 'Inter', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', ui-monospace, monospace;
+
+  /* Strict Type Scale: 12 (en-only) / 13 / 15 / 17 / 20 / 24 / 32 / 48 / 72 / 120 */
+  --text-en: 12px;
+  --text-xs: 13px;
+  --text-sm: 15px;
+  --text-base: 17px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 48px;
+  --text-4xl: 72px;
+  --text-display: 120px;
+  --leading-body: 1.7;
+  --measure-reading: 36em;
+
+  /* Spacing Scale: 4 / 8 / 16 / 24 / 32 / 48 / 80 / 128 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-20: 80px;
+  --space-32: 128px;
+
+  /* Radii: 4 (tag) / 8 (control) / 16 (card) / 24 (drawer) */
+  --radius-tag: 4px;
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-drawer: 24px;
+
+  /* Motion: 120 / 200 / 320 / 600 */
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 320ms;
+  --duration-cinematic: 600ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Controlled Glow Tokens (used in strictly 3 places) */
+  --glow-sky: 0 0 24px rgba(228, 179, 99, 0.28);
+  --glow-sea: 0 0 24px rgba(92, 225, 230, 0.28);
+}
+
+[data-theme='sea'] {
+  --bg-canvas: var(--bg-sea);
+  --bg-panel: var(--surface-sea);
+  --bg-hover: var(--hover-sea);
+  --border-subtle: var(--border-sea);
+}
+
+[data-theme='paper'] {
+  --bg-sky: #f6f3ec;
+  --surface-sky: #ffffff;
+  --hover-sky: #ede8dc;
+  --border-sky: rgba(18, 24, 38, 0.14);
+
+  --bg-sea: #eff5f6;
+  --surface-sea: #ffffff;
+  --hover-sea: #e2eff1;
+  --border-sea: rgba(14, 116, 144, 0.18);
+
+  --bg-canvas: #f6f3ec;
+  --bg-panel: #ffffff;
+  --bg-hover: #ede8dc;
+  --border-subtle: rgba(18, 24, 38, 0.14);
+
+  /* Darkened high-contrast accents for >= 4.5:1 AA legibility on paper */
+  --accent-sky: #9a6510;
+  --accent-sky-soft: rgba(154, 101, 16, 0.10);
+  --accent-sky-border: rgba(154, 101, 16, 0.35);
+
+  --accent-sea: #0e7490;
+  --accent-sea-soft: rgba(14, 116, 144, 0.10);
+  --accent-sea-border: rgba(14, 116, 144, 0.35);
+
+  --text-primary: rgba(18, 24, 38, 0.92);
+  --text-secondary: rgba(18, 24, 38, 0.68);
+  --text-muted: rgba(18, 24, 38, 0.56);
+  --text-on-accent: #ffffff;
+
+  --status-success: #047857;
+  --status-warning: #b45309;
+  --status-error: #b91c1c;
+
+  --glow-sky: 0 4px 16px rgba(154, 101, 16, 0.14);
+  --glow-sea: 0 4px 16px rgba(14, 116, 144, 0.14);
+}

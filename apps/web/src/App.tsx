@@ -7,12 +7,17 @@ import { CoverPage } from './pages/CoverPage';
 import { GraphPage } from './pages/GraphPage';
 import { SeaHeroPage } from './pages/SeaHeroPage';
 import { SkyHeroPage } from './pages/SkyHeroPage';
+import { useUserStore } from './store/useUserStore';
+import { ToastHost } from './ui';
 
 const UniversePage = lazy(() =>
   import('./pages/UniversePage').then((m) => ({ default: m.UniversePage })),
 );
 const LabPage = lazy(() =>
   import('./pages/LabPage').then((m) => ({ default: m.LabPage })),
+);
+const DesignSystemPage = lazy(() =>
+  import('./pages/DesignSystemPage').then((m) => ({ default: m.DesignSystemPage })),
 );
 
 function RouteLoadingFallback() {
@@ -26,6 +31,12 @@ function RouteLoadingFallback() {
 export function App() {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const theme = useUserStore((s) => s.theme);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.classList.toggle('dark', theme !== 'paper');
+  }, [theme]);
 
   useEffect(() => {
     void dataProvider.getManifest().then(setManifest);
@@ -54,6 +65,7 @@ export function App() {
       <Suspense fallback={<RouteLoadingFallback />}>
         <Routes>
           <Route path="/" element={<CoverPage manifest={manifest} onOpenSearch={openSearch} />} />
+          <Route path="/design-system" element={<DesignSystemPage />} />
           <Route path="/universe" element={<UniversePage manifest={manifest} onOpenSearch={openSearch} />} />
           <Route path="/lab" element={<LabPage manifest={manifest} onOpenSearch={openSearch} />} />
 
@@ -72,6 +84,7 @@ export function App() {
       </Suspense>
 
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <ToastHost />
     </BrowserRouter>
   );
 }

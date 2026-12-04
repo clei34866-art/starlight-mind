@@ -1,16 +1,23 @@
 @import "tailwindcss";
+@import "../../../packages/design-tokens/src/tokens.css";
 
-:root {
-  --bg-void: #05070e;
-  --text-primary: #f5f2eb;
-  --text-secondary: #b9c3d4;
-  --text-muted: #7c89a0;
-  --amber: #e4b363;
-  --cyan: #5ce1e6;
-  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
-  --font-sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei UI", sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
+@theme {
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-panel: var(--bg-panel);
+  --color-bg-hover: var(--bg-hover);
+  --color-border-subtle: var(--border-subtle);
+  --color-accent-sky: var(--accent-sky);
+  --color-accent-sea: var(--accent-sea);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-error: var(--status-error);
+  --radius-tag: 4px;
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-drawer: 24px;
 }
 
 html,
@@ -21,9 +28,11 @@ body,
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-color: var(--bg-void);
+  background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
 }
 
 .font-serif-display {
@@ -34,7 +43,25 @@ body,
   font-family: var(--font-mono);
 }
 
-/* Custom slim scrollbar for drawers, sidebars and search lists */
+.reading-measure {
+  max-width: var(--measure-reading);
+  line-height: var(--leading-body);
+}
+
+/* Strictly capped 3 glow rules per Design System 3.1 */
+.glow-node-active {
+  box-shadow: var(--glow-sky);
+}
+
+.glow-cta-hover:hover {
+  box-shadow: var(--glow-sky);
+}
+
+.glow-bridge-lit {
+  filter: drop-shadow(0 0 8px rgba(92, 225, 230, 0.45));
+}
+
+/* Custom slim scrollbar */
 .thin-scroll::-webkit-scrollbar {
   width: 5px;
   height: 5px;
@@ -45,16 +72,32 @@ body,
 }
 
 .thin-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--border-subtle);
   border-radius: 999px;
 }
 
 .thin-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(228, 179, 99, 0.35);
+  background: var(--accent-sky-border);
+}
+
+@keyframes subtleTwinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.animate-twinkle {
+  animation: subtleTwinkle 4.2s var(--ease-standard) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }

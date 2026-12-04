@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T13:46:33.488Z",
+  "checkedAt": "2026-12-04T00:37:48.556Z",
   "totalUniqueVideos": 58,
   "okCount": 58,
   "failCount": 0,
@@ -17,7 +17,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=H6LEcM0E0io",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 1294,
+      "latencyMs": 906,
       "attempts": 1,
       "oembedTitle": "The difference between classical and operant conditioning - Peggy Andover",
       "authorName": "TED-Ed"
@@ -35,7 +35,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=-6KzZKuQ1lk",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 1178,
+      "latencyMs": 871,
       "attempts": 1,
       "oembedTitle": "Classical conditioning: Neutral, conditioned, and unconditioned stimuli and responses | Khan Academy",
       "authorName": "khanacademymedicine"
@@ -53,7 +53,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=ut1zmfolM9E",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 303,
+      "latencyMs": 236,
       "attempts": 1,
       "oembedTitle": "Operant conditioning: Positive-and-negative reinforcement and punishment | MCAT | Khan Academy",
       "authorName": "khanacademymedicine"
@@ -73,7 +73,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=rCKK6r15fro",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 342,
+      "latencyMs": 254,
       "attempts": 1,
       "oembedTitle": "4. Foundations: Skinner",
       "authorName": "YaleCourses"
@@ -90,7 +90,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=6Ofbt16AJgg",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 310,
+      "latencyMs": 235,
       "attempts": 1,
       "oembedTitle": "Operant conditioning: Schedules of reinforcement | Behavior | MCAT | Khan Academy",
       "authorName": "khanacademymedicine"
@@ -107,7 +107,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=kexFINXbJo4",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 308,
+      "latencyMs": 245,
       "attempts": 1,
       "oembedTitle": "Operant conditioning: Shaping | Behavior | MCAT | Khan Academy",
       "authorName": "khanacademymedicine"
@@ -125,7 +125,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=qaOC_3KA3P8",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 308,
+      "latencyMs": 233,
       "attempts": 1,
       "oembedTitle": "Classical conditioning: Extinction, spontaneous recovery, generalization, discrimination",
       "authorName": "khanacademymedicine"
@@ -144,7 +144,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=SBrCPDC21f4",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 306,
+      "latencyMs": 238,
       "attempts": 1,
       "oembedTitle": "Lec 9 | MIT 9.00SC Introduction to Psychology, Spring 2011",
       "authorName": "MIT OpenCourseWare"
@@ -162,7 +162,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=128Ts5r9NRE",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 299,
+      "latencyMs": 241,
       "attempts": 1,
       "oembedTitle": "The Bobo Beatdown: Crash Course Psychology #12",
       "authorName": "CrashCourse"
@@ -181,7 +181,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=wf3-tRpmGmY",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 314,
+      "latencyMs": 242,
       "attempts": 1,
       "oembedTitle": "Observational learning: Bobo doll experiment and social cognitive theory | MCAT | Khan Academy",
       "authorName": "khanacademymedicine"
@@ -202,7 +202,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=vCGtkDzELAI",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 839,
+      "latencyMs": 238,
       "attempts": 1,
       "oembedTitle": "Determinism vs Free Will: Crash Course Philosophy #24",
       "authorName": "CrashCourse"
@@ -221,7 +221,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=qG2SwE_6uVM",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 295,
+      "latencyMs": 242,
       "attempts": 1,
       "oembedTitle": "How to Train a Brain: Crash Course Psychology #11",
       "authorName": "CrashCourse"
@@ -243,7 +243,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=YaDvRdLMkHs",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 342,
+      "latencyMs": 254,
       "attempts": 1,
       "oembedTitle": "Existentialism: Crash Course Philosophy #16",
       "authorName": "CrashCourse"
@@ -261,7 +261,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=H_tgqj9MU8M",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 825,
+      "latencyMs": 234,
       "attempts": 1,
       "oembedTitle": "What is existentialism? | A-Z of ISMs Episode 5 - BBC Ideas",
       "authorName": "BBC Ideas"
@@ -278,7 +278,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=iSfXdNIolQA",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 299,
+      "latencyMs": 232,
       "attempts": 1,
       "oembedTitle": "PHILOSOPHY - Metaphysics: The Problem of Free Will [HD]",
       "authorName": "Wireless Philosophy"
@@ -297,7 +297,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=QoePDl14Eyc",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 315,
+      "latencyMs": 241,
       "attempts": 1,
       "oembedTitle": "The philosophy of absurdism | What is the point of life? | A-Z of ISMs Episode 1 - BBC Ideas",
       "authorName": "BBC Ideas"
@@ -317,7 +317,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=vPtzpjC7TF4",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 290,
+      "latencyMs": 234,
       "attempts": 1,
       "oembedTitle": "Is life meaningless? And other absurd questions -  Nina Medvinskaya",
       "authorName": "TED-Ed"
@@ -336,7 +336,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=-lF-uMIfL6s",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 314,
+      "latencyMs": 242,
       "attempts": 1,
       "oembedTitle": "22. Fear of death",
       "authorName": "YaleCourses"
@@ -355,7 +355,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=Ws2Y2cWme8c",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 300,
+      "latencyMs": 230,
       "attempts": 1,
       "oembedTitle": "The meaning of life according to Simone de Beauvoir - Iseult Gillespie",
       "authorName": "TED-Ed"
@@ -373,7 +373,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=q4pDUxth5fQ",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 319,
+      "latencyMs": 240,
       "attempts": 1,
       "oembedTitle": "The myth of Sisyphus - Alex Gendler",
       "authorName": "TED-Ed"
@@ -394,7 +394,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=AMFkSM5bHMo",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 293,
+      "latencyMs": 235,
       "attempts": 1,
       "oembedTitle": "PHILOSOPHY - The Good Life: Nietzsche [HD]",
       "authorName": "Wireless Philosophy"
@@ -413,7 +413,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=ALiZkclxdko",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 299,
+      "latencyMs": 247,
       "attempts": 1,
       "oembedTitle": "14. Nietzsche on Power, Knowledge and Morality",
       "authorName": "YaleCourses"
@@ -432,7 +432,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=FOoffXFpAlU",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 298,
+      "latencyMs": 233,
       "attempts": 1,
       "oembedTitle": "Metaethics: Crash Course Philosophy #32",
       "authorName": "CrashCourse"
@@ -449,7 +449,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=MLKrmw906TM",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 305,
+      "latencyMs": 237,
       "attempts": 1,
       "oembedTitle": "Cartesian Skepticism - Neo, Meet Rene: Crash Course Philosophy #5",
       "authorName": "CrashCourse"
@@ -466,7 +466,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=xehTcQeqDWs",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 302,
+      "latencyMs": 236,
       "attempts": 1,
       "oembedTitle": "PHILOSOPHY - Epistemology: Three Responses to Skepticism [HD]",
       "authorName": "Wireless Philosophy"
@@ -485,7 +485,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=2aEQDi2ZYCI",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 327,
+      "latencyMs": 243,
       "attempts": 1,
       "oembedTitle": "Ethical dilemma: What makes life worth living? - Douglas MacLean",
       "authorName": "TED-Ed"
@@ -502,7 +502,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=mjQwedC1WzI",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 298,
+      "latencyMs": 235,
       "attempts": 1,
       "oembedTitle": "Perspectives on Death: Crash Course Philosophy #17",
       "authorName": "CrashCourse"
@@ -519,7 +519,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=kXhJ3hHK9hQ",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 329,
+      "latencyMs": 240,
       "attempts": 1,
       "oembedTitle": "The Meaning of Knowledge: Crash Course Philosophy #7",
       "authorName": "CrashCourse"
@@ -538,7 +538,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=9FBxfd7DL3E",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 295,
+      "latencyMs": 229,
       "attempts": 1,
       "oembedTitle": "The new era of positive psychology | Martin Seligman",
       "authorName": "TED"
@@ -556,7 +556,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=7dep9KPWp3g",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 319,
+      "latencyMs": 240,
       "attempts": 1,
       "oembedTitle": "20. The Good Life: Happiness",
       "authorName": "YaleCourses"
@@ -575,7 +575,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=fXIeFJCqsPs",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 303,
+      "latencyMs": 234,
       "attempts": 1,
       "oembedTitle": "Mihaly Csikszentmihalyi: Flow, the secret to happiness",
       "authorName": "TED"
@@ -593,7 +593,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=0rIjFCNay2Q",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 319,
+      "latencyMs": 247,
       "attempts": 1,
       "oembedTitle": "How to enter flow state",
       "authorName": "TED-Ed"
@@ -611,7 +611,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=m4Ics03xzUQ",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 302,
+      "latencyMs": 259,
       "attempts": 1,
       "oembedTitle": "How to increase your happiness",
       "authorName": "TED-Ed"
@@ -628,7 +628,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=5JMNOKVeA9Q",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 303,
+      "latencyMs": 250,
       "attempts": 1,
       "oembedTitle": "7. Flourishing and Attachment",
       "authorName": "YaleCourses"
@@ -647,7 +647,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=_X0mgOOSpLU",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 307,
+      "latencyMs": 233,
       "attempts": 1,
       "oembedTitle": "The power of believing that you can improve | Carol Dweck | TED",
       "authorName": "TED"
@@ -665,7 +665,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=8KkKuTCFvzI",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 316,
+      "latencyMs": 241,
       "attempts": 1,
       "oembedTitle": "What Makes a Good Life? Lessons from the Longest Study on Happiness | Robert Waldinger | TED",
       "authorName": "TED"
@@ -682,7 +682,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=9hdSLiHaJz8",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 325,
+      "latencyMs": 235,
       "attempts": 1,
       "oembedTitle": "The Power of Motivation: Crash Course Psychology #17",
       "authorName": "CrashCourse"
@@ -700,7 +700,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=gAMbkJk6gnE",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 300,
+      "latencyMs": 242,
       "attempts": 1,
       "oembedTitle": "Feeling All the Feels: Crash Course Psychology #25",
       "authorName": "CrashCourse"
@@ -718,7 +718,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=juO4zxsjSjw",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 295,
+      "latencyMs": 236,
       "attempts": 1,
       "oembedTitle": "Would winning the lottery make you happier? - Raj Raghunathan",
       "authorName": "TED-Ed"
@@ -738,7 +738,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=7emS3ye3cVU",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 315,
+      "latencyMs": 242,
       "attempts": 1,
       "oembedTitle": "3. Foundations: Freud",
       "authorName": "YaleCourses"
@@ -758,7 +758,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=jdawTFsCNtc",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 308,
+      "latencyMs": 236,
       "attempts": 1,
       "oembedTitle": "Psychoanalytic theory | Behavior | MCAT | Khan Academy",
       "authorName": "khanacademymedicine"
@@ -778,7 +778,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=mUELAiHbCxc",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 300,
+      "latencyMs": 237,
       "attempts": 1,
       "oembedTitle": "Rorschach and Freudians: Crash Course Psychology #21",
       "authorName": "CrashCourse"
@@ -796,7 +796,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=rMHus-0wFSo",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 814,
+      "latencyMs": 240,
       "attempts": 1,
       "oembedTitle": "To Sleep, Perchance to Dream: Crash Course Psychology #9",
       "authorName": "CrashCourse"
@@ -815,7 +815,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=2W85Dwxx218",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 787,
+      "latencyMs": 256,
       "attempts": 1,
       "oembedTitle": "Why do we dream? - Amy Adkins",
       "authorName": "TED-Ed"
@@ -832,7 +832,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=wuhJ-GkRRQc",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 317,
+      "latencyMs": 240,
       "attempts": 1,
       "oembedTitle": "Psychological Disorders: Crash Course Psychology #28",
       "authorName": "CrashCourse"
@@ -849,7 +849,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=4wtl3q87Rn8",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 316,
+      "latencyMs": 242,
       "attempts": 1,
       "oembedTitle": "19.  What Happens When Things Go Wrong: Mental Illness, Part II",
       "authorName": "YaleCourses"
@@ -866,7 +866,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=6nEL44QkL9w",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 318,
+      "latencyMs": 242,
       "attempts": 1,
       "oembedTitle": "Getting Help - Psychotherapy: Crash Course Psychology #35",
       "authorName": "CrashCourse"
@@ -883,7 +883,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=mKG-PEVYOR8",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 810,
+      "latencyMs": 247,
       "attempts": 1,
       "oembedTitle": "History vs. Sigmund Freud - Todd Dufresne",
       "authorName": "TED-Ed"
@@ -900,7 +900,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=sUrV6oZ3zsk",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 803,
+      "latencyMs": 236,
       "attempts": 1,
       "oembedTitle": "Measuring Personality: Crash Course Psychology #22",
       "authorName": "CrashCourse"
@@ -917,7 +917,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=LYi19-Vx6go",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 310,
+      "latencyMs": 240,
       "attempts": 1,
       "oembedTitle": "How does the Rorschach inkblot test work? - Damion Searls",
       "authorName": "TED-Ed"
@@ -938,7 +938,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=R9OCA6UFE-0",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 317,
+      "latencyMs": 233,
       "attempts": 1,
       "oembedTitle": "The philosophy of Stoicism - Massimo Pigliucci",
       "authorName": "TED-Ed"
@@ -959,7 +959,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=9EN8gs7D4tY",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 514,
+      "latencyMs": 256,
       "attempts": 1,
       "oembedTitle": "8. Flourishing and Detachment",
       "authorName": "YaleCourses"
@@ -976,7 +976,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=PrvtOWEXDIQ",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 296,
+      "latencyMs": 234,
       "attempts": 1,
       "oembedTitle": "Aristotle & Virtue Theory: Crash Course Philosophy #38",
       "authorName": "CrashCourse"
@@ -993,7 +993,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=reZA81S0zfI",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 310,
+      "latencyMs": 241,
       "attempts": 1,
       "oembedTitle": "9. Virtue and Habit I",
       "authorName": "YaleCourses"
@@ -1010,7 +1010,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=Ra1Dmz-5HjU",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 302,
+      "latencyMs": 234,
       "attempts": 1,
       "oembedTitle": "What Is a Good Life?: Crash Course Philosophy #46",
       "authorName": "CrashCourse"
@@ -1027,7 +1027,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=q6Kkq7xULSo",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 297,
+      "latencyMs": 241,
       "attempts": 1,
       "oembedTitle": "5. The Well-Ordered Soul: Happiness and Harmony",
       "authorName": "YaleCourses"
@@ -1047,7 +1047,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=UEh5c1ZAbB0",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 301,
+      "latencyMs": 251,
       "attempts": 1,
       "oembedTitle": "A stoic’s guide to happiness - BBC REEL",
       "authorName": "BBC Global"
@@ -1064,7 +1064,7 @@
       "watchUrl": "https://www.youtube.com/watch?v=C8yNxXAm7F4",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 783,
+      "latencyMs": 242,
       "attempts": 1,
       "oembedTitle": "10. Virtue and Habit II",
       "authorName": "YaleCourses"

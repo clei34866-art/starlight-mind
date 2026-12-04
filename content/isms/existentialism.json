@@ -22,7 +22,10 @@
       "poster": "/media/wallpapers/existentialism-poster.webp",
       "caption": "荒漠孤影 · 存在主义动态壁纸"
     },
-    "starCoord": { "xPct": 50, "yPct": 44 }
+    "starCoord": {
+      "xPct": 50,
+      "yPct": 44
+    }
   },
   "readingPath": {
     "id": "intro-existentialism",
@@ -74,10 +77,28 @@
         }
       ],
       "sources": [
-        { "citation": "Jean-Paul Sartre, L'existentialisme est un humanisme (Éditions Nagel, 1946)", "year": 1946 },
-        { "citation": "Kevin Aho, \"Existentialism\", Stanford Encyclopedia of Philosophy", "url": "https://plato.stanford.edu/entries/existentialism/", "year": 2023 }
+        {
+          "citation": "Jean-Paul Sartre, L'existentialisme est un humanisme (Éditions Nagel, 1946)",
+          "year": 1946
+        },
+        {
+          "citation": "Kevin Aho, \"Existentialism\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/existentialism/",
+          "year": 2023
+        }
       ],
-      "tags": ["自由", "人道主义", "自我塑造"]
+      "tags": [
+        "自由",
+        "人道主义",
+        "自我塑造"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "truman-show"
+      ]
     },
     {
       "id": "existentialism:concept:radical-freedom",
@@ -116,10 +137,25 @@
         }
       ],
       "sources": [
-        { "citation": "Jean-Paul Sartre, L'Être et le Néant (1943) & L'existentialisme est un humanisme (1946)", "year": 1946 },
-        { "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP", "url": "https://plato.stanford.edu/entries/sartre/", "year": 2026 }
+        {
+          "citation": "Jean-Paul Sartre, L'Être et le Néant (1943) & L'existentialisme est un humanisme (1946)",
+          "year": 1946
+        },
+        {
+          "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP",
+          "url": "https://plato.stanford.edu/entries/sartre/",
+          "year": 2026
+        }
       ],
-      "tags": ["自由", "选择", "责任"]
+      "tags": [
+        "自由",
+        "选择",
+        "责任"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:concept:bad-faith",
@@ -141,10 +177,29 @@
       },
       "videos": [],
       "sources": [
-        { "citation": "Jean-Paul Sartre, L'Être et le Néant (1943), Part I, Ch. 2 \"La mauvaise foi\"", "year": 1943 },
-        { "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP", "url": "https://plato.stanford.edu/entries/sartre/", "year": 2026 }
+        {
+          "citation": "Jean-Paul Sartre, L'Être et le Néant (1943), Part I, Ch. 2 \"La mauvaise foi\"",
+          "year": 1943
+        },
+        {
+          "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP",
+          "url": "https://plato.stanford.edu/entries/sartre/",
+          "year": 2026
+        }
       ],
-      "tags": ["自欺", "防御", "本真性", "自由"]
+      "tags": [
+        "自欺",
+        "防御",
+        "本真性",
+        "自由"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "truman-show"
+      ]
     },
     {
       "id": "existentialism:concept:absurd",
@@ -183,10 +238,28 @@
         }
       ],
       "sources": [
-        { "citation": "Albert Camus, Le Mythe de Sisyphe (Gallimard, 1942)", "year": 1942 },
-        { "citation": "Ronald Aronson, \"Albert Camus\", Stanford Encyclopedia of Philosophy", "url": "https://plato.stanford.edu/entries/camus/", "year": 2021 }
+        {
+          "citation": "Albert Camus, Le Mythe de Sisyphe (Gallimard, 1942)",
+          "year": 1942
+        },
+        {
+          "citation": "Ronald Aronson, \"Albert Camus\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/camus/",
+          "year": 2021
+        }
       ],
-      "tags": ["荒诞", "意义", "反抗"]
+      "tags": [
+        "荒诞",
+        "意义",
+        "反抗"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "seventh-seal"
+      ]
     },
     {
       "id": "existentialism:concept:angst",
@@ -217,10 +290,25 @@
         }
       ],
       "sources": [
-        { "citation": "Søren Kierkegaard, Begrebet Angest (1844)", "year": 1844 },
-        { "citation": "Kevin Aho, \"Existentialism\", Stanford Encyclopedia of Philosophy", "url": "https://plato.stanford.edu/entries/existentialism/", "year": 2023 }
+        {
+          "citation": "Søren Kierkegaard, Begrebet Angest (1844)",
+          "year": 1844
+        },
+        {
+          "citation": "Kevin Aho, \"Existentialism\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/existentialism/",
+          "year": 2023
+        }
       ],
-      "tags": ["焦虑", "自由", "精神分析桥梁"]
+      "tags": [
+        "焦虑",
+        "自由",
+        "精神分析桥梁"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:concept:being-towards-death",
@@ -251,10 +339,28 @@
         }
       ],
       "sources": [
-        { "citation": "Martin Heidegger, Sein und Zeit (1927), §50–§53", "year": 1927 },
-        { "citation": "Mark Wrathall, \"Martin Heidegger\", Stanford Encyclopedia of Philosophy", "url": "https://plato.stanford.edu/entries/heidegger/", "year": 2025 }
+        {
+          "citation": "Martin Heidegger, Sein und Zeit (1927), §50–§53",
+          "year": 1927
+        },
+        {
+          "citation": "Mark Wrathall, \"Martin Heidegger\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/heidegger/",
+          "year": 2025
+        }
       ],
-      "tags": ["死亡", "本真性", "时间性"]
+      "tags": [
+        "死亡",
+        "本真性",
+        "时间性"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "wild-strawberries"
+      ]
     },
     {
       "id": "existentialism:concept:subjectivity",
@@ -285,10 +391,24 @@
         }
       ],
       "sources": [
-        { "citation": "Søren Kierkegaard, Concluding Unscientific Postscript (1846)", "year": 1846 },
-        { "citation": "Jean-Paul Sartre, L'existentialisme est un humanisme (1946)", "year": 1946 }
+        {
+          "citation": "Søren Kierkegaard, Concluding Unscientific Postscript (1846)",
+          "year": 1846
+        },
+        {
+          "citation": "Jean-Paul Sartre, L'existentialisme est un humanisme (1946)",
+          "year": 1946
+        }
       ],
-      "tags": ["主体性", "真理", "体验"]
+      "tags": [
+        "主体性",
+        "真理",
+        "体验"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:concept:the-other",
@@ -306,7 +426,8 @@
       ],
       "quote": {
         "text": "他人即地狱。（萨特 1965 年澄清：指人被他人眼光固化并放弃自由时的囚禁处境，并非否定交往本身。）",
-        "attribution": "让-保罗·萨特，《禁闭》（Huis clos, 1944）"
+        "attribution": "让-保罗·萨特，《禁闭》（Huis clos, 1944）",
+        "paraphrase": true
       },
       "videos": [
         {
@@ -319,10 +440,27 @@
         }
       ],
       "sources": [
-        { "citation": "Jean-Paul Sartre, Huis clos (1944) & L'Être et le Néant (1943)", "year": 1944 },
-        { "citation": "Simone de Beauvoir, Le Deuxième Sexe (1949)", "year": 1949 }
+        {
+          "citation": "Jean-Paul Sartre, Huis clos (1944) & L'Être et le Néant (1943)",
+          "year": 1944
+        },
+        {
+          "citation": "Simone de Beauvoir, Le Deuxième Sexe (1949)",
+          "year": 1949
+        }
       ],
-      "tags": ["他者", "目光", "关系"]
+      "tags": [
+        "他者",
+        "目光",
+        "关系"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "birdman"
+      ]
     },
     {
       "id": "existentialism:figure:sartre",
@@ -353,9 +491,22 @@
         }
       ],
       "sources": [
-        { "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP", "url": "https://plato.stanford.edu/entries/sartre/", "year": 2026 }
+        {
+          "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP",
+          "url": "https://plato.stanford.edu/entries/sartre/",
+          "year": 2026
+        }
       ],
-      "tags": ["萨特", "法国", "哲学家", "自由"]
+      "tags": [
+        "萨特",
+        "法国",
+        "哲学家",
+        "自由"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:figure:camus",
@@ -386,9 +537,21 @@
         }
       ],
       "sources": [
-        { "citation": "Ronald Aronson, \"Albert Camus\", Stanford Encyclopedia of Philosophy", "url": "https://plato.stanford.edu/entries/camus/", "year": 2021 }
+        {
+          "citation": "Ronald Aronson, \"Albert Camus\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/camus/",
+          "year": 2021
+        }
       ],
-      "tags": ["加缪", "荒诞", "反抗"]
+      "tags": [
+        "加缪",
+        "荒诞",
+        "反抗"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:figure:kierkegaard",
@@ -410,9 +573,21 @@
       },
       "videos": [],
       "sources": [
-        { "citation": "John Lippitt & C. Stephen Evans, \"Søren Kierkegaard\", SEP", "url": "https://plato.stanford.edu/entries/kierkegaard/", "year": 2023 }
+        {
+          "citation": "John Lippitt & C. Stephen Evans, \"Søren Kierkegaard\", SEP",
+          "url": "https://plato.stanford.edu/entries/kierkegaard/",
+          "year": 2023
+        }
       ],
-      "tags": ["克尔凯郭尔", "先驱", "焦虑"]
+      "tags": [
+        "克尔凯郭尔",
+        "先驱",
+        "焦虑"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:figure:heidegger",
@@ -434,9 +609,21 @@
       },
       "videos": [],
       "sources": [
-        { "citation": "Mark Wrathall, \"Martin Heidegger\", Stanford Encyclopedia of Philosophy", "url": "https://plato.stanford.edu/entries/heidegger/", "year": 2025 }
+        {
+          "citation": "Mark Wrathall, \"Martin Heidegger\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/heidegger/",
+          "year": 2025
+        }
       ],
-      "tags": ["海德格尔", "此在", "向死而生"]
+      "tags": [
+        "海德格尔",
+        "此在",
+        "向死而生"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:figure:beauvoir",
@@ -467,9 +654,21 @@
         }
       ],
       "sources": [
-        { "citation": "Debra Bergoffen & Megan Burke, \"Simone de Beauvoir\", SEP", "url": "https://plato.stanford.edu/entries/beauvoir/", "year": 2023 }
+        {
+          "citation": "Debra Bergoffen & Megan Burke, \"Simone de Beauvoir\", SEP",
+          "url": "https://plato.stanford.edu/entries/beauvoir/",
+          "year": 2023
+        }
       ],
-      "tags": ["波伏娃", "境遇", "他者"]
+      "tags": [
+        "波伏娃",
+        "境遇",
+        "他者"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:figure:nietzsche",
@@ -500,9 +699,21 @@
         }
       ],
       "sources": [
-        { "citation": "R. Lanier Anderson, \"Friedrich Nietzsche\", SEP", "url": "https://plato.stanford.edu/entries/nietzsche/", "year": 2026 }
+        {
+          "citation": "R. Lanier Anderson, \"Friedrich Nietzsche\", SEP",
+          "url": "https://plato.stanford.edu/entries/nietzsche/",
+          "year": 2026
+        }
       ],
-      "tags": ["尼采", "价值重估", "虚无主义"]
+      "tags": [
+        "尼采",
+        "价值重估",
+        "虚无主义"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:book:existentialism-is-a-humanism",
@@ -533,10 +744,25 @@
         }
       ],
       "sources": [
-        { "citation": "Jean-Paul Sartre, L'existentialisme est un humanisme (Éditions Nagel, 1946)", "year": 1946 },
-        { "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP", "url": "https://plato.stanford.edu/entries/sartre/", "year": 2026 }
+        {
+          "citation": "Jean-Paul Sartre, L'existentialisme est un humanisme (Éditions Nagel, 1946)",
+          "year": 1946
+        },
+        {
+          "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP",
+          "url": "https://plato.stanford.edu/entries/sartre/",
+          "year": 2026
+        }
       ],
-      "tags": ["萨特", "入门著作", "自由"]
+      "tags": [
+        "萨特",
+        "入门著作",
+        "自由"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:book:being-and-nothingness",
@@ -558,10 +784,26 @@
       },
       "videos": [],
       "sources": [
-        { "citation": "Jean-Paul Sartre, L'Être et le Néant: Essai d'ontologie phénoménologique (Gallimard, 1943)", "year": 1943 },
-        { "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP", "url": "https://plato.stanford.edu/entries/sartre/", "year": 2026 }
+        {
+          "citation": "Jean-Paul Sartre, L'Être et le Néant: Essai d'ontologie phénoménologique (Gallimard, 1943)",
+          "year": 1943
+        },
+        {
+          "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP",
+          "url": "https://plato.stanford.edu/entries/sartre/",
+          "year": 2026
+        }
       ],
-      "tags": ["萨特", "现象学", "自欺", "自由"]
+      "tags": [
+        "萨特",
+        "现象学",
+        "自欺",
+        "自由"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:book:myth-of-sisyphus",
@@ -600,10 +842,25 @@
         }
       ],
       "sources": [
-        { "citation": "Albert Camus, Le Mythe de Sisyphe (Gallimard, 1942)", "year": 1942 },
-        { "citation": "Ronald Aronson, \"Albert Camus\", Stanford Encyclopedia of Philosophy", "url": "https://plato.stanford.edu/entries/camus/", "year": 2021 }
+        {
+          "citation": "Albert Camus, Le Mythe de Sisyphe (Gallimard, 1942)",
+          "year": 1942
+        },
+        {
+          "citation": "Ronald Aronson, \"Albert Camus\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/camus/",
+          "year": 2021
+        }
       ],
-      "tags": ["加缪", "荒诞", "西西弗"]
+      "tags": [
+        "加缪",
+        "荒诞",
+        "西西弗"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:book:being-and-time",
@@ -625,10 +882,25 @@
       },
       "videos": [],
       "sources": [
-        { "citation": "Martin Heidegger, Sein und Zeit (Max Niemeyer Verlag, 1927)", "year": 1927 },
-        { "citation": "Mark Wrathall, \"Martin Heidegger\", Stanford Encyclopedia of Philosophy", "url": "https://plato.stanford.edu/entries/heidegger/", "year": 2025 }
+        {
+          "citation": "Martin Heidegger, Sein und Zeit (Max Niemeyer Verlag, 1927)",
+          "year": 1927
+        },
+        {
+          "citation": "Mark Wrathall, \"Martin Heidegger\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/heidegger/",
+          "year": 2025
+        }
       ],
-      "tags": ["海德格尔", "时间", "向死而生"]
+      "tags": [
+        "海德格尔",
+        "时间",
+        "向死而生"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:book:the-second-sex",
@@ -659,10 +931,25 @@
         }
       ],
       "sources": [
-        { "citation": "Simone de Beauvoir, Le Deuxième Sexe (Gallimard, 1949)", "year": 1949 },
-        { "citation": "Debra Bergoffen & Megan Burke, \"Simone de Beauvoir\", SEP", "url": "https://plato.stanford.edu/entries/beauvoir/", "year": 2023 }
+        {
+          "citation": "Simone de Beauvoir, Le Deuxième Sexe (Gallimard, 1949)",
+          "year": 1949
+        },
+        {
+          "citation": "Debra Bergoffen & Megan Burke, \"Simone de Beauvoir\", SEP",
+          "url": "https://plato.stanford.edu/entries/beauvoir/",
+          "year": 2023
+        }
       ],
-      "tags": ["波伏娃", "他者", "自由"]
+      "tags": [
+        "波伏娃",
+        "他者",
+        "自由"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:book:fear-and-trembling",
@@ -684,10 +971,25 @@
       },
       "videos": [],
       "sources": [
-        { "citation": "Søren Kierkegaard (Johannes de silentio), Frygt og Bæven (1843)", "year": 1843 },
-        { "citation": "John Lippitt & C. Stephen Evans, \"Søren Kierkegaard\", SEP", "url": "https://plato.stanford.edu/entries/kierkegaard/", "year": 2023 }
+        {
+          "citation": "Søren Kierkegaard (Johannes de silentio), Frygt og Bæven (1843)",
+          "year": 1843
+        },
+        {
+          "citation": "John Lippitt & C. Stephen Evans, \"Søren Kierkegaard\", SEP",
+          "url": "https://plato.stanford.edu/entries/kierkegaard/",
+          "year": 2023
+        }
       ],
-      "tags": ["克尔凯郭尔", "抉择", "信仰"]
+      "tags": [
+        "克尔凯郭尔",
+        "抉择",
+        "信仰"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:article:sep-existentialism",
@@ -705,7 +1007,8 @@
       ],
       "quote": {
         "text": "As an intellectual movement that exploded on the scene in mid-twentieth-century France, 'existentialism' is often viewed as a historically situated event that emerged against the backdrop of the Second World War...（译意：存在主义作为战后爆发的思想运动，迫使整整一代人直面死亡、自由与无意义。）",
-        "attribution": "Kevin Aho, Stanford Encyclopedia of Philosophy (2023)"
+        "attribution": "Kevin Aho, Stanford Encyclopedia of Philosophy (2023)",
+        "paraphrase": true
       },
       "videos": [
         {
@@ -726,9 +1029,21 @@
         }
       ],
       "sources": [
-        { "citation": "Kevin Aho, \"Existentialism\", Stanford Encyclopedia of Philosophy", "url": "https://plato.stanford.edu/entries/existentialism/", "year": 2023 }
+        {
+          "citation": "Kevin Aho, \"Existentialism\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/existentialism/",
+          "year": 2023
+        }
       ],
-      "tags": ["SEP", "百科综述", "文献"]
+      "tags": [
+        "SEP",
+        "百科综述",
+        "文献"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:article:sep-sartre",
@@ -746,13 +1061,26 @@
       ],
       "quote": {
         "text": "Few philosophers have been as famous in their own life-time as Jean-Paul Sartre (1905–80).（译意：极少有哲学家能在有生之年像让-保罗·萨特那样享有盛名。）",
-        "attribution": "Jack Reynolds & Pierre-Jean Renaudie, SEP (2022/2026)"
+        "attribution": "Jack Reynolds & Pierre-Jean Renaudie, SEP (2022/2026)",
+        "paraphrase": true
       },
       "videos": [],
       "sources": [
-        { "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP", "url": "https://plato.stanford.edu/entries/sartre/", "year": 2026 }
+        {
+          "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP",
+          "url": "https://plato.stanford.edu/entries/sartre/",
+          "year": 2026
+        }
       ],
-      "tags": ["SEP", "萨特", "文献"]
+      "tags": [
+        "SEP",
+        "萨特",
+        "文献"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:article:sep-camus",
@@ -770,7 +1098,8 @@
       ],
       "quote": {
         "text": "Albert Camus (1913–1960) was a journalist, editor and editorialist, playwright and director, novelist and author of short stories, political essayist and activist—and, although he more than once denied it, a philosopher.（译意：加缪集多种身份于一身——尽管多次否认，他仍是一位哲学家。）",
-        "attribution": "Ronald Aronson, Stanford Encyclopedia of Philosophy (2011/2021)"
+        "attribution": "Ronald Aronson, Stanford Encyclopedia of Philosophy (2011/2021)",
+        "paraphrase": true
       },
       "videos": [
         {
@@ -783,9 +1112,21 @@
         }
       ],
       "sources": [
-        { "citation": "Ronald Aronson, \"Albert Camus\", Stanford Encyclopedia of Philosophy", "url": "https://plato.stanford.edu/entries/camus/", "year": 2021 }
+        {
+          "citation": "Ronald Aronson, \"Albert Camus\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/camus/",
+          "year": 2021
+        }
       ],
-      "tags": ["SEP", "加缪", "文献"]
+      "tags": [
+        "SEP",
+        "加缪",
+        "文献"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     },
     {
       "id": "existentialism:article:sep-kierkegaard",
@@ -803,59 +1144,269 @@
       ],
       "quote": {
         "text": "Søren Aabye Kierkegaard (1813–1855) was an astonishingly prolific writer whose work—almost all of which was written in the 1840s—is difficult to categorize, spanning philosophy, theology, literary criticism, psychology and social critique.（译意：克尔凯郭尔作品横跨哲学、神学、文学批评、心理学与社会批判。）",
-        "attribution": "John Lippitt & C. Stephen Evans, SEP (2023)"
+        "attribution": "John Lippitt & C. Stephen Evans, SEP (2023)",
+        "paraphrase": true
       },
       "videos": [],
       "sources": [
-        { "citation": "John Lippitt & C. Stephen Evans, \"Søren Kierkegaard\", SEP", "url": "https://plato.stanford.edu/entries/kierkegaard/", "year": 2023 }
+        {
+          "citation": "John Lippitt & C. Stephen Evans, \"Søren Kierkegaard\", SEP",
+          "url": "https://plato.stanford.edu/entries/kierkegaard/",
+          "year": 2023
+        }
       ],
-      "tags": ["SEP", "克尔凯郭尔", "文献"]
+      "tags": [
+        "SEP",
+        "克尔凯郭尔",
+        "文献"
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      }
     }
   ],
   "edges": [
-    { "from": "ism:existentialism", "to": "existentialism:concept:existence-precedes-essence", "kind": "belong", "label": "核心命题" },
-    { "from": "ism:existentialism", "to": "existentialism:concept:radical-freedom", "kind": "belong", "label": "核心命题" },
-    { "from": "ism:existentialism", "to": "existentialism:concept:bad-faith", "kind": "belong", "label": "核心概念" },
-    { "from": "ism:existentialism", "to": "existentialism:concept:absurd", "kind": "belong", "label": "核心命题" },
-    { "from": "ism:existentialism", "to": "existentialism:concept:angst", "kind": "belong", "label": "核心体验" },
-    { "from": "ism:existentialism", "to": "existentialism:concept:being-towards-death", "kind": "belong", "label": "核心概念" },
-    { "from": "ism:existentialism", "to": "existentialism:concept:subjectivity", "kind": "belong", "label": "核心立场" },
-    { "from": "ism:existentialism", "to": "existentialism:concept:the-other", "kind": "belong", "label": "关系维度" },
-    { "from": "ism:existentialism", "to": "existentialism:figure:sartre", "kind": "belong", "label": "核心旗手" },
-    { "from": "ism:existentialism", "to": "existentialism:figure:camus", "kind": "belong", "label": "荒诞哲学家" },
-    { "from": "ism:existentialism", "to": "existentialism:figure:kierkegaard", "kind": "belong", "label": "思想先驱" },
-    { "from": "ism:existentialism", "to": "existentialism:figure:heidegger", "kind": "belong", "label": "存在论奠基" },
-    { "from": "ism:existentialism", "to": "existentialism:figure:beauvoir", "kind": "belong", "label": "伦理与女性主义" },
-    { "from": "ism:existentialism", "to": "existentialism:figure:nietzsche", "kind": "belong", "label": "思想先驱" },
-
-    { "from": "existentialism:figure:sartre", "to": "existentialism:concept:existence-precedes-essence", "kind": "belong", "label": "提出" },
-    { "from": "existentialism:figure:sartre", "to": "existentialism:concept:radical-freedom", "kind": "belong", "label": "论证" },
-    { "from": "existentialism:figure:sartre", "to": "existentialism:concept:bad-faith", "kind": "belong", "label": "提出并阐释" },
-    { "from": "existentialism:figure:sartre", "to": "existentialism:concept:the-other", "kind": "belong", "label": "凝视理论" },
-    { "from": "existentialism:figure:sartre", "to": "existentialism:book:existentialism-is-a-humanism", "kind": "belong", "label": "著" },
-    { "from": "existentialism:figure:sartre", "to": "existentialism:book:being-and-nothingness", "kind": "belong", "label": "著" },
-
-    { "from": "existentialism:figure:camus", "to": "existentialism:concept:absurd", "kind": "belong", "label": "系统阐述" },
-    { "from": "existentialism:figure:camus", "to": "existentialism:book:myth-of-sisyphus", "kind": "belong", "label": "著" },
-    { "from": "existentialism:figure:kierkegaard", "to": "existentialism:concept:angst", "kind": "belong", "label": "提出" },
-    { "from": "existentialism:figure:kierkegaard", "to": "existentialism:concept:subjectivity", "kind": "belong", "label": "提出" },
-    { "from": "existentialism:figure:kierkegaard", "to": "existentialism:book:fear-and-trembling", "kind": "belong", "label": "著" },
-    { "from": "existentialism:figure:heidegger", "to": "existentialism:concept:being-towards-death", "kind": "belong", "label": "提出" },
-    { "from": "existentialism:figure:heidegger", "to": "existentialism:book:being-and-time", "kind": "belong", "label": "著" },
-    { "from": "existentialism:figure:beauvoir", "to": "existentialism:concept:the-other", "kind": "belong", "label": "深化发展" },
-    { "from": "existentialism:figure:beauvoir", "to": "existentialism:book:the-second-sex", "kind": "belong", "label": "著" },
-
-    { "from": "existentialism:concept:existence-precedes-essence", "to": "existentialism:concept:radical-freedom", "kind": "related", "label": "必然导出" },
-    { "from": "existentialism:concept:radical-freedom", "to": "existentialism:concept:bad-faith", "kind": "related", "label": "逃避诱因" },
-    { "from": "existentialism:concept:bad-faith", "to": "existentialism:book:existentialism-is-a-humanism", "kind": "related", "label": "通俗回应" },
-    { "from": "existentialism:book:existentialism-is-a-humanism", "to": "existentialism:concept:absurd", "kind": "related", "label": "战后思潮对照" },
-    { "from": "existentialism:concept:angst", "to": "existentialism:concept:being-towards-death", "kind": "related", "label": "畏与有限性" },
-    { "from": "existentialism:figure:nietzsche", "to": "existentialism:concept:subjectivity", "kind": "related", "label": "价值创造" },
-    { "from": "existentialism:figure:beauvoir", "to": "existentialism:figure:sartre", "kind": "related", "label": "相互对话与修正" },
-    { "from": "existentialism:book:existentialism-is-a-humanism", "to": "existentialism:article:sep-existentialism", "kind": "related", "label": "学术词条索引" },
-    { "from": "existentialism:book:being-and-nothingness", "to": "existentialism:article:sep-sartre", "kind": "related", "label": "学术词条索引" },
-    { "from": "existentialism:book:myth-of-sisyphus", "to": "existentialism:article:sep-camus", "kind": "related", "label": "学术词条索引" },
-    { "from": "existentialism:book:fear-and-trembling", "to": "existentialism:article:sep-kierkegaard", "kind": "related", "label": "学术词条索引" }
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:existence-precedes-essence",
+      "kind": "belong",
+      "label": "核心命题"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:radical-freedom",
+      "kind": "belong",
+      "label": "核心命题"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:bad-faith",
+      "kind": "belong",
+      "label": "核心概念"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:absurd",
+      "kind": "belong",
+      "label": "核心命题"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:angst",
+      "kind": "belong",
+      "label": "核心体验"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:being-towards-death",
+      "kind": "belong",
+      "label": "核心概念"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:subjectivity",
+      "kind": "belong",
+      "label": "核心立场"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:the-other",
+      "kind": "belong",
+      "label": "关系维度"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:figure:sartre",
+      "kind": "belong",
+      "label": "核心旗手"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:figure:camus",
+      "kind": "belong",
+      "label": "荒诞哲学家"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:figure:kierkegaard",
+      "kind": "belong",
+      "label": "思想先驱"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:figure:heidegger",
+      "kind": "belong",
+      "label": "存在论奠基"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:figure:beauvoir",
+      "kind": "belong",
+      "label": "伦理与女性主义"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:figure:nietzsche",
+      "kind": "belong",
+      "label": "思想先驱"
+    },
+    {
+      "from": "existentialism:figure:sartre",
+      "to": "existentialism:concept:existence-precedes-essence",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "existentialism:figure:sartre",
+      "to": "existentialism:concept:radical-freedom",
+      "kind": "belong",
+      "label": "论证"
+    },
+    {
+      "from": "existentialism:figure:sartre",
+      "to": "existentialism:concept:bad-faith",
+      "kind": "belong",
+      "label": "提出并阐释"
+    },
+    {
+      "from": "existentialism:figure:sartre",
+      "to": "existentialism:concept:the-other",
+      "kind": "belong",
+      "label": "凝视理论"
+    },
+    {
+      "from": "existentialism:figure:sartre",
+      "to": "existentialism:book:existentialism-is-a-humanism",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "existentialism:figure:sartre",
+      "to": "existentialism:book:being-and-nothingness",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "existentialism:figure:camus",
+      "to": "existentialism:concept:absurd",
+      "kind": "belong",
+      "label": "系统阐述"
+    },
+    {
+      "from": "existentialism:figure:camus",
+      "to": "existentialism:book:myth-of-sisyphus",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "existentialism:figure:kierkegaard",
+      "to": "existentialism:concept:angst",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "existentialism:figure:kierkegaard",
+      "to": "existentialism:concept:subjectivity",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "existentialism:figure:kierkegaard",
+      "to": "existentialism:book:fear-and-trembling",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "existentialism:figure:heidegger",
+      "to": "existentialism:concept:being-towards-death",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "existentialism:figure:heidegger",
+      "to": "existentialism:book:being-and-time",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "existentialism:figure:beauvoir",
+      "to": "existentialism:concept:the-other",
+      "kind": "belong",
+      "label": "深化发展"
+    },
+    {
+      "from": "existentialism:figure:beauvoir",
+      "to": "existentialism:book:the-second-sex",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "existentialism:concept:existence-precedes-essence",
+      "to": "existentialism:concept:radical-freedom",
+      "kind": "related",
+      "label": "必然导出"
+    },
+    {
+      "from": "existentialism:concept:radical-freedom",
+      "to": "existentialism:concept:bad-faith",
+      "kind": "related",
+      "label": "逃避诱因"
+    },
+    {
+      "from": "existentialism:concept:bad-faith",
+      "to": "existentialism:book:existentialism-is-a-humanism",
+      "kind": "related",
+      "label": "通俗回应"
+    },
+    {
+      "from": "existentialism:book:existentialism-is-a-humanism",
+      "to": "existentialism:concept:absurd",
+      "kind": "related",
+      "label": "战后思潮对照"
+    },
+    {
+      "from": "existentialism:concept:angst",
+      "to": "existentialism:concept:being-towards-death",
+      "kind": "related",
+      "label": "畏与有限性"
+    },
+    {
+      "from": "existentialism:figure:nietzsche",
+      "to": "existentialism:concept:subjectivity",
+      "kind": "related",
+      "label": "价值创造"
+    },
+    {
+      "from": "existentialism:figure:beauvoir",
+      "to": "existentialism:figure:sartre",
+      "kind": "related",
+      "label": "相互对话与修正"
+    },
+    {
+      "from": "existentialism:book:existentialism-is-a-humanism",
+      "to": "existentialism:article:sep-existentialism",
+      "kind": "related",
+      "label": "学术词条索引"
+    },
+    {
+      "from": "existentialism:book:being-and-nothingness",
+      "to": "existentialism:article:sep-sartre",
+      "kind": "related",
+      "label": "学术词条索引"
+    },
+    {
+      "from": "existentialism:book:myth-of-sisyphus",
+      "to": "existentialism:article:sep-camus",
+      "kind": "related",
+      "label": "学术词条索引"
+    },
+    {
+      "from": "existentialism:book:fear-and-trembling",
+      "to": "existentialism:article:sep-kierkegaard",
+      "kind": "related",
+      "label": "学术词条索引"
+    }
   ],
   "crossWorldLinks": [
     {

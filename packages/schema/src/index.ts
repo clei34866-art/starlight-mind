@@ -86,7 +86,20 @@ export const NodeSchema = z
     quote: z.object({
       text: z.string().min(3),
       attribution: z.string().min(3),
+      translator: z.string().min(1).optional(),
+      edition: z.string().min(1).optional(),
+      page: z.string().min(1).optional(),
+      paraphrase: z.boolean().optional(),
     }),
+    review: z
+      .object({
+        status: z.enum(['ai_draft', 'verified']),
+        reviewer: z.string().optional(),
+        reviewedAt: z.string().optional(),
+        notes: z.string().optional(),
+      })
+      .optional(),
+    relatedFilms: z.array(z.string().min(1)).optional(),
     videos: z.array(VideoAttachmentSchema).max(2).default([]),
     sources: z.array(SourceSchema).min(1),
     tags: z.array(z.string()).default([]),

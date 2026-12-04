@@ -14,19 +14,37 @@ for (const file of files) {
   const ism = JSON.parse(await fs.readFile(path.join(CONTENT_ISMS_DIR, file), 'utf8'));
   for (const node of ism.nodes ?? []) {
     for (const v of node.videos ?? []) {
-      if (!v.youtubeId) continue;
-      const existing = uniqueVideos.get(v.youtubeId);
-      if (existing) {
-        if (!existing.nodeIds.includes(node.id)) existing.nodeIds.push(node.id);
-      } else {
-        uniqueVideos.set(v.youtubeId, {
-          provider: 'youtube',
-          id: v.youtubeId,
-          title: v.title,
-          channel: v.channel,
-          channelType: v.channelType,
-          nodeIds: [node.id],
-        });
+      if (v.youtubeId) {
+        const key = `yt:${v.youtubeId}`;
+        const existing = uniqueVideos.get(key);
+        if (existing) {
+          if (!existing.nodeIds.includes(node.id)) existing.nodeIds.push(node.id);
+        } else {
+          uniqueVideos.set(key, {
+            provider: 'youtube',
+            id: v.youtubeId,
+            title: v.title,
+            channel: v.channel,
+            channelType: v.channelType,
+            nodeIds: [node.id],
+          });
+        }
+      }
+      if (v.bilibiliBvid) {
+        const key = `bili:${v.bilibiliBvid}`;
+        const existing = uniqueVideos.get(key);
+        if (existing) {
+          if (!existing.nodeIds.includes(node.id)) existing.nodeIds.push(node.id);
+        } else {
+          uniqueVideos.set(key, {
+            provider: 'bilibili',
+            id: v.bilibiliBvid,
+            title: v.title,
+            channel: v.channel,
+            channelType: v.channelType,
+            nodeIds: [node.id],
+          });
+        }
       }
     }
   }
@@ -36,13 +54,63 @@ const items = Array.from(uniqueVideos.values());
 const results = new Array(items.length);
 let cursor = 0;
 
-async function fetchOnce(oembedUrl, timeoutMs) {
+async function fetchOnce(url, timeoutMs) {
   const startedAt = Date.now();
-  const res = await fetch(oembedUrl, { signal: AbortSignal.timeout(timeoutMs) });
+  const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
   return { res, latencyMs: Date.now() - startedAt };
 }
 
 async function checkOne(item) {
+  if (item.provider === 'bilibili') {
+    const watchUrl = `https://www.bilibili.com/video/${item.id}`;
+    const apiUrl = `https://api.bilibili.com/x/web-interface/view?bvid=${encodeURIComponent(item.id)}`;
+    const startedAt = Date.now();
+    try {
+      const { res, latencyMs } = await fetchOnce(apiUrl, 8000);
+      if (res.status === 412) {
+        return {
+          ...item,
+          watchUrl,
+          ok: true,
+          skipped: true,
+          httpStatus: 412,
+          latencyMs,
+          note: 'Bilibili API returned HTTP 412 anti-bot challenge; skipped without bypass.',
+        };
+      }
+      if (!res.ok) {
+        return {
+          ...item,
+          watchUrl,
+          ok: false,
+          httpStatus: res.status,
+          latencyMs,
+          error: `HTTP ${res.status}`,
+        };
+      }
+      const payload = await res.json();
+      return {
+        ...item,
+        watchUrl,
+        ok: payload.code === 0,
+        httpStatus: res.status,
+        latencyMs,
+        oembedTitle: payload.data?.title ?? null,
+        authorName: payload.data?.owner?.name ?? null,
+        error: payload.code === 0 ? undefined : payload.message ?? `API code ${payload.code}`,
+      };
+    } catch (err) {
+      return {
+        ...item,
+        watchUrl,
+        ok: false,
+        httpStatus: null,
+        latencyMs: Date.now() - startedAt,
+        error: err instanceof Error ? err.message : String(err),
+      };
+    }
+  }
+
   const watchUrl = `https://www.youtube.com/watch?v=${item.id}`;
   const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(watchUrl)}&format=json`;
   let lastError = 'Unknown error';
@@ -117,12 +185,13 @@ await fs.writeFile(REPORT_OUT, JSON.stringify(report, null, 2), 'utf8');
 
 console.log(`=== Starlight Mind Weekly Video Health Check (${okCount}/${results.length} OK) ===`);
 for (const r of results) {
-  const statusTag = r.ok ? 'PASS' : 'FAIL';
-  const detail = r.ok ? `${r.latencyMs}ms · ${r.authorName ?? r.channel}` : `${r.error}`;
-  console.log(`[${statusTag}] ${r.id} | ${r.title} (${detail}) | nodes=${r.nodeIds.length}`);
+  const statusTag = r.skipped ? 'SKIP(412)' : r.ok ? 'PASS' : 'FAIL';
+  console.log(
+    `[${statusTag}] ${r.provider}:${r.id} (${r.httpStatus ?? 'ERR'}, ${r.latencyMs}ms) -> ${r.oembedTitle ?? r.note ?? r.error}`,
+  );
 }
-console.log(`Report saved -> ${REPORT_OUT}`);
+console.log(`Saved report to ${path.relative(ROOT, REPORT_OUT)}`);
 
 if (failCount > 0) {
-  process.exit(1);
+  process.exitCode = 1;
 }

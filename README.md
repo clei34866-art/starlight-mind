@@ -1,42 +1,38 @@
-# 星空心灵 · Starlight Mind
+# 星空心灵 · Starlight Mind (v2.0)
 
-**仰望头顶的星空，潜入心灵的深海** —— 一个将 **西方哲学（星空世界）** 与 **现代心理学（海洋深度）** 平起平坐编织在同一海平面两侧的交互式双世界知识星海与 3D 思想实验平台。
+**哲学在星空，心理学在深海 · 一张可以「走进去」的思想地图。**
+
+将一个跨学科探索平台平铺在海平面上下：**西方哲学三大体系（星空世界）** 与 **现代心理学三大分支（海洋深度）** 彼此对望，配套 2D/3D 交互图谱、互动思想实验场、原典书架、概念对比、SM-2 自测记忆系统、经典影单与可分享坐标海报。
+
+🔗 **在线访问（GitHub Pages）**：https://clei34866-art.github.io/starlight-mind/
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-e4b363.svg)](./LICENSE)
 ![Node](https://img.shields.io/badge/Node-%3E%3D20-3db2ff.svg)
-![Stack](https://img.shields.io/badge/Stack-React%2019%20%C2%B7%20Three.js%20%C2%B7%20Hono%20%C2%B7%20Zod-5ce1e6.svg)
+![Stack](https://img.shields.io/badge/Stack-React%2019%20%C2%B7%20Three.js%20%C2%B7%20Tailwind%20v4%20%C2%B7%20PWA-5ce1e6.svg)
 
 ---
 
-## 视觉预览
+## v2.0 核心能力全景
 
-| 海平面分界双界封面 | 3D 全景星海与流光星桥 |
-| :---: | :---: |
-| ![Cover Page](docs/screenshots/cover.png) | ![3D Star-Sea Universe](docs/screenshots/universe-3d.png) |
+### 1. 统一设计系统与三套主题皮肤
+- `@starlight/design-tokens` 与 14 个统一 UI 基础组件（`/design-system` 规范展厅），支持一键切换：**夜空主题 (`sky`)**、**深海主题 (`sea`)** 与高对比**纸质阅读主题 (`paper`)**。
+- 严格遵循汉语排版最低字号（`>= 13px`）、柔和边界与双世界 5% 主题色克制占比。
 
-| 可点选星桥与双界对话卡 | 互动思想实验与个人星海坐标 |
-| :---: | :---: |
-| ![Bridge Dialogue Card](docs/screenshots/universe-bridge-dialogue.png) | ![Lab Result & 3D Personal Beacon](docs/screenshots/lab-result.png) |
+### 2. 核心双界探索体验
+- **`/` 封面页**：极简星象 + 静谧深海破折地平线构图，初始首包体积控制在 `<= 120 KB` gzip，首帧秒开，移动端自动暂停非首屏重视频。
+- **`/sky/:ismId` & `/sea/:ismId` 主视界**：统一左右分栏阅读门户、分阶阅读路径（入门/进阶/原典）以及「10 分钟读懂」核心入口。
+- **`/sky|sea/:ismId/graph` 2D 神经网络星图**：按缩放分级显隐标签、防重叠碰撞避让、`Tab / 方向键 / Enter / Esc` 全键盘导航，右栏知识卡片支持 **B站优先 / YouTube（附「需境外网络」标识与 B 站检索）**、Web Speech 有声朗读、Obsidian `.md` 与 Anki `.csv` 导出、审核状态标识及 GitHub 纠错直达。
+- **`/universe` 3D 双界全息星海**：26px 无底色标题浮层、极简 15% 平时连线（悬停/选中瞬间点亮）、折叠时间轴、回到全景与首次引导；移动端（`< 768px`）自动默认以清爽 2D 列表探索，支持一键切换 3D。
+- **`/lab` 6 站思想小实验场**：结合实时互动作图生成个人精神坐标，输出内含**可扫码二维码 (`1080 × 1520` PNG)** 的高清海报，支持 `?compare=...` 复制链接邀好友同图雷达对比。
 
----
+### 3. 全链路学习、对比、练习与影像模块
+- **学习与阅读**：`/books` 原典书架（含难度、时长、译本线索）、`/quick/:ismId` 10 分钟速览长图与有声导读、`/quotes` 144 条名句墙与图片导出、`/glossary` 48 个核心术语 A-Z 词典。
+- **对比与脉络**：`/compare` 概念双栏对照 + 六大主义对照矩阵 + 6 个生活问题入口；`/timeline` 20 位核心思想者年表与「师承/批判/演化」交互谱系图。
+- **练习与个人档案**：`/quiz` 60 道情景辨析题（接入 **SM-2 遗忘曲线错题调度**）、概念连连看小游戏、翻面闪卡与学习统计；`/my-stars` 每日一星、144 颗星个人亮灯星图与全量备份导出。
+- **电影与影像**：`/cinema` 24 部经典影片纯文本场景解析卡（零侵权片段）、6 条「看电影读三节点」路径、沉浸影院模式、私人影评笔记与三幕字幕短片预览。
 
-## 核心特性
-
-### 1. 六大思想体系 × 144 个学术考据节点
-全部 6 座主义均已开放并通过严格 Zod Schema、权威文献 URL 与官方公开课视频核验：
-- **↑ 星空 · 哲学（Philosophy Sky）**：`存在主义`、`斯多葛主义`、`虚无主义`
-- **↓ 深海 · 心理学（Psychology Sea）**：`行为主义（0–50m 浅滩）`、`积极心理学（50–200m 阳光层）`、`精神分析（1000m+ 深海）`
-- 合计 **144 个节点**、**240 条流派内星链**、**15 座去重跨界星桥（含 3 对双向共振双股螺旋）**、单卡正文严格凝练在 `<= 200` 字以内，支持 Video Facade 懒加载与本地学习笔记导出 Markdown。
-
-### 2. `/universe` · 3D 双界全景星海（Three.js + 自定义 GLSL 着色器）
-- **海平面分界物理质感**：自研水波镜面 `Y = 0` 分界着色器，跨越天穹与深海时自动联动 Web Audio 程序化声景低通滤波。
-- **体积流光星桥 + 穿海涟漪**：15 座星桥采用 `TubeGeometry` + 自定义 GLSL 渐层着色器（暖金 → 海银 → 冰青）、彗星脉冲突进与海平面穿镜涟漪环；支持 3D 射线拾取悬停/点击，飞入双界对望视角并弹出「双界核心张力与回响」对话抽屉。
-- **思想最短路径寻路（Dijkstra）**：一键点亮跨越哲学与心理学的最短思想链路（如 `巴甫洛夫 → 永恒轮回`、`潜意识 → 控制二分法`、`上帝已死 → 心流`）。
-- **历史演化时间轴**：公元前 450 年至今逐纪元点亮思想星辰。
-
-### 3. `/lab` · 6 站互动思想实验场 & 高清坐标海报
-- 为 6 大主义分别定制专属微交互机制：控制二分法分拣台、斯金纳强化实验箱、深海冰山声呐（0→1200m）、永恒轮回午夜敲门、西西弗斯自由滑块、心流黄金通道画板与 PERMA 星尘分配。
-- 完成后匹配 **3 × 3 = 9 种双界人格原型**、生成六维上下双界雷达图与 **`1080 × 1520` 高清分享 PNG 海报**，并可一键在 3D 星海中点亮专属个人坐标棱镜灯塔。
+### 4. PWA 离线可用与 GitHub Pages 自动构建
+- 内置 `vite-plugin-pwa` Service Worker 缓存策略（知识库 JSON `StaleWhileRevalidate`、静图 `CacheFirst`），访问一次即可离线查阅核心星图。
 
 ---
 
@@ -44,58 +40,62 @@
 
 ```text
 starlight-mind/
-├── apps/
-│   ├── web/                # React 19 + Vite + Tailwind v4 + Three.js 前端应用
-│   │   ├── public/media/wallpapers/   # 6 套暗调无缝循环 MP4 动态壁纸与 WebP 封面
-│   │   └── src/
-│   │       ├── universe/              # 3D 空间布局、历史纪元插值与加权最短路径算法
-│   │       ├── lab/                   # 6 站实验数据、双界评分引擎与 Canvas 海报渲染器
-│   │       ├── components/            # StarSea3DCanvas、2D 星图、卡片抽屉、实验组件
-│   │       └── pages/                 # Cover / SkyHero / SeaHero / Graph / Universe / Lab
-│   └── bff/                # Hono + Fuse.js + Zod Node.js BFF 服务 (/api/universe, /api/search, ...)
 ├── packages/
-│   └── schema/             # 跨前后端共享 TypeScript & Zod 契约
+│   ├── design-tokens/      # 三套主题语义 Token (sky / sea / paper)
+│   └── schema/             # 前后端共享 Zod Schema 契约（含治理与扩展引文字段）
+├── apps/
+│   ├── web/                # React 19 + Vite + Tailwind v4 + Three.js + PWA 前端
+│   │   ├── public/media/wallpapers/   # WebP 静态封面与循环背景视频
+│   │   └── src/
+│   │       ├── ui/                    # 14 个标准 UI 原语组件
+│   │       ├── data/                  # 阅读路径、书架、对比、谱系、题库、影单扩展模块
+│   │       ├── lab/                   # 实验评分、双人分享编码与二维码海报渲染
+│   │       ├── components/            # 3D 星海、2D 星图、节点卡片抽屉、全局搜索
+│   │       └── pages/                 # 全站 17 个页面路由（首屏之外全懒加载）
+│   └── bff/                # Hono + Fuse.js 本地 BFF 服务
 ├── content/
-│   └── isms/               # 6 个主义权威 JSON 知识库（唯一内容事实源）
-├── docs/                   # 内容审校报告与展示截图
-└── scripts/                # 内容校验、官方视频 oEmbed 健康巡检、壁纸压制与全栈启动脚本
+│   └── isms/               # 6 个主义权威知识库 JSON（核心事实源）
+├── docs/                   # 内容审校清单、验收报告与 CI/CD 模板
+└── scripts/                # Schema 校验、视频健康巡检与 GitHub Pages 部署脚本
 ```
 
 ---
 
-## 本地运行与构建
+## 本地运行、校验与部署
 
-需要 Node.js >= 20。
+需要 Node.js >= 20：
 
 ```bash
-# 1. 安装依赖
+# 安装依赖
 npm install
 
-# 2. 一键同时启动 BFF (3001) 与 Web 前端 (5173)
+# 本地前端开发（使用静态编译索引）
+npm run dev
+
+# 全仓开发（同时启动 BFF 3001 + Web 5173）
 npm run dev:full
 
-# 或者仅使用静态构建索引启动前端（无需启动 BFF）
-npm run dev
-```
+# 内容 Schema 校验 + TypeScript 类型检查 + 全仓构建
+npm run validate:content
+npm run typecheck
+npm run build
 
-常用校验与构建命令：
+# 巡检官方视频可用性（YouTube oEmbed & B站接口 412 优雅降级）
+npm run check:videos
 
-```bash
-npm run validate:content   # 校验全部 6 个主义 JSON 并生成前端静态索引
-npm run typecheck          # 全仓 TypeScript 类型检查
-npm run build              # 构建 schema / bff / web 生产产物
-npm run check:videos       # 实时巡检全站 YouTube oEmbed 视频有效性
+# 构建并发布至 GitHub Pages (gh-pages 分支)
+npm run deploy:pages
 ```
 
 ---
 
-## 内容规范与扩展
+## 内容治理与纠错贡献指南
 
-每新增或修改一个主义，只需编辑 `content/isms/<ism-id>.json` 并执行 `npm run validate:content`：
-- 严格校验 `id` 命名格式、环轨坐标与关系连线完整性
-- 强制单卡正文 `definition + points` 不超过 `200` 字符
-- 强制每节点最多 2 条来自高校、公共媒体或教育公益组织的真实核验视频
+每个知识节点遵循严格考据与透明审核机制（详见 [`docs/existentialism-v2-audit.md`](./docs/existentialism-v2-audit.md)）：
+1. **状态透明**：未经领域学者人工终审签字的条目保持 `review.status = "ai_draft"`（前端显示「AI 整理，待审核」）。
+2. **学术诚信**：严禁虚构书目页码、译者或未经核实的视频 ID；意译综述引文均标有 `paraphrase: true`。
+3. **快速纠错**：在任意节点卡片底部点击 **「报告错误」**，将自动填入节点 ID 并跳转 [GitHub 内容纠错模板](./.github/ISSUE_TEMPLATE/content-error.yml)。
 
 ## License
 
-[MIT](./LICENSE) © 2026 [clei34866-art](https://github.com/clei34866-art)
+MIT License

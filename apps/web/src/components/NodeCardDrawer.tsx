@@ -55,22 +55,6 @@ const CHANNEL_BADGE: Record<'university' | 'public_media' | 'education_nonprofit
   education_nonprofit: '教育公益频道',
 };
 
-interface ExtendedQuoteFields {
-  translator?: string;
-  edition?: string;
-  page?: string;
-  paraphrase?: boolean;
-}
-
-interface ExtendedNodeGovernance {
-  review?: {
-    status?: 'ai_draft' | 'verified';
-    reviewer?: string;
-    reviewedAt?: string;
-    notes?: string;
-  };
-}
-
 export function NodeCardDrawer({
   ism,
   node,
@@ -199,8 +183,8 @@ export function NodeCardDrawer({
   const bodyLen = countBodyCharacters(node.definition, node.points);
   const stepIndex = ism.readingPath?.steps.indexOf(node.id) ?? -1;
   const currentVideo = node.videos[activeVideoIdx] ?? null;
-  const quoteExtra = node.quote as typeof node.quote & ExtendedQuoteFields;
-  const gov = (node as KnowledgeNode & ExtendedNodeGovernance).review;
+  const quoteExtra = node.quote;
+  const gov = node.review;
   const isVerified = gov?.status === 'verified';
 
   const handleNoteChange = (val: string) => {
@@ -407,6 +391,18 @@ export function NodeCardDrawer({
                 </button>
               ))}
             </div>
+            {node.relatedFilms && node.relatedFilms.length > 0 && (
+              <div className="mt-2.5 flex items-center gap-2 text-[13px] text-[var(--text-muted)]">
+                <span>相关银幕意象：</span>
+                <button
+                  type="button"
+                  onClick={() => navigate('/cinema')}
+                  className="cursor-pointer text-[var(--accent-sky)] hover:underline"
+                >
+                  在主义影单查看对照场景 →
+                </button>
+              </div>
+            )}
           </section>
         )}
 

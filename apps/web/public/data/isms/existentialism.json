@@ -58,6 +58,13 @@
         "text": "人首先存在，遭遇自身，在世界中涌现，然后才定义自身。",
         "attribution": "让-保罗·萨特，《存在主义是一种人道主义》（1946）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "truman-show"
+      ],
       "videos": [
         {
           "title": "Existentialism: Crash Course Philosophy #16",
@@ -110,6 +117,10 @@
       "quote": {
         "text": "人被判处了自由。",
         "attribution": "让-保罗·萨特，《存在主义是一种人道主义》（1946；亦见《存在与虚无》1943）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
       },
       "videos": [
         {
@@ -164,6 +175,13 @@
         "text": "他在扮演一名咖啡馆侍者。",
         "attribution": "让-保罗·萨特，《存在与虚无》（1943）第一部第二章〈自欺〉"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "truman-show"
+      ],
       "videos": [],
       "sources": [
         {
@@ -201,6 +219,13 @@
         "text": "荒诞源于人的呼唤与世界那非理性的沉默之间的对峙。",
         "attribution": "阿尔贝·加缪，《西西弗神话》（1942）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "seventh-seal"
+      ],
       "videos": [
         {
           "title": "The philosophy of absurdism | What is the point of life? | A-Z of ISMs Episode 1",
@@ -254,6 +279,10 @@
         "text": "焦虑是自由的眩晕。",
         "attribution": "索伦·克尔凯郭尔，《焦虑的概念》（1844）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
       "videos": [
         {
           "title": "Existentialism: Crash Course Philosophy #16",
@@ -299,6 +328,13 @@
         "text": "死亡是此在最本己的、无所关联的、不可逾越的可能性。",
         "attribution": "马丁·海德格尔，《存在与时间》（1927）第二篇第一章（§50）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "wild-strawberries"
+      ],
       "videos": [
         {
           "title": "22. Fear of death (Yale PHIL 176: Death)",
@@ -344,6 +380,10 @@
         "text": "主体性即是真理。",
         "attribution": "索伦·克尔凯郭尔，《对〈哲学片断〉的总结性非科学附言》（1846）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
       "videos": [
         {
           "title": "Existentialism: Crash Course Philosophy #16",
@@ -386,8 +426,16 @@
       ],
       "quote": {
         "text": "他人即地狱。（萨特 1965 年澄清：指人被他人眼光固化并放弃自由时的囚禁处境，并非否定交往本身。）",
-        "attribution": "让-保罗·萨特，《禁闭》（Huis clos, 1944）"
+        "attribution": "让-保罗·萨特，《禁闭》（Huis clos, 1944）",
+        "paraphrase": true
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "birdman"
+      ],
       "videos": [
         {
           "title": "The meaning of life according to Simone de Beauvoir",
@@ -432,6 +480,10 @@
         "text": "存在主义首先是一种人道主义，因为它提醒人除了他自己之外没有别的立法者。",
         "attribution": "让-保罗·萨特，《存在主义是一种人道主义》（1946）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
       "videos": [
         {
           "title": "Existentialism: Crash Course Philosophy #16",
@@ -474,6 +526,10 @@
         "text": "真正严肃的哲学问题只有一个，那就是自杀。判断生活是否值得经历，这本身就是在回答哲学的根本问题。",
         "attribution": "阿尔贝·加缪，《西西弗神话》（1942）开篇"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
       "videos": [
         {
           "title": "The myth of Sisyphus - Alex Gendler",
@@ -515,6 +571,10 @@
         "text": "关键在于找到一个对我而言为真的真理，找到一个我愿意为之生、为之死的理念。",
         "attribution": "索伦·克尔凯郭尔，日记（1835 年 8 月 1 日）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
       "videos": [],
       "sources": [
         {
@@ -547,6 +607,10 @@
         "text": "语言是存在的家。人就居住在语言的家园中。",
         "attribution": "马丁·海德格尔，《关于人道主义的书信》（1947）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
       "videos": [],
       "sources": [
         {
@@ -578,6 +642,10 @@
       "quote": {
         "text": "女人不是天生的，而是后天变成的。",
         "attribution": "西蒙娜·德·波伏娃，《第二性》（1949）第二卷开篇"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
       },
       "videos": [
         {
@@ -620,6 +688,10 @@
         "text": "上帝死了。上帝一直死着。是我们杀死了他。",
         "attribution": "弗里德里希·尼采，《快乐的科学》（1882）第 125 节"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
       "videos": [
         {
           "title": "PHILOSOPHY - The Good Life: Nietzsche [HD]",
@@ -660,6 +732,10 @@
       "quote": {
         "text": "人在造就自己的同时，也在造就整个人类的形象。",
         "attribution": "让-保罗·萨特，《存在主义是一种人道主义》（1946）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
       },
       "videos": [
         {
@@ -706,6 +782,10 @@
         "text": "人是一种无用的激情。",
         "attribution": "让-保罗·萨特，《存在与虚无》（1943）第四部第二章结语"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
       "videos": [],
       "sources": [
         {
@@ -742,6 +822,10 @@
       "quote": {
         "text": "向着高处挣扎本身足以充实一颗人心。人们必须想象西西弗是幸福的。",
         "attribution": "阿尔贝·加缪，《西西弗神话》（1942）末章结语"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
       },
       "videos": [
         {
@@ -796,6 +880,10 @@
         "text": "此在的‘本质’在于它的生存。",
         "attribution": "马丁·海德格尔，《存在与时间》（1927）第一篇第一章（§9）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
       "videos": [],
       "sources": [
         {
@@ -831,6 +919,10 @@
       "quote": {
         "text": "男人在定义女人时，不是就她自身，而是相对于他来界定她；她不被视为一个自主的存在。",
         "attribution": "西蒙娜·德·波伏娃，《第二性》（1949）导言"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
       },
       "videos": [
         {
@@ -877,6 +969,10 @@
         "text": "信仰正是这样一个悖论：单个的个体高于普遍者。",
         "attribution": "索伦·克尔凯郭尔，《恐惧与颤栗》（1843）〈问题一〉"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
       "videos": [],
       "sources": [
         {
@@ -911,7 +1007,12 @@
       ],
       "quote": {
         "text": "As an intellectual movement that exploded on the scene in mid-twentieth-century France, 'existentialism' is often viewed as a historically situated event that emerged against the backdrop of the Second World War...（译意：存在主义作为战后爆发的思想运动，迫使整整一代人直面死亡、自由与无意义。）",
-        "attribution": "Kevin Aho, Stanford Encyclopedia of Philosophy (2023)"
+        "attribution": "Kevin Aho, Stanford Encyclopedia of Philosophy (2023)",
+        "paraphrase": true
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
       },
       "videos": [
         {
@@ -960,7 +1061,12 @@
       ],
       "quote": {
         "text": "Few philosophers have been as famous in their own life-time as Jean-Paul Sartre (1905–80).（译意：极少有哲学家能在有生之年像让-保罗·萨特那样享有盛名。）",
-        "attribution": "Jack Reynolds & Pierre-Jean Renaudie, SEP (2022/2026)"
+        "attribution": "Jack Reynolds & Pierre-Jean Renaudie, SEP (2022/2026)",
+        "paraphrase": true
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
       },
       "videos": [],
       "sources": [
@@ -992,7 +1098,12 @@
       ],
       "quote": {
         "text": "Albert Camus (1913–1960) was a journalist, editor and editorialist, playwright and director, novelist and author of short stories, political essayist and activist—and, although he more than once denied it, a philosopher.（译意：加缪集多种身份于一身——尽管多次否认，他仍是一位哲学家。）",
-        "attribution": "Ronald Aronson, Stanford Encyclopedia of Philosophy (2011/2021)"
+        "attribution": "Ronald Aronson, Stanford Encyclopedia of Philosophy (2011/2021)",
+        "paraphrase": true
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
       },
       "videos": [
         {
@@ -1033,7 +1144,12 @@
       ],
       "quote": {
         "text": "Søren Aabye Kierkegaard (1813–1855) was an astonishingly prolific writer whose work—almost all of which was written in the 1840s—is difficult to categorize, spanning philosophy, theology, literary criticism, psychology and social critique.（译意：克尔凯郭尔作品横跨哲学、神学、文学批评、心理学与社会批判。）",
-        "attribution": "John Lippitt & C. Stephen Evans, SEP (2023)"
+        "attribution": "John Lippitt & C. Stephen Evans, SEP (2023)",
+        "paraphrase": true
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
       },
       "videos": [],
       "sources": [

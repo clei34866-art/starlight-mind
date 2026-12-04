@@ -12,6 +12,9 @@ interface TransitionState {
 export function WorldTransition() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
+
   const [state, setState] = useState<TransitionState | null>(null);
   const timersRef = useRef<number[]>([]);
   const activeRef = useRef(false);
@@ -75,10 +78,10 @@ export function WorldTransition() {
       if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target as HTMLElement | null)?.isContentEditable) {
         return;
       }
-      if (e.key === 'ArrowUp' && !pathname.startsWith('/sky')) {
+      if (e.key === 'ArrowUp' && !pathnameRef.current.startsWith('/sky')) {
         e.preventDefault();
         startTransition('sky', '/sky/existentialism');
-      } else if (e.key === 'ArrowDown' && !pathname.startsWith('/sea')) {
+      } else if (e.key === 'ArrowDown' && !pathnameRef.current.startsWith('/sea')) {
         e.preventDefault();
         startTransition('sea', '/sea/psychoanalysis');
       }
@@ -89,9 +92,14 @@ export function WorldTransition() {
     return () => {
       window.removeEventListener('starlight:world-transition', onCustomTransition);
       window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [navigate]);
+
+  useEffect(() => {
+    return () => {
       clearTimers();
     };
-  }, [navigate, pathname]);
+  }, []);
 
   if (!state?.active) return null;
 

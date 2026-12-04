@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import type { Manifest } from '@starlight/schema';
+import { GraphPageSkeleton, HeroPageSkeleton, SubPageSkeleton } from './components/PageSkeletons';
 import { dataProvider } from './data/provider';
 import { CoverPage } from './pages/CoverPage';
 import { useUserStore } from './store/useUserStore';
@@ -55,14 +56,6 @@ const SearchModal = lazy(() =>
   import('./components/SearchModal').then((m) => ({ default: m.SearchModal })),
 );
 
-function RouteLoadingFallback() {
-  return (
-    <div className="flex h-screen w-screen items-center justify-center bg-[var(--bg-canvas)] text-[14px] text-[var(--text-secondary)]">
-      正在载入星海视界…
-    </div>
-  );
-}
-
 export function App() {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -105,7 +98,7 @@ export function App() {
 
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <Suspense fallback={<RouteLoadingFallback />}>
+      <Suspense fallback={<SubPageSkeleton />}>
         <Routes>
           <Route path="/" element={<CoverPage manifest={manifest} onOpenSearch={openSearch} />} />
           <Route path="/design-system" element={<DesignSystemPage />} />
@@ -123,14 +116,56 @@ export function App() {
           <Route path="/cinema" element={<CinemaPage manifest={manifest} onOpenSearch={openSearch} />} />
 
           <Route path="/sky" element={<Navigate to="/sky/existentialism" replace />} />
-          <Route path="/sky/:ismId" element={<SkyHeroPage manifest={manifest} onOpenSearch={openSearch} />} />
-          <Route path="/sky/:ismId/graph" element={<GraphPage world="sky" manifest={manifest} />} />
-          <Route path="/sky/:ismId/node/:slug" element={<GraphPage world="sky" manifest={manifest} />} />
+          <Route
+            path="/sky/:ismId"
+            element={
+              <Suspense fallback={<HeroPageSkeleton world="sky" manifest={manifest} onOpenSearch={openSearch} />}>
+                <SkyHeroPage manifest={manifest} onOpenSearch={openSearch} />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/sky/:ismId/graph"
+            element={
+              <Suspense fallback={<GraphPageSkeleton world="sky" />}>
+                <GraphPage world="sky" manifest={manifest} />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/sky/:ismId/node/:slug"
+            element={
+              <Suspense fallback={<GraphPageSkeleton world="sky" />}>
+                <GraphPage world="sky" manifest={manifest} />
+              </Suspense>
+            }
+          />
 
           <Route path="/sea" element={<Navigate to="/sea/psychoanalysis" replace />} />
-          <Route path="/sea/:ismId" element={<SeaHeroPage manifest={manifest} onOpenSearch={openSearch} />} />
-          <Route path="/sea/:ismId/graph" element={<GraphPage world="sea" manifest={manifest} />} />
-          <Route path="/sea/:ismId/node/:slug" element={<GraphPage world="sea" manifest={manifest} />} />
+          <Route
+            path="/sea/:ismId"
+            element={
+              <Suspense fallback={<HeroPageSkeleton world="sea" manifest={manifest} onOpenSearch={openSearch} />}>
+                <SeaHeroPage manifest={manifest} onOpenSearch={openSearch} />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/sea/:ismId/graph"
+            element={
+              <Suspense fallback={<GraphPageSkeleton world="sea" />}>
+                <GraphPage world="sea" manifest={manifest} />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/sea/:ismId/node/:slug"
+            element={
+              <Suspense fallback={<GraphPageSkeleton world="sea" />}>
+                <GraphPage world="sea" manifest={manifest} />
+              </Suspense>
+            }
+          />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

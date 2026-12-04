@@ -64,13 +64,19 @@ export class HttpBffProvider implements DataProvider {
     );
   }
 
-  async resolveVideo(provider: 'youtube' | 'bilibili', id: string): Promise<ResolvedVideoResult> {
+  async resolveVideo(
+    provider: 'youtube' | 'bilibili',
+    id: string,
+    page?: number,
+  ): Promise<ResolvedVideoResult> {
+    const biliPageQuery = page && page > 1 ? `?p=${page}` : '';
     const watchUrl =
       provider === 'youtube'
         ? `https://www.youtube.com/watch?v=${id}`
-        : `https://www.bilibili.com/video/${id}`;
+        : `https://www.bilibili.com/video/${id}${biliPageQuery}`;
     try {
       const params = new URLSearchParams({ provider, id });
+      if (page && page > 1) params.set('page', String(page));
       return await this.request<ResolvedVideoResult>(`/api/videos/resolve?${params.toString()}`);
     } catch (err) {
       return {

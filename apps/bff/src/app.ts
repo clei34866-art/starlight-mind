@@ -109,6 +109,7 @@ export function createApp(store: ContentStore, videoResolver: VideoResolver) {
   app.get('/api/videos/resolve', async (c) => {
     const provider = c.req.query('provider');
     const id = c.req.query('id');
+    const pageRaw = c.req.query('page');
 
     if (provider !== 'youtube' && provider !== 'bilibili') {
       return c.json({ error: 'Query param "provider" must be youtube or bilibili' }, 400);
@@ -117,7 +118,12 @@ export function createApp(store: ContentStore, videoResolver: VideoResolver) {
       return c.json({ error: 'Query param "id" is required' }, 400);
     }
 
-    const result = await videoResolver.resolve(provider, id);
+    const page = pageRaw ? Number(pageRaw) : undefined;
+    const result = await videoResolver.resolve(
+      provider,
+      id,
+      page && Number.isFinite(page) && page >= 1 ? Math.floor(page) : undefined,
+    );
     return c.json(result);
   });
 

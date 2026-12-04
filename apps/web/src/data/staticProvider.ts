@@ -138,15 +138,21 @@ export class StaticJsonProvider implements DataProvider {
     return related;
   }
 
-  async resolveVideo(provider: 'youtube' | 'bilibili', id: string): Promise<ResolvedVideoResult> {
+  async resolveVideo(
+    provider: 'youtube' | 'bilibili',
+    id: string,
+    page?: number,
+  ): Promise<ResolvedVideoResult> {
+    const biliPageQuery = page && page > 1 ? `?p=${page}` : '';
+    const biliEmbedPage = page && page > 1 ? `&page=${page}` : '';
     const watchUrl =
       provider === 'youtube'
         ? `https://www.youtube.com/watch?v=${id}`
-        : `https://www.bilibili.com/video/${id}`;
+        : `https://www.bilibili.com/video/${id}${biliPageQuery}`;
     const embedUrl =
       provider === 'youtube'
         ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`
-        : `https://player.bilibili.com/player.html?bvid=${id}&autoplay=1`;
+        : `https://player.bilibili.com/player.html?bvid=${id}${biliEmbedPage}&autoplay=1`;
     return {
       provider,
       id,

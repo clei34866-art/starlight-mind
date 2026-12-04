@@ -62,6 +62,7 @@
           "channel": "TED",
           "channelType": "education_nonprofit",
           "youtubeId": "9FBxfd7DL3E",
+          "bilibiliBvid": "BV1KB4y1N7AH",
           "bilibiliSearchKeyword": "TED 马丁塞利格曼 积极心理学新时代",
           "duration": "23:43"
         },
@@ -70,6 +71,8 @@
           "channel": "YaleCourses",
           "channelType": "university",
           "youtubeId": "7dep9KPWp3g",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 20,
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第20讲 幸福",
           "duration": "47:36"
         }
@@ -119,6 +122,7 @@
           "channel": "TED",
           "channelType": "education_nonprofit",
           "youtubeId": "fXIeFJCqsPs",
+          "bilibiliBvid": "BV1ut411x7f5",
           "bilibiliSearchKeyword": "TED 契克森米哈赖 心流 幸福的秘密",
           "duration": "18:56"
         },
@@ -127,6 +131,7 @@
           "channel": "TED-Ed",
           "channelType": "education_nonprofit",
           "youtubeId": "0rIjFCNay2Q",
+          "bilibiliBvid": "BV1HktzzNEEu",
           "bilibiliSearchKeyword": "TED-Ed How to enter flow state 如何进入心流",
           "duration": "05:03"
         }
@@ -172,6 +177,7 @@
           "channel": "TED-Ed",
           "channelType": "education_nonprofit",
           "youtubeId": "m4Ics03xzUQ",
+          "bilibiliBvid": "BV1jqr8YsEcq",
           "bilibiliSearchKeyword": "TED-Ed How to increase your happiness 幸福感",
           "duration": "06:09"
         }
@@ -221,6 +227,8 @@
           "channel": "YaleCourses",
           "channelType": "university",
           "youtubeId": "5JMNOKVeA9Q",
+          "bilibiliBvid": "BV181YjzaEA7",
+          "bilibiliPage": 7,
           "bilibiliSearchKeyword": "耶鲁公开课 哲学与人性科学 第7讲 依恋与繁荣",
           "duration": "37:46"
         }
@@ -266,6 +274,7 @@
           "channel": "TED",
           "channelType": "education_nonprofit",
           "youtubeId": "_X0mgOOSpLU",
+          "bilibiliBvid": "BV17t411j7CH",
           "bilibiliSearchKeyword": "TED 卡罗尔德韦克 成长型思维 尚未达成",
           "duration": "10:25"
         }
@@ -310,6 +319,7 @@
           "channel": "TED",
           "channelType": "education_nonprofit",
           "youtubeId": "8KkKuTCFvzI",
+          "bilibiliBvid": "BV1Uk4y1g7kG",
           "bilibiliSearchKeyword": "TED 哈佛成人发展研究 幸福 瓦尔丁格",
           "duration": "12:47"
         }
@@ -354,6 +364,8 @@
           "channel": "CrashCourse",
           "channelType": "education_nonprofit",
           "youtubeId": "9hdSLiHaJz8",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 17,
           "bilibiliSearchKeyword": "CrashCourse 心理学 17 动机 自我决定论",
           "duration": "11:20"
         }
@@ -403,6 +415,8 @@
           "channel": "CrashCourse",
           "channelType": "education_nonprofit",
           "youtubeId": "gAMbkJk6gnE",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 25,
           "bilibiliSearchKeyword": "CrashCourse 心理学 25 情绪",
           "duration": "10:51"
         }
@@ -444,6 +458,7 @@
           "channel": "TED",
           "channelType": "education_nonprofit",
           "youtubeId": "9FBxfd7DL3E",
+          "bilibiliBvid": "BV1KB4y1N7AH",
           "bilibiliSearchKeyword": "TED 马丁塞利格曼 积极心理学",
           "duration": "23:43"
         }
@@ -488,6 +503,7 @@
           "channel": "TED",
           "channelType": "education_nonprofit",
           "youtubeId": "fXIeFJCqsPs",
+          "bilibiliBvid": "BV1ut411x7f5",
           "bilibiliSearchKeyword": "TED 契克森米哈赖 心流",
           "duration": "18:56"
         },
@@ -496,6 +512,7 @@
           "channel": "TED-Ed",
           "channelType": "education_nonprofit",
           "youtubeId": "0rIjFCNay2Q",
+          "bilibiliBvid": "BV1HktzzNEEu",
           "bilibiliSearchKeyword": "TED-Ed 进入心流状态",
           "duration": "05:03"
         }
@@ -540,6 +557,8 @@
           "channel": "CrashCourse",
           "channelType": "education_nonprofit",
           "youtubeId": "gAMbkJk6gnE",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 25,
           "bilibiliSearchKeyword": "CrashCourse 心理学 25 情绪心理学",
           "duration": "10:51"
         }
@@ -581,6 +600,7 @@
           "channel": "TED",
           "channelType": "education_nonprofit",
           "youtubeId": "_X0mgOOSpLU",
+          "bilibiliBvid": "BV17t411j7CH",
           "bilibiliSearchKeyword": "TED Carol Dweck 成长型思维",
           "duration": "10:25"
         }
@@ -660,6 +680,7 @@
           "channel": "TED-Ed",
           "channelType": "education_nonprofit",
           "youtubeId": "juO4zxsjSjw",
+          "bilibiliBvid": "BV1HJ41127Km",
           "bilibiliSearchKeyword": "TED-Ed 中彩票会更幸福吗 幸福基线",
           "duration": "04:36"
         }
@@ -704,6 +725,7 @@
           "channel": "TED",
           "channelType": "education_nonprofit",
           "youtubeId": "fXIeFJCqsPs",
+          "bilibiliBvid": "BV1ut411x7f5",
           "bilibiliSearchKeyword": "TED 心流 契克森米哈赖",
           "duration": "18:56"
         }
@@ -783,6 +805,7 @@
           "channel": "TED",
           "channelType": "education_nonprofit",
           "youtubeId": "9FBxfd7DL3E",
+          "bilibiliBvid": "BV1KB4y1N7AH",
           "bilibiliSearchKeyword": "TED Seligman Flourish PERMA",
           "duration": "23:43"
         }
@@ -862,6 +885,7 @@
           "channel": "TED",
           "channelType": "education_nonprofit",
           "youtubeId": "_X0mgOOSpLU",
+          "bilibiliBvid": "BV17t411j7CH",
           "bilibiliSearchKeyword": "TED Carol Dweck Mindset 终身成长",
           "duration": "10:25"
         }
@@ -942,6 +966,8 @@
           "channel": "YaleCourses",
           "channelType": "university",
           "youtubeId": "7dep9KPWp3g",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 20,
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第20讲 幸福",
           "duration": "47:36"
         }
@@ -986,6 +1012,7 @@
           "channel": "TED-Ed",
           "channelType": "education_nonprofit",
           "youtubeId": "m4Ics03xzUQ",
+          "bilibiliBvid": "BV1jqr8YsEcq",
           "bilibiliSearchKeyword": "TED-Ed 如何提升幸福感 拓展与建构",
           "duration": "06:09"
         }
@@ -1027,6 +1054,7 @@
           "channel": "TED",
           "channelType": "education_nonprofit",
           "youtubeId": "8KkKuTCFvzI",
+          "bilibiliBvid": "BV1Uk4y1g7kG",
           "bilibiliSearchKeyword": "TED 哈佛成人发展研究 什么成就美好人生",
           "duration": "12:47"
         }
@@ -1068,6 +1096,7 @@
           "channel": "TED-Ed",
           "channelType": "education_nonprofit",
           "youtubeId": "juO4zxsjSjw",
+          "bilibiliBvid": "BV1HJ41127Km",
           "bilibiliSearchKeyword": "TED-Ed 中彩票会更幸福吗 APA",
           "duration": "04:36"
         }

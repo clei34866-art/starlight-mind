@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import type { IsmData, Manifest } from '@starlight/schema';
-import { dataProvider } from '../data/provider';
+import { getCachedIsm, loadIsmCached } from '../data/provider';
 import { ambientAudio } from '../audio/ambientAudio';
 import { IsmHeroShell } from '../components/IsmHeroShell';
 
@@ -12,12 +12,13 @@ interface SeaHeroPageProps {
 
 export function SeaHeroPage({ manifest, onOpenSearch }: SeaHeroPageProps) {
   const { ismId = 'psychoanalysis' } = useParams();
-  const [ism, setIsm] = useState<IsmData | null>(null);
+  const [ism, setIsm] = useState<IsmData | null>(() => getCachedIsm(ismId));
 
   useEffect(() => {
     let cancelled = false;
-    setIsm(null);
-    void dataProvider.getIsm(ismId).then((data) => {
+    const cached = getCachedIsm(ismId);
+    setIsm(cached);
+    void loadIsmCached(ismId).then((data) => {
       if (!cancelled) {
         setIsm(data);
         ambientAudio.setContext('sea', data.visual.depthLayer);
@@ -28,5 +29,13 @@ export function SeaHeroPage({ manifest, onOpenSearch }: SeaHeroPageProps) {
     };
   }, [ismId]);
 
-  return <IsmHeroShell world="sea" ism={ism} manifest={manifest} onOpenSearch={onOpenSearch} />;
+  return (
+    <IsmHeroShell
+      world="sea"
+      ism={ism}
+      activeIsmId={ismId}
+      manifest={manifest}
+      onOpenSearch={onOpenSearch}
+    />
+  );
 }

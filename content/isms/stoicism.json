@@ -66,7 +66,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "R9OCA6UFE-0",
           "bilibiliSearchKeyword": "TED-Ed The philosophy of Stoicism 斯多葛主义哲学",
-          "duration": "05:29"
+          "duration": "05:29",
+          "bilibiliBvid": "BV1rW411Z7KE",
+          "bilibiliPage": 12
         },
         {
           "title": "8. Flourishing and Detachment",
@@ -74,7 +76,9 @@
           "channelType": "university",
           "youtubeId": "9EN8gs7D4tY",
           "bilibiliSearchKeyword": "耶鲁公开课 哲学与人性科学 Flourishing and Detachment 斯多葛",
-          "duration": "43:29"
+          "duration": "43:29",
+          "bilibiliBvid": "BV181YjzaEA7",
+          "bilibiliPage": 8
         }
       ],
       "sources": [
@@ -87,7 +91,12 @@
           "year": 2025
         }
       ],
-      "tags": ["控制二分法", "主权", "爱比克泰德", "入门路径"]
+      "tags": [
+        "控制二分法",
+        "主权",
+        "爱比克泰德",
+        "入门路径"
+      ]
     },
     {
       "id": "stoicism:concept:virtue-as-sole-good",
@@ -114,7 +123,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "PrvtOWEXDIQ",
           "bilibiliSearchKeyword": "CrashCourse Philosophy 38 Virtue Theory 美德伦理",
-          "duration": "09:22"
+          "duration": "09:22",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 38
         },
         {
           "title": "9. Virtue and Habit I",
@@ -122,7 +133,9 @@
           "channelType": "university",
           "youtubeId": "reZA81S0zfI",
           "bilibiliSearchKeyword": "耶鲁公开课 哲学与人性科学 Virtue and Habit I",
-          "duration": "40:10"
+          "duration": "40:10",
+          "bilibiliBvid": "BV181YjzaEA7",
+          "bilibiliPage": 9
         }
       ],
       "sources": [
@@ -137,7 +150,12 @@
           "year": 2026
         }
       ],
-      "tags": ["四主德", "至善", "幸福", "入门路径"]
+      "tags": [
+        "四主德",
+        "至善",
+        "幸福",
+        "入门路径"
+      ]
     },
     {
       "id": "stoicism:concept:preferred-indifferents",
@@ -164,7 +182,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "Ra1Dmz-5HjU",
           "bilibiliSearchKeyword": "CrashCourse Philosophy 46 What Is a Good Life 美好生活",
-          "duration": "09:18"
+          "duration": "09:18",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 46
         },
         {
           "title": "5. The Well-Ordered Soul: Happiness and Harmony",
@@ -172,7 +192,9 @@
           "channelType": "university",
           "youtubeId": "q6Kkq7xULSo",
           "bilibiliSearchKeyword": "耶鲁公开课 哲学与人性科学 The Well-Ordered Soul",
-          "duration": "44:25"
+          "duration": "44:25",
+          "bilibiliBvid": "BV181YjzaEA7",
+          "bilibiliPage": 5
         }
       ],
       "sources": [
@@ -185,7 +207,11 @@
           "year": 2023
         }
       ],
-      "tags": ["价值论", "无差别物", "射箭手之喻"]
+      "tags": [
+        "价值论",
+        "无差别物",
+        "射箭手之喻"
+      ]
     },
     {
       "id": "stoicism:concept:apatheia",
@@ -212,14 +238,17 @@
           "channelType": "university",
           "youtubeId": "9EN8gs7D4tY",
           "bilibiliSearchKeyword": "耶鲁公开课 哲学与人性科学 Flourishing and Detachment",
-          "duration": "43:29"
+          "duration": "43:29",
+          "bilibiliBvid": "BV181YjzaEA7",
+          "bilibiliPage": 8
         },
         {
           "title": "A stoic’s guide to happiness - BBC REEL",
           "channel": "BBC Global",
           "channelType": "public_media",
           "youtubeId": "UEh5c1ZAbB0",
-          "bilibiliSearchKeyword": "BBC REEL A stoic's guide to happiness 斯多葛"
+          "bilibiliSearchKeyword": "BBC REEL A stoic's guide to happiness 斯多葛",
+          "bilibiliBvid": "BV1YYMZzsE1o"
         }
       ],
       "sources": [
@@ -232,7 +261,12 @@
           "year": 2023
         }
       ],
-      "tags": ["情绪调节", "理性判断", "跨世界桥", "入门路径"]
+      "tags": [
+        "情绪调节",
+        "理性判断",
+        "跨世界桥",
+        "入门路径"
+      ]
     },
     {
       "id": "stoicism:concept:logos-and-nature",
@@ -259,7 +293,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "vCGtkDzELAI",
           "bilibiliSearchKeyword": "CrashCourse Philosophy 24 Determinism vs Free Will 决定论",
-          "duration": "09:27"
+          "duration": "09:27",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 24
         }
       ],
       "sources": [
@@ -272,7 +308,12 @@
           "year": 2023
         }
       ],
-      "tags": ["逻各斯", "顺应自然", "相容论", "入门路径"]
+      "tags": [
+        "逻各斯",
+        "顺应自然",
+        "相容论",
+        "入门路径"
+      ]
     },
     {
       "id": "stoicism:concept:premeditatio-malorum",
@@ -298,7 +339,8 @@
           "channel": "BBC Global",
           "channelType": "public_media",
           "youtubeId": "UEh5c1ZAbB0",
-          "bilibiliSearchKeyword": "BBC REEL A stoic's guide to happiness 逆境预演"
+          "bilibiliSearchKeyword": "BBC REEL A stoic's guide to happiness 逆境预演",
+          "bilibiliBvid": "BV1YYMZzsE1o"
         }
       ],
       "sources": [
@@ -311,7 +353,12 @@
           "year": 2024
         }
       ],
-      "tags": ["心理操练", "逆境", "心理韧性", "跨世界桥"]
+      "tags": [
+        "心理操练",
+        "逆境",
+        "心理韧性",
+        "跨世界桥"
+      ]
     },
     {
       "id": "stoicism:concept:oikeiosis-cosmopolitanism",
@@ -342,7 +389,11 @@
           "year": 2019
         }
       ],
-      "tags": ["世界主义", "同心圆", "公共责任"]
+      "tags": [
+        "世界主义",
+        "同心圆",
+        "公共责任"
+      ]
     },
     {
       "id": "stoicism:concept:memento-mori",
@@ -369,7 +420,9 @@
           "channelType": "university",
           "youtubeId": "-lF-uMIfL6s",
           "bilibiliSearchKeyword": "耶鲁公开课 死亡哲学 Shelly Kagan 22 Fear of death",
-          "duration": "47:01"
+          "duration": "47:01",
+          "bilibiliBvid": "BV1VD4y1G7T4",
+          "bilibiliPage": 22
         }
       ],
       "sources": [
@@ -382,7 +435,12 @@
           "year": 2025
         }
       ],
-      "tags": ["有限性", "死亡", "当下", "入门路径"]
+      "tags": [
+        "有限性",
+        "死亡",
+        "当下",
+        "入门路径"
+      ]
     },
     {
       "id": "stoicism:figure:zeno-of-citium",
@@ -409,7 +467,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "R9OCA6UFE-0",
           "bilibiliSearchKeyword": "TED-Ed The philosophy of Stoicism 季蒂昂的芝诺",
-          "duration": "05:29"
+          "duration": "05:29",
+          "bilibiliBvid": "BV1rW411Z7KE",
+          "bilibiliPage": 12
         }
       ],
       "sources": [
@@ -422,7 +482,11 @@
           "year": 2023
         }
       ],
-      "tags": ["创派宗师", "彩绘柱廊", "古希腊"]
+      "tags": [
+        "创派宗师",
+        "彩绘柱廊",
+        "古希腊"
+      ]
     },
     {
       "id": "stoicism:figure:chrysippus",
@@ -449,7 +513,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "vCGtkDzELAI",
           "bilibiliSearchKeyword": "CrashCourse Philosophy 24 Determinism vs Free Will",
-          "duration": "09:27"
+          "duration": "09:27",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 24
         }
       ],
       "sources": [
@@ -462,7 +528,11 @@
           "year": 2023
         }
       ],
-      "tags": ["命题逻辑", "圆柱体喻", "认知情绪论"]
+      "tags": [
+        "命题逻辑",
+        "圆柱体喻",
+        "认知情绪论"
+      ]
     },
     {
       "id": "stoicism:figure:seneca",
@@ -489,7 +559,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "R9OCA6UFE-0",
           "bilibiliSearchKeyword": "TED-Ed The philosophy of Stoicism 塞涅卡",
-          "duration": "05:29"
+          "duration": "05:29",
+          "bilibiliBvid": "BV1rW411Z7KE",
+          "bilibiliPage": 12
         }
       ],
       "sources": [
@@ -502,7 +574,11 @@
           "year": 2024
         }
       ],
-      "tags": ["罗马斯多葛", "时间观", "书简文学"]
+      "tags": [
+        "罗马斯多葛",
+        "时间观",
+        "书简文学"
+      ]
     },
     {
       "id": "stoicism:figure:musonius-rufus",
@@ -533,7 +609,11 @@
           "year": 2023
         }
       ],
-      "tags": ["罗马的苏格拉底", "性别平等", "生活笃行"]
+      "tags": [
+        "罗马的苏格拉底",
+        "性别平等",
+        "生活笃行"
+      ]
     },
     {
       "id": "stoicism:figure:epictetus",
@@ -560,7 +640,9 @@
           "channelType": "university",
           "youtubeId": "9EN8gs7D4tY",
           "bilibiliSearchKeyword": "耶鲁公开课 哲学与人性科学 Flourishing and Detachment 爱比克泰德",
-          "duration": "43:29"
+          "duration": "43:29",
+          "bilibiliBvid": "BV181YjzaEA7",
+          "bilibiliPage": 8
         }
       ],
       "sources": [
@@ -573,7 +655,11 @@
           "year": 2025
         }
       ],
-      "tags": ["控制二分法", "精神自由", "CBT先驱"]
+      "tags": [
+        "控制二分法",
+        "精神自由",
+        "CBT先驱"
+      ]
     },
     {
       "id": "stoicism:figure:marcus-aurelius",
@@ -600,14 +686,17 @@
           "channelType": "education_nonprofit",
           "youtubeId": "R9OCA6UFE-0",
           "bilibiliSearchKeyword": "TED-Ed The philosophy of Stoicism 马可奥勒留",
-          "duration": "05:29"
+          "duration": "05:29",
+          "bilibiliBvid": "BV1rW411Z7KE",
+          "bilibiliPage": 12
         },
         {
           "title": "A stoic’s guide to happiness - BBC REEL",
           "channel": "BBC Global",
           "channelType": "public_media",
           "youtubeId": "UEh5c1ZAbB0",
-          "bilibiliSearchKeyword": "BBC REEL A stoic's guide to happiness 马可奥勒留"
+          "bilibiliSearchKeyword": "BBC REEL A stoic's guide to happiness 马可奥勒留",
+          "bilibiliBvid": "BV1YYMZzsE1o"
         }
       ],
       "sources": [
@@ -620,7 +709,11 @@
           "year": 2025
         }
       ],
-      "tags": ["哲学家皇帝", "内在城堡", "自省"]
+      "tags": [
+        "哲学家皇帝",
+        "内在城堡",
+        "自省"
+      ]
     },
     {
       "id": "stoicism:book:enchiridion",
@@ -647,7 +740,9 @@
           "channelType": "university",
           "youtubeId": "9EN8gs7D4tY",
           "bilibiliSearchKeyword": "耶鲁公开课 哲学与人性科学 Flourishing and Detachment 手册",
-          "duration": "43:29"
+          "duration": "43:29",
+          "bilibiliBvid": "BV181YjzaEA7",
+          "bilibiliPage": 8
         }
       ],
       "sources": [
@@ -660,7 +755,11 @@
           "year": 2025
         }
       ],
-      "tags": ["经典原著", "爱比克泰德", "手册"]
+      "tags": [
+        "经典原著",
+        "爱比克泰德",
+        "手册"
+      ]
     },
     {
       "id": "stoicism:book:discourses",
@@ -691,7 +790,11 @@
           "year": 2025
         }
       ],
-      "tags": ["经典原著", "课堂问答", "三重操练"]
+      "tags": [
+        "经典原著",
+        "课堂问答",
+        "三重操练"
+      ]
     },
     {
       "id": "stoicism:book:meditations",
@@ -722,7 +825,11 @@
           "year": 2025
         }
       ],
-      "tags": ["经典原著", "马可·奥勒留", "私人日志"]
+      "tags": [
+        "经典原著",
+        "马可·奥勒留",
+        "私人日志"
+      ]
     },
     {
       "id": "stoicism:book:letters-from-a-stoic",
@@ -753,7 +860,11 @@
           "year": 2024
         }
       ],
-      "tags": ["经典原著", "道德书简", "塞涅卡"]
+      "tags": [
+        "经典原著",
+        "道德书简",
+        "塞涅卡"
+      ]
     },
     {
       "id": "stoicism:book:on-the-shortness-of-life",
@@ -780,7 +891,9 @@
           "channelType": "university",
           "youtubeId": "-lF-uMIfL6s",
           "bilibiliSearchKeyword": "耶鲁公开课 死亡哲学 Shelly Kagan 22 Fear of death",
-          "duration": "47:01"
+          "duration": "47:01",
+          "bilibiliBvid": "BV1VD4y1G7T4",
+          "bilibiliPage": 22
         }
       ],
       "sources": [
@@ -793,7 +906,11 @@
           "year": 2024
         }
       ],
-      "tags": ["经典原著", "时间焦虑", "哲学生活"]
+      "tags": [
+        "经典原著",
+        "时间焦虑",
+        "哲学生活"
+      ]
     },
     {
       "id": "stoicism:book:on-anger",
@@ -824,7 +941,11 @@
           "year": 2024
         }
       ],
-      "tags": ["经典原著", "愤怒疗法", "情绪控制"]
+      "tags": [
+        "经典原著",
+        "愤怒疗法",
+        "情绪控制"
+      ]
     },
     {
       "id": "stoicism:article:sep-stoicism",
@@ -851,7 +972,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "R9OCA6UFE-0",
           "bilibiliSearchKeyword": "TED-Ed The philosophy of Stoicism",
-          "duration": "05:29"
+          "duration": "05:29",
+          "bilibiliBvid": "BV1rW411Z7KE",
+          "bilibiliPage": 12
         },
         {
           "title": "10. Virtue and Habit II",
@@ -859,7 +982,9 @@
           "channelType": "university",
           "youtubeId": "C8yNxXAm7F4",
           "bilibiliSearchKeyword": "耶鲁公开课 哲学与人性科学 Virtue and Habit II",
-          "duration": "44:38"
+          "duration": "44:38",
+          "bilibiliBvid": "BV181YjzaEA7",
+          "bilibiliPage": 10
         }
       ],
       "sources": [
@@ -869,7 +994,11 @@
           "year": 2023
         }
       ],
-      "tags": ["SEP", "斯坦福百科", "斯多葛总论"]
+      "tags": [
+        "SEP",
+        "斯坦福百科",
+        "斯多葛总论"
+      ]
     },
     {
       "id": "stoicism:article:sep-epictetus",
@@ -896,7 +1025,9 @@
           "channelType": "university",
           "youtubeId": "9EN8gs7D4tY",
           "bilibiliSearchKeyword": "耶鲁公开课 哲学与人性科学 Flourishing and Detachment",
-          "duration": "43:29"
+          "duration": "43:29",
+          "bilibiliBvid": "BV181YjzaEA7",
+          "bilibiliPage": 8
         }
       ],
       "sources": [
@@ -906,7 +1037,11 @@
           "year": 2025
         }
       ],
-      "tags": ["SEP", "爱比克泰德", "Prohairesis"]
+      "tags": [
+        "SEP",
+        "爱比克泰德",
+        "Prohairesis"
+      ]
     },
     {
       "id": "stoicism:article:sep-seneca",
@@ -934,7 +1069,11 @@
           "year": 2024
         }
       ],
-      "tags": ["SEP", "塞涅卡", "拉丁哲学"]
+      "tags": [
+        "SEP",
+        "塞涅卡",
+        "拉丁哲学"
+      ]
     },
     {
       "id": "stoicism:article:sep-marcus-aurelius",
@@ -960,7 +1099,8 @@
           "channel": "BBC Global",
           "channelType": "public_media",
           "youtubeId": "UEh5c1ZAbB0",
-          "bilibiliSearchKeyword": "BBC REEL A stoic's guide to happiness"
+          "bilibiliSearchKeyword": "BBC REEL A stoic's guide to happiness",
+          "bilibiliBvid": "BV1YYMZzsE1o"
         }
       ],
       "sources": [
@@ -970,52 +1110,254 @@
           "year": 2025
         }
       ],
-      "tags": ["SEP", "马可·奥勒留", "灵性修习"]
+      "tags": [
+        "SEP",
+        "马可·奥勒留",
+        "灵性修习"
+      ]
     }
   ],
   "edges": [
-    { "from": "ism:stoicism", "to": "stoicism:concept:dichotomy-of-control", "kind": "belong", "label": "入门起点" },
-    { "from": "ism:stoicism", "to": "stoicism:concept:virtue-as-sole-good", "kind": "belong", "label": "伦理基石" },
-    { "from": "ism:stoicism", "to": "stoicism:concept:preferred-indifferents", "kind": "belong", "label": "价值论区分" },
-    { "from": "ism:stoicism", "to": "stoicism:concept:apatheia", "kind": "belong", "label": "心灵平静" },
-    { "from": "ism:stoicism", "to": "stoicism:concept:logos-and-nature", "kind": "belong", "label": "自然秩序" },
-    { "from": "ism:stoicism", "to": "stoicism:concept:premeditatio-malorum", "kind": "belong", "label": "心理操练" },
-    { "from": "ism:stoicism", "to": "stoicism:concept:oikeiosis-cosmopolitanism", "kind": "belong", "label": "公共关怀" },
-    { "from": "ism:stoicism", "to": "stoicism:concept:memento-mori", "kind": "belong", "label": "时间觉醒" },
-    { "from": "ism:stoicism", "to": "stoicism:figure:zeno-of-citium", "kind": "belong", "label": "创立学派" },
-    { "from": "ism:stoicism", "to": "stoicism:figure:chrysippus", "kind": "belong", "label": "理论集大成" },
-    { "from": "ism:stoicism", "to": "stoicism:figure:seneca", "kind": "belong", "label": "罗马散文代表" },
-    { "from": "ism:stoicism", "to": "stoicism:figure:musonius-rufus", "kind": "belong", "label": "伦理笃行师" },
-    { "from": "ism:stoicism", "to": "stoicism:figure:epictetus", "kind": "belong", "label": "实践大师" },
-    { "from": "ism:stoicism", "to": "stoicism:figure:marcus-aurelius", "kind": "belong", "label": "哲学家皇帝" },
-
-    { "from": "stoicism:figure:zeno-of-citium", "to": "stoicism:concept:virtue-as-sole-good", "kind": "belong", "label": "确立" },
-    { "from": "stoicism:figure:zeno-of-citium", "to": "stoicism:concept:preferred-indifferents", "kind": "belong", "label": "价值区分" },
-    { "from": "stoicism:figure:chrysippus", "to": "stoicism:concept:logos-and-nature", "kind": "belong", "label": "严密论证" },
-    { "from": "stoicism:figure:musonius-rufus", "to": "stoicism:concept:oikeiosis-cosmopolitanism", "kind": "belong", "label": "公民与平等实践" },
-    { "from": "stoicism:figure:epictetus", "to": "stoicism:concept:dichotomy-of-control", "kind": "belong", "label": "核心建构" },
-    { "from": "stoicism:figure:epictetus", "to": "stoicism:concept:apatheia", "kind": "belong", "label": "印象检验" },
-    { "from": "stoicism:figure:epictetus", "to": "stoicism:book:enchiridion", "kind": "belong", "label": "讲义精炼" },
-    { "from": "stoicism:figure:epictetus", "to": "stoicism:book:discourses", "kind": "belong", "label": "课堂实录" },
-    { "from": "stoicism:figure:seneca", "to": "stoicism:book:letters-from-a-stoic", "kind": "belong", "label": "著" },
-    { "from": "stoicism:figure:seneca", "to": "stoicism:book:on-the-shortness-of-life", "kind": "belong", "label": "著" },
-    { "from": "stoicism:figure:seneca", "to": "stoicism:book:on-anger", "kind": "belong", "label": "著" },
-    { "from": "stoicism:figure:marcus-aurelius", "to": "stoicism:concept:premeditatio-malorum", "kind": "belong", "label": "每日晨练" },
-    { "from": "stoicism:figure:marcus-aurelius", "to": "stoicism:concept:memento-mori", "kind": "belong", "label": "自省校准" },
-    { "from": "stoicism:figure:marcus-aurelius", "to": "stoicism:book:meditations", "kind": "belong", "label": "手记成书" },
-
-    { "from": "stoicism:figure:musonius-rufus", "to": "stoicism:figure:epictetus", "kind": "related", "label": "师承传授" },
-    { "from": "stoicism:concept:dichotomy-of-control", "to": "stoicism:concept:virtue-as-sole-good", "kind": "related", "label": "路径①→②" },
-    { "from": "stoicism:concept:virtue-as-sole-good", "to": "stoicism:concept:apatheia", "kind": "related", "label": "路径②→③" },
-    { "from": "stoicism:concept:apatheia", "to": "stoicism:concept:logos-and-nature", "kind": "related", "label": "路径③→④" },
-    { "from": "stoicism:concept:logos-and-nature", "to": "stoicism:concept:memento-mori", "kind": "related", "label": "路径④→⑤" },
-    { "from": "stoicism:concept:virtue-as-sole-good", "to": "stoicism:concept:preferred-indifferents", "kind": "related", "label": "终极善与次级偏好" },
-    { "from": "stoicism:concept:premeditatio-malorum", "to": "stoicism:concept:memento-mori", "kind": "related", "label": "面对丧失与有限" },
-    { "from": "stoicism:concept:apatheia", "to": "stoicism:book:on-anger", "kind": "related", "label": "情绪误判与止怒" },
-    { "from": "stoicism:figure:zeno-of-citium", "to": "stoicism:article:sep-stoicism", "kind": "related", "label": "学派总览词条" },
-    { "from": "stoicism:figure:epictetus", "to": "stoicism:article:sep-epictetus", "kind": "related", "label": "学术词条" },
-    { "from": "stoicism:figure:seneca", "to": "stoicism:article:sep-seneca", "kind": "related", "label": "学术词条" },
-    { "from": "stoicism:figure:marcus-aurelius", "to": "stoicism:article:sep-marcus-aurelius", "kind": "related", "label": "学术词条" }
+    {
+      "from": "ism:stoicism",
+      "to": "stoicism:concept:dichotomy-of-control",
+      "kind": "belong",
+      "label": "入门起点"
+    },
+    {
+      "from": "ism:stoicism",
+      "to": "stoicism:concept:virtue-as-sole-good",
+      "kind": "belong",
+      "label": "伦理基石"
+    },
+    {
+      "from": "ism:stoicism",
+      "to": "stoicism:concept:preferred-indifferents",
+      "kind": "belong",
+      "label": "价值论区分"
+    },
+    {
+      "from": "ism:stoicism",
+      "to": "stoicism:concept:apatheia",
+      "kind": "belong",
+      "label": "心灵平静"
+    },
+    {
+      "from": "ism:stoicism",
+      "to": "stoicism:concept:logos-and-nature",
+      "kind": "belong",
+      "label": "自然秩序"
+    },
+    {
+      "from": "ism:stoicism",
+      "to": "stoicism:concept:premeditatio-malorum",
+      "kind": "belong",
+      "label": "心理操练"
+    },
+    {
+      "from": "ism:stoicism",
+      "to": "stoicism:concept:oikeiosis-cosmopolitanism",
+      "kind": "belong",
+      "label": "公共关怀"
+    },
+    {
+      "from": "ism:stoicism",
+      "to": "stoicism:concept:memento-mori",
+      "kind": "belong",
+      "label": "时间觉醒"
+    },
+    {
+      "from": "ism:stoicism",
+      "to": "stoicism:figure:zeno-of-citium",
+      "kind": "belong",
+      "label": "创立学派"
+    },
+    {
+      "from": "ism:stoicism",
+      "to": "stoicism:figure:chrysippus",
+      "kind": "belong",
+      "label": "理论集大成"
+    },
+    {
+      "from": "ism:stoicism",
+      "to": "stoicism:figure:seneca",
+      "kind": "belong",
+      "label": "罗马散文代表"
+    },
+    {
+      "from": "ism:stoicism",
+      "to": "stoicism:figure:musonius-rufus",
+      "kind": "belong",
+      "label": "伦理笃行师"
+    },
+    {
+      "from": "ism:stoicism",
+      "to": "stoicism:figure:epictetus",
+      "kind": "belong",
+      "label": "实践大师"
+    },
+    {
+      "from": "ism:stoicism",
+      "to": "stoicism:figure:marcus-aurelius",
+      "kind": "belong",
+      "label": "哲学家皇帝"
+    },
+    {
+      "from": "stoicism:figure:zeno-of-citium",
+      "to": "stoicism:concept:virtue-as-sole-good",
+      "kind": "belong",
+      "label": "确立"
+    },
+    {
+      "from": "stoicism:figure:zeno-of-citium",
+      "to": "stoicism:concept:preferred-indifferents",
+      "kind": "belong",
+      "label": "价值区分"
+    },
+    {
+      "from": "stoicism:figure:chrysippus",
+      "to": "stoicism:concept:logos-and-nature",
+      "kind": "belong",
+      "label": "严密论证"
+    },
+    {
+      "from": "stoicism:figure:musonius-rufus",
+      "to": "stoicism:concept:oikeiosis-cosmopolitanism",
+      "kind": "belong",
+      "label": "公民与平等实践"
+    },
+    {
+      "from": "stoicism:figure:epictetus",
+      "to": "stoicism:concept:dichotomy-of-control",
+      "kind": "belong",
+      "label": "核心建构"
+    },
+    {
+      "from": "stoicism:figure:epictetus",
+      "to": "stoicism:concept:apatheia",
+      "kind": "belong",
+      "label": "印象检验"
+    },
+    {
+      "from": "stoicism:figure:epictetus",
+      "to": "stoicism:book:enchiridion",
+      "kind": "belong",
+      "label": "讲义精炼"
+    },
+    {
+      "from": "stoicism:figure:epictetus",
+      "to": "stoicism:book:discourses",
+      "kind": "belong",
+      "label": "课堂实录"
+    },
+    {
+      "from": "stoicism:figure:seneca",
+      "to": "stoicism:book:letters-from-a-stoic",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "stoicism:figure:seneca",
+      "to": "stoicism:book:on-the-shortness-of-life",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "stoicism:figure:seneca",
+      "to": "stoicism:book:on-anger",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "stoicism:figure:marcus-aurelius",
+      "to": "stoicism:concept:premeditatio-malorum",
+      "kind": "belong",
+      "label": "每日晨练"
+    },
+    {
+      "from": "stoicism:figure:marcus-aurelius",
+      "to": "stoicism:concept:memento-mori",
+      "kind": "belong",
+      "label": "自省校准"
+    },
+    {
+      "from": "stoicism:figure:marcus-aurelius",
+      "to": "stoicism:book:meditations",
+      "kind": "belong",
+      "label": "手记成书"
+    },
+    {
+      "from": "stoicism:figure:musonius-rufus",
+      "to": "stoicism:figure:epictetus",
+      "kind": "related",
+      "label": "师承传授"
+    },
+    {
+      "from": "stoicism:concept:dichotomy-of-control",
+      "to": "stoicism:concept:virtue-as-sole-good",
+      "kind": "related",
+      "label": "路径①→②"
+    },
+    {
+      "from": "stoicism:concept:virtue-as-sole-good",
+      "to": "stoicism:concept:apatheia",
+      "kind": "related",
+      "label": "路径②→③"
+    },
+    {
+      "from": "stoicism:concept:apatheia",
+      "to": "stoicism:concept:logos-and-nature",
+      "kind": "related",
+      "label": "路径③→④"
+    },
+    {
+      "from": "stoicism:concept:logos-and-nature",
+      "to": "stoicism:concept:memento-mori",
+      "kind": "related",
+      "label": "路径④→⑤"
+    },
+    {
+      "from": "stoicism:concept:virtue-as-sole-good",
+      "to": "stoicism:concept:preferred-indifferents",
+      "kind": "related",
+      "label": "终极善与次级偏好"
+    },
+    {
+      "from": "stoicism:concept:premeditatio-malorum",
+      "to": "stoicism:concept:memento-mori",
+      "kind": "related",
+      "label": "面对丧失与有限"
+    },
+    {
+      "from": "stoicism:concept:apatheia",
+      "to": "stoicism:book:on-anger",
+      "kind": "related",
+      "label": "情绪误判与止怒"
+    },
+    {
+      "from": "stoicism:figure:zeno-of-citium",
+      "to": "stoicism:article:sep-stoicism",
+      "kind": "related",
+      "label": "学派总览词条"
+    },
+    {
+      "from": "stoicism:figure:epictetus",
+      "to": "stoicism:article:sep-epictetus",
+      "kind": "related",
+      "label": "学术词条"
+    },
+    {
+      "from": "stoicism:figure:seneca",
+      "to": "stoicism:article:sep-seneca",
+      "kind": "related",
+      "label": "学术词条"
+    },
+    {
+      "from": "stoicism:figure:marcus-aurelius",
+      "to": "stoicism:article:sep-marcus-aurelius",
+      "kind": "related",
+      "label": "学术词条"
+    }
   ],
   "crossWorldLinks": [
     {

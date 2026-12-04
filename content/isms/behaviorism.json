@@ -63,7 +63,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "H6LEcM0E0io",
           "bilibiliSearchKeyword": "TED-Ed 经典条件反射与操作性条件作用",
-          "duration": "04:13"
+          "duration": "04:13",
+          "bilibiliBvid": "BV189Ase9EW6"
         },
         {
           "title": "Classical conditioning: Neutral, conditioned, and unconditioned stimuli and responses | Khan Academy",
@@ -71,7 +72,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "-6KzZKuQ1lk",
           "bilibiliSearchKeyword": "Khan Academy Classical conditioning 经典条件反射",
-          "duration": "05:46"
+          "duration": "05:46",
+          "bilibiliBvid": "BV1Bb411Y7fP"
         }
       ],
       "sources": [
@@ -84,7 +86,12 @@
           "url": "https://dictionary.apa.org/classical-conditioning"
         }
       ],
-      "tags": ["经典条件反射", "信号学习", "跨世界桥", "入门路径"]
+      "tags": [
+        "经典条件反射",
+        "信号学习",
+        "跨世界桥",
+        "入门路径"
+      ]
     },
     {
       "id": "behaviorism:concept:operant-conditioning",
@@ -111,7 +118,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "ut1zmfolM9E",
           "bilibiliSearchKeyword": "Khan Academy 操作性条件作用 正强化 负强化",
-          "duration": "06:59"
+          "duration": "06:59",
+          "bilibiliBvid": "BV1NXbGzqE5A"
         },
         {
           "title": "4. Foundations: Skinner",
@@ -119,7 +127,9 @@
           "channelType": "university",
           "youtubeId": "rCKK6r15fro",
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 Paul Bloom 第4讲 斯金纳",
-          "duration": "58:47"
+          "duration": "58:47",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 4
         }
       ],
       "sources": [
@@ -132,7 +142,12 @@
           "url": "https://dictionary.apa.org/operant-conditioning"
         }
       ],
-      "tags": ["操作性条件作用", "正负强化", "跨世界桥", "入门路径"]
+      "tags": [
+        "操作性条件作用",
+        "正负强化",
+        "跨世界桥",
+        "入门路径"
+      ]
     },
     {
       "id": "behaviorism:concept:reinforcement-schedules",
@@ -159,7 +174,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "6Ofbt16AJgg",
           "bilibiliSearchKeyword": "Khan Academy Schedules of reinforcement 强化程序",
-          "duration": "07:49"
+          "duration": "07:49",
+          "bilibiliBvid": "BV1CE41127FC"
         }
       ],
       "sources": [
@@ -172,7 +188,12 @@
           "url": "https://dictionary.apa.org/schedules-of-reinforcement"
         }
       ],
-      "tags": ["强化程序", "变比率强化", "习惯维持", "入门路径"]
+      "tags": [
+        "强化程序",
+        "变比率强化",
+        "习惯维持",
+        "入门路径"
+      ]
     },
     {
       "id": "behaviorism:concept:extinction-and-shaping",
@@ -199,7 +220,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "kexFINXbJo4",
           "bilibiliSearchKeyword": "Khan Academy Operant conditioning Shaping 行为塑造",
-          "duration": "07:20"
+          "duration": "07:20",
+          "bilibiliBvid": "BV1Hs411d7LY"
         },
         {
           "title": "Classical conditioning: Extinction, spontaneous recovery, generalization, discrimination",
@@ -207,7 +229,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "qaOC_3KA3P8",
           "bilibiliSearchKeyword": "Khan Academy 消退 自发恢复 泛化 分化",
-          "duration": "05:34"
+          "duration": "05:34",
+          "bilibiliBvid": "BV1vWNy6AEHV",
+          "bilibiliPage": 8
         }
       ],
       "sources": [
@@ -220,7 +244,11 @@
           "url": "https://dictionary.apa.org/extinction"
         }
       ],
-      "tags": ["行为塑造", "消退", "自发恢复"]
+      "tags": [
+        "行为塑造",
+        "消退",
+        "自发恢复"
+      ]
     },
     {
       "id": "behaviorism:concept:law-of-effect",
@@ -247,7 +275,9 @@
           "channelType": "university",
           "youtubeId": "SBrCPDC21f4",
           "bilibiliSearchKeyword": "MIT 心理学导论 第9讲 学习 Learning 桑代克",
-          "duration": "46:43"
+          "duration": "46:43",
+          "bilibiliBvid": "BV1TPZKYmEuf",
+          "bilibiliPage": 9
         }
       ],
       "sources": [
@@ -260,7 +290,11 @@
           "url": "https://dictionary.apa.org/law-of-effect"
         }
       ],
-      "tags": ["效果律", "试误学习", "迷箱实验"]
+      "tags": [
+        "效果律",
+        "试误学习",
+        "迷箱实验"
+      ]
     },
     {
       "id": "behaviorism:concept:stimulus-generalization",
@@ -287,7 +321,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "qaOC_3KA3P8",
           "bilibiliSearchKeyword": "Khan Academy 刺激泛化 刺激分化",
-          "duration": "05:34"
+          "duration": "05:34",
+          "bilibiliBvid": "BV1vWNy6AEHV",
+          "bilibiliPage": 8
         }
       ],
       "sources": [
@@ -300,7 +336,11 @@
           "url": "https://dictionary.apa.org/discrimination"
         }
       ],
-      "tags": ["泛化", "分化", "线索辨别"]
+      "tags": [
+        "泛化",
+        "分化",
+        "线索辨别"
+      ]
     },
     {
       "id": "behaviorism:concept:observational-learning",
@@ -327,7 +367,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "128Ts5r9NRE",
           "bilibiliSearchKeyword": "CrashCourse 心理学 12 波波玩偶 观察学习 班杜拉",
-          "duration": "09:35"
+          "duration": "09:35",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 12
         },
         {
           "title": "Observational learning: Bobo doll experiment and social cognitive theory | MCAT | Khan Academy",
@@ -335,7 +377,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "wf3-tRpmGmY",
           "bilibiliSearchKeyword": "Khan Academy Bobo doll Observational learning",
-          "duration": "09:46"
+          "duration": "09:46",
+          "bilibiliBvid": "BV12g41167WW"
         }
       ],
       "sources": [
@@ -348,7 +391,12 @@
           "url": "https://dictionary.apa.org/observational-learning"
         }
       ],
-      "tags": ["观察学习", "替代强化", "社会认知", "入门路径"]
+      "tags": [
+        "观察学习",
+        "替代强化",
+        "社会认知",
+        "入门路径"
+      ]
     },
     {
       "id": "behaviorism:concept:radical-behaviorism",
@@ -375,7 +423,9 @@
           "channelType": "university",
           "youtubeId": "rCKK6r15fro",
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第4讲 激进行为主义",
-          "duration": "58:47"
+          "duration": "58:47",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 4
         },
         {
           "title": "Determinism vs Free Will: Crash Course Philosophy #24",
@@ -383,7 +433,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "vCGtkDzELAI",
           "bilibiliSearchKeyword": "CrashCourse 哲学 24 决定论与自由意志",
-          "duration": "09:27"
+          "duration": "09:27",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 24
         }
       ],
       "sources": [
@@ -397,7 +449,12 @@
           "url": "https://dictionary.apa.org/radical-behaviorism"
         }
       ],
-      "tags": ["激进行为主义", "私人事件", "跨世界桥", "入门路径"]
+      "tags": [
+        "激进行为主义",
+        "私人事件",
+        "跨世界桥",
+        "入门路径"
+      ]
     },
     {
       "id": "behaviorism:figure:ivan-pavlov",
@@ -424,7 +481,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "qG2SwE_6uVM",
           "bilibiliSearchKeyword": "CrashCourse 心理学 11 巴甫洛夫",
-          "duration": "11:49"
+          "duration": "11:49",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 11
         },
         {
           "title": "Lec 9 | MIT 9.00SC Introduction to Psychology, Spring 2011",
@@ -432,7 +491,9 @@
           "channelType": "university",
           "youtubeId": "SBrCPDC21f4",
           "bilibiliSearchKeyword": "MIT 9.00SC Lecture 9 巴甫洛夫",
-          "duration": "46:43"
+          "duration": "46:43",
+          "bilibiliBvid": "BV1TPZKYmEuf",
+          "bilibiliPage": 9
         }
       ],
       "sources": [
@@ -445,7 +506,11 @@
           "url": "https://dictionary.apa.org/classical-conditioning"
         }
       ],
-      "tags": ["巴甫洛夫", "生理学", "经典条件反射"]
+      "tags": [
+        "巴甫洛夫",
+        "生理学",
+        "经典条件反射"
+      ]
     },
     {
       "id": "behaviorism:figure:edward-thorndike",
@@ -476,7 +541,11 @@
           "url": "https://dictionary.apa.org/law-of-effect"
         }
       ],
-      "tags": ["桑代克", "迷箱实验", "比较心理学"]
+      "tags": [
+        "桑代克",
+        "迷箱实验",
+        "比较心理学"
+      ]
     },
     {
       "id": "behaviorism:figure:john-watson",
@@ -503,7 +572,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "qG2SwE_6uVM",
           "bilibiliSearchKeyword": "CrashCourse 心理学 11 华生",
-          "duration": "11:49"
+          "duration": "11:49",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 11
         }
       ],
       "sources": [
@@ -517,7 +588,11 @@
           "url": "https://dictionary.apa.org/behaviorism"
         }
       ],
-      "tags": ["华生", "行为主义宣言", "方法论行为主义"]
+      "tags": [
+        "华生",
+        "行为主义宣言",
+        "方法论行为主义"
+      ]
     },
     {
       "id": "behaviorism:figure:bf-skinner",
@@ -544,7 +619,9 @@
           "channelType": "university",
           "youtubeId": "rCKK6r15fro",
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第4讲 斯金纳",
-          "duration": "58:47"
+          "duration": "58:47",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 4
         },
         {
           "title": "The difference between classical and operant conditioning - Peggy Andover",
@@ -552,7 +629,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "H6LEcM0E0io",
           "bilibiliSearchKeyword": "TED-Ed 斯金纳 操作性条件作用",
-          "duration": "04:13"
+          "duration": "04:13",
+          "bilibiliBvid": "BV189Ase9EW6"
         }
       ],
       "sources": [
@@ -566,7 +644,11 @@
           "year": 2023
         }
       ],
-      "tags": ["斯金纳", "斯金纳箱", "操作行为分析"]
+      "tags": [
+        "斯金纳",
+        "斯金纳箱",
+        "操作行为分析"
+      ]
     },
     {
       "id": "behaviorism:figure:edward-tolman",
@@ -598,7 +680,11 @@
           "url": "https://dictionary.apa.org/cognitive-map"
         }
       ],
-      "tags": ["托尔曼", "潜伏学习", "认知地图"]
+      "tags": [
+        "托尔曼",
+        "潜伏学习",
+        "认知地图"
+      ]
     },
     {
       "id": "behaviorism:figure:albert-bandura",
@@ -625,7 +711,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "128Ts5r9NRE",
           "bilibiliSearchKeyword": "CrashCourse 心理学 12 班杜拉",
-          "duration": "09:35"
+          "duration": "09:35",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 12
         },
         {
           "title": "Observational learning: Bobo doll experiment and social cognitive theory | MCAT | Khan Academy",
@@ -633,7 +721,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "wf3-tRpmGmY",
           "bilibiliSearchKeyword": "Khan Academy Bandura Observational learning",
-          "duration": "09:46"
+          "duration": "09:46",
+          "bilibiliBvid": "BV12g41167WW"
         }
       ],
       "sources": [
@@ -646,7 +735,11 @@
           "url": "https://dictionary.apa.org/observational-learning"
         }
       ],
-      "tags": ["班杜拉", "自我效能感", "社会认知论"]
+      "tags": [
+        "班杜拉",
+        "自我效能感",
+        "社会认知论"
+      ]
     },
     {
       "id": "behaviorism:book:conditioned-reflexes",
@@ -673,7 +766,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "-6KzZKuQ1lk",
           "bilibiliSearchKeyword": "Khan Academy Classical conditioning 巴甫洛夫 条件反射",
-          "duration": "05:46"
+          "duration": "05:46",
+          "bilibiliBvid": "BV1Bb411Y7fP"
         }
       ],
       "sources": [
@@ -686,7 +780,11 @@
           "url": "https://dictionary.apa.org/classical-conditioning"
         }
       ],
-      "tags": ["经典原著", "巴甫洛夫", "条件反射"]
+      "tags": [
+        "经典原著",
+        "巴甫洛夫",
+        "条件反射"
+      ]
     },
     {
       "id": "behaviorism:book:animal-intelligence",
@@ -717,7 +815,11 @@
           "url": "https://dictionary.apa.org/law-of-effect"
         }
       ],
-      "tags": ["经典原著", "桑代克", "效果律"]
+      "tags": [
+        "经典原著",
+        "桑代克",
+        "效果律"
+      ]
     },
     {
       "id": "behaviorism:book:behaviorism-watson",
@@ -749,7 +851,11 @@
           "year": 2023
         }
       ],
-      "tags": ["经典原著", "华生", "环境塑形"]
+      "tags": [
+        "经典原著",
+        "华生",
+        "环境塑形"
+      ]
     },
     {
       "id": "behaviorism:book:behavior-of-organisms",
@@ -776,7 +882,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "ut1zmfolM9E",
           "bilibiliSearchKeyword": "Khan Academy Operant conditioning 操作行为分析",
-          "duration": "06:59"
+          "duration": "06:59",
+          "bilibiliBvid": "BV1NXbGzqE5A"
         }
       ],
       "sources": [
@@ -789,7 +896,11 @@
           "url": "https://dictionary.apa.org/operant-conditioning"
         }
       ],
-      "tags": ["经典原著", "斯金纳", "应用行为分析"]
+      "tags": [
+        "经典原著",
+        "斯金纳",
+        "应用行为分析"
+      ]
     },
     {
       "id": "behaviorism:book:beyond-freedom-and-dignity",
@@ -816,7 +927,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "vCGtkDzELAI",
           "bilibiliSearchKeyword": "CrashCourse Philosophy 24 自由意志 斯金纳",
-          "duration": "09:27"
+          "duration": "09:27",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 24
         }
       ],
       "sources": [
@@ -830,7 +943,11 @@
           "year": 2023
         }
       ],
-      "tags": ["经典原著", "斯金纳", "自由与决定"]
+      "tags": [
+        "经典原著",
+        "斯金纳",
+        "自由与决定"
+      ]
     },
     {
       "id": "behaviorism:book:social-learning-theory",
@@ -857,7 +974,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "wf3-tRpmGmY",
           "bilibiliSearchKeyword": "Khan Academy Social learning theory 班杜拉",
-          "duration": "09:46"
+          "duration": "09:46",
+          "bilibiliBvid": "BV12g41167WW"
         }
       ],
       "sources": [
@@ -870,7 +988,11 @@
           "url": "https://dictionary.apa.org/observational-learning"
         }
       ],
-      "tags": ["经典原著", "班杜拉", "社会学习"]
+      "tags": [
+        "经典原著",
+        "班杜拉",
+        "社会学习"
+      ]
     },
     {
       "id": "behaviorism:article:sep-behaviorism",
@@ -897,7 +1019,9 @@
           "channelType": "university",
           "youtubeId": "rCKK6r15fro",
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第4讲 行为主义",
-          "duration": "58:47"
+          "duration": "58:47",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 4
         }
       ],
       "sources": [
@@ -907,7 +1031,11 @@
           "year": 2023
         }
       ],
-      "tags": ["SEP", "斯坦福百科", "行为主义哲学"]
+      "tags": [
+        "SEP",
+        "斯坦福百科",
+        "行为主义哲学"
+      ]
     },
     {
       "id": "behaviorism:article:watson-1913-manifesto",
@@ -934,7 +1062,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "qG2SwE_6uVM",
           "bilibiliSearchKeyword": "CrashCourse 心理学 11 华生 行为主义宣言",
-          "duration": "11:49"
+          "duration": "11:49",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 11
         }
       ],
       "sources": [
@@ -944,7 +1074,11 @@
           "year": 1913
         }
       ],
-      "tags": ["原始论文", "华生1913", "心理学史"]
+      "tags": [
+        "原始论文",
+        "华生1913",
+        "心理学史"
+      ]
     },
     {
       "id": "behaviorism:article:apa-behaviorism",
@@ -971,7 +1105,9 @@
           "channelType": "university",
           "youtubeId": "SBrCPDC21f4",
           "bilibiliSearchKeyword": "MIT 9.00SC Lecture 9 Learning Conditioning",
-          "duration": "46:43"
+          "duration": "46:43",
+          "bilibiliBvid": "BV1TPZKYmEuf",
+          "bilibiliPage": 9
         }
       ],
       "sources": [
@@ -988,7 +1124,11 @@
           "url": "https://dictionary.apa.org/operant-conditioning"
         }
       ],
-      "tags": ["APA词典", "标准术语", "循证治疗"]
+      "tags": [
+        "APA词典",
+        "标准术语",
+        "循证治疗"
+      ]
     },
     {
       "id": "behaviorism:article:tolman-cognitive-maps",
@@ -1020,52 +1160,254 @@
           "url": "https://dictionary.apa.org/cognitive-map"
         }
       ],
-      "tags": ["原始论文", "托尔曼1948", "认知革命桥梁"]
+      "tags": [
+        "原始论文",
+        "托尔曼1948",
+        "认知革命桥梁"
+      ]
     }
   ],
   "edges": [
-    { "from": "ism:behaviorism", "to": "behaviorism:concept:classical-conditioning", "kind": "belong", "label": "入门起点" },
-    { "from": "ism:behaviorism", "to": "behaviorism:concept:operant-conditioning", "kind": "belong", "label": "操作核心" },
-    { "from": "ism:behaviorism", "to": "behaviorism:concept:reinforcement-schedules", "kind": "belong", "label": "强化学律" },
-    { "from": "ism:behaviorism", "to": "behaviorism:concept:extinction-and-shaping", "kind": "belong", "label": "改变机制" },
-    { "from": "ism:behaviorism", "to": "behaviorism:concept:law-of-effect", "kind": "belong", "label": "联结基石" },
-    { "from": "ism:behaviorism", "to": "behaviorism:concept:stimulus-generalization", "kind": "belong", "label": "线索泛化" },
-    { "from": "ism:behaviorism", "to": "behaviorism:concept:observational-learning", "kind": "belong", "label": "社会拓展" },
-    { "from": "ism:behaviorism", "to": "behaviorism:concept:radical-behaviorism", "kind": "belong", "label": "科学哲学" },
-    { "from": "ism:behaviorism", "to": "behaviorism:figure:ivan-pavlov", "kind": "belong", "label": "经典条件反射奠基" },
-    { "from": "ism:behaviorism", "to": "behaviorism:figure:edward-thorndike", "kind": "belong", "label": "联结主义先驱" },
-    { "from": "ism:behaviorism", "to": "behaviorism:figure:john-watson", "kind": "belong", "label": "学派创始人" },
-    { "from": "ism:behaviorism", "to": "behaviorism:figure:bf-skinner", "kind": "belong", "label": "操作行为大师" },
-    { "from": "ism:behaviorism", "to": "behaviorism:figure:edward-tolman", "kind": "belong", "label": "目的性行为主义" },
-    { "from": "ism:behaviorism", "to": "behaviorism:figure:albert-bandura", "kind": "belong", "label": "社会认知转向" },
-
-    { "from": "behaviorism:figure:ivan-pavlov", "to": "behaviorism:concept:classical-conditioning", "kind": "belong", "label": "揭示" },
-    { "from": "behaviorism:figure:ivan-pavlov", "to": "behaviorism:concept:stimulus-generalization", "kind": "belong", "label": "研究分化泛化" },
-    { "from": "behaviorism:figure:ivan-pavlov", "to": "behaviorism:book:conditioned-reflexes", "kind": "belong", "label": "著" },
-    { "from": "behaviorism:figure:edward-thorndike", "to": "behaviorism:concept:law-of-effect", "kind": "belong", "label": "提出" },
-    { "from": "behaviorism:figure:edward-thorndike", "to": "behaviorism:book:animal-intelligence", "kind": "belong", "label": "著" },
-    { "from": "behaviorism:figure:john-watson", "to": "behaviorism:concept:classical-conditioning", "kind": "belong", "label": "拓展情绪条件化" },
-    { "from": "behaviorism:figure:john-watson", "to": "behaviorism:book:behaviorism-watson", "kind": "belong", "label": "著" },
-    { "from": "behaviorism:figure:bf-skinner", "to": "behaviorism:concept:operant-conditioning", "kind": "belong", "label": "体系化" },
-    { "from": "behaviorism:figure:bf-skinner", "to": "behaviorism:concept:reinforcement-schedules", "kind": "belong", "label": "实验测定" },
-    { "from": "behaviorism:figure:bf-skinner", "to": "behaviorism:concept:extinction-and-shaping", "kind": "belong", "label": "系统化塑造" },
-    { "from": "behaviorism:figure:bf-skinner", "to": "behaviorism:concept:radical-behaviorism", "kind": "belong", "label": "倡导" },
-    { "from": "behaviorism:figure:bf-skinner", "to": "behaviorism:book:behavior-of-organisms", "kind": "belong", "label": "著" },
-    { "from": "behaviorism:figure:bf-skinner", "to": "behaviorism:book:beyond-freedom-and-dignity", "kind": "belong", "label": "著" },
-    { "from": "behaviorism:figure:albert-bandura", "to": "behaviorism:concept:observational-learning", "kind": "belong", "label": "创立" },
-    { "from": "behaviorism:figure:albert-bandura", "to": "behaviorism:book:social-learning-theory", "kind": "belong", "label": "著" },
-
-    { "from": "behaviorism:concept:classical-conditioning", "to": "behaviorism:concept:operant-conditioning", "kind": "related", "label": "路径①→②" },
-    { "from": "behaviorism:concept:operant-conditioning", "to": "behaviorism:concept:reinforcement-schedules", "kind": "related", "label": "路径②→③" },
-    { "from": "behaviorism:concept:reinforcement-schedules", "to": "behaviorism:concept:observational-learning", "kind": "related", "label": "路径③→④" },
-    { "from": "behaviorism:concept:observational-learning", "to": "behaviorism:concept:radical-behaviorism", "kind": "related", "label": "路径④→⑤" },
-    { "from": "behaviorism:concept:law-of-effect", "to": "behaviorism:concept:operant-conditioning", "kind": "related", "label": "历史先声" },
-    { "from": "behaviorism:concept:classical-conditioning", "to": "behaviorism:concept:extinction-and-shaping", "kind": "related", "label": "消退与恢复" },
-    { "from": "behaviorism:figure:edward-tolman", "to": "behaviorism:concept:radical-behaviorism", "kind": "related", "label": "中介变量 vs 纯强化" },
-    { "from": "behaviorism:figure:edward-tolman", "to": "behaviorism:article:tolman-cognitive-maps", "kind": "related", "label": "里程碑论文" },
-    { "from": "behaviorism:figure:john-watson", "to": "behaviorism:article:watson-1913-manifesto", "kind": "related", "label": "1913 宣言" },
-    { "from": "behaviorism:figure:bf-skinner", "to": "behaviorism:article:sep-behaviorism", "kind": "related", "label": "学术词条" },
-    { "from": "behaviorism:figure:ivan-pavlov", "to": "behaviorism:article:apa-behaviorism", "kind": "related", "label": "学科术语总览" }
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:classical-conditioning",
+      "kind": "belong",
+      "label": "入门起点"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:operant-conditioning",
+      "kind": "belong",
+      "label": "操作核心"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:reinforcement-schedules",
+      "kind": "belong",
+      "label": "强化学律"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:extinction-and-shaping",
+      "kind": "belong",
+      "label": "改变机制"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:law-of-effect",
+      "kind": "belong",
+      "label": "联结基石"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:stimulus-generalization",
+      "kind": "belong",
+      "label": "线索泛化"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:observational-learning",
+      "kind": "belong",
+      "label": "社会拓展"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:radical-behaviorism",
+      "kind": "belong",
+      "label": "科学哲学"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:figure:ivan-pavlov",
+      "kind": "belong",
+      "label": "经典条件反射奠基"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:figure:edward-thorndike",
+      "kind": "belong",
+      "label": "联结主义先驱"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:figure:john-watson",
+      "kind": "belong",
+      "label": "学派创始人"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:figure:bf-skinner",
+      "kind": "belong",
+      "label": "操作行为大师"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:figure:edward-tolman",
+      "kind": "belong",
+      "label": "目的性行为主义"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:figure:albert-bandura",
+      "kind": "belong",
+      "label": "社会认知转向"
+    },
+    {
+      "from": "behaviorism:figure:ivan-pavlov",
+      "to": "behaviorism:concept:classical-conditioning",
+      "kind": "belong",
+      "label": "揭示"
+    },
+    {
+      "from": "behaviorism:figure:ivan-pavlov",
+      "to": "behaviorism:concept:stimulus-generalization",
+      "kind": "belong",
+      "label": "研究分化泛化"
+    },
+    {
+      "from": "behaviorism:figure:ivan-pavlov",
+      "to": "behaviorism:book:conditioned-reflexes",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "behaviorism:figure:edward-thorndike",
+      "to": "behaviorism:concept:law-of-effect",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "behaviorism:figure:edward-thorndike",
+      "to": "behaviorism:book:animal-intelligence",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "behaviorism:figure:john-watson",
+      "to": "behaviorism:concept:classical-conditioning",
+      "kind": "belong",
+      "label": "拓展情绪条件化"
+    },
+    {
+      "from": "behaviorism:figure:john-watson",
+      "to": "behaviorism:book:behaviorism-watson",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "behaviorism:figure:bf-skinner",
+      "to": "behaviorism:concept:operant-conditioning",
+      "kind": "belong",
+      "label": "体系化"
+    },
+    {
+      "from": "behaviorism:figure:bf-skinner",
+      "to": "behaviorism:concept:reinforcement-schedules",
+      "kind": "belong",
+      "label": "实验测定"
+    },
+    {
+      "from": "behaviorism:figure:bf-skinner",
+      "to": "behaviorism:concept:extinction-and-shaping",
+      "kind": "belong",
+      "label": "系统化塑造"
+    },
+    {
+      "from": "behaviorism:figure:bf-skinner",
+      "to": "behaviorism:concept:radical-behaviorism",
+      "kind": "belong",
+      "label": "倡导"
+    },
+    {
+      "from": "behaviorism:figure:bf-skinner",
+      "to": "behaviorism:book:behavior-of-organisms",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "behaviorism:figure:bf-skinner",
+      "to": "behaviorism:book:beyond-freedom-and-dignity",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "behaviorism:figure:albert-bandura",
+      "to": "behaviorism:concept:observational-learning",
+      "kind": "belong",
+      "label": "创立"
+    },
+    {
+      "from": "behaviorism:figure:albert-bandura",
+      "to": "behaviorism:book:social-learning-theory",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "behaviorism:concept:classical-conditioning",
+      "to": "behaviorism:concept:operant-conditioning",
+      "kind": "related",
+      "label": "路径①→②"
+    },
+    {
+      "from": "behaviorism:concept:operant-conditioning",
+      "to": "behaviorism:concept:reinforcement-schedules",
+      "kind": "related",
+      "label": "路径②→③"
+    },
+    {
+      "from": "behaviorism:concept:reinforcement-schedules",
+      "to": "behaviorism:concept:observational-learning",
+      "kind": "related",
+      "label": "路径③→④"
+    },
+    {
+      "from": "behaviorism:concept:observational-learning",
+      "to": "behaviorism:concept:radical-behaviorism",
+      "kind": "related",
+      "label": "路径④→⑤"
+    },
+    {
+      "from": "behaviorism:concept:law-of-effect",
+      "to": "behaviorism:concept:operant-conditioning",
+      "kind": "related",
+      "label": "历史先声"
+    },
+    {
+      "from": "behaviorism:concept:classical-conditioning",
+      "to": "behaviorism:concept:extinction-and-shaping",
+      "kind": "related",
+      "label": "消退与恢复"
+    },
+    {
+      "from": "behaviorism:figure:edward-tolman",
+      "to": "behaviorism:concept:radical-behaviorism",
+      "kind": "related",
+      "label": "中介变量 vs 纯强化"
+    },
+    {
+      "from": "behaviorism:figure:edward-tolman",
+      "to": "behaviorism:article:tolman-cognitive-maps",
+      "kind": "related",
+      "label": "里程碑论文"
+    },
+    {
+      "from": "behaviorism:figure:john-watson",
+      "to": "behaviorism:article:watson-1913-manifesto",
+      "kind": "related",
+      "label": "1913 宣言"
+    },
+    {
+      "from": "behaviorism:figure:bf-skinner",
+      "to": "behaviorism:article:sep-behaviorism",
+      "kind": "related",
+      "label": "学术词条"
+    },
+    {
+      "from": "behaviorism:figure:ivan-pavlov",
+      "to": "behaviorism:article:apa-behaviorism",
+      "kind": "related",
+      "label": "学科术语总览"
+    }
   ],
   "crossWorldLinks": [
     {

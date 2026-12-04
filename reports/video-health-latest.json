@@ -1,8 +1,11 @@
 {
-  "checkedAt": "2026-12-04T00:37:48.556Z",
-  "totalUniqueVideos": 58,
-  "okCount": 58,
+  "checkedAt": "2026-12-04T02:06:22.236Z",
+  "totalUniqueVideos": 116,
+  "okCount": 116,
   "failCount": 0,
+  "totalUniqueSources": 71,
+  "srcOkCount": 71,
+  "srcFailCount": 0,
   "results": [
     {
       "provider": "youtube",
@@ -17,10 +20,27 @@
       "watchUrl": "https://www.youtube.com/watch?v=H6LEcM0E0io",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 906,
+      "latencyMs": 979,
       "attempts": 1,
       "oembedTitle": "The difference between classical and operant conditioning - Peggy Andover",
       "authorName": "TED-Ed"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV189Ase9EW6",
+      "page": 1,
+      "title": "The difference between classical and operant conditioning - Peggy Andover",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:classical-conditioning",
+        "behaviorism:figure:bf-skinner"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV189Ase9EW6",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1541,
+      "oembedTitle": "【TED-Ed】经典条件反射和操作性条件反射的区别"
     },
     {
       "provider": "youtube",
@@ -35,10 +55,27 @@
       "watchUrl": "https://www.youtube.com/watch?v=-6KzZKuQ1lk",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 871,
+      "latencyMs": 256,
       "attempts": 1,
       "oembedTitle": "Classical conditioning: Neutral, conditioned, and unconditioned stimuli and responses | Khan Academy",
       "authorName": "khanacademymedicine"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1Bb411Y7fP",
+      "page": 1,
+      "title": "Classical conditioning: Neutral, conditioned, and unconditioned stimuli and responses | Khan Academy",
+      "channel": "khanacademymedicine",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:classical-conditioning",
+        "behaviorism:book:conditioned-reflexes"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1Bb411Y7fP",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1429,
+      "oembedTitle": "心理学18-学习理论：行为主义学习理论"
     },
     {
       "provider": "youtube",
@@ -53,10 +90,27 @@
       "watchUrl": "https://www.youtube.com/watch?v=ut1zmfolM9E",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 236,
+      "latencyMs": 279,
       "attempts": 1,
       "oembedTitle": "Operant conditioning: Positive-and-negative reinforcement and punishment | MCAT | Khan Academy",
       "authorName": "khanacademymedicine"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1NXbGzqE5A",
+      "page": 1,
+      "title": "Operant conditioning: Positive-and-negative reinforcement and punishment | MCAT | Khan Academy",
+      "channel": "khanacademymedicine",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:operant-conditioning",
+        "behaviorism:book:behavior-of-organisms"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1NXbGzqE5A",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 526,
+      "oembedTitle": "【985心理学第一名学姐】一口气背完斯金纳所有考点！｜操作型条件反射、强化理论、行为的学习｜16大必背心理学家系列｜心理学考研"
     },
     {
       "provider": "youtube",
@@ -73,10 +127,29 @@
       "watchUrl": "https://www.youtube.com/watch?v=rCKK6r15fro",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 254,
+      "latencyMs": 290,
       "attempts": 1,
       "oembedTitle": "4. Foundations: Skinner",
       "authorName": "YaleCourses"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV13pkFBdEtG",
+      "page": 4,
+      "title": "4. Foundations: Skinner",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "behaviorism:concept:operant-conditioning",
+        "behaviorism:concept:radical-behaviorism",
+        "behaviorism:figure:bf-skinner",
+        "behaviorism:article:sep-behaviorism"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV13pkFBdEtG?p=4",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 550,
+      "oembedTitle": "【耶鲁大学】Paul Bloom《心理学导论》 [P4: 04-基础：斯金纳]"
     },
     {
       "provider": "youtube",
@@ -90,10 +163,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=6Ofbt16AJgg",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 235,
+      "latencyMs": 262,
       "attempts": 1,
       "oembedTitle": "Operant conditioning: Schedules of reinforcement | Behavior | MCAT | Khan Academy",
       "authorName": "khanacademymedicine"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1CE41127FC",
+      "page": 1,
+      "title": "Operant conditioning: Schedules of reinforcement | Behavior | MCAT | Khan Academy",
+      "channel": "khanacademymedicine",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:reinforcement-schedules"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1CE41127FC",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 565,
+      "oembedTitle": "【Extra Credits】双语·斯金纳的箱子理论：游戏如何强制玩家上瘾 The Skinner Box How Games Condition People"
     },
     {
       "provider": "youtube",
@@ -107,10 +196,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=kexFINXbJo4",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 245,
+      "latencyMs": 259,
       "attempts": 1,
       "oembedTitle": "Operant conditioning: Shaping | Behavior | MCAT | Khan Academy",
       "authorName": "khanacademymedicine"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1Hs411d7LY",
+      "page": 1,
+      "title": "Operant conditioning: Shaping | Behavior | MCAT | Khan Academy",
+      "channel": "khanacademymedicine",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:extinction-and-shaping"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1Hs411d7LY",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 499,
+      "oembedTitle": "【行为主义】斯金纳箱"
     },
     {
       "provider": "youtube",
@@ -125,10 +230,27 @@
       "watchUrl": "https://www.youtube.com/watch?v=qaOC_3KA3P8",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 233,
+      "latencyMs": 264,
       "attempts": 1,
       "oembedTitle": "Classical conditioning: Extinction, spontaneous recovery, generalization, discrimination",
       "authorName": "khanacademymedicine"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1vWNy6AEHV",
+      "page": 8,
+      "title": "Classical conditioning: Extinction, spontaneous recovery, generalization, discrimination",
+      "channel": "khanacademymedicine",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:extinction-and-shaping",
+        "behaviorism:concept:stimulus-generalization"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1vWNy6AEHV?p=8",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 655,
+      "oembedTitle": "医学院入学考试【MCAT行为科学】MCAT Behavioral Science [P8: 08. Chapter 3 - Learning and Memory Lecture (1_2)]"
     },
     {
       "provider": "youtube",
@@ -144,10 +266,28 @@
       "watchUrl": "https://www.youtube.com/watch?v=SBrCPDC21f4",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 238,
+      "latencyMs": 256,
       "attempts": 1,
       "oembedTitle": "Lec 9 | MIT 9.00SC Introduction to Psychology, Spring 2011",
       "authorName": "MIT OpenCourseWare"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1TPZKYmEuf",
+      "page": 9,
+      "title": "Lec 9 | MIT 9.00SC Introduction to Psychology, Spring 2011",
+      "channel": "MIT OpenCourseWare",
+      "channelType": "university",
+      "nodeIds": [
+        "behaviorism:concept:law-of-effect",
+        "behaviorism:figure:ivan-pavlov",
+        "behaviorism:article:apa-behaviorism"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1TPZKYmEuf?p=9",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 737,
+      "oembedTitle": "【麻省理工 • 中英】心理学导论 MIT 9.00SC（Introduction to Psycholo，Fall 2011） [P9: P09 Lec 9 - MIT 9.00SC Introduction to Psychology, Spring 2011]"
     },
     {
       "provider": "youtube",
@@ -162,10 +302,27 @@
       "watchUrl": "https://www.youtube.com/watch?v=128Ts5r9NRE",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 241,
+      "latencyMs": 274,
       "attempts": 1,
       "oembedTitle": "The Bobo Beatdown: Crash Course Psychology #12",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1ZA1xBjEwW",
+      "page": 12,
+      "title": "The Bobo Beatdown: Crash Course Psychology #12",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:observational-learning",
+        "behaviorism:figure:albert-bandura"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1ZA1xBjEwW?p=12",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 601,
+      "oembedTitle": "Crash Course Psychology [P12: 12-12.The Bobo Beatdown - Crash Course Psychology #12]"
     },
     {
       "provider": "youtube",
@@ -181,10 +338,28 @@
       "watchUrl": "https://www.youtube.com/watch?v=wf3-tRpmGmY",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 242,
+      "latencyMs": 264,
       "attempts": 1,
       "oembedTitle": "Observational learning: Bobo doll experiment and social cognitive theory | MCAT | Khan Academy",
       "authorName": "khanacademymedicine"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV12g41167WW",
+      "page": 1,
+      "title": "Observational learning: Bobo doll experiment and social cognitive theory | MCAT | Khan Academy",
+      "channel": "khanacademymedicine",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:observational-learning",
+        "behaviorism:figure:albert-bandura",
+        "behaviorism:book:social-learning-theory"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV12g41167WW",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 503,
+      "oembedTitle": "班杜拉  波波玩偶实验  观察学习"
     },
     {
       "provider": "youtube",
@@ -202,10 +377,30 @@
       "watchUrl": "https://www.youtube.com/watch?v=vCGtkDzELAI",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 238,
+      "latencyMs": 299,
       "attempts": 1,
       "oembedTitle": "Determinism vs Free Will: Crash Course Philosophy #24",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV143PGzMEaH",
+      "page": 24,
+      "title": "Determinism vs Free Will: Crash Course Philosophy #24",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:concept:radical-behaviorism",
+        "behaviorism:book:beyond-freedom-and-dignity",
+        "existentialism:concept:radical-freedom",
+        "stoicism:concept:logos-and-nature",
+        "stoicism:figure:chrysippus"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV143PGzMEaH?p=24",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 574,
+      "oembedTitle": "10分钟速成课：哲学 [P24: 24. 决定论VS自由意志_高清 720P]"
     },
     {
       "provider": "youtube",
@@ -221,10 +416,28 @@
       "watchUrl": "https://www.youtube.com/watch?v=qG2SwE_6uVM",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 242,
+      "latencyMs": 266,
       "attempts": 1,
       "oembedTitle": "How to Train a Brain: Crash Course Psychology #11",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1ZA1xBjEwW",
+      "page": 11,
+      "title": "How to Train a Brain: Crash Course Psychology #11",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "behaviorism:figure:ivan-pavlov",
+        "behaviorism:figure:john-watson",
+        "behaviorism:article:watson-1913-manifesto"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1ZA1xBjEwW?p=11",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 601,
+      "oembedTitle": "Crash Course Psychology [P11: 11-11.How to Train a Brain - Crash Course Psychology #11]"
     },
     {
       "provider": "youtube",
@@ -243,10 +456,31 @@
       "watchUrl": "https://www.youtube.com/watch?v=YaDvRdLMkHs",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 254,
+      "latencyMs": 268,
       "attempts": 1,
       "oembedTitle": "Existentialism: Crash Course Philosophy #16",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV143PGzMEaH",
+      "page": 16,
+      "title": "Existentialism: Crash Course Philosophy #16",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "existentialism:concept:existence-precedes-essence",
+        "existentialism:concept:angst",
+        "existentialism:concept:subjectivity",
+        "existentialism:figure:sartre",
+        "existentialism:book:existentialism-is-a-humanism",
+        "existentialism:article:sep-existentialism"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV143PGzMEaH?p=16",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 503,
+      "oembedTitle": "10分钟速成课：哲学 [P16: 16. 存在主义_高清 720P]"
     },
     {
       "provider": "youtube",
@@ -261,10 +495,27 @@
       "watchUrl": "https://www.youtube.com/watch?v=H_tgqj9MU8M",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 234,
+      "latencyMs": 250,
       "attempts": 1,
       "oembedTitle": "What is existentialism? | A-Z of ISMs Episode 5 - BBC Ideas",
       "authorName": "BBC Ideas"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1XL411h72c",
+      "page": 14,
+      "title": "What is existentialism? | A-Z of ISMs Episode 5",
+      "channel": "BBC Ideas",
+      "channelType": "public_media",
+      "nodeIds": [
+        "existentialism:concept:existence-precedes-essence",
+        "existentialism:article:sep-existentialism"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1XL411h72c?p=14",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1036,
+      "oembedTitle": "【30集】献给世界上那些内向的人——BBC人文历史科普合集——中英cc字幕 [P14: 什么是存在主义——15-What is existentialism  A-Z of ISMs Episode 5 - BBC Ideas]"
     },
     {
       "provider": "youtube",
@@ -278,10 +529,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=iSfXdNIolQA",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 232,
+      "latencyMs": 254,
       "attempts": 1,
       "oembedTitle": "PHILOSOPHY - Metaphysics: The Problem of Free Will [HD]",
       "authorName": "Wireless Philosophy"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1qb411S7WD",
+      "page": 1,
+      "title": "PHILOSOPHY - Metaphysics: The Problem of Free Will [HD]",
+      "channel": "Wireless Philosophy",
+      "channelType": "university",
+      "nodeIds": [
+        "existentialism:concept:radical-freedom"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1qb411S7WD",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 470,
+      "oembedTitle": "【哲学/wi-phi】形而上学:自由意志的问题"
     },
     {
       "provider": "youtube",
@@ -297,10 +564,28 @@
       "watchUrl": "https://www.youtube.com/watch?v=QoePDl14Eyc",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 241,
+      "latencyMs": 255,
       "attempts": 1,
       "oembedTitle": "The philosophy of absurdism | What is the point of life? | A-Z of ISMs Episode 1 - BBC Ideas",
       "authorName": "BBC Ideas"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1XL411h72c",
+      "page": 18,
+      "title": "The philosophy of absurdism | What is the point of life? | A-Z of ISMs Episode 1",
+      "channel": "BBC Ideas",
+      "channelType": "public_media",
+      "nodeIds": [
+        "existentialism:concept:absurd",
+        "existentialism:book:myth-of-sisyphus",
+        "nihilism:concept:existential-nihilism"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1XL411h72c?p=18",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1036,
+      "oembedTitle": "【30集】献给世界上那些内向的人——BBC人文历史科普合集——中英cc字幕 [P18: 荒诞主义哲学——21-The philosophy of absurdism  What is the point of life]"
     },
     {
       "provider": "youtube",
@@ -317,10 +602,29 @@
       "watchUrl": "https://www.youtube.com/watch?v=vPtzpjC7TF4",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 234,
+      "latencyMs": 273,
       "attempts": 1,
       "oembedTitle": "Is life meaningless? And other absurd questions -  Nina Medvinskaya",
       "authorName": "TED-Ed"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1BMnqzNEMG",
+      "page": 11,
+      "title": "Is life meaningless? And other absurd questions",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "existentialism:concept:absurd",
+        "existentialism:article:sep-camus",
+        "nihilism:concept:existential-nihilism",
+        "nihilism:article:iep-nihilism"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1BMnqzNEMG?p=11",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 552,
+      "oembedTitle": "【TED-ED哲学类】中英字幕，英语听力精选合集30集 [P11: Is life meaningless. And other absurd questions -  Nina Medvinskaya]"
     },
     {
       "provider": "youtube",
@@ -336,10 +640,28 @@
       "watchUrl": "https://www.youtube.com/watch?v=-lF-uMIfL6s",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 242,
+      "latencyMs": 279,
       "attempts": 1,
       "oembedTitle": "22. Fear of death",
       "authorName": "YaleCourses"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1VD4y1G7T4",
+      "page": 22,
+      "title": "22. Fear of death (Yale PHIL 176: Death)",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "existentialism:concept:being-towards-death",
+        "stoicism:concept:memento-mori",
+        "stoicism:book:on-the-shortness-of-life"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1VD4y1G7T4?p=22",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 546,
+      "oembedTitle": "【耶鲁大学】哲学：死亡（全26讲）Shelly Kagan [P22: 22-对死亡的恐惧]"
     },
     {
       "provider": "youtube",
@@ -355,10 +677,28 @@
       "watchUrl": "https://www.youtube.com/watch?v=Ws2Y2cWme8c",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 230,
+      "latencyMs": 269,
       "attempts": 1,
       "oembedTitle": "The meaning of life according to Simone de Beauvoir - Iseult Gillespie",
       "authorName": "TED-Ed"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1BMnqzNEMG",
+      "page": 16,
+      "title": "The meaning of life according to Simone de Beauvoir",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "existentialism:concept:the-other",
+        "existentialism:figure:beauvoir",
+        "existentialism:book:the-second-sex"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1BMnqzNEMG?p=16",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 552,
+      "oembedTitle": "【TED-ED哲学类】中英字幕，英语听力精选合集30集 [P16: The meaning of life according to Simone de Beauvoir - Iseult Gillespie]"
     },
     {
       "provider": "youtube",
@@ -373,10 +713,27 @@
       "watchUrl": "https://www.youtube.com/watch?v=q4pDUxth5fQ",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 240,
+      "latencyMs": 274,
       "attempts": 1,
       "oembedTitle": "The myth of Sisyphus - Alex Gendler",
       "authorName": "TED-Ed"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1hhStYFEpU",
+      "page": 1,
+      "title": "The myth of Sisyphus - Alex Gendler",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "existentialism:figure:camus",
+        "existentialism:book:myth-of-sisyphus"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1hhStYFEpU",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 489,
+      "oembedTitle": "【TEDed】西西弗斯神话！"
     },
     {
       "provider": "youtube",
@@ -394,10 +751,30 @@
       "watchUrl": "https://www.youtube.com/watch?v=AMFkSM5bHMo",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 235,
+      "latencyMs": 265,
       "attempts": 1,
       "oembedTitle": "PHILOSOPHY - The Good Life: Nietzsche [HD]",
       "authorName": "Wireless Philosophy"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV16apazcE7W",
+      "page": 1,
+      "title": "PHILOSOPHY - The Good Life: Nietzsche [HD]",
+      "channel": "Wireless Philosophy",
+      "channelType": "university",
+      "nodeIds": [
+        "existentialism:figure:nietzsche",
+        "nihilism:concept:death-of-god",
+        "nihilism:concept:active-vs-passive-nihilism",
+        "nihilism:figure:friedrich-nietzsche",
+        "nihilism:book:gay-science"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV16apazcE7W",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 571,
+      "oembedTitle": "尼采《善恶的彼岸》：重估一切价值，探寻高贵者的“强力意志”"
     },
     {
       "provider": "youtube",
@@ -413,10 +790,28 @@
       "watchUrl": "https://www.youtube.com/watch?v=ALiZkclxdko",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 247,
+      "latencyMs": 255,
       "attempts": 1,
       "oembedTitle": "14. Nietzsche on Power, Knowledge and Morality",
       "authorName": "YaleCourses"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1MV41147PR",
+      "page": 14,
+      "title": "14. Nietzsche on Power, Knowledge and Morality",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "nihilism:concept:death-of-god",
+        "nihilism:figure:friedrich-nietzsche",
+        "nihilism:book:on-the-genealogy-of-morality"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1MV41147PR?p=14",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 482,
+      "oembedTitle": "【AI高清重制】社会学进阶: 现代社会理论基础 耶鲁大学 SOCY 151 Foundations of Modern Social Thought Yale [P14: 14. 尼采 论权力、知识和道德 Nietzsche_on_Power__Knowledge_and_Morality]"
     },
     {
       "provider": "youtube",
@@ -432,10 +827,28 @@
       "watchUrl": "https://www.youtube.com/watch?v=FOoffXFpAlU",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 233,
+      "latencyMs": 260,
       "attempts": 1,
       "oembedTitle": "Metaethics: Crash Course Philosophy #32",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV143PGzMEaH",
+      "page": 32,
+      "title": "Metaethics: Crash Course Philosophy #32",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "nihilism:concept:moral-nihilism",
+        "nihilism:book:ethics-inventing-right-and-wrong",
+        "nihilism:article:sep-moral-anti-realism"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV143PGzMEaH?p=32",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 503,
+      "oembedTitle": "10分钟速成课：哲学 [P32: 32. 元伦理学_高清 720P]"
     },
     {
       "provider": "youtube",
@@ -449,10 +862,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=MLKrmw906TM",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 237,
+      "latencyMs": 269,
       "attempts": 1,
       "oembedTitle": "Cartesian Skepticism - Neo, Meet Rene: Crash Course Philosophy #5",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV143PGzMEaH",
+      "page": 5,
+      "title": "Cartesian Skepticism - Neo, Meet Rene: Crash Course Philosophy #5",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "nihilism:concept:epistemological-nihilism"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV143PGzMEaH?p=5",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 503,
+      "oembedTitle": "10分钟速成课：哲学 [P5: 5. 尼奥，遇见勒内·笛卡尔怀疑主义_高清 720P]"
     },
     {
       "provider": "youtube",
@@ -466,10 +895,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=xehTcQeqDWs",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 236,
+      "latencyMs": 994,
       "attempts": 1,
       "oembedTitle": "PHILOSOPHY - Epistemology: Three Responses to Skepticism [HD]",
       "authorName": "Wireless Philosophy"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1BMnqzNEMG",
+      "page": 8,
+      "title": "PHILOSOPHY - Epistemology: Three Responses to Skepticism [HD]",
+      "channel": "Wireless Philosophy",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "nihilism:concept:epistemological-nihilism"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1BMnqzNEMG?p=8",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 552,
+      "oembedTitle": "【TED-ED哲学类】中英字幕，英语听力精选合集30集 [P8: How do you know you’re not dreaming. - Daniel Gregory]"
     },
     {
       "provider": "youtube",
@@ -485,10 +930,28 @@
       "watchUrl": "https://www.youtube.com/watch?v=2aEQDi2ZYCI",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 243,
+      "latencyMs": 277,
       "attempts": 1,
       "oembedTitle": "Ethical dilemma: What makes life worth living? - Douglas MacLean",
       "authorName": "TED-Ed"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1BMnqzNEMG",
+      "page": 7,
+      "title": "Ethical dilemma: What makes life worth living? - Douglas MacLean",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "nihilism:concept:eternal-recurrence",
+        "nihilism:concept:meaning-crisis",
+        "nihilism:article:sep-life-meaning"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1BMnqzNEMG?p=7",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 552,
+      "oembedTitle": "【TED-ED哲学类】中英字幕，英语听力精选合集30集 [P7: Ethical dilemma_ What makes life worth living_ - Douglas MacLean]"
     },
     {
       "provider": "youtube",
@@ -502,10 +965,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=mjQwedC1WzI",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 235,
+      "latencyMs": 257,
       "attempts": 1,
       "oembedTitle": "Perspectives on Death: Crash Course Philosophy #17",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV143PGzMEaH",
+      "page": 17,
+      "title": "Perspectives on Death: Crash Course Philosophy #17",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "nihilism:concept:cosmic-indifference"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV143PGzMEaH?p=17",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 503,
+      "oembedTitle": "10分钟速成课：哲学 [P17: 17. 对死亡的看法_高清 720P]"
     },
     {
       "provider": "youtube",
@@ -519,10 +998,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=kXhJ3hHK9hQ",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 240,
+      "latencyMs": 273,
       "attempts": 1,
       "oembedTitle": "The Meaning of Knowledge: Crash Course Philosophy #7",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV143PGzMEaH",
+      "page": 7,
+      "title": "The Meaning of Knowledge: Crash Course Philosophy #7",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "nihilism:concept:meaning-crisis"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV143PGzMEaH?p=7",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 503,
+      "oembedTitle": "10分钟速成课：哲学 [P7: 7. 知识的意义_高清 720P]"
     },
     {
       "provider": "youtube",
@@ -538,10 +1033,28 @@
       "watchUrl": "https://www.youtube.com/watch?v=9FBxfd7DL3E",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 229,
+      "latencyMs": 262,
       "attempts": 1,
       "oembedTitle": "The new era of positive psychology | Martin Seligman",
       "authorName": "TED"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1KB4y1N7AH",
+      "page": 1,
+      "title": "The new era of positive psychology | Martin Seligman",
+      "channel": "TED",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:perma-model",
+        "positive-psychology:figure:martin-seligman",
+        "positive-psychology:book:flourish"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1KB4y1N7AH",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 638,
+      "oembedTitle": "【TED】马丁·塞利格曼 积极心理学的新时代"
     },
     {
       "provider": "youtube",
@@ -556,10 +1069,27 @@
       "watchUrl": "https://www.youtube.com/watch?v=7dep9KPWp3g",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 240,
+      "latencyMs": 263,
       "attempts": 1,
       "oembedTitle": "20. The Good Life: Happiness",
       "authorName": "YaleCourses"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV13pkFBdEtG",
+      "page": 20,
+      "title": "20. The Good Life: Happiness",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "positive-psychology:concept:perma-model",
+        "positive-psychology:article:seligman-csikszentmihalyi-2000"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV13pkFBdEtG?p=20",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 550,
+      "oembedTitle": "【耶鲁大学】Paul Bloom《心理学导论》 [P20: 20-美好生活：幸福]"
     },
     {
       "provider": "youtube",
@@ -575,10 +1105,28 @@
       "watchUrl": "https://www.youtube.com/watch?v=fXIeFJCqsPs",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 234,
+      "latencyMs": 275,
       "attempts": 1,
       "oembedTitle": "Mihaly Csikszentmihalyi: Flow, the secret to happiness",
       "authorName": "TED"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1ut411x7f5",
+      "page": 1,
+      "title": "Mihaly Csikszentmihalyi: Flow, the secret to happiness",
+      "channel": "TED",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:flow",
+        "positive-psychology:figure:mihaly-csikszentmihalyi",
+        "positive-psychology:book:flow-book"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1ut411x7f5",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 560,
+      "oembedTitle": "【TED】米哈里谈心流flow"
     },
     {
       "provider": "youtube",
@@ -593,10 +1141,27 @@
       "watchUrl": "https://www.youtube.com/watch?v=0rIjFCNay2Q",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 247,
+      "latencyMs": 271,
       "attempts": 1,
       "oembedTitle": "How to enter flow state",
       "authorName": "TED-Ed"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1HktzzNEEu",
+      "page": 1,
+      "title": "How to enter flow state",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:flow",
+        "positive-psychology:figure:mihaly-csikszentmihalyi"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1HktzzNEEu",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 532,
+      "oembedTitle": "如何进入心流状态？【TED-Ed】"
     },
     {
       "provider": "youtube",
@@ -611,10 +1176,27 @@
       "watchUrl": "https://www.youtube.com/watch?v=m4Ics03xzUQ",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 259,
+      "latencyMs": 268,
       "attempts": 1,
       "oembedTitle": "How to increase your happiness",
       "authorName": "TED-Ed"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1jqr8YsEcq",
+      "page": 1,
+      "title": "How to increase your happiness",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:learned-optimism",
+        "positive-psychology:article:fredrickson-2001-broaden-build"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1jqr8YsEcq",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 560,
+      "oembedTitle": "【TED演讲】【幸福】How to increase your happiness"
     },
     {
       "provider": "youtube",
@@ -628,10 +1210,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=5JMNOKVeA9Q",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 250,
+      "latencyMs": 269,
       "attempts": 1,
       "oembedTitle": "7. Flourishing and Attachment",
       "authorName": "YaleCourses"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV181YjzaEA7",
+      "page": 7,
+      "title": "7. Flourishing and Attachment",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "positive-psychology:concept:resilience"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV181YjzaEA7?p=7",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 477,
+      "oembedTitle": "【公开课】耶鲁大学：人性的哲学与科学（全26讲） [P7: 7.第7讲 繁荣和依附]"
     },
     {
       "provider": "youtube",
@@ -647,10 +1245,28 @@
       "watchUrl": "https://www.youtube.com/watch?v=_X0mgOOSpLU",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 233,
+      "latencyMs": 266,
       "attempts": 1,
       "oembedTitle": "The power of believing that you can improve | Carol Dweck | TED",
       "authorName": "TED"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV17t411j7CH",
+      "page": 1,
+      "title": "The power of believing that you can improve | Carol Dweck | TED",
+      "channel": "TED",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:growth-mindset",
+        "positive-psychology:figure:carol-dweck",
+        "positive-psychology:book:mindset"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV17t411j7CH",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 627,
+      "oembedTitle": "【TED】【成长型思维】卡罗尔•德韦克 请相信，你可以进步"
     },
     {
       "provider": "youtube",
@@ -665,10 +1281,27 @@
       "watchUrl": "https://www.youtube.com/watch?v=8KkKuTCFvzI",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 241,
+      "latencyMs": 291,
       "attempts": 1,
       "oembedTitle": "What Makes a Good Life? Lessons from the Longest Study on Happiness | Robert Waldinger | TED",
       "authorName": "TED"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1Uk4y1g7kG",
+      "page": 1,
+      "title": "What Makes a Good Life? Lessons from the Longest Study on Happiness | Robert Waldinger | TED",
+      "channel": "TED",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:character-strengths",
+        "positive-psychology:article:sep-well-being"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1Uk4y1g7kG",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 503,
+      "oembedTitle": "TED | What makes a good life Lessons from the longest study on happiness"
     },
     {
       "provider": "youtube",
@@ -682,10 +1315,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=9hdSLiHaJz8",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 235,
+      "latencyMs": 257,
       "attempts": 1,
       "oembedTitle": "The Power of Motivation: Crash Course Psychology #17",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1ZA1xBjEwW",
+      "page": 17,
+      "title": "The Power of Motivation: Crash Course Psychology #17",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:self-determination"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1ZA1xBjEwW?p=17",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 601,
+      "oembedTitle": "Crash Course Psychology [P17: 17-17.The Power of Motivation- Crash Course Psychology #17]"
     },
     {
       "provider": "youtube",
@@ -700,10 +1349,27 @@
       "watchUrl": "https://www.youtube.com/watch?v=gAMbkJk6gnE",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 242,
+      "latencyMs": 260,
       "attempts": 1,
       "oembedTitle": "Feeling All the Feels: Crash Course Psychology #25",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1ZA1xBjEwW",
+      "page": 25,
+      "title": "Feeling All the Feels: Crash Course Psychology #25",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:concept:broaden-and-build",
+        "positive-psychology:figure:barbara-fredrickson"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1ZA1xBjEwW?p=25",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 601,
+      "oembedTitle": "Crash Course Psychology [P25: 25-25.Feeling All the Feels- Crash Course Psychology #25]"
     },
     {
       "provider": "youtube",
@@ -718,10 +1384,27 @@
       "watchUrl": "https://www.youtube.com/watch?v=juO4zxsjSjw",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 236,
+      "latencyMs": 258,
       "attempts": 1,
       "oembedTitle": "Would winning the lottery make you happier? - Raj Raghunathan",
       "authorName": "TED-Ed"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1HJ41127Km",
+      "page": 1,
+      "title": "Would winning the lottery make you happier? - Raj Raghunathan",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "positive-psychology:figure:ed-diener",
+        "positive-psychology:article:apa-positive-psychology"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1HJ41127Km",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 480,
+      "oembedTitle": "【Ted-ED】中彩票会让你更幸福吗 Would Winning The Lottery Make You Happier"
     },
     {
       "provider": "youtube",
@@ -738,10 +1421,29 @@
       "watchUrl": "https://www.youtube.com/watch?v=7emS3ye3cVU",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 242,
+      "latencyMs": 259,
       "attempts": 1,
       "oembedTitle": "3. Foundations: Freud",
       "authorName": "YaleCourses"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV13pkFBdEtG",
+      "page": 3,
+      "title": "3. Foundations: Freud",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "psychoanalysis:concept:unconscious",
+        "psychoanalysis:concept:defense-mechanisms",
+        "psychoanalysis:figure:sigmund-freud",
+        "psychoanalysis:article:apa-psychoanalysis"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV13pkFBdEtG?p=3",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 550,
+      "oembedTitle": "【耶鲁大学】Paul Bloom《心理学导论》 [P3: 03-基础：弗洛伊德]"
     },
     {
       "provider": "youtube",
@@ -758,10 +1460,29 @@
       "watchUrl": "https://www.youtube.com/watch?v=jdawTFsCNtc",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 236,
+      "latencyMs": 260,
       "attempts": 1,
       "oembedTitle": "Psychoanalytic theory | Behavior | MCAT | Khan Academy",
       "authorName": "khanacademymedicine"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1vWNy6AEHV",
+      "page": 15,
+      "title": "Psychoanalytic theory | Behavior | MCAT | Khan Academy",
+      "channel": "khanacademymedicine",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:concept:unconscious",
+        "psychoanalysis:concept:id-ego-superego",
+        "psychoanalysis:book:ego-and-the-id",
+        "psychoanalysis:article:apa-psychoanalysis"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1vWNy6AEHV?p=15",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 655,
+      "oembedTitle": "医学院入学考试【MCAT行为科学】MCAT Behavioral Science [P15: 15.Chapter 6 - Identity and Personality (1_1)]"
     },
     {
       "provider": "youtube",
@@ -778,10 +1499,29 @@
       "watchUrl": "https://www.youtube.com/watch?v=mUELAiHbCxc",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 237,
+      "latencyMs": 277,
       "attempts": 1,
       "oembedTitle": "Rorschach and Freudians: Crash Course Psychology #21",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1ZA1xBjEwW",
+      "page": 21,
+      "title": "Rorschach and Freudians: Crash Course Psychology #21",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:concept:id-ego-superego",
+        "psychoanalysis:concept:defense-mechanisms",
+        "psychoanalysis:figure:carl-jung",
+        "psychoanalysis:article:sep-self-deception"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1ZA1xBjEwW?p=21",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 601,
+      "oembedTitle": "Crash Course Psychology [P21: 21-21.Rorschach & Freudians- Crash Course Psychology #21]"
     },
     {
       "provider": "youtube",
@@ -796,10 +1536,27 @@
       "watchUrl": "https://www.youtube.com/watch?v=rMHus-0wFSo",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 240,
+      "latencyMs": 528,
       "attempts": 1,
       "oembedTitle": "To Sleep, Perchance to Dream: Crash Course Psychology #9",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1ZA1xBjEwW",
+      "page": 9,
+      "title": "To Sleep, Perchance to Dream: Crash Course Psychology #9",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:concept:dream-work",
+        "psychoanalysis:book:interpretation-of-dreams"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1ZA1xBjEwW?p=9",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 601,
+      "oembedTitle": "Crash Course Psychology [P9: 9-09.To Sleep, Perchance to Dream - Crash Course Psychology #9]"
     },
     {
       "provider": "youtube",
@@ -815,10 +1572,28 @@
       "watchUrl": "https://www.youtube.com/watch?v=2W85Dwxx218",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 256,
+      "latencyMs": 282,
       "attempts": 1,
       "oembedTitle": "Why do we dream? - Amy Adkins",
       "authorName": "TED-Ed"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1yE411Y7Hd",
+      "page": 1,
+      "title": "Why do we dream? - Amy Adkins",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:concept:dream-work",
+        "psychoanalysis:book:interpretation-of-dreams",
+        "psychoanalysis:article:sep-dreams"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1yE411Y7Hd",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 576,
+      "oembedTitle": "【Ted-ED】我们为什么会做梦 Why Do We Dream"
     },
     {
       "provider": "youtube",
@@ -832,10 +1607,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=wuhJ-GkRRQc",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 240,
+      "latencyMs": 301,
       "attempts": 1,
       "oembedTitle": "Psychological Disorders: Crash Course Psychology #28",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1ZA1xBjEwW",
+      "page": 28,
+      "title": "Psychological Disorders: Crash Course Psychology #28",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:concept:anxiety"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1ZA1xBjEwW?p=28",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 601,
+      "oembedTitle": "Crash Course Psychology [P28: 28-28.Psychological Disorders- Crash Course Psychology #28]"
     },
     {
       "provider": "youtube",
@@ -849,10 +1640,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=4wtl3q87Rn8",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 242,
+      "latencyMs": 263,
       "attempts": 1,
       "oembedTitle": "19.  What Happens When Things Go Wrong: Mental Illness, Part II",
       "authorName": "YaleCourses"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV13pkFBdEtG",
+      "page": 19,
+      "title": "19. What Happens When Things Go Wrong: Mental Illness, Part II",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "psychoanalysis:concept:anxiety"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV13pkFBdEtG?p=19",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 550,
+      "oembedTitle": "【耶鲁大学】Paul Bloom《心理学导论》 [P19: 19-心理异常：精神疾病（第二部分）]"
     },
     {
       "provider": "youtube",
@@ -866,10 +1673,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=6nEL44QkL9w",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 242,
+      "latencyMs": 260,
       "attempts": 1,
       "oembedTitle": "Getting Help - Psychotherapy: Crash Course Psychology #35",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1ZA1xBjEwW",
+      "page": 35,
+      "title": "Getting Help - Psychotherapy: Crash Course Psychology #35",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:concept:transference"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1ZA1xBjEwW?p=35",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 601,
+      "oembedTitle": "Crash Course Psychology [P35: 35-35.Getting Help - Psychotherapy- Crash Course Psychology #35]"
     },
     {
       "provider": "youtube",
@@ -883,10 +1706,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=mKG-PEVYOR8",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 247,
+      "latencyMs": 256,
       "attempts": 1,
       "oembedTitle": "History vs. Sigmund Freud - Todd Dufresne",
       "authorName": "TED-Ed"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV17y4y1S71V",
+      "page": 1,
+      "title": "History vs. Sigmund Freud - Todd Dufresne",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:figure:sigmund-freud"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV17y4y1S71V",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 487,
+      "oembedTitle": "【TED】中英双语 弗洛伊德与历史的较量"
     },
     {
       "provider": "youtube",
@@ -900,10 +1739,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=sUrV6oZ3zsk",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 236,
+      "latencyMs": 258,
       "attempts": 1,
       "oembedTitle": "Measuring Personality: Crash Course Psychology #22",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1ZA1xBjEwW",
+      "page": 22,
+      "title": "Measuring Personality: Crash Course Psychology #22",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:figure:carl-jung"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1ZA1xBjEwW?p=22",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 601,
+      "oembedTitle": "Crash Course Psychology [P22: 22-22.Measuring Personality- Crash Course Psychology #22]"
     },
     {
       "provider": "youtube",
@@ -917,10 +1772,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=LYi19-Vx6go",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 240,
+      "latencyMs": 278,
       "attempts": 1,
       "oembedTitle": "How does the Rorschach inkblot test work? - Damion Searls",
       "authorName": "TED-Ed"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1RorABKEtC",
+      "page": 1,
+      "title": "How does the Rorschach inkblot test work? - Damion Searls",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "psychoanalysis:article:sep-self-deception"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1RorABKEtC",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 692,
+      "oembedTitle": "【TED-Ed】罗夏墨迹图是如何奏效的？| How does the Rorschach inkblot test work?"
     },
     {
       "provider": "youtube",
@@ -938,10 +1809,30 @@
       "watchUrl": "https://www.youtube.com/watch?v=R9OCA6UFE-0",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 233,
+      "latencyMs": 291,
       "attempts": 1,
       "oembedTitle": "The philosophy of Stoicism - Massimo Pigliucci",
       "authorName": "TED-Ed"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1rW411Z7KE",
+      "page": 12,
+      "title": "The philosophy of Stoicism - Massimo Pigliucci",
+      "channel": "TED-Ed",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "stoicism:concept:dichotomy-of-control",
+        "stoicism:figure:zeno-of-citium",
+        "stoicism:figure:seneca",
+        "stoicism:figure:marcus-aurelius",
+        "stoicism:article:sep-stoicism"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1rW411Z7KE?p=12",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 784,
+      "oembedTitle": "Ted Ed 教育短片系列 [P12: The philosophy of Stoicism - Massimo Pigliucci]"
     },
     {
       "provider": "youtube",
@@ -959,10 +1850,30 @@
       "watchUrl": "https://www.youtube.com/watch?v=9EN8gs7D4tY",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 256,
+      "latencyMs": 277,
       "attempts": 1,
       "oembedTitle": "8. Flourishing and Detachment",
       "authorName": "YaleCourses"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV181YjzaEA7",
+      "page": 8,
+      "title": "8. Flourishing and Detachment",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "stoicism:concept:dichotomy-of-control",
+        "stoicism:concept:apatheia",
+        "stoicism:figure:epictetus",
+        "stoicism:book:enchiridion",
+        "stoicism:article:sep-epictetus"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV181YjzaEA7?p=8",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 477,
+      "oembedTitle": "【公开课】耶鲁大学：人性的哲学与科学（全26讲） [P8: 8.第8讲 繁荣和超然]"
     },
     {
       "provider": "youtube",
@@ -976,10 +1887,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=PrvtOWEXDIQ",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 234,
+      "latencyMs": 273,
       "attempts": 1,
       "oembedTitle": "Aristotle & Virtue Theory: Crash Course Philosophy #38",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV143PGzMEaH",
+      "page": 38,
+      "title": "Aristotle & Virtue Theory: Crash Course Philosophy #38",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "stoicism:concept:virtue-as-sole-good"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV143PGzMEaH?p=38",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 503,
+      "oembedTitle": "10分钟速成课：哲学 [P38: 38. 亚里士多德与美德理论_高清 720P]"
     },
     {
       "provider": "youtube",
@@ -993,10 +1920,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=reZA81S0zfI",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 241,
+      "latencyMs": 243,
       "attempts": 1,
       "oembedTitle": "9. Virtue and Habit I",
       "authorName": "YaleCourses"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV181YjzaEA7",
+      "page": 9,
+      "title": "9. Virtue and Habit I",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "stoicism:concept:virtue-as-sole-good"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV181YjzaEA7?p=9",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 477,
+      "oembedTitle": "【公开课】耶鲁大学：人性的哲学与科学（全26讲） [P9: 9.第9讲 美德和习惯 I Virtue and Habit I]"
     },
     {
       "provider": "youtube",
@@ -1010,10 +1953,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=Ra1Dmz-5HjU",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 234,
+      "latencyMs": 253,
       "attempts": 1,
       "oembedTitle": "What Is a Good Life?: Crash Course Philosophy #46",
       "authorName": "CrashCourse"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV143PGzMEaH",
+      "page": 46,
+      "title": "What Is a Good Life?: Crash Course Philosophy #46",
+      "channel": "CrashCourse",
+      "channelType": "education_nonprofit",
+      "nodeIds": [
+        "stoicism:concept:preferred-indifferents"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV143PGzMEaH?p=46",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 503,
+      "oembedTitle": "10分钟速成课：哲学 [P46: 46. 什么是好的生活_高清 720P]"
     },
     {
       "provider": "youtube",
@@ -1027,10 +1986,26 @@
       "watchUrl": "https://www.youtube.com/watch?v=q6Kkq7xULSo",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 241,
+      "latencyMs": 263,
       "attempts": 1,
       "oembedTitle": "5. The Well-Ordered Soul: Happiness and Harmony",
       "authorName": "YaleCourses"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV181YjzaEA7",
+      "page": 5,
+      "title": "5. The Well-Ordered Soul: Happiness and Harmony",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "stoicism:concept:preferred-indifferents"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV181YjzaEA7?p=5",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 477,
+      "oembedTitle": "【公开课】耶鲁大学：人性的哲学与科学（全26讲） [P5: 5.第5讲 有序的灵魂 幸福及和谐]"
     },
     {
       "provider": "youtube",
@@ -1047,10 +2022,29 @@
       "watchUrl": "https://www.youtube.com/watch?v=UEh5c1ZAbB0",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 251,
+      "latencyMs": 254,
       "attempts": 1,
       "oembedTitle": "A stoic’s guide to happiness - BBC REEL",
       "authorName": "BBC Global"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV1YYMZzsE1o",
+      "page": 1,
+      "title": "A stoic’s guide to happiness - BBC REEL",
+      "channel": "BBC Global",
+      "channelType": "public_media",
+      "nodeIds": [
+        "stoicism:concept:apatheia",
+        "stoicism:concept:premeditatio-malorum",
+        "stoicism:figure:marcus-aurelius",
+        "stoicism:article:sep-marcus-aurelius"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV1YYMZzsE1o",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 676,
+      "oembedTitle": "看完这视频，物欲真的消失了 | 什么是斯多葛主义？"
     },
     {
       "provider": "youtube",
@@ -1064,10 +2058,764 @@
       "watchUrl": "https://www.youtube.com/watch?v=C8yNxXAm7F4",
       "ok": true,
       "httpStatus": 200,
-      "latencyMs": 242,
+      "latencyMs": 244,
       "attempts": 1,
       "oembedTitle": "10. Virtue and Habit II",
       "authorName": "YaleCourses"
+    },
+    {
+      "provider": "bilibili",
+      "id": "BV181YjzaEA7",
+      "page": 10,
+      "title": "10. Virtue and Habit II",
+      "channel": "YaleCourses",
+      "channelType": "university",
+      "nodeIds": [
+        "stoicism:article:sep-stoicism"
+      ],
+      "watchUrl": "https://www.bilibili.com/video/BV181YjzaEA7?p=10",
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 477,
+      "oembedTitle": "【公开课】耶鲁大学：人性的哲学与科学（全26讲） [P10: 10.第10讲 美德和习惯 II Virtue and Habit II]"
+    }
+  ],
+  "sourceResults": [
+    {
+      "url": "https://dictionary.apa.org/classical-conditioning",
+      "nodeIds": [
+        "behaviorism:concept:classical-conditioning",
+        "behaviorism:figure:ivan-pavlov",
+        "behaviorism:book:conditioned-reflexes",
+        "behaviorism:article:apa-behaviorism"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 904
+    },
+    {
+      "url": "https://dictionary.apa.org/operant-conditioning",
+      "nodeIds": [
+        "behaviorism:concept:operant-conditioning",
+        "behaviorism:book:behavior-of-organisms",
+        "behaviorism:article:apa-behaviorism"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 902
+    },
+    {
+      "url": "https://dictionary.apa.org/schedules-of-reinforcement",
+      "nodeIds": [
+        "behaviorism:concept:reinforcement-schedules"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 904
+    },
+    {
+      "url": "https://dictionary.apa.org/shaping",
+      "nodeIds": [
+        "behaviorism:concept:extinction-and-shaping"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 904
+    },
+    {
+      "url": "https://dictionary.apa.org/extinction",
+      "nodeIds": [
+        "behaviorism:concept:extinction-and-shaping"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 910
+    },
+    {
+      "url": "https://dictionary.apa.org/law-of-effect",
+      "nodeIds": [
+        "behaviorism:concept:law-of-effect",
+        "behaviorism:figure:edward-thorndike",
+        "behaviorism:book:animal-intelligence"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 905
+    },
+    {
+      "url": "https://dictionary.apa.org/stimulus-generalization",
+      "nodeIds": [
+        "behaviorism:concept:stimulus-generalization"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 890
+    },
+    {
+      "url": "https://dictionary.apa.org/discrimination",
+      "nodeIds": [
+        "behaviorism:concept:stimulus-generalization"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 895
+    },
+    {
+      "url": "https://dictionary.apa.org/observational-learning",
+      "nodeIds": [
+        "behaviorism:concept:observational-learning",
+        "behaviorism:figure:albert-bandura",
+        "behaviorism:book:social-learning-theory"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 883
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/behaviorism/",
+      "nodeIds": [
+        "behaviorism:concept:radical-behaviorism",
+        "behaviorism:figure:bf-skinner",
+        "behaviorism:book:behaviorism-watson",
+        "behaviorism:book:beyond-freedom-and-dignity",
+        "behaviorism:article:sep-behaviorism"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 934
+    },
+    {
+      "url": "https://dictionary.apa.org/radical-behaviorism",
+      "nodeIds": [
+        "behaviorism:concept:radical-behaviorism"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 881
+    },
+    {
+      "url": "https://psychclassics.yorku.ca/Watson/views.htm",
+      "nodeIds": [
+        "behaviorism:figure:john-watson",
+        "behaviorism:article:watson-1913-manifesto"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1163
+    },
+    {
+      "url": "https://dictionary.apa.org/behaviorism",
+      "nodeIds": [
+        "behaviorism:figure:john-watson",
+        "behaviorism:article:apa-behaviorism"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 921
+    },
+    {
+      "url": "https://psychclassics.yorku.ca/Tolman/Maps/maps.htm",
+      "nodeIds": [
+        "behaviorism:figure:edward-tolman",
+        "behaviorism:article:tolman-cognitive-maps"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1133
+    },
+    {
+      "url": "https://dictionary.apa.org/cognitive-map",
+      "nodeIds": [
+        "behaviorism:figure:edward-tolman",
+        "behaviorism:article:tolman-cognitive-maps"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 885
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/existentialism/",
+      "nodeIds": [
+        "existentialism:concept:existence-precedes-essence",
+        "existentialism:concept:angst",
+        "existentialism:article:sep-existentialism"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 968
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/sartre/",
+      "nodeIds": [
+        "existentialism:concept:radical-freedom",
+        "existentialism:concept:bad-faith",
+        "existentialism:figure:sartre",
+        "existentialism:book:existentialism-is-a-humanism",
+        "existentialism:book:being-and-nothingness",
+        "existentialism:article:sep-sartre"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1003
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/camus/",
+      "nodeIds": [
+        "existentialism:concept:absurd",
+        "existentialism:figure:camus",
+        "existentialism:book:myth-of-sisyphus",
+        "existentialism:article:sep-camus"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 975
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/heidegger/",
+      "nodeIds": [
+        "existentialism:concept:being-towards-death",
+        "existentialism:figure:heidegger",
+        "existentialism:book:being-and-time"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 935
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/kierkegaard/",
+      "nodeIds": [
+        "existentialism:figure:kierkegaard",
+        "existentialism:book:fear-and-trembling",
+        "existentialism:article:sep-kierkegaard"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 950
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/beauvoir/",
+      "nodeIds": [
+        "existentialism:figure:beauvoir",
+        "existentialism:book:the-second-sex"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 934
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/nietzsche/",
+      "nodeIds": [
+        "existentialism:figure:nietzsche",
+        "nihilism:concept:death-of-god",
+        "nihilism:concept:active-vs-passive-nihilism",
+        "nihilism:concept:eternal-recurrence",
+        "nihilism:figure:friedrich-nietzsche",
+        "nihilism:book:gay-science",
+        "nihilism:book:on-the-genealogy-of-morality"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 937
+    },
+    {
+      "url": "https://iep.utm.edu/nihilism/",
+      "nodeIds": [
+        "nihilism:concept:existential-nihilism",
+        "nihilism:concept:active-vs-passive-nihilism",
+        "nihilism:concept:epistemological-nihilism",
+        "nihilism:concept:meaning-crisis",
+        "nihilism:figure:gorgias",
+        "nihilism:figure:ivan-turgenev",
+        "nihilism:figure:emil-cioran",
+        "nihilism:book:fathers-and-sons",
+        "nihilism:article:iep-nihilism"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1192
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/life-meaning/",
+      "nodeIds": [
+        "nihilism:concept:existential-nihilism",
+        "nihilism:concept:meaning-crisis",
+        "nihilism:book:on-the-heights-of-despair",
+        "nihilism:article:sep-life-meaning"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 894
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/moral-anti-realism/",
+      "nodeIds": [
+        "nihilism:concept:moral-nihilism",
+        "nihilism:book:ethics-inventing-right-and-wrong",
+        "nihilism:article:sep-moral-anti-realism"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 897
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/skepticism/",
+      "nodeIds": [
+        "nihilism:concept:epistemological-nihilism"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 943
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/schopenhauer/",
+      "nodeIds": [
+        "nihilism:concept:cosmic-indifference",
+        "nihilism:figure:arthur-schopenhauer",
+        "nihilism:book:world-as-will-and-representation",
+        "nihilism:article:sep-schopenhauer"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 904
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/friedrich-jacobi/",
+      "nodeIds": [
+        "nihilism:figure:friedrich-jacobi"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 930
+    },
+    {
+      "url": "https://dictionary.apa.org/positive-psychology",
+      "nodeIds": [
+        "positive-psychology:concept:perma-model",
+        "positive-psychology:article:seligman-csikszentmihalyi-2000",
+        "positive-psychology:article:apa-positive-psychology"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 890
+    },
+    {
+      "url": "https://dictionary.apa.org/well-being",
+      "nodeIds": [
+        "positive-psychology:concept:perma-model",
+        "positive-psychology:book:flourish"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 953
+    },
+    {
+      "url": "https://dictionary.apa.org/flow",
+      "nodeIds": [
+        "positive-psychology:concept:flow",
+        "positive-psychology:figure:mihaly-csikszentmihalyi",
+        "positive-psychology:book:flow-book"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 959
+    },
+    {
+      "url": "https://dictionary.apa.org/learned-optimism",
+      "nodeIds": [
+        "positive-psychology:concept:learned-optimism"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 960
+    },
+    {
+      "url": "https://dictionary.apa.org/explanatory-style",
+      "nodeIds": [
+        "positive-psychology:concept:learned-optimism"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 969
+    },
+    {
+      "url": "https://dictionary.apa.org/resilience",
+      "nodeIds": [
+        "positive-psychology:concept:resilience"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 913
+    },
+    {
+      "url": "https://dictionary.apa.org/posttraumatic-growth",
+      "nodeIds": [
+        "positive-psychology:concept:resilience"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 928
+    },
+    {
+      "url": "https://dictionary.apa.org/mindset",
+      "nodeIds": [
+        "positive-psychology:concept:growth-mindset",
+        "positive-psychology:figure:carol-dweck",
+        "positive-psychology:book:mindset"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 953
+    },
+    {
+      "url": "https://dictionary.apa.org/character-strength",
+      "nodeIds": [
+        "positive-psychology:concept:character-strengths",
+        "positive-psychology:figure:christopher-peterson",
+        "positive-psychology:book:character-strengths-virtues"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 948
+    },
+    {
+      "url": "https://dictionary.apa.org/self-determination-theory",
+      "nodeIds": [
+        "positive-psychology:concept:self-determination"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 924
+    },
+    {
+      "url": "https://dictionary.apa.org/intrinsic-motivation",
+      "nodeIds": [
+        "positive-psychology:concept:self-determination"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 919
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3122271/",
+      "nodeIds": [
+        "positive-psychology:concept:broaden-and-build",
+        "positive-psychology:figure:barbara-fredrickson",
+        "positive-psychology:book:positivity",
+        "positive-psychology:article:fredrickson-2001-broaden-build"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1026
+    },
+    {
+      "url": "https://dictionary.apa.org/learned-helplessness",
+      "nodeIds": [
+        "positive-psychology:figure:martin-seligman"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 948
+    },
+    {
+      "url": "https://dictionary.apa.org/subjective-well-being",
+      "nodeIds": [
+        "positive-psychology:figure:ed-diener",
+        "positive-psychology:article:apa-positive-psychology"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 965
+    },
+    {
+      "url": "https://dictionary.apa.org/optimism",
+      "nodeIds": [
+        "positive-psychology:book:learned-optimism-book"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 975
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/well-being/",
+      "nodeIds": [
+        "positive-psychology:article:sep-well-being"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 932
+    },
+    {
+      "url": "https://dictionary.apa.org/happiness",
+      "nodeIds": [
+        "positive-psychology:article:apa-positive-psychology"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 876
+    },
+    {
+      "url": "https://dictionary.apa.org/unconscious",
+      "nodeIds": [
+        "psychoanalysis:concept:unconscious"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 966
+    },
+    {
+      "url": "https://dictionary.apa.org/topographic-model",
+      "nodeIds": [
+        "psychoanalysis:concept:unconscious"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 940
+    },
+    {
+      "url": "https://dictionary.apa.org/structural-model",
+      "nodeIds": [
+        "psychoanalysis:concept:id-ego-superego",
+        "psychoanalysis:book:ego-and-the-id"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 929
+    },
+    {
+      "url": "https://dictionary.apa.org/id",
+      "nodeIds": [
+        "psychoanalysis:concept:id-ego-superego"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 944
+    },
+    {
+      "url": "https://dictionary.apa.org/defense-mechanism",
+      "nodeIds": [
+        "psychoanalysis:concept:defense-mechanisms",
+        "psychoanalysis:figure:anna-freud",
+        "psychoanalysis:book:ego-and-mechanisms-of-defense"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 926
+    },
+    {
+      "url": "https://dictionary.apa.org/repression",
+      "nodeIds": [
+        "psychoanalysis:concept:defense-mechanisms"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 968
+    },
+    {
+      "url": "https://dictionary.apa.org/dream-interpretation",
+      "nodeIds": [
+        "psychoanalysis:concept:dream-work",
+        "psychoanalysis:book:interpretation-of-dreams"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 940
+    },
+    {
+      "url": "https://dictionary.apa.org/signal-anxiety",
+      "nodeIds": [
+        "psychoanalysis:concept:anxiety"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 928
+    },
+    {
+      "url": "https://dictionary.apa.org/anxiety",
+      "nodeIds": [
+        "psychoanalysis:concept:anxiety"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 928
+    },
+    {
+      "url": "https://dictionary.apa.org/transference",
+      "nodeIds": [
+        "psychoanalysis:concept:transference"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 930
+    },
+    {
+      "url": "https://dictionary.apa.org/free-association",
+      "nodeIds": [
+        "psychoanalysis:concept:transference"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 942
+    },
+    {
+      "url": "https://dictionary.apa.org/collective-unconscious",
+      "nodeIds": [
+        "psychoanalysis:concept:collective-unconscious",
+        "psychoanalysis:figure:carl-jung"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 932
+    },
+    {
+      "url": "https://dictionary.apa.org/archetype",
+      "nodeIds": [
+        "psychoanalysis:concept:collective-unconscious",
+        "psychoanalysis:book:archetypes-collective-unconscious"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 947
+    },
+    {
+      "url": "https://dictionary.apa.org/object-relations-theory",
+      "nodeIds": [
+        "psychoanalysis:concept:object-relations",
+        "psychoanalysis:figure:melanie-klein"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 937
+    },
+    {
+      "url": "https://dictionary.apa.org/transitional-object",
+      "nodeIds": [
+        "psychoanalysis:concept:object-relations",
+        "psychoanalysis:figure:donald-winnicott",
+        "psychoanalysis:book:playing-and-reality"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1045
+    },
+    {
+      "url": "https://dictionary.apa.org/psychoanalysis",
+      "nodeIds": [
+        "psychoanalysis:figure:sigmund-freud",
+        "psychoanalysis:article:apa-psychoanalysis"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 962
+    },
+    {
+      "url": "https://dictionary.apa.org/ego-psychology",
+      "nodeIds": [
+        "psychoanalysis:figure:anna-freud"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 954
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/lacan/",
+      "nodeIds": [
+        "psychoanalysis:figure:jacques-lacan",
+        "psychoanalysis:article:sep-lacan"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 988
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/dreams-dreaming/",
+      "nodeIds": [
+        "psychoanalysis:article:sep-dreams"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 981
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/self-deception/",
+      "nodeIds": [
+        "psychoanalysis:article:sep-self-deception"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 991
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/epictetus/",
+      "nodeIds": [
+        "stoicism:concept:dichotomy-of-control",
+        "stoicism:figure:epictetus",
+        "stoicism:book:enchiridion",
+        "stoicism:book:discourses",
+        "stoicism:article:sep-epictetus"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1404
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/stoicism/",
+      "nodeIds": [
+        "stoicism:concept:virtue-as-sole-good",
+        "stoicism:concept:preferred-indifferents",
+        "stoicism:concept:apatheia",
+        "stoicism:concept:logos-and-nature",
+        "stoicism:figure:zeno-of-citium",
+        "stoicism:figure:chrysippus",
+        "stoicism:figure:musonius-rufus",
+        "stoicism:article:sep-stoicism"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1099
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/ethics-virtue/",
+      "nodeIds": [
+        "stoicism:concept:virtue-as-sole-good"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1177
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/seneca/",
+      "nodeIds": [
+        "stoicism:concept:premeditatio-malorum",
+        "stoicism:figure:seneca",
+        "stoicism:book:letters-from-a-stoic",
+        "stoicism:book:on-the-shortness-of-life",
+        "stoicism:book:on-anger",
+        "stoicism:article:sep-seneca"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1234
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/cosmopolitanism/",
+      "nodeIds": [
+        "stoicism:concept:oikeiosis-cosmopolitanism"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1059
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/marcus-aurelius/",
+      "nodeIds": [
+        "stoicism:concept:memento-mori",
+        "stoicism:figure:marcus-aurelius",
+        "stoicism:book:meditations",
+        "stoicism:article:sep-marcus-aurelius"
+      ],
+      "ok": true,
+      "httpStatus": 200,
+      "latencyMs": 1097
     }
   ]
 }

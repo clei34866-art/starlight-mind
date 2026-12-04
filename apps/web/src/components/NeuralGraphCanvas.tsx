@@ -127,6 +127,42 @@ function drawStarBurst(
   ctx.closePath();
 }
 
+interface LabelRect {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+interface RenderedHit {
+  node: LayoutNode;
+  px: number;
+  py: number;
+  hitR: number;
+  labelBox: LabelRect | null;
+  visible: boolean;
+}
+
+interface DebugHitboxItem {
+  id: string;
+  slug: string;
+  title: string;
+  kind: 'node' | 'cross';
+  px: number;
+  py: number;
+  labelCenterX: number | null;
+  labelCenterY: number | null;
+  visible: boolean;
+}
+
+declare global {
+  interface Window {
+    __STARLIGHT_GRAPH_HITBOXES__?: DebugHitboxItem[];
+  }
+}
+
+const DRAG_THRESHOLD_PX = 8;
+
 export function NeuralGraphCanvas({
   world,
   centerLabel,
@@ -152,6 +188,7 @@ export function NeuralGraphCanvas({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [size, setSize] = useState({ width: 1280, height: 720 });
+  const [liveFocusLabel, setLiveFocusLabel] = useState('');
   const [hoverInfo, setHoverInfo] = useState<{
     kind: 'node' | 'edge' | 'cross' | null;
     label?: string;
@@ -164,21 +201,26 @@ export function NeuralGraphCanvas({
   const draggingRef = useRef<{
     mode: 'pan' | 'node' | null;
     node?: LayoutNode;
+    downNode: LayoutNode | null;
     startX: number;
     startY: number;
     startPanX: number;
     startPanY: number;
     moved: boolean;
-  }>({ mode: null, startX: 0, startY: 0, startPanX: 0, startPanY: 0, moved: false });
+  }>({ mode: null, downNode: null, startX: 0, startY: 0, startPanX: 0, startPanY: 0, moved: false });
   const hoveredIdRef = useRef<string | null>(null);
-  const focusedNodeIdRef = useRef<string | null>(null);
+  const focusedNodeIdRef = useRef<string | null>(selectedNodeId ?? null);
   const hoveredEdgeRef = useRef<GraphEdge | null>(null);
   const burstStartRef = useRef<number>(performance.now());
+  const burstEaseRef = useRef<number>(1);
+  const renderedHitsRef = useRef<RenderedHit[]>([]);
+  const lastPointerUpTsRef = useRef<number>(0);
   const redrawRef = useRef<() => void>(() => {});
 
   useEffect(() => {
-    focusedNodeIdRef.current = null;
-  }, [centerId]);
+    focusedNodeIdRef.current = selectedNodeId ?? null;
+    redrawRef.current();
+  }, [centerId, selectedNodeId]);
 
   useEffect(() => {
     zoomRef.current = zoomMultiplier;
@@ -264,8 +306,8 @@ export function NeuralGraphCanvas({
       const src = list.find((item) => item.id === primaryCross.fromNodeId);
       if (src) {
         const rad = (34 * Math.PI) / 180;
-        const cx = src.x + Math.cos(rad) * 320;
-        const cy = src.y + Math.sin(rad) * 195;
+        const cx = src.x + Math.cos(rad) * 290;
+        const cy = src.y + Math.sin(rad) * 185;
         list.push({
           id: `cross:${primaryCross.targetNodeId}`,
           kind: 'cross',
@@ -335,20 +377,28 @@ export function NeuralGraphCanvas({
     }));
   }, []);
 
-  // Compute responsive viewport center & fit scale so 1920x1080 and 1366x640 both frame cleanly
+  // Compute responsive viewport center & fit scale so 1920x1080 and 1366x768 both frame cleanly
   const getWorldTransform = () => {
     const usableW = Math.max(320, size.width - leftInsetPx - rightInsetPx);
     const usableH = Math.max(240, size.height - 96);
-    const baseFit = Math.min(usableW / 1140, usableH / 880, 1.06);
+    const refW = selectedNodeId
+      ? usableW < 960
+        ? 1420
+        : 1280
+      : size.width < 1440
+        ? 1260
+        : 1200;
+    const baseFit = Math.min(usableW / refW, usableH / 920, 1.06);
     const effScale = Math.max(0.45, baseFit * zoomRef.current);
-    const cx = leftInsetPx + usableW / 2 + panRef.current.x;
+    const rightBias = rightInsetPx > leftInsetPx ? -Math.min(18, (rightInsetPx - leftInsetPx) * 0.04) : 0;
+    const cx = leftInsetPx + usableW / 2 + rightBias + panRef.current.x;
     const cy = size.height / 2 + 6 + panRef.current.y;
     return { effScale, cx, cy, baseFit };
   };
 
   const transformParams = useMemo(
     () => getWorldTransform(),
-    [size, leftInsetPx, rightInsetPx, zoomMultiplier, resetCounter],
+    [size, leftInsetPx, rightInsetPx, selectedNodeId, zoomMultiplier, resetCounter],
   );
 
   // Main render callback
@@ -373,6 +423,8 @@ export function NeuralGraphCanvas({
       const { effScale, cx, cy } = getWorldTransform();
       const rawT = Math.min(1, Math.max(0, (performance.now() - burstStartRef.current) / 680));
       const burstEase = 1 - Math.pow(1 - rawT, 3);
+      burstEaseRef.current = burstEase;
+      const frameHits: RenderedHit[] = [];
 
       const isSea = world === 'sea';
 
@@ -544,24 +596,37 @@ export function NeuralGraphCanvas({
         ctx.lineWidth = 1.2 * effScale;
         ctx.stroke();
 
-        ctx.font = `500 ${Math.max(13, Math.round(13 * effScale))}px "Noto Sans SC", sans-serif`;
-        ctx.fillStyle = isSea ? '#fae0aa' : '#80ecef';
+        ctx.font = `600 ${Math.max(13, Math.round(13 * effScale))}px "Noto Sans SC", sans-serif`;
+        ctx.fillStyle = isSea ? '#fae0aa' : '#90f2f5';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText(`↗ ${ln.label}`, pt.x + 12 * effScale, pt.y - 6 * effScale);
-        ctx.font = `400 ${Math.max(13, Math.round(13 * effScale))}px "Noto Sans SC", sans-serif`;
-        ctx.fillStyle = isSea ? 'rgba(250, 224, 170, 0.78)' : 'rgba(128, 236, 239, 0.78)';
-        ctx.fillText(
-          `跨世界星桥 · ${ln.crossLink.targetWorld === 'sea' ? '深海世界' : '星空世界'}`,
-          pt.x + 12 * effScale,
-          pt.y + 13 * effScale,
-        );
+        const crossTitle = `↗ ${ln.label}`;
+        const crossSub = `跨世界星桥 · ${ln.crossLink.targetWorld === 'sea' ? '深海世界' : '星空世界'}`;
+        const w1 = ctx.measureText(crossTitle).width;
+        ctx.fillText(crossTitle, pt.x + 12 * effScale, pt.y - 6 * effScale);
+        ctx.font = `500 ${Math.max(13, Math.round(13 * effScale))}px "Noto Sans SC", sans-serif`;
+        ctx.fillStyle = isSea ? 'rgba(250, 224, 170, 0.90)' : 'rgba(160, 242, 245, 0.90)';
+        const w2 = ctx.measureText(crossSub).width;
+        ctx.fillText(crossSub, pt.x + 12 * effScale, pt.y + 13 * effScale);
+        frameHits.push({
+          node: ln,
+          px: pt.x,
+          py: pt.y,
+          hitR: Math.max(28, 18 * effScale),
+          labelBox: {
+            x1: pt.x + 8 * effScale,
+            y1: pt.y - 16 * effScale,
+            x2: pt.x + 16 * effScale + Math.max(w1, w2),
+            y2: pt.y + 23 * effScale,
+          },
+          visible: true,
+        });
         ctx.restore();
       }
 
       // Occupied label bounding boxes for collision avoidance across zoom levels
       const isDistant = zoomRef.current < 0.8;
-      const occupiedLabelBoxes: Array<{ x1: number; y1: number; x2: number; y2: number }> = [];
+      const occupiedLabelBoxes: LabelRect[] = [];
       const claimLabelBox = (
         lx: number,
         ly: number,
@@ -569,18 +634,19 @@ export function NeuralGraphCanvas({
         th: number,
         align: CanvasTextAlign,
         force: boolean,
-      ) => {
+      ): LabelRect | null => {
         const x1 = align === 'left' ? lx - 3 : align === 'right' ? lx - tw - 3 : lx - tw / 2 - 3;
         const x2 = x1 + tw + 6;
         const y1 = ly - th / 2 - 2;
         const y2 = ly + th / 2 + 2;
         if (!force) {
           for (const b of occupiedLabelBoxes) {
-            if (!(x2 < b.x1 || x1 > b.x2 || y2 < b.y1 || y1 > b.y2)) return false;
+            if (!(x2 < b.x1 || x1 > b.x2 || y2 < b.y1 || y1 > b.y2)) return null;
           }
         }
-        occupiedLabelBoxes.push({ x1, y1, x2, y2 });
-        return true;
+        const rect = { x1, y1, x2, y2 };
+        occupiedLabelBoxes.push(rect);
+        return rect;
       };
 
       // Draw center & knowledge nodes
@@ -638,12 +704,10 @@ export function NeuralGraphCanvas({
         const isLit = Boolean(visitedNodeIds[n.id]);
 
         const alpha = !visibleByFilter
-          ? 0.12
-          : isSelected || isHovered || isFocused
+          ? 0.16
+          : isSelected || isHovered || isFocused || isNeighbor
             ? 1
-            : isNeighbor
-              ? 1
-              : 0.34;
+            : 0.62;
 
         ctx.save();
         ctx.globalAlpha = alpha;
@@ -694,15 +758,15 @@ export function NeuralGraphCanvas({
               ? '#72f2e8'
               : '#e4b363'
             : isSea
-              ? '#18374f'
-              : '#2a3750';
+              ? '#1e4663'
+              : '#344666';
         const stroke = isSelected
           ? '#ffffff'
           : isLit
             ? isSea
               ? '#d4ffff'
               : '#f6dfb0'
-            : 'rgba(176, 198, 232, 0.55)';
+            : 'rgba(202, 222, 248, 0.82)';
 
         ctx.fillStyle = fill;
         ctx.strokeStyle = stroke;
@@ -771,8 +835,9 @@ export function NeuralGraphCanvas({
           ctx.fillText(String(stepNum), sx, sy + 0.5 * effScale);
         }
 
-        // Zoom-level LOD + collision-avoided node labels (>= 13px Chinese floor)
+        // Zoom-level LOD + collision-avoided node labels (>= 13.5px Chinese floor & crisp outer contrast)
         const priorityShow = isSelected || isHovered || isFocused;
+        let drawnLabelBox: LabelRect | null = null;
         if (!isDistant || priorityShow) {
           const normAng = ((ln.angleDeg % 360) + 360) % 360;
           let align: CanvasTextAlign = 'center';
@@ -793,23 +858,57 @@ export function NeuralGraphCanvas({
           }
 
           const fSize = Math.max(
-            13,
-            Math.round((isSelected || isFocused ? 15 : ln.ring === 1 ? 14 : 13) * effScale),
+            13.5,
+            Math.round((isSelected || isFocused ? 15.5 : ln.ring === 1 ? 14.5 : 13.5) * effScale),
           );
-          ctx.font = `${priorityShow || isLit ? 600 : 400} ${fSize}px "Noto Sans SC", sans-serif`;
+          ctx.font = `${priorityShow || isLit ? 600 : 500} ${fSize}px "Noto Sans SC", sans-serif`;
           const tw = ctx.measureText(n.title).width;
-          if (claimLabelBox(lx, ly, tw, fSize + 2, align, priorityShow)) {
+          const rect = claimLabelBox(lx, ly, tw, fSize + 2, align, priorityShow);
+          if (rect) {
+            drawnLabelBox = rect;
+            ctx.globalAlpha = !visibleByFilter ? 0.28 : priorityShow || isLit || isNeighbor ? 1 : 0.88;
             ctx.textAlign = align;
             ctx.textBaseline = 'middle';
-            ctx.lineWidth = 3 * effScale;
-            ctx.strokeStyle = 'rgba(5, 8, 16, 0.88)';
+            ctx.lineWidth = 3.5 * effScale;
+            ctx.strokeStyle = 'rgba(4, 7, 16, 0.94)';
             ctx.strokeText(n.title, lx, ly);
-            ctx.fillStyle = priorityShow ? '#fff6e0' : isLit ? '#f3ecd8' : '#b7c4da';
+            ctx.fillStyle = priorityShow
+              ? '#ffffff'
+              : isLit
+                ? '#fff0cb'
+                : isNeighbor
+                  ? '#e2ebf8'
+                  : '#d5e1f4';
             ctx.fillText(n.title, lx, ly);
           }
         }
 
+        frameHits.push({
+          node: ln,
+          px: p.x,
+          py: p.y,
+          hitR: Math.max(28, (ln.r + 14) * Math.max(0.85, effScale)),
+          labelBox: drawnLabelBox,
+          visible: visibleByFilter,
+        });
+
         ctx.restore();
+      }
+
+      renderedHitsRef.current = frameHits;
+      if (typeof window !== 'undefined') {
+        const rect = canvas.getBoundingClientRect();
+        window.__STARLIGHT_GRAPH_HITBOXES__ = frameHits.map((h) => ({
+          id: h.node.id,
+          slug: h.node.node?.slug ?? h.node.crossLink?.targetNodeId ?? h.node.id,
+          title: h.node.label,
+          kind: h.node.kind === 'cross' ? 'cross' : 'node',
+          px: Math.round(rect.left + h.px),
+          py: Math.round(rect.top + h.py),
+          labelCenterX: h.labelBox ? Math.round(rect.left + (h.labelBox.x1 + h.labelBox.x2) / 2) : null,
+          labelCenterY: h.labelBox ? Math.round(rect.top + (h.labelBox.y1 + h.labelBox.y2) / 2) : null,
+          visible: h.visible,
+        }));
       }
 
       ctx.restore();
@@ -834,23 +933,84 @@ export function NeuralGraphCanvas({
     stepIndexMap,
   ]);
 
-  // Hit-testing with d3-quadtree
+  // Activate node or cross-world bridge from click / keyboard uniformly
+  const activateHitNode = (target: LayoutNode | null) => {
+    if (!target) return false;
+    if (target.kind === 'node' && target.node) {
+      focusedNodeIdRef.current = target.id;
+      hoveredIdRef.current = target.id;
+      setLiveFocusLabel(`已打开节点：${target.node.title}`);
+      redrawRef.current();
+      onSelectNode?.(target.node);
+      return true;
+    }
+    if (target.kind === 'cross' && target.crossLink) {
+      onCrossWorldClick?.(target.crossLink);
+      return true;
+    }
+    return false;
+  };
+
+  // Hit-testing rendered node circles + expanded text label rects before edge lines
   const hitTest = (clientX: number, clientY: number) => {
     const rect = canvasRef.current?.getBoundingClientRect();
     if (!rect) return { node: null as LayoutNode | null, edge: null as GraphEdge | null, x: 0, y: 0 };
     const mx = clientX - rect.left;
     const my = clientY - rect.top;
     const { effScale, cx, cy } = getWorldTransform();
+    const ease = burstEaseRef.current;
 
-    const qt = quadtree<LayoutNode>()
-      .x((d) => cx + d.x * effScale)
-      .y((d) => cy + d.y * effScale)
-      .addAll(layout.list);
+    const findInHits = (items: RenderedHit[]): LayoutNode | null => {
+      // 1. Circle hit (closest center wins)
+      let bestCircle: RenderedHit | null = null;
+      let bestDist = Infinity;
+      for (const item of items) {
+        const d = Math.hypot(mx - item.px, my - item.py);
+        if (d <= item.hitR && d < bestDist) {
+          bestDist = d;
+          bestCircle = item;
+        }
+      }
+      if (bestCircle) return bestCircle.node;
 
-    const hitRadius = 22 * Math.max(0.8, effScale);
-    const found = qt.find(mx, my, hitRadius);
-    if (found && found.kind !== 'center') {
-      return { node: found, edge: null, x: mx, y: my };
+      // 2. Expanded text label box hit (closest box center wins)
+      let bestLabel: RenderedHit | null = null;
+      let bestBoxDist = Infinity;
+      for (const item of items) {
+        const b = item.labelBox;
+        if (!b) continue;
+        if (mx >= b.x1 - 10 && mx <= b.x2 + 10 && my >= b.y1 - 8 && my <= b.y2 + 8) {
+          const d = Math.hypot(mx - (b.x1 + b.x2) / 2, my - (b.y1 + b.y2) / 2);
+          if (d < bestBoxDist) {
+            bestBoxDist = d;
+            bestLabel = item;
+          }
+        }
+      }
+      return bestLabel?.node ?? null;
+    };
+
+    const hits = renderedHitsRef.current;
+    if (hits.length > 0) {
+      const visibleHit = findInHits(hits.filter((h) => h.visible));
+      if (visibleHit) {
+        return { node: visibleHit, edge: null, x: mx, y: my };
+      }
+      const anyHit = findInHits(hits);
+      if (anyHit) {
+        return { node: anyHit, edge: null, x: mx, y: my };
+      }
+    } else {
+      const qt = quadtree<LayoutNode>()
+        .x((d) => cx + d.x * effScale * ease)
+        .y((d) => cy + d.y * effScale * ease)
+        .addAll(layout.list);
+
+      const hitRadius = 28 * Math.max(0.85, effScale);
+      const found = qt.find(mx, my, hitRadius);
+      if (found && found.kind !== 'center') {
+        return { node: found, edge: null, x: mx, y: my };
+      }
     }
 
     // Distance to edges for hover relation tooltip
@@ -861,10 +1021,10 @@ export function NeuralGraphCanvas({
       const a = layout.byId.get(e.from);
       const b = layout.byId.get(e.to);
       if (!a || !b) continue;
-      const ax = cx + a.x * effScale;
-      const ay = cy + a.y * effScale;
-      const bx = cx + b.x * effScale;
-      const by = cy + b.y * effScale;
+      const ax = cx + a.x * effScale * ease;
+      const ay = cy + a.y * effScale * ease;
+      const bx = cx + b.x * effScale * ease;
+      const by = cy + b.y * effScale * ease;
       const dx = bx - ax;
       const dy = by - ay;
       const lenSq = dx * dx + dy * dy;
@@ -895,6 +1055,9 @@ export function NeuralGraphCanvas({
               : 'grab',
       }}
     >
+      <span className="sr-only" aria-live="polite">
+        {liveFocusLabel}
+      </span>
       <canvas
         ref={canvasRef}
         data-testid="neural-graph-canvas"
@@ -913,25 +1076,33 @@ export function NeuralGraphCanvas({
           if (e.key === 'Tab' || e.key === 'ArrowRight' || e.key === 'ArrowDown') {
             e.preventDefault();
             const step = e.shiftKey ? -1 : 1;
-            const curIdx = visible.findIndex((ln) => ln.id === (focusedNodeIdRef.current ?? selectedNodeId));
+            const curId = focusedNodeIdRef.current ?? hoveredIdRef.current ?? selectedNodeId;
+            const curIdx = visible.findIndex((ln) => ln.id === curId);
             const nextIdx =
               curIdx === -1
                 ? e.shiftKey
                   ? visible.length - 1
                   : 0
                 : (curIdx + step + visible.length) % visible.length;
-            focusedNodeIdRef.current = visible[nextIdx].id;
+            const next = visible[nextIdx];
+            focusedNodeIdRef.current = next.id;
+            setLiveFocusLabel(next.label);
             redrawRef.current();
           } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
             e.preventDefault();
-            const curIdx = visible.findIndex((ln) => ln.id === (focusedNodeIdRef.current ?? selectedNodeId));
+            const curId = focusedNodeIdRef.current ?? hoveredIdRef.current ?? selectedNodeId;
+            const curIdx = visible.findIndex((ln) => ln.id === curId);
             const nextIdx = curIdx <= 0 ? visible.length - 1 : curIdx - 1;
-            focusedNodeIdRef.current = visible[nextIdx].id;
+            const next = visible[nextIdx];
+            focusedNodeIdRef.current = next.id;
+            setLiveFocusLabel(next.label);
             redrawRef.current();
-          } else if (e.key === 'Enter' && focusedNodeIdRef.current) {
+          } else if (e.key === 'Enter') {
+            const targetId = focusedNodeIdRef.current ?? hoveredIdRef.current ?? selectedNodeId;
+            if (!targetId) return;
             e.preventDefault();
-            const hit = layout.byId.get(focusedNodeIdRef.current);
-            if (hit?.node) onSelectNode?.(hit.node);
+            const hit = layout.byId.get(targetId) ?? null;
+            activateHitNode(hit);
           } else if (e.key === 'Escape') {
             focusedNodeIdRef.current = null;
             redrawRef.current();
@@ -940,18 +1111,25 @@ export function NeuralGraphCanvas({
           }
         }}
         onBlur={() => {
-          if (focusedNodeIdRef.current) {
-            focusedNodeIdRef.current = null;
-            redrawRef.current();
-          }
+          focusedNodeIdRef.current = selectedNodeId ?? null;
+          redrawRef.current();
         }}
         onPointerDown={(e) => {
           const hit = hitTest(e.clientX, e.clientY);
-          e.currentTarget.setPointerCapture(e.pointerId);
-          if (hit.node && hit.node.kind === 'node') {
+          try {
+            e.currentTarget.setPointerCapture(e.pointerId);
+          } catch {
+            // Ignore synthetic/non-capturable pointers
+          }
+          if (hit.node?.kind === 'node') {
+            focusedNodeIdRef.current = hit.node.id;
+            hoveredIdRef.current = hit.node.id;
+            setLiveFocusLabel(hit.node.label);
+            redrawRef.current();
             draggingRef.current = {
               mode: 'node',
               node: hit.node,
+              downNode: hit.node,
               startX: e.clientX,
               startY: e.clientY,
               startPanX: hit.node.x,
@@ -962,6 +1140,7 @@ export function NeuralGraphCanvas({
             draggingRef.current = {
               mode: 'pan',
               node: hit.node ?? undefined,
+              downNode: hit.node ?? null,
               startX: e.clientX,
               startY: e.clientY,
               startPanX: panRef.current.x,
@@ -975,17 +1154,24 @@ export function NeuralGraphCanvas({
           if (drag.mode === 'node' && drag.node) {
             const dx = e.clientX - drag.startX;
             const dy = e.clientY - drag.startY;
-            if (Math.hypot(dx, dy) > 4) drag.moved = true;
+            if (!drag.moved && Math.hypot(dx, dy) <= DRAG_THRESHOLD_PX) {
+              return;
+            }
+            drag.moved = true;
             const { effScale } = getWorldTransform();
-            drag.node.x = drag.startPanX + dx / effScale;
-            drag.node.y = drag.startPanY + dy / effScale;
+            const denom = Math.max(0.2, effScale * burstEaseRef.current);
+            drag.node.x = drag.startPanX + dx / denom;
+            drag.node.y = drag.startPanY + dy / denom;
             redrawRef.current();
             return;
           }
           if (drag.mode === 'pan') {
             const dx = e.clientX - drag.startX;
             const dy = e.clientY - drag.startY;
-            if (Math.hypot(dx, dy) > 4) drag.moved = true;
+            if (!drag.moved && Math.hypot(dx, dy) <= DRAG_THRESHOLD_PX) {
+              return;
+            }
+            drag.moved = true;
             panRef.current = { x: drag.startPanX + dx, y: drag.startPanY + dy };
             redrawRef.current();
             return;
@@ -1020,20 +1206,35 @@ export function NeuralGraphCanvas({
         }}
         onPointerUp={(e) => {
           const drag = draggingRef.current;
-          if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-            e.currentTarget.releasePointerCapture(e.pointerId);
+          try {
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+              e.currentTarget.releasePointerCapture(e.pointerId);
+            }
+          } catch {
+            // Ignore pointer capture release errors on synthetic pointers
           }
+          lastPointerUpTsRef.current = performance.now();
           if (!drag.moved) {
-            const hit = hitTest(e.clientX, e.clientY);
-            if (hit.node?.kind === 'node' && hit.node.node) {
-              onSelectNode?.(hit.node.node);
-            } else if (hit.node?.kind === 'cross' && hit.node.crossLink) {
-              onCrossWorldClick?.(hit.node.crossLink);
-            } else if (!hit.node) {
+            const hitNode = drag.downNode ?? hitTest(e.clientX, e.clientY).node;
+            if (!activateHitNode(hitNode)) {
               onClearSelection?.();
             }
           }
           draggingRef.current.mode = null;
+          draggingRef.current.downNode = null;
+          draggingRef.current.moved = false;
+        }}
+        onPointerCancel={() => {
+          draggingRef.current.mode = null;
+          draggingRef.current.downNode = null;
+          draggingRef.current.moved = false;
+        }}
+        onClick={(e) => {
+          if (performance.now() - lastPointerUpTsRef.current < 150) return;
+          const hit = hitTest(e.clientX, e.clientY);
+          if (!activateHitNode(hit.node)) {
+            onClearSelection?.();
+          }
         }}
         onWheel={(e) => {
           e.preventDefault();

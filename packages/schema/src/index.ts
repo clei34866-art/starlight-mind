@@ -53,6 +53,7 @@ export const VideoAttachmentSchema = z
       .string()
       .regex(/^BV[0-9A-Za-z]{8,12}$/)
       .optional(),
+    bilibiliPage: z.number().int().min(1).optional(),
     bilibiliSearchKeyword: z.string().min(1).optional(),
     duration: z.string().optional(),
   })
@@ -297,5 +298,5 @@ export interface DataProvider {
   getNode(ismId: string, nodeIdOrSlug: string): Promise<KnowledgeNode | null>;
   search(query: string, opts?: { world?: WorldId; limit?: number }): Promise<SearchEntry[]>;
   getRelatedNodes(ismId: string, nodeId: string): Promise<RelatedNodeSummary[]>;
-  resolveVideo(provider: 'youtube' | 'bilibili', id: string): Promise<ResolvedVideoResult>;
+  resolveVideo(provider: 'youtube' | 'bilibili', id: string, page?: number): Promise<ResolvedVideoResult>;
 }

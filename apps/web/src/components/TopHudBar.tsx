@@ -67,9 +67,15 @@ export function TopHudBar({ mode, activeWorld, onOpenSearch }: TopHudBarProps) {
   };
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-2 px-4 py-3 md:px-8 md:py-4">
+    <header
+      className={`pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-2 px-4 py-3 md:px-8 md:py-4 ${
+        mode !== 'cover'
+          ? 'bg-gradient-to-b from-[var(--bg-canvas)]/92 via-[var(--bg-canvas)]/72 to-transparent'
+          : ''
+      }`}
+    >
       {/* Left Navigation Cluster */}
-      <div className="pointer-events-auto flex items-center gap-2">
+      <div className="pointer-events-auto flex shrink-0 items-center gap-2 whitespace-nowrap">
         {mode === 'cover' ? (
           <div className="flex items-center gap-2 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-panel)]/85 px-3 py-1.5 text-[13px] text-[var(--text-primary)] backdrop-blur-md">
             <Sparkles className="h-4 w-4 text-[var(--accent-sky)]" strokeWidth={1.5} />
@@ -92,7 +98,7 @@ export function TopHudBar({ mode, activeWorld, onOpenSearch }: TopHudBarProps) {
               <button
                 type="button"
                 onClick={() => navigate('/sky/existentialism')}
-                className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[6px] px-2.5 text-[13px] transition ${
+                className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[6px] px-2.5 text-[13px] transition ${
                   activeWorld === 'sky'
                     ? 'bg-[var(--accent-sky-soft)] text-[var(--text-primary)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -104,7 +110,7 @@ export function TopHudBar({ mode, activeWorld, onOpenSearch }: TopHudBarProps) {
               <button
                 type="button"
                 onClick={() => navigate('/sea/psychoanalysis')}
-                className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[6px] px-2.5 text-[13px] transition ${
+                className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[6px] px-2.5 text-[13px] transition ${
                   activeWorld === 'sea'
                     ? 'bg-[var(--accent-sea-soft)] text-[var(--text-primary)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -119,7 +125,7 @@ export function TopHudBar({ mode, activeWorld, onOpenSearch }: TopHudBarProps) {
       </div>
 
       {/* Right Action Cluster */}
-      <div className="pointer-events-auto relative flex items-center gap-2">
+      <div className="pointer-events-auto relative flex shrink-0 items-center gap-2 whitespace-nowrap">
         <div className="hidden items-center gap-2 lg:flex">
           <Button
             variant={mode === 'universe' ? 'primary' : 'secondary'}

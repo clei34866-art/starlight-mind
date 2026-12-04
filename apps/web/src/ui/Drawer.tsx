@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { ChevronDown, ChevronUp, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { ArrowDown, ChevronDown, ChevronUp, X } from 'lucide-react';
 import { IconButton } from './IconButton';
 
 export interface DrawerProps {
@@ -11,6 +11,7 @@ export interface DrawerProps {
   topOffsetClass?: string;
   headerExtra?: ReactNode;
   testId?: string;
+  scrollKey?: string;
   children: ReactNode;
 }
 
@@ -23,10 +24,19 @@ export function Drawer({
   topOffsetClass = 'md:top-[76px]',
   headerExtra,
   testId = 'ui-drawer',
+  scrollKey,
   children,
 }: DrawerProps) {
   const [sheetMode, setSheetMode] = useState<'half' | 'full'>('half');
   const [dragStartY, setDragStartY] = useState<number | null>(null);
+  const [canScrollDown, setCanScrollDown] = useState(false);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  const checkScroll = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollDown(el.scrollTop + el.clientHeight < el.scrollHeight - 10);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -39,6 +49,23 @@ export function Drawer({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
+
+  useEffect(() => {
+    if (!open) return;
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollTop = 0;
+    checkScroll();
+
+    const ro = new ResizeObserver(checkScroll);
+    ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    const raf = requestAnimationFrame(checkScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [open, scrollKey, sheetMode, checkScroll]);
 
   if (!open) return null;
 
@@ -88,7 +115,7 @@ export function Drawer({
 
       {/* Desktop / Shared Header */}
       {(title || headerExtra) && (
-        <div className="shrink-0 border-b border-[var(--border-subtle)] px-5 pb-4 pt-4">
+        <div className="shrink-0 border-b border-[var(--border-subtle)] px-5 pb-3 pt-3.5">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">{title}</div>
             <IconButton
@@ -100,12 +127,37 @@ export function Drawer({
               <X className="h-4 w-4" strokeWidth={1.5} />
             </IconButton>
           </div>
-          {headerExtra && <div className="mt-3">{headerExtra}</div>}
+          {headerExtra && <div className="mt-2.5">{headerExtra}</div>}
         </div>
       )}
 
       {/* Scrollable Body */}
-      <div className="thin-scroll min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        <div
+          ref={scrollRef}
+          data-testid="drawer-scroll-body"
+          onScroll={checkScroll}
+          className="thin-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-3.5 [scrollbar-gutter:stable]"
+        >
+          {children}
+        </div>
+
+        {canScrollDown && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center bg-gradient-to-t from-[var(--bg-panel)] via-[var(--bg-panel)]/95 to-transparent pb-2 pt-5">
+            <button
+              type="button"
+              data-testid="drawer-scroll-more-btn"
+              onClick={() => {
+                scrollRef.current?.scrollBy({ top: 260, behavior: 'smooth' });
+              }}
+              className="pointer-events-auto inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-0.5 text-[12px] text-[var(--text-secondary)] shadow-md transition hover:text-[var(--text-primary)]"
+            >
+              <ArrowDown className="h-3 w-3" />
+              <span>向下滚动查看更多</span>
+            </button>
+          </div>
+        )}
+      </div>
     </aside>
   );
 }

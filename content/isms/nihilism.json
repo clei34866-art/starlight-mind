@@ -65,14 +65,18 @@
           "channelType": "education_nonprofit",
           "youtubeId": "vPtzpjC7TF4",
           "bilibiliSearchKeyword": "TED-Ed 生命没有意义吗 存在虚无主义",
-          "duration": "06:13"
+          "duration": "06:13",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 11
         },
         {
           "title": "The philosophy of absurdism | What is the point of life? | A-Z of ISMs Episode 1 - BBC Ideas",
           "channel": "BBC Ideas",
           "channelType": "public_media",
           "youtubeId": "QoePDl14Eyc",
-          "bilibiliSearchKeyword": "BBC Ideas A-Z of ISMs 人生意义"
+          "bilibiliSearchKeyword": "BBC Ideas A-Z of ISMs 人生意义",
+          "bilibiliBvid": "BV1XL411h72c",
+          "bilibiliPage": 18
         }
       ],
       "sources": [
@@ -86,7 +90,11 @@
           "year": 2026
         }
       ],
-      "tags": ["存在虚无", "无预设脚本", "入门路径"]
+      "tags": [
+        "存在虚无",
+        "无预设脚本",
+        "入门路径"
+      ]
     },
     {
       "id": "nihilism:concept:death-of-god",
@@ -113,7 +121,9 @@
           "channelType": "university",
           "youtubeId": "ALiZkclxdko",
           "bilibiliSearchKeyword": "耶鲁公开课 现代社会思想基础 第14讲 尼采",
-          "duration": "46:17"
+          "duration": "46:17",
+          "bilibiliBvid": "BV1MV41147PR",
+          "bilibiliPage": 14
         },
         {
           "title": "PHILOSOPHY - The Good Life: Nietzsche [HD]",
@@ -121,7 +131,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "AMFkSM5bHMo",
           "bilibiliSearchKeyword": "Wi-Phi The Good Life Nietzsche 尼采",
-          "duration": "05:12"
+          "duration": "05:12",
+          "bilibiliBvid": "BV16apazcE7W"
         }
       ],
       "sources": [
@@ -135,7 +146,12 @@
           "year": 2026
         }
       ],
-      "tags": ["上帝已死", "价值重估", "跨世界桥", "入门路径"]
+      "tags": [
+        "上帝已死",
+        "价值重估",
+        "跨世界桥",
+        "入门路径"
+      ]
     },
     {
       "id": "nihilism:concept:active-vs-passive-nihilism",
@@ -162,7 +178,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "AMFkSM5bHMo",
           "bilibiliSearchKeyword": "Wi-Phi Nietzsche 积极虚无主义",
-          "duration": "05:12"
+          "duration": "05:12",
+          "bilibiliBvid": "BV16apazcE7W"
         }
       ],
       "sources": [
@@ -180,7 +197,12 @@
           "url": "https://iep.utm.edu/nihilism/"
         }
       ],
-      "tags": ["积极虚无", "消极虚无", "自我超越", "入门路径"]
+      "tags": [
+        "积极虚无",
+        "消极虚无",
+        "自我超越",
+        "入门路径"
+      ]
     },
     {
       "id": "nihilism:concept:moral-nihilism",
@@ -207,7 +229,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "FOoffXFpAlU",
           "bilibiliSearchKeyword": "CrashCourse Philosophy 32 Metaethics 元伦理学",
-          "duration": "09:34"
+          "duration": "09:34",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 32
         }
       ],
       "sources": [
@@ -221,7 +245,12 @@
           "year": 2021
         }
       ],
-      "tags": ["道德虚无", "错误理论", "元伦理学", "入门路径"]
+      "tags": [
+        "道德虚无",
+        "错误理论",
+        "元伦理学",
+        "入门路径"
+      ]
     },
     {
       "id": "nihilism:concept:epistemological-nihilism",
@@ -248,7 +277,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "MLKrmw906TM",
           "bilibiliSearchKeyword": "CrashCourse Philosophy 5 笛卡尔怀疑论",
-          "duration": "10:01"
+          "duration": "10:01",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 5
         },
         {
           "title": "PHILOSOPHY - Epistemology: Three Responses to Skepticism [HD]",
@@ -256,7 +287,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "xehTcQeqDWs",
           "bilibiliSearchKeyword": "Wi-Phi 认识论 怀疑论",
-          "duration": "09:50"
+          "duration": "09:50",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 8
         }
       ],
       "sources": [
@@ -270,7 +303,11 @@
           "url": "https://iep.utm.edu/nihilism/"
         }
       ],
-      "tags": ["认识论虚无", "怀疑论", "知识边界"]
+      "tags": [
+        "认识论虚无",
+        "怀疑论",
+        "知识边界"
+      ]
     },
     {
       "id": "nihilism:concept:eternal-recurrence",
@@ -297,7 +334,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "2aEQDi2ZYCI",
           "bilibiliSearchKeyword": "TED-Ed What makes life worth living 生命价值",
-          "duration": "05:20"
+          "duration": "05:20",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 7
         }
       ],
       "sources": [
@@ -311,7 +350,12 @@
           "year": 2026
         }
       ],
-      "tags": ["永恒轮回", "命运之爱", "跨世界桥", "入门路径"]
+      "tags": [
+        "永恒轮回",
+        "命运之爱",
+        "跨世界桥",
+        "入门路径"
+      ]
     },
     {
       "id": "nihilism:concept:cosmic-indifference",
@@ -338,7 +382,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "mjQwedC1WzI",
           "bilibiliSearchKeyword": "CrashCourse Philosophy 17 死亡视角",
-          "duration": "09:01"
+          "duration": "09:01",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 17
         }
       ],
       "sources": [
@@ -352,7 +398,11 @@
           "year": 2026
         }
       ],
-      "tags": ["宇宙漠然", "悲观主义", "欲望钟摆"]
+      "tags": [
+        "宇宙漠然",
+        "悲观主义",
+        "欲望钟摆"
+      ]
     },
     {
       "id": "nihilism:concept:meaning-crisis",
@@ -379,7 +429,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "kXhJ3hHK9hQ",
           "bilibiliSearchKeyword": "CrashCourse Philosophy 7 知识的意义",
-          "duration": "10:12"
+          "duration": "10:12",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 7
         },
         {
           "title": "Ethical dilemma: What makes life worth living? - Douglas MacLean",
@@ -387,7 +439,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "2aEQDi2ZYCI",
           "bilibiliSearchKeyword": "TED-Ed 什么让生命值得过",
-          "duration": "05:20"
+          "duration": "05:20",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 7
         }
       ],
       "sources": [
@@ -401,7 +455,11 @@
           "url": "https://iep.utm.edu/nihilism/"
         }
       ],
-      "tags": ["意义危机", "世界祛魅", "跨世界桥"]
+      "tags": [
+        "意义危机",
+        "世界祛魅",
+        "跨世界桥"
+      ]
     },
     {
       "id": "nihilism:figure:gorgias",
@@ -431,7 +489,11 @@
           "url": "https://iep.utm.edu/nihilism/"
         }
       ],
-      "tags": ["高尔吉亚", "智者派", "古典怀疑"]
+      "tags": [
+        "高尔吉亚",
+        "智者派",
+        "古典怀疑"
+      ]
     },
     {
       "id": "nihilism:figure:friedrich-jacobi",
@@ -463,7 +525,11 @@
           "year": 2023
         }
       ],
-      "tags": ["雅可比", "词源先驱", "反理性自噬"]
+      "tags": [
+        "雅可比",
+        "词源先驱",
+        "反理性自噬"
+      ]
     },
     {
       "id": "nihilism:figure:ivan-turgenev",
@@ -494,7 +560,11 @@
           "url": "https://iep.utm.edu/nihilism/"
         }
       ],
-      "tags": ["屠格涅夫", "俄国文学", "父与子"]
+      "tags": [
+        "屠格涅夫",
+        "俄国文学",
+        "父与子"
+      ]
     },
     {
       "id": "nihilism:figure:arthur-schopenhauer",
@@ -526,7 +596,11 @@
           "year": 2026
         }
       ],
-      "tags": ["叔本华", "生命意志", "哲学悲观"]
+      "tags": [
+        "叔本华",
+        "生命意志",
+        "哲学悲观"
+      ]
     },
     {
       "id": "nihilism:figure:friedrich-nietzsche",
@@ -553,7 +627,9 @@
           "channelType": "university",
           "youtubeId": "ALiZkclxdko",
           "bilibiliSearchKeyword": "耶鲁公开课 第14讲 尼采 权力与道德",
-          "duration": "46:17"
+          "duration": "46:17",
+          "bilibiliBvid": "BV1MV41147PR",
+          "bilibiliPage": 14
         },
         {
           "title": "PHILOSOPHY - The Good Life: Nietzsche [HD]",
@@ -561,7 +637,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "AMFkSM5bHMo",
           "bilibiliSearchKeyword": "Wi-Phi Nietzsche The Good Life",
-          "duration": "05:12"
+          "duration": "05:12",
+          "bilibiliBvid": "BV16apazcE7W"
         }
       ],
       "sources": [
@@ -575,7 +652,11 @@
           "year": 2026
         }
       ],
-      "tags": ["尼采", "价值重估", "克服虚无"]
+      "tags": [
+        "尼采",
+        "价值重估",
+        "克服虚无"
+      ]
     },
     {
       "id": "nihilism:figure:emil-cioran",
@@ -606,7 +687,11 @@
           "url": "https://iep.utm.edu/nihilism/"
         }
       ],
-      "tags": ["齐奥朗", "法语箴言", "失眠透视"]
+      "tags": [
+        "齐奥朗",
+        "法语箴言",
+        "失眠透视"
+      ]
     },
     {
       "id": "nihilism:book:fathers-and-sons",
@@ -637,7 +722,11 @@
           "url": "https://iep.utm.edu/nihilism/"
         }
       ],
-      "tags": ["经典原著", "父与子", "巴扎罗夫"]
+      "tags": [
+        "经典原著",
+        "父与子",
+        "巴扎罗夫"
+      ]
     },
     {
       "id": "nihilism:book:world-as-will-and-representation",
@@ -669,7 +758,11 @@
           "year": 2026
         }
       ],
-      "tags": ["经典原著", "意志与表象", "叔本华"]
+      "tags": [
+        "经典原著",
+        "意志与表象",
+        "叔本华"
+      ]
     },
     {
       "id": "nihilism:book:gay-science",
@@ -696,7 +789,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "AMFkSM5bHMo",
           "bilibiliSearchKeyword": "Wi-Phi 尼采 快乐的科学",
-          "duration": "05:12"
+          "duration": "05:12",
+          "bilibiliBvid": "BV16apazcE7W"
         }
       ],
       "sources": [
@@ -710,7 +804,11 @@
           "year": 2026
         }
       ],
-      "tags": ["经典原著", "快乐的科学", "永恒轮回"]
+      "tags": [
+        "经典原著",
+        "快乐的科学",
+        "永恒轮回"
+      ]
     },
     {
       "id": "nihilism:book:on-the-genealogy-of-morality",
@@ -737,7 +835,9 @@
           "channelType": "university",
           "youtubeId": "ALiZkclxdko",
           "bilibiliSearchKeyword": "耶鲁公开课 第14讲 道德的谱系",
-          "duration": "46:17"
+          "duration": "46:17",
+          "bilibiliBvid": "BV1MV41147PR",
+          "bilibiliPage": 14
         }
       ],
       "sources": [
@@ -751,7 +851,11 @@
           "year": 2026
         }
       ],
-      "tags": ["经典原著", "道德谱系", "尼采"]
+      "tags": [
+        "经典原著",
+        "道德谱系",
+        "尼采"
+      ]
     },
     {
       "id": "nihilism:book:ethics-inventing-right-and-wrong",
@@ -778,7 +882,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "FOoffXFpAlU",
           "bilibiliSearchKeyword": "CrashCourse Philosophy 32 麦基 错误理论",
-          "duration": "09:34"
+          "duration": "09:34",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 32
         }
       ],
       "sources": [
@@ -792,7 +898,11 @@
           "year": 2021
         }
       ],
-      "tags": ["经典原著", "麦基", "错误理论"]
+      "tags": [
+        "经典原著",
+        "麦基",
+        "错误理论"
+      ]
     },
     {
       "id": "nihilism:book:on-the-heights-of-despair",
@@ -824,7 +934,11 @@
           "year": 2026
         }
       ],
-      "tags": ["经典原著", "齐奥朗", "绝望随笔"]
+      "tags": [
+        "经典原著",
+        "齐奥朗",
+        "绝望随笔"
+      ]
     },
     {
       "id": "nihilism:article:iep-nihilism",
@@ -851,7 +965,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "vPtzpjC7TF4",
           "bilibiliSearchKeyword": "TED-Ed 虚无主义 生命意义",
-          "duration": "06:13"
+          "duration": "06:13",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 11
         }
       ],
       "sources": [
@@ -860,7 +976,11 @@
           "url": "https://iep.utm.edu/nihilism/"
         }
       ],
-      "tags": ["IEP", "百科专篇", "虚无谱系"]
+      "tags": [
+        "IEP",
+        "百科专篇",
+        "虚无谱系"
+      ]
     },
     {
       "id": "nihilism:article:sep-moral-anti-realism",
@@ -887,7 +1007,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "FOoffXFpAlU",
           "bilibiliSearchKeyword": "CrashCourse 哲学 32 道德反实在论",
-          "duration": "09:34"
+          "duration": "09:34",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 32
         }
       ],
       "sources": [
@@ -897,7 +1019,11 @@
           "year": 2021
         }
       ],
-      "tags": ["SEP", "道德反实在论", "元伦理学"]
+      "tags": [
+        "SEP",
+        "道德反实在论",
+        "元伦理学"
+      ]
     },
     {
       "id": "nihilism:article:sep-life-meaning",
@@ -924,7 +1050,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "2aEQDi2ZYCI",
           "bilibiliSearchKeyword": "TED-Ed 什么让生命值得活",
-          "duration": "05:20"
+          "duration": "05:20",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 7
         }
       ],
       "sources": [
@@ -934,7 +1062,11 @@
           "year": 2026
         }
       ],
-      "tags": ["SEP", "生命意义", "分析哲学"]
+      "tags": [
+        "SEP",
+        "生命意义",
+        "分析哲学"
+      ]
     },
     {
       "id": "nihilism:article:sep-schopenhauer",
@@ -962,52 +1094,254 @@
           "year": 2026
         }
       ],
-      "tags": ["SEP", "叔本华", "非理性主义"]
+      "tags": [
+        "SEP",
+        "叔本华",
+        "非理性主义"
+      ]
     }
   ],
   "edges": [
-    { "from": "ism:nihilism", "to": "nihilism:concept:existential-nihilism", "kind": "belong", "label": "虚无起点" },
-    { "from": "ism:nihilism", "to": "nihilism:concept:death-of-god", "kind": "belong", "label": "根基瓦解" },
-    { "from": "ism:nihilism", "to": "nihilism:concept:active-vs-passive-nihilism", "kind": "belong", "label": "双向分岔" },
-    { "from": "ism:nihilism", "to": "nihilism:concept:moral-nihilism", "kind": "belong", "label": "元伦理质疑" },
-    { "from": "ism:nihilism", "to": "nihilism:concept:epistemological-nihilism", "kind": "belong", "label": "怀疑极限" },
-    { "from": "ism:nihilism", "to": "nihilism:concept:eternal-recurrence", "kind": "belong", "label": "克服试炼" },
-    { "from": "ism:nihilism", "to": "nihilism:concept:cosmic-indifference", "kind": "belong", "label": "宇宙漠然" },
-    { "from": "ism:nihilism", "to": "nihilism:concept:meaning-crisis", "kind": "belong", "label": "现代危局" },
-    { "from": "ism:nihilism", "to": "nihilism:figure:gorgias", "kind": "belong", "label": "古典远祖" },
-    { "from": "ism:nihilism", "to": "nihilism:figure:friedrich-jacobi", "kind": "belong", "label": "哲学定名者" },
-    { "from": "ism:nihilism", "to": "nihilism:figure:ivan-turgenev", "kind": "belong", "label": "文学定格" },
-    { "from": "ism:nihilism", "to": "nihilism:figure:arthur-schopenhauer", "kind": "belong", "label": "悲观主义" },
-    { "from": "ism:nihilism", "to": "nihilism:figure:friedrich-nietzsche", "kind": "belong", "label": "核心诊断师" },
-    { "from": "ism:nihilism", "to": "nihilism:figure:emil-cioran", "kind": "belong", "label": "现代绝望箴言" },
-
-    { "from": "nihilism:figure:gorgias", "to": "nihilism:concept:epistemological-nihilism", "kind": "belong", "label": "三连否定" },
-    { "from": "nihilism:figure:friedrich-jacobi", "to": "nihilism:concept:moral-nihilism", "kind": "belong", "label": "定名警戒" },
-    { "from": "nihilism:figure:ivan-turgenev", "to": "nihilism:concept:meaning-crisis", "kind": "belong", "label": "代际裂谷" },
-    { "from": "nihilism:figure:ivan-turgenev", "to": "nihilism:book:fathers-and-sons", "kind": "belong", "label": "著" },
-    { "from": "nihilism:figure:arthur-schopenhauer", "to": "nihilism:concept:cosmic-indifference", "kind": "belong", "label": "盲目意志论" },
-    { "from": "nihilism:figure:arthur-schopenhauer", "to": "nihilism:book:world-as-will-and-representation", "kind": "belong", "label": "著" },
-    { "from": "nihilism:figure:friedrich-nietzsche", "to": "nihilism:concept:death-of-god", "kind": "belong", "label": "诊断" },
-    { "from": "nihilism:figure:friedrich-nietzsche", "to": "nihilism:concept:active-vs-passive-nihilism", "kind": "belong", "label": "区分" },
-    { "from": "nihilism:figure:friedrich-nietzsche", "to": "nihilism:concept:eternal-recurrence", "kind": "belong", "label": "提出" },
-    { "from": "nihilism:figure:friedrich-nietzsche", "to": "nihilism:book:gay-science", "kind": "belong", "label": "著" },
-    { "from": "nihilism:figure:friedrich-nietzsche", "to": "nihilism:book:on-the-genealogy-of-morality", "kind": "belong", "label": "著" },
-    { "from": "nihilism:figure:emil-cioran", "to": "nihilism:concept:existential-nihilism", "kind": "belong", "label": "清醒直视" },
-    { "from": "nihilism:figure:emil-cioran", "to": "nihilism:book:on-the-heights-of-despair", "kind": "belong", "label": "著" },
-
-    { "from": "nihilism:concept:existential-nihilism", "to": "nihilism:concept:death-of-god", "kind": "related", "label": "路径①→②" },
-    { "from": "nihilism:concept:death-of-god", "to": "nihilism:concept:active-vs-passive-nihilism", "kind": "related", "label": "路径②→③" },
-    { "from": "nihilism:concept:active-vs-passive-nihilism", "to": "nihilism:concept:moral-nihilism", "kind": "related", "label": "路径③→④" },
-    { "from": "nihilism:concept:moral-nihilism", "to": "nihilism:concept:eternal-recurrence", "kind": "related", "label": "路径④→⑤" },
-    { "from": "nihilism:concept:moral-nihilism", "to": "nihilism:book:ethics-inventing-right-and-wrong", "kind": "related", "label": "错误理论名著" },
-    { "from": "nihilism:book:ethics-inventing-right-and-wrong", "to": "nihilism:article:sep-moral-anti-realism", "kind": "related", "label": "元伦理词条" },
-    { "from": "nihilism:concept:existential-nihilism", "to": "nihilism:concept:meaning-crisis", "kind": "related", "label": "现世回应" },
-    { "from": "nihilism:concept:meaning-crisis", "to": "nihilism:article:sep-life-meaning", "kind": "related", "label": "学术词条索引" },
-    { "from": "nihilism:concept:existential-nihilism", "to": "nihilism:article:iep-nihilism", "kind": "related", "label": "虚无百科总览" },
-    { "from": "nihilism:figure:arthur-schopenhauer", "to": "nihilism:article:sep-schopenhauer", "kind": "related", "label": "学术词条索引" },
-    { "from": "nihilism:figure:arthur-schopenhauer", "to": "nihilism:figure:friedrich-nietzsche", "kind": "related", "label": "悲观到肯认转折" },
-    { "from": "nihilism:concept:death-of-god", "to": "nihilism:book:gay-science", "kind": "related", "label": "§125 原典出处" },
-    { "from": "nihilism:concept:epistemological-nihilism", "to": "nihilism:article:iep-nihilism", "kind": "related", "label": "认识论怀疑谱系" }
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:existential-nihilism",
+      "kind": "belong",
+      "label": "虚无起点"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:death-of-god",
+      "kind": "belong",
+      "label": "根基瓦解"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:active-vs-passive-nihilism",
+      "kind": "belong",
+      "label": "双向分岔"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:moral-nihilism",
+      "kind": "belong",
+      "label": "元伦理质疑"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:epistemological-nihilism",
+      "kind": "belong",
+      "label": "怀疑极限"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:eternal-recurrence",
+      "kind": "belong",
+      "label": "克服试炼"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:cosmic-indifference",
+      "kind": "belong",
+      "label": "宇宙漠然"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:meaning-crisis",
+      "kind": "belong",
+      "label": "现代危局"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:figure:gorgias",
+      "kind": "belong",
+      "label": "古典远祖"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:figure:friedrich-jacobi",
+      "kind": "belong",
+      "label": "哲学定名者"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:figure:ivan-turgenev",
+      "kind": "belong",
+      "label": "文学定格"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:figure:arthur-schopenhauer",
+      "kind": "belong",
+      "label": "悲观主义"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:figure:friedrich-nietzsche",
+      "kind": "belong",
+      "label": "核心诊断师"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:figure:emil-cioran",
+      "kind": "belong",
+      "label": "现代绝望箴言"
+    },
+    {
+      "from": "nihilism:figure:gorgias",
+      "to": "nihilism:concept:epistemological-nihilism",
+      "kind": "belong",
+      "label": "三连否定"
+    },
+    {
+      "from": "nihilism:figure:friedrich-jacobi",
+      "to": "nihilism:concept:moral-nihilism",
+      "kind": "belong",
+      "label": "定名警戒"
+    },
+    {
+      "from": "nihilism:figure:ivan-turgenev",
+      "to": "nihilism:concept:meaning-crisis",
+      "kind": "belong",
+      "label": "代际裂谷"
+    },
+    {
+      "from": "nihilism:figure:ivan-turgenev",
+      "to": "nihilism:book:fathers-and-sons",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "nihilism:figure:arthur-schopenhauer",
+      "to": "nihilism:concept:cosmic-indifference",
+      "kind": "belong",
+      "label": "盲目意志论"
+    },
+    {
+      "from": "nihilism:figure:arthur-schopenhauer",
+      "to": "nihilism:book:world-as-will-and-representation",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "nihilism:figure:friedrich-nietzsche",
+      "to": "nihilism:concept:death-of-god",
+      "kind": "belong",
+      "label": "诊断"
+    },
+    {
+      "from": "nihilism:figure:friedrich-nietzsche",
+      "to": "nihilism:concept:active-vs-passive-nihilism",
+      "kind": "belong",
+      "label": "区分"
+    },
+    {
+      "from": "nihilism:figure:friedrich-nietzsche",
+      "to": "nihilism:concept:eternal-recurrence",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "nihilism:figure:friedrich-nietzsche",
+      "to": "nihilism:book:gay-science",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "nihilism:figure:friedrich-nietzsche",
+      "to": "nihilism:book:on-the-genealogy-of-morality",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "nihilism:figure:emil-cioran",
+      "to": "nihilism:concept:existential-nihilism",
+      "kind": "belong",
+      "label": "清醒直视"
+    },
+    {
+      "from": "nihilism:figure:emil-cioran",
+      "to": "nihilism:book:on-the-heights-of-despair",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "nihilism:concept:existential-nihilism",
+      "to": "nihilism:concept:death-of-god",
+      "kind": "related",
+      "label": "路径①→②"
+    },
+    {
+      "from": "nihilism:concept:death-of-god",
+      "to": "nihilism:concept:active-vs-passive-nihilism",
+      "kind": "related",
+      "label": "路径②→③"
+    },
+    {
+      "from": "nihilism:concept:active-vs-passive-nihilism",
+      "to": "nihilism:concept:moral-nihilism",
+      "kind": "related",
+      "label": "路径③→④"
+    },
+    {
+      "from": "nihilism:concept:moral-nihilism",
+      "to": "nihilism:concept:eternal-recurrence",
+      "kind": "related",
+      "label": "路径④→⑤"
+    },
+    {
+      "from": "nihilism:concept:moral-nihilism",
+      "to": "nihilism:book:ethics-inventing-right-and-wrong",
+      "kind": "related",
+      "label": "错误理论名著"
+    },
+    {
+      "from": "nihilism:book:ethics-inventing-right-and-wrong",
+      "to": "nihilism:article:sep-moral-anti-realism",
+      "kind": "related",
+      "label": "元伦理词条"
+    },
+    {
+      "from": "nihilism:concept:existential-nihilism",
+      "to": "nihilism:concept:meaning-crisis",
+      "kind": "related",
+      "label": "现世回应"
+    },
+    {
+      "from": "nihilism:concept:meaning-crisis",
+      "to": "nihilism:article:sep-life-meaning",
+      "kind": "related",
+      "label": "学术词条索引"
+    },
+    {
+      "from": "nihilism:concept:existential-nihilism",
+      "to": "nihilism:article:iep-nihilism",
+      "kind": "related",
+      "label": "虚无百科总览"
+    },
+    {
+      "from": "nihilism:figure:arthur-schopenhauer",
+      "to": "nihilism:article:sep-schopenhauer",
+      "kind": "related",
+      "label": "学术词条索引"
+    },
+    {
+      "from": "nihilism:figure:arthur-schopenhauer",
+      "to": "nihilism:figure:friedrich-nietzsche",
+      "kind": "related",
+      "label": "悲观到肯认转折"
+    },
+    {
+      "from": "nihilism:concept:death-of-god",
+      "to": "nihilism:book:gay-science",
+      "kind": "related",
+      "label": "§125 原典出处"
+    },
+    {
+      "from": "nihilism:concept:epistemological-nihilism",
+      "to": "nihilism:article:iep-nihilism",
+      "kind": "related",
+      "label": "认识论怀疑谱系"
+    }
   ],
   "crossWorldLinks": [
     {

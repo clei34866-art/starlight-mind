@@ -63,7 +63,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "9FBxfd7DL3E",
           "bilibiliSearchKeyword": "TED 马丁塞利格曼 积极心理学新时代",
-          "duration": "23:43"
+          "duration": "23:43",
+          "bilibiliBvid": "BV1KB4y1N7AH"
         },
         {
           "title": "20. The Good Life: Happiness",
@@ -71,7 +72,9 @@
           "channelType": "university",
           "youtubeId": "7dep9KPWp3g",
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第20讲 幸福",
-          "duration": "47:36"
+          "duration": "47:36",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 20
         }
       ],
       "sources": [
@@ -88,7 +91,12 @@
           "url": "https://dictionary.apa.org/well-being"
         }
       ],
-      "tags": ["PERMA", "繁荣", "幸福测量", "入门路径"]
+      "tags": [
+        "PERMA",
+        "繁荣",
+        "幸福测量",
+        "入门路径"
+      ]
     },
     {
       "id": "positive-psychology:concept:flow",
@@ -115,7 +123,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "fXIeFJCqsPs",
           "bilibiliSearchKeyword": "TED 契克森米哈赖 心流 幸福的秘密",
-          "duration": "18:56"
+          "duration": "18:56",
+          "bilibiliBvid": "BV1ut411x7f5"
         },
         {
           "title": "How to enter flow state",
@@ -123,7 +132,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "0rIjFCNay2Q",
           "bilibiliSearchKeyword": "TED-Ed How to enter flow state 如何进入心流",
-          "duration": "05:03"
+          "duration": "05:03",
+          "bilibiliBvid": "BV1HktzzNEEu"
         }
       ],
       "sources": [
@@ -136,7 +146,12 @@
           "url": "https://dictionary.apa.org/flow"
         }
       ],
-      "tags": ["心流", "专注", "最优体验", "入门路径"]
+      "tags": [
+        "心流",
+        "专注",
+        "最优体验",
+        "入门路径"
+      ]
     },
     {
       "id": "positive-psychology:concept:learned-optimism",
@@ -163,7 +178,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "m4Ics03xzUQ",
           "bilibiliSearchKeyword": "TED-Ed How to increase your happiness 幸福感",
-          "duration": "06:09"
+          "duration": "06:09",
+          "bilibiliBvid": "BV1jqr8YsEcq"
         }
       ],
       "sources": [
@@ -180,7 +196,12 @@
           "url": "https://dictionary.apa.org/explanatory-style"
         }
       ],
-      "tags": ["习得性乐观", "归因风格", "反驳练习", "入门路径"]
+      "tags": [
+        "习得性乐观",
+        "归因风格",
+        "反驳练习",
+        "入门路径"
+      ]
     },
     {
       "id": "positive-psychology:concept:resilience",
@@ -207,7 +228,9 @@
           "channelType": "university",
           "youtubeId": "5JMNOKVeA9Q",
           "bilibiliSearchKeyword": "耶鲁公开课 哲学与人性科学 第7讲 依恋与繁荣",
-          "duration": "37:46"
+          "duration": "37:46",
+          "bilibiliBvid": "BV181YjzaEA7",
+          "bilibiliPage": 7
         }
       ],
       "sources": [
@@ -220,7 +243,12 @@
           "url": "https://dictionary.apa.org/posttraumatic-growth"
         }
       ],
-      "tags": ["心理韧性", "创伤后成长", "跨世界桥", "入门路径"]
+      "tags": [
+        "心理韧性",
+        "创伤后成长",
+        "跨世界桥",
+        "入门路径"
+      ]
     },
     {
       "id": "positive-psychology:concept:growth-mindset",
@@ -247,7 +275,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "_X0mgOOSpLU",
           "bilibiliSearchKeyword": "TED 卡罗尔德韦克 成长型思维 尚未达成",
-          "duration": "10:25"
+          "duration": "10:25",
+          "bilibiliBvid": "BV17t411j7CH"
         }
       ],
       "sources": [
@@ -260,7 +289,11 @@
           "url": "https://dictionary.apa.org/mindset"
         }
       ],
-      "tags": ["成长型思维", "能力可塑", "教育反馈"]
+      "tags": [
+        "成长型思维",
+        "能力可塑",
+        "教育反馈"
+      ]
     },
     {
       "id": "positive-psychology:concept:character-strengths",
@@ -287,7 +320,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "8KkKuTCFvzI",
           "bilibiliSearchKeyword": "TED 哈佛成人发展研究 幸福 瓦尔丁格",
-          "duration": "12:47"
+          "duration": "12:47",
+          "bilibiliBvid": "BV1Uk4y1g7kG"
         }
       ],
       "sources": [
@@ -300,7 +334,11 @@
           "url": "https://dictionary.apa.org/character-strength"
         }
       ],
-      "tags": ["品格优势", "VIA分类", "跨世界桥"]
+      "tags": [
+        "品格优势",
+        "VIA分类",
+        "跨世界桥"
+      ]
     },
     {
       "id": "positive-psychology:concept:self-determination",
@@ -327,7 +365,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "9hdSLiHaJz8",
           "bilibiliSearchKeyword": "CrashCourse 心理学 17 动机 自我决定论",
-          "duration": "11:20"
+          "duration": "11:20",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 17
         }
       ],
       "sources": [
@@ -344,7 +384,12 @@
           "url": "https://dictionary.apa.org/intrinsic-motivation"
         }
       ],
-      "tags": ["自我决定论", "内在动机", "跨世界桥", "入门路径"]
+      "tags": [
+        "自我决定论",
+        "内在动机",
+        "跨世界桥",
+        "入门路径"
+      ]
     },
     {
       "id": "positive-psychology:concept:broaden-and-build",
@@ -371,7 +416,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "gAMbkJk6gnE",
           "bilibiliSearchKeyword": "CrashCourse 心理学 25 情绪",
-          "duration": "10:51"
+          "duration": "10:51",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 25
         }
       ],
       "sources": [
@@ -381,7 +428,11 @@
           "year": 2001
         }
       ],
-      "tags": ["拓展与建构", "积极情绪", "心理资源"]
+      "tags": [
+        "拓展与建构",
+        "积极情绪",
+        "心理资源"
+      ]
     },
     {
       "id": "positive-psychology:figure:martin-seligman",
@@ -408,7 +459,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "9FBxfd7DL3E",
           "bilibiliSearchKeyword": "TED 马丁塞利格曼 积极心理学",
-          "duration": "23:43"
+          "duration": "23:43",
+          "bilibiliBvid": "BV1KB4y1N7AH"
         }
       ],
       "sources": [
@@ -421,7 +473,11 @@
           "url": "https://dictionary.apa.org/learned-helplessness"
         }
       ],
-      "tags": ["塞利格曼", "积极心理学之父", "PERMA"]
+      "tags": [
+        "塞利格曼",
+        "积极心理学之父",
+        "PERMA"
+      ]
     },
     {
       "id": "positive-psychology:figure:mihaly-csikszentmihalyi",
@@ -448,7 +504,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "fXIeFJCqsPs",
           "bilibiliSearchKeyword": "TED 契克森米哈赖 心流",
-          "duration": "18:56"
+          "duration": "18:56",
+          "bilibiliBvid": "BV1ut411x7f5"
         },
         {
           "title": "How to enter flow state",
@@ -456,7 +513,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "0rIjFCNay2Q",
           "bilibiliSearchKeyword": "TED-Ed 进入心流状态",
-          "duration": "05:03"
+          "duration": "05:03",
+          "bilibiliBvid": "BV1HktzzNEEu"
         }
       ],
       "sources": [
@@ -469,7 +527,11 @@
           "url": "https://dictionary.apa.org/flow"
         }
       ],
-      "tags": ["契克森米哈赖", "心流", "经验取样"]
+      "tags": [
+        "契克森米哈赖",
+        "心流",
+        "经验取样"
+      ]
     },
     {
       "id": "positive-psychology:figure:barbara-fredrickson",
@@ -496,7 +558,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "gAMbkJk6gnE",
           "bilibiliSearchKeyword": "CrashCourse 心理学 25 情绪心理学",
-          "duration": "10:51"
+          "duration": "10:51",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 25
         }
       ],
       "sources": [
@@ -506,7 +570,11 @@
           "year": 2001
         }
       ],
-      "tags": ["弗雷德里克森", "拓展建构", "情绪科学"]
+      "tags": [
+        "弗雷德里克森",
+        "拓展建构",
+        "情绪科学"
+      ]
     },
     {
       "id": "positive-psychology:figure:carol-dweck",
@@ -533,7 +601,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "_X0mgOOSpLU",
           "bilibiliSearchKeyword": "TED Carol Dweck 成长型思维",
-          "duration": "10:25"
+          "duration": "10:25",
+          "bilibiliBvid": "BV17t411j7CH"
         }
       ],
       "sources": [
@@ -546,7 +615,11 @@
           "url": "https://dictionary.apa.org/mindset"
         }
       ],
-      "tags": ["德韦克", "成长型思维", "斯坦福"]
+      "tags": [
+        "德韦克",
+        "成长型思维",
+        "斯坦福"
+      ]
     },
     {
       "id": "positive-psychology:figure:christopher-peterson",
@@ -577,7 +650,11 @@
           "url": "https://dictionary.apa.org/character-strength"
         }
       ],
-      "tags": ["彼得森", "VIA分类", "关系即幸福"]
+      "tags": [
+        "彼得森",
+        "VIA分类",
+        "关系即幸福"
+      ]
     },
     {
       "id": "positive-psychology:figure:ed-diener",
@@ -604,7 +681,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "juO4zxsjSjw",
           "bilibiliSearchKeyword": "TED-Ed 中彩票会更幸福吗 幸福基线",
-          "duration": "04:36"
+          "duration": "04:36",
+          "bilibiliBvid": "BV1HJ41127Km"
         }
       ],
       "sources": [
@@ -617,7 +695,11 @@
           "url": "https://dictionary.apa.org/subjective-well-being"
         }
       ],
-      "tags": ["埃德迪纳", "主观幸福感", "跨文化幸福"]
+      "tags": [
+        "埃德迪纳",
+        "主观幸福感",
+        "跨文化幸福"
+      ]
     },
     {
       "id": "positive-psychology:book:flow-book",
@@ -644,7 +726,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "fXIeFJCqsPs",
           "bilibiliSearchKeyword": "TED 心流 契克森米哈赖",
-          "duration": "18:56"
+          "duration": "18:56",
+          "bilibiliBvid": "BV1ut411x7f5"
         }
       ],
       "sources": [
@@ -657,7 +740,11 @@
           "url": "https://dictionary.apa.org/flow"
         }
       ],
-      "tags": ["经典原著", "心流", "心理熵"]
+      "tags": [
+        "经典原著",
+        "心流",
+        "心理熵"
+      ]
     },
     {
       "id": "positive-psychology:book:learned-optimism-book",
@@ -688,7 +775,11 @@
           "url": "https://dictionary.apa.org/optimism"
         }
       ],
-      "tags": ["经典原著", "乐观训练", "塞利格曼"]
+      "tags": [
+        "经典原著",
+        "乐观训练",
+        "塞利格曼"
+      ]
     },
     {
       "id": "positive-psychology:book:flourish",
@@ -715,7 +806,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "9FBxfd7DL3E",
           "bilibiliSearchKeyword": "TED Seligman Flourish PERMA",
-          "duration": "23:43"
+          "duration": "23:43",
+          "bilibiliBvid": "BV1KB4y1N7AH"
         }
       ],
       "sources": [
@@ -728,7 +820,11 @@
           "url": "https://dictionary.apa.org/well-being"
         }
       ],
-      "tags": ["经典原著", "PERMA", "繁荣心理学"]
+      "tags": [
+        "经典原著",
+        "PERMA",
+        "繁荣心理学"
+      ]
     },
     {
       "id": "positive-psychology:book:character-strengths-virtues",
@@ -759,7 +855,11 @@
           "url": "https://dictionary.apa.org/character-strength"
         }
       ],
-      "tags": ["经典原著", "美德词典", "VIA手册"]
+      "tags": [
+        "经典原著",
+        "美德词典",
+        "VIA手册"
+      ]
     },
     {
       "id": "positive-psychology:book:mindset",
@@ -786,7 +886,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "_X0mgOOSpLU",
           "bilibiliSearchKeyword": "TED Carol Dweck Mindset 终身成长",
-          "duration": "10:25"
+          "duration": "10:25",
+          "bilibiliBvid": "BV17t411j7CH"
         }
       ],
       "sources": [
@@ -799,7 +900,11 @@
           "url": "https://dictionary.apa.org/mindset"
         }
       ],
-      "tags": ["经典原著", "成长思维", "德韦克"]
+      "tags": [
+        "经典原著",
+        "成长思维",
+        "德韦克"
+      ]
     },
     {
       "id": "positive-psychology:book:positivity",
@@ -831,7 +936,11 @@
           "year": 2001
         }
       ],
-      "tags": ["经典原著", "积极情绪", "弗雷德里克森"]
+      "tags": [
+        "经典原著",
+        "积极情绪",
+        "弗雷德里克森"
+      ]
     },
     {
       "id": "positive-psychology:article:seligman-csikszentmihalyi-2000",
@@ -858,7 +967,9 @@
           "channelType": "university",
           "youtubeId": "7dep9KPWp3g",
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第20讲 幸福",
-          "duration": "47:36"
+          "duration": "47:36",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 20
         }
       ],
       "sources": [
@@ -871,7 +982,11 @@
           "url": "https://dictionary.apa.org/positive-psychology"
         }
       ],
-      "tags": ["原始论文", "新千年纲领", "学科奠基"]
+      "tags": [
+        "原始论文",
+        "新千年纲领",
+        "学科奠基"
+      ]
     },
     {
       "id": "positive-psychology:article:fredrickson-2001-broaden-build",
@@ -898,7 +1013,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "m4Ics03xzUQ",
           "bilibiliSearchKeyword": "TED-Ed 如何提升幸福感 拓展与建构",
-          "duration": "06:09"
+          "duration": "06:09",
+          "bilibiliBvid": "BV1jqr8YsEcq"
         }
       ],
       "sources": [
@@ -908,7 +1024,11 @@
           "year": 2001
         }
       ],
-      "tags": ["原始论文", "拓展假设", "消解效应"]
+      "tags": [
+        "原始论文",
+        "拓展假设",
+        "消解效应"
+      ]
     },
     {
       "id": "positive-psychology:article:sep-well-being",
@@ -935,7 +1055,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "8KkKuTCFvzI",
           "bilibiliSearchKeyword": "TED 哈佛成人发展研究 什么成就美好人生",
-          "duration": "12:47"
+          "duration": "12:47",
+          "bilibiliBvid": "BV1Uk4y1g7kG"
         }
       ],
       "sources": [
@@ -945,7 +1066,11 @@
           "year": 2026
         }
       ],
-      "tags": ["SEP", "好生活", "福祉哲学"]
+      "tags": [
+        "SEP",
+        "好生活",
+        "福祉哲学"
+      ]
     },
     {
       "id": "positive-psychology:article:apa-positive-psychology",
@@ -972,7 +1097,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "juO4zxsjSjw",
           "bilibiliSearchKeyword": "TED-Ed 中彩票会更幸福吗 APA",
-          "duration": "04:36"
+          "duration": "04:36",
+          "bilibiliBvid": "BV1HJ41127Km"
         }
       ],
       "sources": [
@@ -989,52 +1115,254 @@
           "url": "https://dictionary.apa.org/subjective-well-being"
         }
       ],
-      "tags": ["APA词典", "标准术语", "循证幸福"]
+      "tags": [
+        "APA词典",
+        "标准术语",
+        "循证幸福"
+      ]
     }
   ],
   "edges": [
-    { "from": "ism:positive-psychology", "to": "positive-psychology:concept:perma-model", "kind": "belong", "label": "繁荣总纲" },
-    { "from": "ism:positive-psychology", "to": "positive-psychology:concept:flow", "kind": "belong", "label": "最优体验" },
-    { "from": "ism:positive-psychology", "to": "positive-psychology:concept:learned-optimism", "kind": "belong", "label": "归因重塑" },
-    { "from": "ism:positive-psychology", "to": "positive-psychology:concept:resilience", "kind": "belong", "label": "复原成长" },
-    { "from": "ism:positive-psychology", "to": "positive-psychology:concept:growth-mindset", "kind": "belong", "label": "能力生长" },
-    { "from": "ism:positive-psychology", "to": "positive-psychology:concept:character-strengths", "kind": "belong", "label": "品格优势" },
-    { "from": "ism:positive-psychology", "to": "positive-psychology:concept:self-determination", "kind": "belong", "label": "内驱需要" },
-    { "from": "ism:positive-psychology", "to": "positive-psychology:concept:broaden-and-build", "kind": "belong", "label": "拓展建构" },
-    { "from": "ism:positive-psychology", "to": "positive-psychology:figure:martin-seligman", "kind": "belong", "label": "运动发起人" },
-    { "from": "ism:positive-psychology", "to": "positive-psychology:figure:mihaly-csikszentmihalyi", "kind": "belong", "label": "共同奠基人" },
-    { "from": "ism:positive-psychology", "to": "positive-psychology:figure:barbara-fredrickson", "kind": "belong", "label": "情绪建构领军" },
-    { "from": "ism:positive-psychology", "to": "positive-psychology:figure:carol-dweck", "kind": "belong", "label": "思维模式奠基" },
-    { "from": "ism:positive-psychology", "to": "positive-psychology:figure:christopher-peterson", "kind": "belong", "label": "VIA 联合主编" },
-    { "from": "ism:positive-psychology", "to": "positive-psychology:figure:ed-diener", "kind": "belong", "label": "SWB 奠基人" },
-
-    { "from": "positive-psychology:figure:martin-seligman", "to": "positive-psychology:concept:perma-model", "kind": "belong", "label": "提出五维" },
-    { "from": "positive-psychology:figure:martin-seligman", "to": "positive-psychology:concept:learned-optimism", "kind": "belong", "label": "创立" },
-    { "from": "positive-psychology:figure:martin-seligman", "to": "positive-psychology:concept:character-strengths", "kind": "belong", "label": "联合建构" },
-    { "from": "positive-psychology:figure:martin-seligman", "to": "positive-psychology:book:learned-optimism-book", "kind": "belong", "label": "著" },
-    { "from": "positive-psychology:figure:martin-seligman", "to": "positive-psychology:book:flourish", "kind": "belong", "label": "著" },
-    { "from": "positive-psychology:figure:mihaly-csikszentmihalyi", "to": "positive-psychology:concept:flow", "kind": "belong", "label": "提出" },
-    { "from": "positive-psychology:figure:mihaly-csikszentmihalyi", "to": "positive-psychology:book:flow-book", "kind": "belong", "label": "著" },
-    { "from": "positive-psychology:figure:barbara-fredrickson", "to": "positive-psychology:concept:broaden-and-build", "kind": "belong", "label": "创立" },
-    { "from": "positive-psychology:figure:barbara-fredrickson", "to": "positive-psychology:book:positivity", "kind": "belong", "label": "著" },
-    { "from": "positive-psychology:figure:carol-dweck", "to": "positive-psychology:concept:growth-mindset", "kind": "belong", "label": "提出" },
-    { "from": "positive-psychology:figure:carol-dweck", "to": "positive-psychology:book:mindset", "kind": "belong", "label": "著" },
-    { "from": "positive-psychology:figure:christopher-peterson", "to": "positive-psychology:concept:character-strengths", "kind": "belong", "label": "主持" },
-    { "from": "positive-psychology:figure:christopher-peterson", "to": "positive-psychology:book:character-strengths-virtues", "kind": "belong", "label": "主编" },
-    { "from": "positive-psychology:figure:ed-diener", "to": "positive-psychology:concept:perma-model", "kind": "belong", "label": "测量先驱" },
-
-    { "from": "positive-psychology:concept:perma-model", "to": "positive-psychology:concept:flow", "kind": "related", "label": "路径①→②" },
-    { "from": "positive-psychology:concept:flow", "to": "positive-psychology:concept:learned-optimism", "kind": "related", "label": "路径②→③" },
-    { "from": "positive-psychology:concept:learned-optimism", "to": "positive-psychology:concept:resilience", "kind": "related", "label": "路径③→④" },
-    { "from": "positive-psychology:concept:resilience", "to": "positive-psychology:concept:self-determination", "kind": "related", "label": "路径④→⑤" },
-    { "from": "positive-psychology:concept:broaden-and-build", "to": "positive-psychology:concept:resilience", "kind": "related", "label": "积累复原资本" },
-    { "from": "positive-psychology:concept:growth-mindset", "to": "positive-psychology:concept:learned-optimism", "kind": "related", "label": "可塑与归因共鸣" },
-    { "from": "positive-psychology:concept:character-strengths", "to": "positive-psychology:concept:resilience", "kind": "related", "label": "优势护航逆境" },
-    { "from": "positive-psychology:figure:martin-seligman", "to": "positive-psychology:article:seligman-csikszentmihalyi-2000", "kind": "related", "label": "2000 纲领论文" },
-    { "from": "positive-psychology:figure:mihaly-csikszentmihalyi", "to": "positive-psychology:article:seligman-csikszentmihalyi-2000", "kind": "related", "label": "合著" },
-    { "from": "positive-psychology:figure:barbara-fredrickson", "to": "positive-psychology:article:fredrickson-2001-broaden-build", "kind": "related", "label": "奠基论文" },
-    { "from": "positive-psychology:concept:perma-model", "to": "positive-psychology:article:sep-well-being", "kind": "related", "label": "好生活哲学源头" },
-    { "from": "positive-psychology:figure:ed-diener", "to": "positive-psychology:article:apa-positive-psychology", "kind": "related", "label": "学科测量总览" }
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:perma-model",
+      "kind": "belong",
+      "label": "繁荣总纲"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:flow",
+      "kind": "belong",
+      "label": "最优体验"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:learned-optimism",
+      "kind": "belong",
+      "label": "归因重塑"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:resilience",
+      "kind": "belong",
+      "label": "复原成长"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:growth-mindset",
+      "kind": "belong",
+      "label": "能力生长"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:character-strengths",
+      "kind": "belong",
+      "label": "品格优势"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:self-determination",
+      "kind": "belong",
+      "label": "内驱需要"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:broaden-and-build",
+      "kind": "belong",
+      "label": "拓展建构"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:figure:martin-seligman",
+      "kind": "belong",
+      "label": "运动发起人"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:figure:mihaly-csikszentmihalyi",
+      "kind": "belong",
+      "label": "共同奠基人"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:figure:barbara-fredrickson",
+      "kind": "belong",
+      "label": "情绪建构领军"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:figure:carol-dweck",
+      "kind": "belong",
+      "label": "思维模式奠基"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:figure:christopher-peterson",
+      "kind": "belong",
+      "label": "VIA 联合主编"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:figure:ed-diener",
+      "kind": "belong",
+      "label": "SWB 奠基人"
+    },
+    {
+      "from": "positive-psychology:figure:martin-seligman",
+      "to": "positive-psychology:concept:perma-model",
+      "kind": "belong",
+      "label": "提出五维"
+    },
+    {
+      "from": "positive-psychology:figure:martin-seligman",
+      "to": "positive-psychology:concept:learned-optimism",
+      "kind": "belong",
+      "label": "创立"
+    },
+    {
+      "from": "positive-psychology:figure:martin-seligman",
+      "to": "positive-psychology:concept:character-strengths",
+      "kind": "belong",
+      "label": "联合建构"
+    },
+    {
+      "from": "positive-psychology:figure:martin-seligman",
+      "to": "positive-psychology:book:learned-optimism-book",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "positive-psychology:figure:martin-seligman",
+      "to": "positive-psychology:book:flourish",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "positive-psychology:figure:mihaly-csikszentmihalyi",
+      "to": "positive-psychology:concept:flow",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "positive-psychology:figure:mihaly-csikszentmihalyi",
+      "to": "positive-psychology:book:flow-book",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "positive-psychology:figure:barbara-fredrickson",
+      "to": "positive-psychology:concept:broaden-and-build",
+      "kind": "belong",
+      "label": "创立"
+    },
+    {
+      "from": "positive-psychology:figure:barbara-fredrickson",
+      "to": "positive-psychology:book:positivity",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "positive-psychology:figure:carol-dweck",
+      "to": "positive-psychology:concept:growth-mindset",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "positive-psychology:figure:carol-dweck",
+      "to": "positive-psychology:book:mindset",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "positive-psychology:figure:christopher-peterson",
+      "to": "positive-psychology:concept:character-strengths",
+      "kind": "belong",
+      "label": "主持"
+    },
+    {
+      "from": "positive-psychology:figure:christopher-peterson",
+      "to": "positive-psychology:book:character-strengths-virtues",
+      "kind": "belong",
+      "label": "主编"
+    },
+    {
+      "from": "positive-psychology:figure:ed-diener",
+      "to": "positive-psychology:concept:perma-model",
+      "kind": "belong",
+      "label": "测量先驱"
+    },
+    {
+      "from": "positive-psychology:concept:perma-model",
+      "to": "positive-psychology:concept:flow",
+      "kind": "related",
+      "label": "路径①→②"
+    },
+    {
+      "from": "positive-psychology:concept:flow",
+      "to": "positive-psychology:concept:learned-optimism",
+      "kind": "related",
+      "label": "路径②→③"
+    },
+    {
+      "from": "positive-psychology:concept:learned-optimism",
+      "to": "positive-psychology:concept:resilience",
+      "kind": "related",
+      "label": "路径③→④"
+    },
+    {
+      "from": "positive-psychology:concept:resilience",
+      "to": "positive-psychology:concept:self-determination",
+      "kind": "related",
+      "label": "路径④→⑤"
+    },
+    {
+      "from": "positive-psychology:concept:broaden-and-build",
+      "to": "positive-psychology:concept:resilience",
+      "kind": "related",
+      "label": "积累复原资本"
+    },
+    {
+      "from": "positive-psychology:concept:growth-mindset",
+      "to": "positive-psychology:concept:learned-optimism",
+      "kind": "related",
+      "label": "可塑与归因共鸣"
+    },
+    {
+      "from": "positive-psychology:concept:character-strengths",
+      "to": "positive-psychology:concept:resilience",
+      "kind": "related",
+      "label": "优势护航逆境"
+    },
+    {
+      "from": "positive-psychology:figure:martin-seligman",
+      "to": "positive-psychology:article:seligman-csikszentmihalyi-2000",
+      "kind": "related",
+      "label": "2000 纲领论文"
+    },
+    {
+      "from": "positive-psychology:figure:mihaly-csikszentmihalyi",
+      "to": "positive-psychology:article:seligman-csikszentmihalyi-2000",
+      "kind": "related",
+      "label": "合著"
+    },
+    {
+      "from": "positive-psychology:figure:barbara-fredrickson",
+      "to": "positive-psychology:article:fredrickson-2001-broaden-build",
+      "kind": "related",
+      "label": "奠基论文"
+    },
+    {
+      "from": "positive-psychology:concept:perma-model",
+      "to": "positive-psychology:article:sep-well-being",
+      "kind": "related",
+      "label": "好生活哲学源头"
+    },
+    {
+      "from": "positive-psychology:figure:ed-diener",
+      "to": "positive-psychology:article:apa-positive-psychology",
+      "kind": "related",
+      "label": "学科测量总览"
+    }
   ],
   "crossWorldLinks": [
     {

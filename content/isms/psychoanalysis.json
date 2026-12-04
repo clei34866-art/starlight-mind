@@ -63,7 +63,9 @@
           "channelType": "university",
           "youtubeId": "7emS3ye3cVU",
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 Paul Bloom 弗洛伊德",
-          "duration": "56:30"
+          "duration": "56:30",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 3
         },
         {
           "title": "Psychoanalytic theory | Behavior | MCAT | Khan Academy",
@@ -71,7 +73,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "jdawTFsCNtc",
           "bilibiliSearchKeyword": "Khan Academy Psychoanalytic theory 精神分析",
-          "duration": "07:42"
+          "duration": "07:42",
+          "bilibiliBvid": "BV1vWNy6AEHV",
+          "bilibiliPage": 15
         }
       ],
       "sources": [
@@ -88,7 +92,12 @@
           "url": "https://dictionary.apa.org/topographic-model"
         }
       ],
-      "tags": ["潜意识", "地形模型", "压抑", "冰山"]
+      "tags": [
+        "潜意识",
+        "地形模型",
+        "压抑",
+        "冰山"
+      ]
     },
     {
       "id": "psychoanalysis:concept:id-ego-superego",
@@ -115,7 +124,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "mUELAiHbCxc",
           "bilibiliSearchKeyword": "CrashCourse 心理学 21 弗洛伊德 本我 自我",
-          "duration": "12:23"
+          "duration": "12:23",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 21
         },
         {
           "title": "Psychoanalytic theory | Behavior | MCAT | Khan Academy",
@@ -123,7 +134,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "jdawTFsCNtc",
           "bilibiliSearchKeyword": "Khan Academy id ego superego 本我 自我 超我",
-          "duration": "07:42"
+          "duration": "07:42",
+          "bilibiliBvid": "BV1vWNy6AEHV",
+          "bilibiliPage": 15
         }
       ],
       "sources": [
@@ -140,7 +153,12 @@
           "url": "https://dictionary.apa.org/id"
         }
       ],
-      "tags": ["本我", "自我", "超我", "人格结构"]
+      "tags": [
+        "本我",
+        "自我",
+        "超我",
+        "人格结构"
+      ]
     },
     {
       "id": "psychoanalysis:concept:defense-mechanisms",
@@ -167,7 +185,9 @@
           "channelType": "university",
           "youtubeId": "7emS3ye3cVU",
           "bilibiliSearchKeyword": "耶鲁公开课 弗洛伊德 防御机制",
-          "duration": "56:30"
+          "duration": "56:30",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 3
         },
         {
           "title": "Rorschach and Freudians: Crash Course Psychology #21",
@@ -175,7 +195,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "mUELAiHbCxc",
           "bilibiliSearchKeyword": "CrashCourse 心理学 21 防御机制",
-          "duration": "12:23"
+          "duration": "12:23",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 21
         }
       ],
       "sources": [
@@ -192,7 +214,12 @@
           "url": "https://dictionary.apa.org/repression"
         }
       ],
-      "tags": ["防御机制", "压抑", "投射", "安娜·弗洛伊德"]
+      "tags": [
+        "防御机制",
+        "压抑",
+        "投射",
+        "安娜·弗洛伊德"
+      ]
     },
     {
       "id": "psychoanalysis:concept:dream-work",
@@ -219,7 +246,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "rMHus-0wFSo",
           "bilibiliSearchKeyword": "CrashCourse 心理学 9 睡眠与梦 弗洛伊德",
-          "duration": "10:40"
+          "duration": "10:40",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 9
         },
         {
           "title": "Why do we dream? - Amy Adkins",
@@ -227,7 +256,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "2W85Dwxx218",
           "bilibiliSearchKeyword": "TED-Ed Why do we dream 人为什么要做梦",
-          "duration": "05:38"
+          "duration": "05:38",
+          "bilibiliBvid": "BV1yE411Y7Hd"
         }
       ],
       "sources": [
@@ -240,7 +270,13 @@
           "url": "https://dictionary.apa.org/dream-interpretation"
         }
       ],
-      "tags": ["梦的解析", "显梦", "隐梦", "凝缩", "移置"]
+      "tags": [
+        "梦的解析",
+        "显梦",
+        "隐梦",
+        "凝缩",
+        "移置"
+      ]
     },
     {
       "id": "psychoanalysis:concept:anxiety",
@@ -267,7 +303,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "wuhJ-GkRRQc",
           "bilibiliSearchKeyword": "CrashCourse 心理学 28 心理障碍 焦虑",
-          "duration": "10:09"
+          "duration": "10:09",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 28
         },
         {
           "title": "19. What Happens When Things Go Wrong: Mental Illness, Part II",
@@ -275,7 +313,9 @@
           "channelType": "university",
           "youtubeId": "4wtl3q87Rn8",
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 19 焦虑与精神障碍",
-          "duration": "56:47"
+          "duration": "56:47",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 19
         }
       ],
       "sources": [
@@ -292,7 +332,12 @@
           "url": "https://dictionary.apa.org/anxiety"
         }
       ],
-      "tags": ["焦虑", "信号焦虑", "防御机制", "跨世界"]
+      "tags": [
+        "焦虑",
+        "信号焦虑",
+        "防御机制",
+        "跨世界"
+      ]
     },
     {
       "id": "psychoanalysis:concept:transference",
@@ -319,7 +364,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "6nEL44QkL9w",
           "bilibiliSearchKeyword": "CrashCourse 心理学 35 心理治疗 精神分析",
-          "duration": "11:22"
+          "duration": "11:22",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 35
         }
       ],
       "sources": [
@@ -336,7 +383,12 @@
           "url": "https://dictionary.apa.org/free-association"
         }
       ],
-      "tags": ["移情", "自由联想", "心理治疗", "修通"]
+      "tags": [
+        "移情",
+        "自由联想",
+        "心理治疗",
+        "修通"
+      ]
     },
     {
       "id": "psychoanalysis:concept:collective-unconscious",
@@ -371,7 +423,12 @@
           "url": "https://dictionary.apa.org/archetype"
         }
       ],
-      "tags": ["集体无意识", "原型", "阴影", "荣格"]
+      "tags": [
+        "集体无意识",
+        "原型",
+        "阴影",
+        "荣格"
+      ]
     },
     {
       "id": "psychoanalysis:concept:object-relations",
@@ -406,7 +463,12 @@
           "url": "https://dictionary.apa.org/transitional-object"
         }
       ],
-      "tags": ["客体关系", "过渡性客体", "克莱因", "温尼科特"]
+      "tags": [
+        "客体关系",
+        "过渡性客体",
+        "克莱因",
+        "温尼科特"
+      ]
     },
     {
       "id": "psychoanalysis:figure:sigmund-freud",
@@ -433,7 +495,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "mKG-PEVYOR8",
           "bilibiliSearchKeyword": "TED-Ed History vs Sigmund Freud 弗洛伊德",
-          "duration": "05:54"
+          "duration": "05:54",
+          "bilibiliBvid": "BV17y4y1S71V"
         },
         {
           "title": "3. Foundations: Freud",
@@ -441,7 +504,9 @@
           "channelType": "university",
           "youtubeId": "7emS3ye3cVU",
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 3 弗洛伊德",
-          "duration": "56:30"
+          "duration": "56:30",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 3
         }
       ],
       "sources": [
@@ -454,7 +519,12 @@
           "url": "https://dictionary.apa.org/psychoanalysis"
         }
       ],
-      "tags": ["弗洛伊德", "创始人", "潜意识", "维也纳"]
+      "tags": [
+        "弗洛伊德",
+        "创始人",
+        "潜意识",
+        "维也纳"
+      ]
     },
     {
       "id": "psychoanalysis:figure:carl-jung",
@@ -481,7 +551,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "mUELAiHbCxc",
           "bilibiliSearchKeyword": "CrashCourse 心理学 21 新弗洛伊德派 荣格",
-          "duration": "12:23"
+          "duration": "12:23",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 21
         },
         {
           "title": "Measuring Personality: Crash Course Psychology #22",
@@ -489,7 +561,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "sUrV6oZ3zsk",
           "bilibiliSearchKeyword": "CrashCourse 心理学 22 人格测量 荣格",
-          "duration": "11:07"
+          "duration": "11:07",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 22
         }
       ],
       "sources": [
@@ -502,7 +576,12 @@
           "url": "https://dictionary.apa.org/collective-unconscious"
         }
       ],
-      "tags": ["荣格", "分析心理学", "原型", "心理类型"]
+      "tags": [
+        "荣格",
+        "分析心理学",
+        "原型",
+        "心理类型"
+      ]
     },
     {
       "id": "psychoanalysis:figure:anna-freud",
@@ -537,7 +616,12 @@
           "url": "https://dictionary.apa.org/defense-mechanism"
         }
       ],
-      "tags": ["安娜·弗洛伊德", "自我心理学", "防御机制", "儿童分析"]
+      "tags": [
+        "安娜·弗洛伊德",
+        "自我心理学",
+        "防御机制",
+        "儿童分析"
+      ]
     },
     {
       "id": "psychoanalysis:figure:melanie-klein",
@@ -568,7 +652,12 @@
           "url": "https://dictionary.apa.org/object-relations-theory"
         }
       ],
-      "tags": ["克莱因", "客体关系", "游戏分析", "心理位置"]
+      "tags": [
+        "克莱因",
+        "客体关系",
+        "游戏分析",
+        "心理位置"
+      ]
     },
     {
       "id": "psychoanalysis:figure:donald-winnicott",
@@ -599,7 +688,12 @@
           "url": "https://dictionary.apa.org/transitional-object"
         }
       ],
-      "tags": ["温尼科特", "足够好的母亲", "真自体", "过渡空间"]
+      "tags": [
+        "温尼科特",
+        "足够好的母亲",
+        "真自体",
+        "过渡空间"
+      ]
     },
     {
       "id": "psychoanalysis:figure:jacques-lacan",
@@ -631,7 +725,12 @@
           "year": 2026
         }
       ],
-      "tags": ["拉康", "镜像阶段", "三界", "语言学"]
+      "tags": [
+        "拉康",
+        "镜像阶段",
+        "三界",
+        "语言学"
+      ]
     },
     {
       "id": "psychoanalysis:book:interpretation-of-dreams",
@@ -658,7 +757,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "rMHus-0wFSo",
           "bilibiliSearchKeyword": "CrashCourse 心理学 9 梦的解析",
-          "duration": "10:40"
+          "duration": "10:40",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 9
         },
         {
           "title": "Why do we dream? - Amy Adkins",
@@ -666,7 +767,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "2W85Dwxx218",
           "bilibiliSearchKeyword": "TED-Ed Why do we dream 梦的解析",
-          "duration": "05:38"
+          "duration": "05:38",
+          "bilibiliBvid": "BV1yE411Y7Hd"
         }
       ],
       "sources": [
@@ -679,7 +781,12 @@
           "url": "https://dictionary.apa.org/dream-interpretation"
         }
       ],
-      "tags": ["经典原著", "梦的解析", "弗洛伊德", "潜意识"]
+      "tags": [
+        "经典原著",
+        "梦的解析",
+        "弗洛伊德",
+        "潜意识"
+      ]
     },
     {
       "id": "psychoanalysis:book:ego-and-the-id",
@@ -706,7 +813,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "jdawTFsCNtc",
           "bilibiliSearchKeyword": "Khan Academy The Ego and the Id 自我与本我",
-          "duration": "07:42"
+          "duration": "07:42",
+          "bilibiliBvid": "BV1vWNy6AEHV",
+          "bilibiliPage": 15
         }
       ],
       "sources": [
@@ -719,7 +828,11 @@
           "url": "https://dictionary.apa.org/structural-model"
         }
       ],
-      "tags": ["经典原著", "自我与本我", "结构模型"]
+      "tags": [
+        "经典原著",
+        "自我与本我",
+        "结构模型"
+      ]
     },
     {
       "id": "psychoanalysis:book:civilization-and-its-discontents",
@@ -746,7 +859,12 @@
           "year": 1930
         }
       ],
-      "tags": ["经典原著", "文化哲学", "内疚感", "生与死本能"]
+      "tags": [
+        "经典原著",
+        "文化哲学",
+        "内疚感",
+        "生与死本能"
+      ]
     },
     {
       "id": "psychoanalysis:book:ego-and-mechanisms-of-defense",
@@ -777,7 +895,11 @@
           "url": "https://dictionary.apa.org/defense-mechanism"
         }
       ],
-      "tags": ["经典原著", "防御机制", "安娜·弗洛伊德"]
+      "tags": [
+        "经典原著",
+        "防御机制",
+        "安娜·弗洛伊德"
+      ]
     },
     {
       "id": "psychoanalysis:book:archetypes-collective-unconscious",
@@ -808,7 +930,12 @@
           "url": "https://dictionary.apa.org/archetype"
         }
       ],
-      "tags": ["经典原著", "荣格", "原型", "阴影"]
+      "tags": [
+        "经典原著",
+        "荣格",
+        "原型",
+        "阴影"
+      ]
     },
     {
       "id": "psychoanalysis:book:playing-and-reality",
@@ -839,7 +966,12 @@
           "url": "https://dictionary.apa.org/transitional-object"
         }
       ],
-      "tags": ["经典原著", "温尼科特", "潜在空间", "游戏"]
+      "tags": [
+        "经典原著",
+        "温尼科特",
+        "潜在空间",
+        "游戏"
+      ]
     },
     {
       "id": "psychoanalysis:article:apa-psychoanalysis",
@@ -866,7 +998,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "jdawTFsCNtc",
           "bilibiliSearchKeyword": "Khan Academy Psychoanalytic theory",
-          "duration": "07:42"
+          "duration": "07:42",
+          "bilibiliBvid": "BV1vWNy6AEHV",
+          "bilibiliPage": 15
         },
         {
           "title": "3. Foundations: Freud",
@@ -874,7 +1008,9 @@
           "channelType": "university",
           "youtubeId": "7emS3ye3cVU",
           "bilibiliSearchKeyword": "YaleCourses Paul Bloom Freud",
-          "duration": "56:30"
+          "duration": "56:30",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 3
         }
       ],
       "sources": [
@@ -883,7 +1019,11 @@
           "url": "https://dictionary.apa.org/psychoanalysis"
         }
       ],
-      "tags": ["APA", "权威词典", "文献"]
+      "tags": [
+        "APA",
+        "权威词典",
+        "文献"
+      ]
     },
     {
       "id": "psychoanalysis:article:sep-lacan",
@@ -911,7 +1051,12 @@
           "year": 2026
         }
       ],
-      "tags": ["SEP", "拉康", "欧陆哲学", "文献"]
+      "tags": [
+        "SEP",
+        "拉康",
+        "欧陆哲学",
+        "文献"
+      ]
     },
     {
       "id": "psychoanalysis:article:sep-dreams",
@@ -938,7 +1083,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "2W85Dwxx218",
           "bilibiliSearchKeyword": "TED-Ed Why do we dream",
-          "duration": "05:38"
+          "duration": "05:38",
+          "bilibiliBvid": "BV1yE411Y7Hd"
         }
       ],
       "sources": [
@@ -948,7 +1094,12 @@
           "year": 2026
         }
       ],
-      "tags": ["SEP", "梦研究", "心智哲学", "文献"]
+      "tags": [
+        "SEP",
+        "梦研究",
+        "心智哲学",
+        "文献"
+      ]
     },
     {
       "id": "psychoanalysis:article:sep-self-deception",
@@ -975,7 +1126,8 @@
           "channelType": "education_nonprofit",
           "youtubeId": "LYi19-Vx6go",
           "bilibiliSearchKeyword": "TED-Ed Rorschach inkblot 罗夏墨迹",
-          "duration": "04:58"
+          "duration": "04:58",
+          "bilibiliBvid": "BV1RorABKEtC"
         },
         {
           "title": "Rorschach and Freudians: Crash Course Psychology #21",
@@ -983,7 +1135,9 @@
           "channelType": "education_nonprofit",
           "youtubeId": "mUELAiHbCxc",
           "bilibiliSearchKeyword": "CrashCourse 心理学 21 罗夏墨迹 防御机制",
-          "duration": "12:23"
+          "duration": "12:23",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 21
         }
       ],
       "sources": [
@@ -993,53 +1147,255 @@
           "year": 2023
         }
       ],
-      "tags": ["SEP", "自我欺骗", "防御", "跨世界"]
+      "tags": [
+        "SEP",
+        "自我欺骗",
+        "防御",
+        "跨世界"
+      ]
     }
   ],
   "edges": [
-    { "from": "ism:psychoanalysis", "to": "psychoanalysis:concept:unconscious", "kind": "belong", "label": "深海核心" },
-    { "from": "ism:psychoanalysis", "to": "psychoanalysis:concept:id-ego-superego", "kind": "belong", "label": "人格模型" },
-    { "from": "ism:psychoanalysis", "to": "psychoanalysis:concept:defense-mechanisms", "kind": "belong", "label": "核心机制" },
-    { "from": "ism:psychoanalysis", "to": "psychoanalysis:concept:dream-work", "kind": "belong", "label": "解梦理论" },
-    { "from": "ism:psychoanalysis", "to": "psychoanalysis:concept:anxiety", "kind": "belong", "label": "预警信号" },
-    { "from": "ism:psychoanalysis", "to": "psychoanalysis:concept:transference", "kind": "belong", "label": "临床技术" },
-    { "from": "ism:psychoanalysis", "to": "psychoanalysis:concept:collective-unconscious", "kind": "belong", "label": "分析心理学" },
-    { "from": "ism:psychoanalysis", "to": "psychoanalysis:concept:object-relations", "kind": "belong", "label": "关系转向" },
-    { "from": "ism:psychoanalysis", "to": "psychoanalysis:figure:sigmund-freud", "kind": "belong", "label": "创立者" },
-    { "from": "ism:psychoanalysis", "to": "psychoanalysis:figure:carl-jung", "kind": "belong", "label": "分析心理学开创" },
-    { "from": "ism:psychoanalysis", "to": "psychoanalysis:figure:anna-freud", "kind": "belong", "label": "自我心理学" },
-    { "from": "ism:psychoanalysis", "to": "psychoanalysis:figure:melanie-klein", "kind": "belong", "label": "客体关系先驱" },
-    { "from": "ism:psychoanalysis", "to": "psychoanalysis:figure:donald-winnicott", "kind": "belong", "label": "英国独立学派" },
-    { "from": "ism:psychoanalysis", "to": "psychoanalysis:figure:jacques-lacan", "kind": "belong", "label": "法国结构主义转向" },
-
-    { "from": "psychoanalysis:figure:sigmund-freud", "to": "psychoanalysis:concept:unconscious", "kind": "belong", "label": "系统揭示" },
-    { "from": "psychoanalysis:figure:sigmund-freud", "to": "psychoanalysis:concept:id-ego-superego", "kind": "belong", "label": "建构" },
-    { "from": "psychoanalysis:figure:sigmund-freud", "to": "psychoanalysis:concept:dream-work", "kind": "belong", "label": "发现" },
-    { "from": "psychoanalysis:figure:sigmund-freud", "to": "psychoanalysis:concept:anxiety", "kind": "belong", "label": "提出信号焦虑" },
-    { "from": "psychoanalysis:figure:sigmund-freud", "to": "psychoanalysis:concept:transference", "kind": "belong", "label": "建立分析技术" },
-    { "from": "psychoanalysis:figure:sigmund-freud", "to": "psychoanalysis:book:interpretation-of-dreams", "kind": "belong", "label": "著" },
-    { "from": "psychoanalysis:figure:sigmund-freud", "to": "psychoanalysis:book:ego-and-the-id", "kind": "belong", "label": "著" },
-    { "from": "psychoanalysis:figure:sigmund-freud", "to": "psychoanalysis:book:civilization-and-its-discontents", "kind": "belong", "label": "著" },
-
-    { "from": "psychoanalysis:figure:carl-jung", "to": "psychoanalysis:concept:collective-unconscious", "kind": "belong", "label": "提出" },
-    { "from": "psychoanalysis:figure:carl-jung", "to": "psychoanalysis:book:archetypes-collective-unconscious", "kind": "belong", "label": "著" },
-    { "from": "psychoanalysis:figure:anna-freud", "to": "psychoanalysis:concept:defense-mechanisms", "kind": "belong", "label": "系统化" },
-    { "from": "psychoanalysis:figure:anna-freud", "to": "psychoanalysis:book:ego-and-mechanisms-of-defense", "kind": "belong", "label": "著" },
-    { "from": "psychoanalysis:figure:melanie-klein", "to": "psychoanalysis:concept:object-relations", "kind": "belong", "label": "奠基" },
-    { "from": "psychoanalysis:figure:donald-winnicott", "to": "psychoanalysis:concept:object-relations", "kind": "belong", "label": "深化过渡空间" },
-    { "from": "psychoanalysis:figure:donald-winnicott", "to": "psychoanalysis:book:playing-and-reality", "kind": "belong", "label": "著" },
-    { "from": "psychoanalysis:figure:jacques-lacan", "to": "psychoanalysis:article:sep-lacan", "kind": "related", "label": "学术词条" },
-
-    { "from": "psychoanalysis:concept:unconscious", "to": "psychoanalysis:concept:id-ego-superego", "kind": "related", "label": "地形演进至结构" },
-    { "from": "psychoanalysis:concept:id-ego-superego", "to": "psychoanalysis:concept:defense-mechanisms", "kind": "related", "label": "自我的保护策" },
-    { "from": "psychoanalysis:concept:anxiety", "to": "psychoanalysis:concept:defense-mechanisms", "kind": "related", "label": "预警唤醒防御" },
-    { "from": "psychoanalysis:concept:defense-mechanisms", "to": "psychoanalysis:concept:dream-work", "kind": "related", "label": "梦中审查伪装" },
-    { "from": "psychoanalysis:concept:dream-work", "to": "psychoanalysis:concept:transference", "kind": "related", "label": "分析工作双路径" },
-    { "from": "psychoanalysis:book:interpretation-of-dreams", "to": "psychoanalysis:article:sep-dreams", "kind": "related", "label": "哲学与认知互证" },
-    { "from": "psychoanalysis:concept:defense-mechanisms", "to": "psychoanalysis:article:sep-self-deception", "kind": "related", "label": "无意识防御 vs 自欺" },
-    { "from": "psychoanalysis:figure:sigmund-freud", "to": "psychoanalysis:article:apa-psychoanalysis", "kind": "related", "label": "学科总览词条" },
-    { "from": "psychoanalysis:figure:sigmund-freud", "to": "psychoanalysis:figure:carl-jung", "kind": "related", "label": "分流与拓展" },
-    { "from": "psychoanalysis:figure:sigmund-freud", "to": "psychoanalysis:figure:jacques-lacan", "kind": "related", "label": "重返弗洛伊德" }
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:unconscious",
+      "kind": "belong",
+      "label": "深海核心"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:id-ego-superego",
+      "kind": "belong",
+      "label": "人格模型"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:defense-mechanisms",
+      "kind": "belong",
+      "label": "核心机制"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:dream-work",
+      "kind": "belong",
+      "label": "解梦理论"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:anxiety",
+      "kind": "belong",
+      "label": "预警信号"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:transference",
+      "kind": "belong",
+      "label": "临床技术"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:collective-unconscious",
+      "kind": "belong",
+      "label": "分析心理学"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:object-relations",
+      "kind": "belong",
+      "label": "关系转向"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:figure:sigmund-freud",
+      "kind": "belong",
+      "label": "创立者"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:figure:carl-jung",
+      "kind": "belong",
+      "label": "分析心理学开创"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:figure:anna-freud",
+      "kind": "belong",
+      "label": "自我心理学"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:figure:melanie-klein",
+      "kind": "belong",
+      "label": "客体关系先驱"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:figure:donald-winnicott",
+      "kind": "belong",
+      "label": "英国独立学派"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:figure:jacques-lacan",
+      "kind": "belong",
+      "label": "法国结构主义转向"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:concept:unconscious",
+      "kind": "belong",
+      "label": "系统揭示"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:concept:id-ego-superego",
+      "kind": "belong",
+      "label": "建构"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:concept:dream-work",
+      "kind": "belong",
+      "label": "发现"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:concept:anxiety",
+      "kind": "belong",
+      "label": "提出信号焦虑"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:concept:transference",
+      "kind": "belong",
+      "label": "建立分析技术"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:book:interpretation-of-dreams",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:book:ego-and-the-id",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:book:civilization-and-its-discontents",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "psychoanalysis:figure:carl-jung",
+      "to": "psychoanalysis:concept:collective-unconscious",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "psychoanalysis:figure:carl-jung",
+      "to": "psychoanalysis:book:archetypes-collective-unconscious",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "psychoanalysis:figure:anna-freud",
+      "to": "psychoanalysis:concept:defense-mechanisms",
+      "kind": "belong",
+      "label": "系统化"
+    },
+    {
+      "from": "psychoanalysis:figure:anna-freud",
+      "to": "psychoanalysis:book:ego-and-mechanisms-of-defense",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "psychoanalysis:figure:melanie-klein",
+      "to": "psychoanalysis:concept:object-relations",
+      "kind": "belong",
+      "label": "奠基"
+    },
+    {
+      "from": "psychoanalysis:figure:donald-winnicott",
+      "to": "psychoanalysis:concept:object-relations",
+      "kind": "belong",
+      "label": "深化过渡空间"
+    },
+    {
+      "from": "psychoanalysis:figure:donald-winnicott",
+      "to": "psychoanalysis:book:playing-and-reality",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "psychoanalysis:figure:jacques-lacan",
+      "to": "psychoanalysis:article:sep-lacan",
+      "kind": "related",
+      "label": "学术词条"
+    },
+    {
+      "from": "psychoanalysis:concept:unconscious",
+      "to": "psychoanalysis:concept:id-ego-superego",
+      "kind": "related",
+      "label": "地形演进至结构"
+    },
+    {
+      "from": "psychoanalysis:concept:id-ego-superego",
+      "to": "psychoanalysis:concept:defense-mechanisms",
+      "kind": "related",
+      "label": "自我的保护策"
+    },
+    {
+      "from": "psychoanalysis:concept:anxiety",
+      "to": "psychoanalysis:concept:defense-mechanisms",
+      "kind": "related",
+      "label": "预警唤醒防御"
+    },
+    {
+      "from": "psychoanalysis:concept:defense-mechanisms",
+      "to": "psychoanalysis:concept:dream-work",
+      "kind": "related",
+      "label": "梦中审查伪装"
+    },
+    {
+      "from": "psychoanalysis:concept:dream-work",
+      "to": "psychoanalysis:concept:transference",
+      "kind": "related",
+      "label": "分析工作双路径"
+    },
+    {
+      "from": "psychoanalysis:book:interpretation-of-dreams",
+      "to": "psychoanalysis:article:sep-dreams",
+      "kind": "related",
+      "label": "哲学与认知互证"
+    },
+    {
+      "from": "psychoanalysis:concept:defense-mechanisms",
+      "to": "psychoanalysis:article:sep-self-deception",
+      "kind": "related",
+      "label": "无意识防御 vs 自欺"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:article:apa-psychoanalysis",
+      "kind": "related",
+      "label": "学科总览词条"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:figure:carl-jung",
+      "kind": "related",
+      "label": "分流与拓展"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:figure:jacques-lacan",
+      "kind": "related",
+      "label": "重返弗洛伊德"
+    }
   ],
   "crossWorldLinks": [
     {

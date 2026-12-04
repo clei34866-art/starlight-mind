@@ -6,8 +6,9 @@ import { ambientAudio } from '../audio/ambientAudio';
 import { GraphSidebar } from '../components/GraphSidebar';
 import { NeuralGraphCanvas } from '../components/NeuralGraphCanvas';
 import { NodeCardDrawer } from '../components/NodeCardDrawer';
+import { GraphPageSkeleton } from '../components/PageSkeletons';
 import { WallpaperStage } from '../components/WallpaperStage';
-import { dataProvider } from '../data/provider';
+import { getCachedIsm, loadIsmCached } from '../data/provider';
 import { useUserStore } from '../store/useUserStore';
 import { Tabs } from '../ui';
 
@@ -20,7 +21,7 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
   const { ismId = 'existentialism', slug } = useParams();
   const navigate = useNavigate();
 
-  const [ism, setIsm] = useState<IsmData | null>(null);
+  const [ism, setIsm] = useState<IsmData | null>(() => getCachedIsm(ismId));
   const [activeTypes, setActiveTypes] = useState<Set<NodeType>>(
     () => new Set(['concept', 'figure', 'book', 'article']),
   );
@@ -35,6 +36,7 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
   const markVisited = useUserStore((s) => s.markVisited);
   const ambientSoundEnabled = useUserStore((s) => s.ambientSoundEnabled);
   const toggleAmbientSound = useUserStore((s) => s.toggleAmbientSound);
+  const sidebarPinned = useUserStore((s) => s.sidebarPinned);
 
   useEffect(() => {
     const onResize = () => {
@@ -47,7 +49,9 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
 
   useEffect(() => {
     let cancelled = false;
-    void dataProvider.getIsm(ismId).then((data) => {
+    const cached = getCachedIsm(ismId);
+    setIsm(cached);
+    void loadIsmCached(ismId).then((data) => {
       if (cancelled) return;
       if (data.status !== 'ready') {
         navigate(`/${data.world}/${data.id}`, { replace: true });
@@ -107,11 +111,7 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
   }, [ism, selectedNode, navigate]);
 
   if (!ism) {
-    return (
-      <main className="grid h-screen w-screen place-items-center bg-[#040710] text-[#b9c3d4]">
-        正在展开神经网络…
-      </main>
-    );
+    return <GraphPageSkeleton world={world} />;
   }
 
   const handleToggleType = (t: NodeType) => {
@@ -131,7 +131,7 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
   };
 
   const isSea = ism.world === 'sea';
-  const rightInset = selectedNode && !isMobileViewport ? (compactViewport ? 430 : 490) : 0;
+  const rightInset = selectedNode && !isMobileViewport ? (compactViewport ? 416 : 496) : 0;
   const activeFilterTab: 'all' | NodeType =
     activeTypes.size === 1 ? Array.from(activeTypes)[0] : 'all';
 
@@ -161,7 +161,7 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
           activeTypes={activeTypes}
           videoOnly={videoOnly}
           highlightPath={highlightPath}
-          leftInsetPx={isMobileViewport ? 0 : 58}
+          leftInsetPx={isMobileViewport ? 0 : sidebarPinned ? 292 : 58}
           rightInsetPx={rightInset}
           zoomMultiplier={zoom}
           resetCounter={resetCounter}
@@ -199,8 +199,15 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
 
       {/* Top HUD Filter & Actions */}
       <div
-        className="pointer-events-none fixed left-14 right-3 top-4 z-20 flex flex-wrap items-center justify-between gap-2 md:left-[74px]"
-        style={!isMobileViewport ? { right: selectedNode ? rightInset + 18 : 20 } : undefined}
+        className="pointer-events-none fixed left-14 right-3 top-4 z-20 flex flex-wrap items-center justify-between gap-2 transition-[left,right] duration-300"
+        style={
+          !isMobileViewport
+            ? {
+                left: sidebarPinned ? 298 : 74,
+                right: selectedNode ? rightInset + 18 : 20,
+              }
+            : undefined
+        }
       >
         <div className="pointer-events-auto flex flex-wrap items-center gap-2">
           <div
@@ -268,8 +275,15 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
 
       {/* Bottom Legend & Zoom Controls */}
       <div
-        className="pointer-events-none fixed bottom-4 left-3 right-3 z-20 flex items-center justify-between md:left-[74px]"
-        style={!isMobileViewport ? { right: selectedNode ? rightInset + 18 : 24 } : undefined}
+        className="pointer-events-none fixed bottom-4 left-3 right-3 z-20 flex items-center justify-between transition-[left,right] duration-300"
+        style={
+          !isMobileViewport
+            ? {
+                left: sidebarPinned ? 298 : 74,
+                right: selectedNode ? rightInset + 18 : 24,
+              }
+            : undefined
+        }
       >
         {!compactViewport && (
           <div className="hidden items-center gap-4 rounded-full border border-white/10 bg-[#090d18]/80 px-4 py-1.5 text-[13px] text-[#b9c3d4] backdrop-blur-md lg:inline-flex">

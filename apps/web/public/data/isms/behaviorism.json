@@ -62,6 +62,7 @@
           "channel": "TED-Ed",
           "channelType": "education_nonprofit",
           "youtubeId": "H6LEcM0E0io",
+          "bilibiliBvid": "BV189Ase9EW6",
           "bilibiliSearchKeyword": "TED-Ed 经典条件反射与操作性条件作用",
           "duration": "04:13"
         },
@@ -70,6 +71,7 @@
           "channel": "khanacademymedicine",
           "channelType": "education_nonprofit",
           "youtubeId": "-6KzZKuQ1lk",
+          "bilibiliBvid": "BV1Bb411Y7fP",
           "bilibiliSearchKeyword": "Khan Academy Classical conditioning 经典条件反射",
           "duration": "05:46"
         }
@@ -115,6 +117,7 @@
           "channel": "khanacademymedicine",
           "channelType": "education_nonprofit",
           "youtubeId": "ut1zmfolM9E",
+          "bilibiliBvid": "BV1NXbGzqE5A",
           "bilibiliSearchKeyword": "Khan Academy 操作性条件作用 正强化 负强化",
           "duration": "06:59"
         },
@@ -123,6 +126,8 @@
           "channel": "YaleCourses",
           "channelType": "university",
           "youtubeId": "rCKK6r15fro",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 4,
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 Paul Bloom 第4讲 斯金纳",
           "duration": "58:47"
         }
@@ -168,6 +173,7 @@
           "channel": "khanacademymedicine",
           "channelType": "education_nonprofit",
           "youtubeId": "6Ofbt16AJgg",
+          "bilibiliBvid": "BV1CE41127FC",
           "bilibiliSearchKeyword": "Khan Academy Schedules of reinforcement 强化程序",
           "duration": "07:49"
         }
@@ -213,6 +219,7 @@
           "channel": "khanacademymedicine",
           "channelType": "education_nonprofit",
           "youtubeId": "kexFINXbJo4",
+          "bilibiliBvid": "BV1Hs411d7LY",
           "bilibiliSearchKeyword": "Khan Academy Operant conditioning Shaping 行为塑造",
           "duration": "07:20"
         },
@@ -221,6 +228,8 @@
           "channel": "khanacademymedicine",
           "channelType": "education_nonprofit",
           "youtubeId": "qaOC_3KA3P8",
+          "bilibiliBvid": "BV1vWNy6AEHV",
+          "bilibiliPage": 8,
           "bilibiliSearchKeyword": "Khan Academy 消退 自发恢复 泛化 分化",
           "duration": "05:34"
         }
@@ -265,6 +274,8 @@
           "channel": "MIT OpenCourseWare",
           "channelType": "university",
           "youtubeId": "SBrCPDC21f4",
+          "bilibiliBvid": "BV1TPZKYmEuf",
+          "bilibiliPage": 9,
           "bilibiliSearchKeyword": "MIT 心理学导论 第9讲 学习 Learning 桑代克",
           "duration": "46:43"
         }
@@ -309,6 +320,8 @@
           "channel": "khanacademymedicine",
           "channelType": "education_nonprofit",
           "youtubeId": "qaOC_3KA3P8",
+          "bilibiliBvid": "BV1vWNy6AEHV",
+          "bilibiliPage": 8,
           "bilibiliSearchKeyword": "Khan Academy 刺激泛化 刺激分化",
           "duration": "05:34"
         }
@@ -353,6 +366,8 @@
           "channel": "CrashCourse",
           "channelType": "education_nonprofit",
           "youtubeId": "128Ts5r9NRE",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 12,
           "bilibiliSearchKeyword": "CrashCourse 心理学 12 波波玩偶 观察学习 班杜拉",
           "duration": "09:35"
         },
@@ -361,6 +376,7 @@
           "channel": "khanacademymedicine",
           "channelType": "education_nonprofit",
           "youtubeId": "wf3-tRpmGmY",
+          "bilibiliBvid": "BV12g41167WW",
           "bilibiliSearchKeyword": "Khan Academy Bobo doll Observational learning",
           "duration": "09:46"
         }
@@ -406,6 +422,8 @@
           "channel": "YaleCourses",
           "channelType": "university",
           "youtubeId": "rCKK6r15fro",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 4,
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第4讲 激进行为主义",
           "duration": "58:47"
         },
@@ -414,6 +432,8 @@
           "channel": "CrashCourse",
           "channelType": "education_nonprofit",
           "youtubeId": "vCGtkDzELAI",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 24,
           "bilibiliSearchKeyword": "CrashCourse 哲学 24 决定论与自由意志",
           "duration": "09:27"
         }
@@ -460,6 +480,8 @@
           "channel": "CrashCourse",
           "channelType": "education_nonprofit",
           "youtubeId": "qG2SwE_6uVM",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 11,
           "bilibiliSearchKeyword": "CrashCourse 心理学 11 巴甫洛夫",
           "duration": "11:49"
         },
@@ -468,6 +490,8 @@
           "channel": "MIT OpenCourseWare",
           "channelType": "university",
           "youtubeId": "SBrCPDC21f4",
+          "bilibiliBvid": "BV1TPZKYmEuf",
+          "bilibiliPage": 9,
           "bilibiliSearchKeyword": "MIT 9.00SC Lecture 9 巴甫洛夫",
           "duration": "46:43"
         }
@@ -547,6 +571,8 @@
           "channel": "CrashCourse",
           "channelType": "education_nonprofit",
           "youtubeId": "qG2SwE_6uVM",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 11,
           "bilibiliSearchKeyword": "CrashCourse 心理学 11 华生",
           "duration": "11:49"
         }
@@ -592,6 +618,8 @@
           "channel": "YaleCourses",
           "channelType": "university",
           "youtubeId": "rCKK6r15fro",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 4,
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第4讲 斯金纳",
           "duration": "58:47"
         },
@@ -600,6 +628,7 @@
           "channel": "TED-Ed",
           "channelType": "education_nonprofit",
           "youtubeId": "H6LEcM0E0io",
+          "bilibiliBvid": "BV189Ase9EW6",
           "bilibiliSearchKeyword": "TED-Ed 斯金纳 操作性条件作用",
           "duration": "04:13"
         }
@@ -681,6 +710,8 @@
           "channel": "CrashCourse",
           "channelType": "education_nonprofit",
           "youtubeId": "128Ts5r9NRE",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 12,
           "bilibiliSearchKeyword": "CrashCourse 心理学 12 班杜拉",
           "duration": "09:35"
         },
@@ -689,6 +720,7 @@
           "channel": "khanacademymedicine",
           "channelType": "education_nonprofit",
           "youtubeId": "wf3-tRpmGmY",
+          "bilibiliBvid": "BV12g41167WW",
           "bilibiliSearchKeyword": "Khan Academy Bandura Observational learning",
           "duration": "09:46"
         }
@@ -733,6 +765,7 @@
           "channel": "khanacademymedicine",
           "channelType": "education_nonprofit",
           "youtubeId": "-6KzZKuQ1lk",
+          "bilibiliBvid": "BV1Bb411Y7fP",
           "bilibiliSearchKeyword": "Khan Academy Classical conditioning 巴甫洛夫 条件反射",
           "duration": "05:46"
         }
@@ -848,6 +881,7 @@
           "channel": "khanacademymedicine",
           "channelType": "education_nonprofit",
           "youtubeId": "ut1zmfolM9E",
+          "bilibiliBvid": "BV1NXbGzqE5A",
           "bilibiliSearchKeyword": "Khan Academy Operant conditioning 操作行为分析",
           "duration": "06:59"
         }
@@ -892,6 +926,8 @@
           "channel": "CrashCourse",
           "channelType": "education_nonprofit",
           "youtubeId": "vCGtkDzELAI",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 24,
           "bilibiliSearchKeyword": "CrashCourse Philosophy 24 自由意志 斯金纳",
           "duration": "09:27"
         }
@@ -937,6 +973,7 @@
           "channel": "khanacademymedicine",
           "channelType": "education_nonprofit",
           "youtubeId": "wf3-tRpmGmY",
+          "bilibiliBvid": "BV12g41167WW",
           "bilibiliSearchKeyword": "Khan Academy Social learning theory 班杜拉",
           "duration": "09:46"
         }
@@ -981,6 +1018,8 @@
           "channel": "YaleCourses",
           "channelType": "university",
           "youtubeId": "rCKK6r15fro",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 4,
           "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第4讲 行为主义",
           "duration": "58:47"
         }
@@ -1022,6 +1061,8 @@
           "channel": "CrashCourse",
           "channelType": "education_nonprofit",
           "youtubeId": "qG2SwE_6uVM",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 11,
           "bilibiliSearchKeyword": "CrashCourse 心理学 11 华生 行为主义宣言",
           "duration": "11:49"
         }
@@ -1063,6 +1104,8 @@
           "channel": "MIT OpenCourseWare",
           "channelType": "university",
           "youtubeId": "SBrCPDC21f4",
+          "bilibiliBvid": "BV1TPZKYmEuf",
+          "bilibiliPage": 9,
           "bilibiliSearchKeyword": "MIT 9.00SC Lecture 9 Learning Conditioning",
           "duration": "46:43"
         }

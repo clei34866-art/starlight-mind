@@ -21,7 +21,7 @@ interface CacheEntry {
 export class VideoResolver {
   private readonly cache = new Map<string, CacheEntry>();
 
-  async resolve(provider: 'youtube' | 'bilibili', id: string): Promise<ResolvedVideoResult> {
+  async resolve(provider: 'youtube' | 'bilibili', id: string, page?: number): Promise<ResolvedVideoResult> {
     if (provider === 'youtube' && !YOUTUBE_ID_RE.test(id)) {
       throw new InvalidVideoIdError(`Invalid YouTube video id: ${id}`);
     }
@@ -29,7 +29,8 @@ export class VideoResolver {
       throw new InvalidVideoIdError(`Invalid Bilibili BV id: ${id}`);
     }
 
-    const cacheKey = `${provider}:${id}`;
+    const safePage = provider === 'bilibili' && page && page > 1 ? Math.floor(page) : undefined;
+    const cacheKey = safePage ? `${provider}:${id}:p${safePage}` : `${provider}:${id}`;
     const existing = this.cache.get(cacheKey);
     if (existing && existing.expiresAt > Date.now()) {
       return {
@@ -41,7 +42,7 @@ export class VideoResolver {
     const result =
       provider === 'youtube'
         ? await this.resolveYouTube(id)
-        : this.resolveBilibili(id);
+        : this.resolveBilibili(id, safePage);
 
     const ttlMs = result.status === 'ok' ? OK_TTL_MS : FALLBACK_TTL_MS;
     this.cache.set(cacheKey, {
@@ -55,14 +56,16 @@ export class VideoResolver {
     };
   }
 
-  private resolveBilibili(bvid: string): ResolvedVideoResult {
+  private resolveBilibili(bvid: string, page?: number): ResolvedVideoResult {
     const cachedAt = new Date().toISOString();
+    const watchQuery = page && page > 1 ? `?p=${page}` : '';
+    const embedQuery = page && page > 1 ? `&page=${page}` : '';
     return ResolvedVideoResultSchema.parse({
       provider: 'bilibili',
       id: bvid,
       status: 'ok',
-      embedUrl: `https://player.bilibili.com/player.html?bvid=${bvid}&autoplay=1`,
-      watchUrl: `https://www.bilibili.com/video/${bvid}`,
+      embedUrl: `https://player.bilibili.com/player.html?bvid=${bvid}${embedQuery}&autoplay=1`,
+      watchUrl: `https://www.bilibili.com/video/${bvid}${watchQuery}`,
       cachedAt,
       cacheHit: false,
     });

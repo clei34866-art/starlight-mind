@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -11,7 +11,9 @@ import {
   Waves,
 } from 'lucide-react';
 import type { IsmData, KnowledgeNode, Manifest, WorldId } from '@starlight/schema';
+import { loadIsmCached, preloadGraphChunk } from '../data/provider';
 import { Button, Card, ProgressBar, Tabs, Tag } from '../ui';
+import { HeroPageSkeleton } from './PageSkeletons';
 import { TopHudBar } from './TopHudBar';
 import { WallpaperStage } from './WallpaperStage';
 import { useUserStore } from '../store/useUserStore';
@@ -21,6 +23,7 @@ import { pickTenMinutePrimer } from '../utils/ismHelpers';
 interface IsmHeroShellProps {
   world: WorldId;
   ism: IsmData | null;
+  activeIsmId?: string;
   manifest: Manifest | null;
   onOpenSearch: () => void;
 }
@@ -30,11 +33,28 @@ const WORLD_ORDER: Record<WorldId, Record<string, number>> = {
   sea: { behaviorism: 1, 'positive-psychology': 2, psychoanalysis: 3 },
 };
 
-export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShellProps) {
+const BURST_SPARKS = Array.from({ length: 18 }, (_, i) => ({
+  angle: `${Math.round((360 / 18) * i + (i % 2 === 0 ? 6 : -6))}deg`,
+  dist: `${180 + (i % 3) * 95}px`,
+  size: i % 3 === 0 ? 5 : 3.5,
+}));
+
+export function IsmHeroShell({ world, ism, activeIsmId, manifest, onOpenSearch }: IsmHeroShellProps) {
   const navigate = useNavigate();
   const [bursting, setBursting] = useState(false);
   const [pathLevel, setPathLevel] = useState<'beginner' | 'intermediate' | 'primary'>('beginner');
+  const burstTimerRef = useRef<number | null>(null);
   const visitedNodeIds = useUserStore((s) => s.visitedNodeIds);
+
+  useEffect(() => {
+    setBursting(false);
+    return () => {
+      if (burstTimerRef.current !== null) {
+        window.clearTimeout(burstTimerRef.current);
+        burstTimerRef.current = null;
+      }
+    };
+  }, [world, ism?.id]);
 
   const worldIsms = useMemo(() => {
     const order = WORLD_ORDER[world];
@@ -42,6 +62,11 @@ export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShel
       (a, b) => (order[a.id] ?? 9) - (order[b.id] ?? 9),
     );
   }, [manifest, world]);
+
+  const otherIsms = useMemo(
+    () => (ism ? worldIsms.filter((m) => m.id !== ism.id) : []),
+    [worldIsms, ism],
+  );
 
   const primer = useMemo(() => (ism ? pickTenMinutePrimer(ism) : null), [ism]);
 
@@ -57,12 +82,12 @@ export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShel
 
   if (!ism) {
     return (
-      <main className="grid min-h-screen w-full place-items-center bg-[var(--bg-canvas)] text-[var(--text-secondary)]">
-        <div className="flex items-center gap-2.5 text-[15px]">
-          {isSea ? <Waves className="h-4 w-4 text-[var(--accent-sea)]" /> : <Sparkles className="h-4 w-4 text-[var(--accent-sky)]" />}
-          <span>{isSea ? '正在潜入深海世界…' : '正在前往星空坐标…'}</span>
-        </div>
-      </main>
+      <HeroPageSkeleton
+        world={world}
+        manifest={manifest}
+        activeIsmId={activeIsmId}
+        onOpenSearch={onOpenSearch}
+      />
     );
   }
 
@@ -70,11 +95,17 @@ export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShel
   const starterNode = readingNodes[0] ?? primer?.concepts[0] ?? ism.nodes[0];
 
   const handleEnterGraph = () => {
-    if (ism.status !== 'ready') return;
+    if (ism.status !== 'ready' || bursting) return;
+    void preloadGraphChunk();
+    void loadIsmCached(ism.id);
     setBursting(true);
-    window.setTimeout(() => {
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const duration = reduced ? 120 : 680;
+    burstTimerRef.current = window.setTimeout(() => {
       navigate(`/${world}/${ism.id}/graph`);
-    }, 380);
+    }, duration);
   };
 
   const handleStartReading = () => {
@@ -82,6 +113,8 @@ export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShel
       handleEnterGraph();
       return;
     }
+    void preloadGraphChunk();
+    void loadIsmCached(ism.id);
     navigate(`/${world}/${ism.id}/node/${starterNode.slug}`);
   };
 
@@ -94,11 +127,49 @@ export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShel
     <div className="min-h-screen w-full bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <TopHudBar mode="hero" activeWorld={world} onOpenSearch={onOpenSearch} />
 
+      {/* 0.68s Radial Star Burst Transition Overlay */}
+      {bursting && (
+        <div
+          data-testid="hero-burst-overlay"
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-50 overflow-hidden bg-[#040710]/90 backdrop-blur-[2px]"
+        >
+          <div
+            className={`animate-star-burst-ring absolute left-1/2 top-1/2 h-[420px] w-[420px] rounded-full border ${
+              isSea ? 'border-[#5ce1e6]/70' : 'border-[#e4b363]/70'
+            }`}
+          />
+          <div
+            className={`animate-star-burst-ring absolute left-1/2 top-1/2 h-[220px] w-[220px] rounded-full border-2 ${
+              isSea ? 'border-[#bff6fa]/85' : 'border-[#fae0aa]/85'
+            }`}
+          />
+          {BURST_SPARKS.map((sp, idx) => (
+            <span
+              key={idx}
+              className={`animate-star-burst-particle absolute left-1/2 top-1/2 rounded-full ${
+                isSea
+                  ? 'bg-[#8cf4f8] shadow-[0_0_16px_rgba(92,225,230,0.9)]'
+                  : 'bg-[#f6d692] shadow-[0_0_16px_rgba(228,179,99,0.9)]'
+              }`}
+              style={
+                {
+                  width: sp.size,
+                  height: sp.size,
+                  '--burst-angle': sp.angle,
+                  '--burst-dist': sp.dist,
+                } as React.CSSProperties
+              }
+            />
+          ))}
+        </div>
+      )}
+
       <main className="mx-auto w-full max-w-[1380px] px-5 pb-20 pt-24 md:px-10 md:pt-28">
-        {/* World & Ism Axis Switcher */}
+        {/* World & Ism Axis Switcher (Retained Pill Controls) */}
         <nav
           aria-label={isSea ? '深海心理学流派切换' : '星空哲学流派切换'}
-          className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4"
+          className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4"
         >
           <div className="flex flex-wrap items-center gap-2">
             {worldIsms.map((item) => {
@@ -107,6 +178,7 @@ export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShel
                 <button
                   key={item.id}
                   type="button"
+                  onMouseEnter={() => void loadIsmCached(item.id)}
                   onClick={() => navigate(`/${world}/${item.id}`)}
                   className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-1.5 text-[14px] transition ${
                     active
@@ -146,12 +218,46 @@ export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShel
           </button>
         </nav>
 
-        {/* Split Editorial Fold: Left Copy & Actions / Right Ambient Wallpaper */}
+        {/* Split Editorial Fold + Background Scattered Distant Stars (Plan A Coexistence) */}
         <section
-          className={`grid grid-cols-1 items-center gap-8 transition-all duration-300 lg:grid-cols-12 lg:gap-12 ${
-            bursting ? 'scale-[1.03] opacity-0' : 'scale-100 opacity-100'
+          className={`relative grid grid-cols-1 items-center gap-8 transition-all duration-[680ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-cols-12 lg:gap-12 lg:py-10 ${
+            bursting ? 'scale-[1.06] opacity-0 blur-[4px]' : 'scale-100 opacity-100'
           }`}
         >
+          {/* Peripheral Scattered Small Dim Stars for Other Isms (Desktop Edge Placement) */}
+          {otherIsms.map((other, idx) => {
+            const edgePos =
+              idx === 0 ? 'lg:right-3 lg:top-0' : 'lg:left-0 lg:bottom-0';
+            return (
+              <button
+                key={other.id}
+                type="button"
+                data-testid={`scattered-ism-${other.id}`}
+                onMouseEnter={() => void loadIsmCached(other.id)}
+                onClick={() => navigate(`/${world}/${other.id}`)}
+                className={`group hidden cursor-pointer items-center gap-2.5 rounded-full px-3 py-1 text-left opacity-55 transition duration-300 hover:scale-105 hover:bg-[var(--bg-panel)]/75 hover:opacity-100 hover:backdrop-blur-md focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] lg:absolute lg:z-20 lg:flex ${edgePos}`}
+              >
+                <span
+                  className={`relative block h-2 w-2 rounded-full transition ${
+                    isSea
+                      ? 'bg-[#5ce1e6]/75 shadow-[0_0_12px_rgba(92,225,230,0.7)] group-hover:bg-[#8ef5f8]'
+                      : 'bg-[#e4b363]/75 shadow-[0_0_12px_rgba(228,179,99,0.7)] group-hover:bg-[#fae0aa]'
+                  }`}
+                >
+                  <span className="animate-twinkle absolute -inset-1.5 rounded-full border border-white/20 group-hover:border-white/50" />
+                </span>
+                <span className="flex items-baseline gap-2">
+                  <span className="font-serif-display text-[14px] tracking-[0.12em] text-[var(--text-secondary)] transition group-hover:text-[var(--text-primary)]">
+                    {other.title}
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)] transition group-hover:text-[var(--text-secondary)]">
+                    {other.enTitle}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+
           <div className="lg:col-span-6">
             <div className="mb-3 flex flex-wrap items-center gap-2.5">
               <Tag tone={isSea ? 'sea' : 'sky'}>
@@ -163,7 +269,23 @@ export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShel
             </div>
 
             <h1 className="font-serif-display text-[clamp(40px,5.2vw,72px)] font-bold leading-[1.08] tracking-[0.04em] text-[var(--text-primary)]">
-              {ism.title}
+              <button
+                type="button"
+                data-testid="hero-giant-title-btn"
+                aria-label={`点击巨字「${ism.title}」炸开并进入知识网络图`}
+                onMouseEnter={() => {
+                  void preloadGraphChunk();
+                  void loadIsmCached(ism.id);
+                }}
+                onClick={handleEnterGraph}
+                className={`group inline-flex cursor-pointer items-center gap-3 text-left transition duration-300 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
+                  isSea
+                    ? 'hover:text-[#e6feff] hover:drop-shadow-[0_0_24px_rgba(92,225,230,0.42)]'
+                    : 'hover:text-[#fff7e2] hover:drop-shadow-[0_0_24px_rgba(228,179,99,0.42)]'
+                }`}
+              >
+                <span>{ism.title}</span>
+              </button>
             </h1>
 
             <p className="mt-5 max-w-[34em] text-[17px] leading-[1.75] text-[var(--text-secondary)]">
@@ -185,6 +307,10 @@ export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShel
                 variant="primary"
                 world={world}
                 size="lg"
+                onMouseEnter={() => {
+                  void preloadGraphChunk();
+                  void loadIsmCached(ism.id);
+                }}
                 onClick={handleStartReading}
                 rightIcon={<ArrowRight className="h-4 w-4" />}
               >
@@ -196,6 +322,10 @@ export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShel
                 world={world}
                 size="lg"
                 data-testid={isSea ? 'burst-sea-graph-btn' : 'enter-sky-graph-btn'}
+                onMouseEnter={() => {
+                  void preloadGraphChunk();
+                  void loadIsmCached(ism.id);
+                }}
                 onClick={handleEnterGraph}
                 leftIcon={<Network className="h-4 w-4" />}
               >
@@ -218,6 +348,27 @@ export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShel
                 10 分钟速览
               </Button>
             </div>
+
+            {/* Mobile scattered distant stars fallback */}
+            {otherIsms.length > 0 && (
+              <div className="mt-5 flex flex-wrap items-center gap-2 lg:hidden">
+                {otherIsms.map((other) => (
+                  <button
+                    key={other.id}
+                    type="button"
+                    onClick={() => navigate(`/${world}/${other.id}`)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-panel)]/65 px-3 py-1 text-[13px] text-[var(--text-secondary)] opacity-75 transition hover:opacity-100"
+                  >
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        isSea ? 'bg-[#5ce1e6]' : 'bg-[#e4b363]'
+                      }`}
+                    />
+                    <span>{other.title}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="lg:col-span-6">
@@ -243,7 +394,7 @@ export function IsmHeroShell({ world, ism, manifest, onOpenSearch }: IsmHeroShel
 
         {/* "10 分钟读懂" Module: 3 Core Concepts + 1 Key Figure + 1 Starter Book */}
         {primer && (
-          <section id="primer-section" className="mt-16 border-t border-[var(--border-subtle)] pt-12">
+          <section id="primer-section" className="mt-12 border-t border-[var(--border-subtle)] pt-12">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <div className="text-[13px] font-medium tracking-[0.06em] text-[var(--text-muted)]">

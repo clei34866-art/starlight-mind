@@ -79,6 +79,7 @@ export function TopHudBar({ mode, activeWorld, onOpenSearch }: TopHudBarProps) {
               variant="secondary"
               world="neutral"
               size="sm"
+              aria-label="返回封面"
               leftIcon={<ArrowLeft className="h-4 w-4" strokeWidth={1.5} />}
               onClick={() => navigate('/')}
             >

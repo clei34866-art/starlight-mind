@@ -26,6 +26,7 @@ export function ProgressBar({
       )}
       <div
         role="progressbar"
+        aria-label={label ?? '探索进度'}
         aria-valuenow={value}
         aria-valuemin={0}
         aria-valuemax={max}

@@ -1,15 +1,20 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import type { Manifest } from '@starlight/schema';
-import { SearchModal } from './components/SearchModal';
 import { dataProvider } from './data/provider';
 import { CoverPage } from './pages/CoverPage';
-import { GraphPage } from './pages/GraphPage';
-import { SeaHeroPage } from './pages/SeaHeroPage';
-import { SkyHeroPage } from './pages/SkyHeroPage';
 import { useUserStore } from './store/useUserStore';
 import { ToastHost } from './ui';
 
+const SkyHeroPage = lazy(() =>
+  import('./pages/SkyHeroPage').then((m) => ({ default: m.SkyHeroPage })),
+);
+const SeaHeroPage = lazy(() =>
+  import('./pages/SeaHeroPage').then((m) => ({ default: m.SeaHeroPage })),
+);
+const GraphPage = lazy(() =>
+  import('./pages/GraphPage').then((m) => ({ default: m.GraphPage })),
+);
 const UniversePage = lazy(() =>
   import('./pages/UniversePage').then((m) => ({ default: m.UniversePage })),
 );
@@ -19,10 +24,13 @@ const LabPage = lazy(() =>
 const DesignSystemPage = lazy(() =>
   import('./pages/DesignSystemPage').then((m) => ({ default: m.DesignSystemPage })),
 );
+const SearchModal = lazy(() =>
+  import('./components/SearchModal').then((m) => ({ default: m.SearchModal })),
+);
 
 function RouteLoadingFallback() {
   return (
-    <div className="flex h-screen w-screen items-center justify-center bg-[#040812] text-sm text-[#b9c3d4]">
+    <div className="flex h-screen w-screen items-center justify-center bg-[var(--bg-canvas)] text-[14px] text-[var(--text-secondary)]">
       正在载入星海视界…
     </div>
   );
@@ -31,6 +39,7 @@ function RouteLoadingFallback() {
 export function App() {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchMounted, setSearchMounted] = useState(false);
   const theme = useUserStore((s) => s.theme);
 
   useEffect(() => {
@@ -46,10 +55,14 @@ export function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setSearchMounted(true);
         setSearchOpen((prev) => !prev);
       }
     };
-    const onCustomOpen = () => setSearchOpen(true);
+    const onCustomOpen = () => {
+      setSearchMounted(true);
+      setSearchOpen(true);
+    };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('starlight:open-search', onCustomOpen);
     return () => {
@@ -58,7 +71,10 @@ export function App() {
     };
   }, []);
 
-  const openSearch = () => setSearchOpen(true);
+  const openSearch = () => {
+    setSearchMounted(true);
+    setSearchOpen(true);
+  };
 
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
@@ -83,7 +99,11 @@ export function App() {
         </Routes>
       </Suspense>
 
-      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {searchMounted && (
+        <Suspense fallback={null}>
+          <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+        </Suspense>
+      )}
       <ToastHost />
     </BrowserRouter>
   );

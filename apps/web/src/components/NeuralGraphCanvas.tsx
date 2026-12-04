@@ -388,9 +388,15 @@ export function NeuralGraphCanvas({
       : size.width < 1440
         ? 1260
         : 1200;
-    const baseFit = Math.min(usableW / refW, usableH / 920, 1.06);
-    const effScale = Math.max(0.45, baseFit * zoomRef.current);
-    const rightBias = rightInsetPx > leftInsetPx ? -Math.min(18, (rightInsetPx - leftInsetPx) * 0.04) : 0;
+    const labelSafeFitW = usableW < 780 ? Math.max(0.36, (usableW - 260) / 900) : Infinity;
+    const baseFit = Math.min(usableW / refW, labelSafeFitW, usableH / 920, 1.06);
+    const effScale = Math.max(0.38, baseFit * zoomRef.current);
+    const rightBias =
+      rightInsetPx > 0 && usableW < 780
+        ? -24
+        : rightInsetPx > leftInsetPx
+          ? -Math.min(18, (rightInsetPx - leftInsetPx) * 0.04)
+          : 0;
     const cx = leftInsetPx + usableW / 2 + rightBias + panRef.current.x;
     const cy = size.height / 2 + 6 + panRef.current.y;
     return { effScale, cx, cy, baseFit };

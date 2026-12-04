@@ -157,7 +157,7 @@ export function GraphSidebar({
         data-testid="graph-sidebar"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className={`fixed bottom-3 left-3 top-3 z-30 flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0a0e19]/92 shadow-2xl backdrop-blur-2xl transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`fixed bottom-3 left-3 top-3 z-30 flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0a0e19]/95 shadow-2xl backdrop-blur-md transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           mobileOpen ? 'flex' : 'hidden md:flex'
         }`}
         style={{ width: expanded ? 276 : 48 }}

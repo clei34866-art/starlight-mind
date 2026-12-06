@@ -1,0 +1,1534 @@
+{
+  "id": "behaviorism",
+  "title": "行为主义",
+  "enTitle": "BEHAVIORISM",
+  "world": "sea",
+  "status": "ready",
+  "order": 6,
+  "estimatedMinutes": 25,
+  "epigraph": "越过不可观测的内省黑箱，从看得见的环境刺激与行为强化规律理解习惯的形成与改变。",
+  "summary": "经典条件反射、操作性条件作用、习惯回路与认知行为流派的科学源头。",
+  "visual": {
+    "world": "sea",
+    "titleAnchor": "left",
+    "scrim": "linear-gradient(90deg, rgba(4,16,28,0.92) 0%, rgba(4,16,28,0.74) 40%, rgba(4,16,28,0.28) 100%)",
+    "palette": {
+      "primary": "#041422",
+      "secondary": "#0c3148",
+      "accent": "#7ed8e8"
+    },
+    "video": {
+      "mp4": "/media/wallpapers/behaviorism.mp4",
+      "poster": "/media/wallpapers/behaviorism-poster.webp",
+      "caption": "微光浅滩 · 行为主义动态壁纸"
+    },
+    "depthLayer": "shallow",
+    "depthMeters": "0–50m · 浅滩"
+  },
+  "readingPath": {
+    "id": "behaviorism-intro",
+    "title": "5 步解码行为回路",
+    "description": "从经典条件反射出发，依次掌握操作性强化、间歇强化程序、观察学习与环境决定争论。",
+    "steps": [
+      "behaviorism:concept:classical-conditioning",
+      "behaviorism:concept:operant-conditioning",
+      "behaviorism:concept:reinforcement-schedules",
+      "behaviorism:concept:observational-learning",
+      "behaviorism:concept:radical-behaviorism"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "behaviorism:concept:classical-conditioning",
+      "slug": "classical-conditioning",
+      "title": "经典条件反射",
+      "enTitle": "Classical Conditioning / Pavlovian Conditioning",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -132,
+      "definition": "将原本中性的信号刺激与能触发先天反射的无条件刺激反复配对，使个体学会对新信号产生条件反应。",
+      "points": [
+        "刺激配对四要素：无条件刺激（US，如食物）自动引发无条件反应（UR），经反复配对后条件刺激（CS，如铃声）独自引发条件反应（CR）。",
+        "非自愿反射联结：个体并非靠权衡后果做出决定，而是神经系统在时序邻近下自动建立信号预期。",
+        "恐惧习得与脱敏：情绪反应同样遵循此规律，为后续系统脱敏与暴露疗法奠定实验基础。"
+      ],
+      "quote": {
+        "text": "A type of learning in which an initially neutral stimulus—the conditioned stimulus (CS)—when paired with a stimulus that elicits a reflex response—the unconditioned stimulus (US)—results in a learned, or conditioned, response (CR) when the CS is presented.",
+        "attribution": "APA Dictionary of Psychology: classical conditioning"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "The difference between classical and operant conditioning - Peggy Andover",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "H6LEcM0E0io",
+          "bilibiliBvid": "BV189Ase9EW6",
+          "bilibiliSearchKeyword": "TED-Ed 经典条件反射与操作性条件作用",
+          "duration": "04:13"
+        },
+        {
+          "title": "Classical conditioning: Neutral, conditioned, and unconditioned stimuli and responses | Khan Academy",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "-6KzZKuQ1lk",
+          "bilibiliBvid": "BV1Bb411Y7fP",
+          "bilibiliSearchKeyword": "Khan Academy Classical conditioning 经典条件反射",
+          "duration": "05:46"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Ivan Pavlov, Conditioned Reflexes (1927)",
+          "year": 1927
+        },
+        {
+          "citation": "APA Dictionary of Psychology: classical conditioning",
+          "url": "https://dictionary.apa.org/classical-conditioning"
+        }
+      ],
+      "tags": [
+        "经典条件反射",
+        "信号学习",
+        "跨世界桥",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "behaviorism:concept:operant-conditioning",
+      "slug": "operant-conditioning",
+      "title": "操作性条件作用",
+      "enTitle": "Operant Conditioning / Instrumental Conditioning",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -86,
+      "definition": "有机体主动操作环境并由行为后果塑造习惯的学习过程，后果通过强化或惩罚改变后续行为概率。",
+      "points": [
+        "强化增大概率：无论给予合意结果（正强化）或撤除厌恶刺激（负强化），核心判准都是让行为在未来更常出现。",
+        "惩罚抑制反应：施加厌恶刺激或收回原有奖励旨在压低特定反应频率，但常伴随回避或情绪副作用。",
+        "区别于经典反射：经典反射由先导信号被动唤起，操作作用则是有机体自主行动被环境反馈所选择。"
+      ],
+      "quote": {
+        "text": "The process in which behavioral change (i.e., learning) occurs as a function of the consequences of behavior.",
+        "attribution": "APA Dictionary of Psychology: operant conditioning"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Operant conditioning: Positive-and-negative reinforcement and punishment | MCAT | Khan Academy",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "ut1zmfolM9E",
+          "bilibiliBvid": "BV1NXbGzqE5A",
+          "bilibiliSearchKeyword": "Khan Academy 操作性条件作用 正强化 负强化",
+          "duration": "06:59"
+        },
+        {
+          "title": "4. Foundations: Skinner",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "rCKK6r15fro",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 4,
+          "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 Paul Bloom 第4讲 斯金纳",
+          "duration": "58:47"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "B. F. Skinner, The Behavior of Organisms (1938)",
+          "year": 1938
+        },
+        {
+          "citation": "APA Dictionary of Psychology: operant conditioning",
+          "url": "https://dictionary.apa.org/operant-conditioning"
+        }
+      ],
+      "tags": [
+        "操作性条件作用",
+        "正负强化",
+        "跨世界桥",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "behaviorism:concept:reinforcement-schedules",
+      "slug": "reinforcement-schedules",
+      "title": "强化程序",
+      "enTitle": "Schedules of Reinforcement",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -38,
+      "definition": "决定奖励何时及以何频率发放的时间与次数规则，直接主宰习惯建立速度及中断奖励后维持多久。",
+      "points": [
+        "连续 vs 间歇强化：每次均奖可加快初期学习，但偶发间歇强化更能塑造极难被消退瓦解的顽固习惯。",
+        "比率程序（FR/VR）：依反应次数给奖促使高频输出，其中不定比率（如老虎机机制）反应率极高且最耐消退。",
+        "时距程序（FI/VI）：依固定周期给奖常出现“期限临近才冲刺”的扇形曲线，不定间隔则维持平稳节奏。"
+      ],
+      "quote": {
+        "text": "When every occurrence of an instrumental response is reinforced, the schedule is one of continuous reinforcement; when only some responses are reinforced, the schedule is intermittent.",
+        "attribution": "据费斯特与斯金纳《强化程序》(1957) 与 APA 词典核心框架综述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Operant conditioning: Schedules of reinforcement | Behavior | MCAT | Khan Academy",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "6Ofbt16AJgg",
+          "bilibiliBvid": "BV1CE41127FC",
+          "bilibiliSearchKeyword": "Khan Academy Schedules of reinforcement 强化程序",
+          "duration": "07:49"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "C. B. Ferster & B. F. Skinner, Schedules of Reinforcement (1957)",
+          "year": 1957
+        },
+        {
+          "citation": "APA Dictionary of Psychology: schedules of reinforcement",
+          "url": "https://dictionary.apa.org/schedules-of-reinforcement"
+        }
+      ],
+      "tags": [
+        "强化程序",
+        "变比率强化",
+        "习惯维持",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "behaviorism:concept:extinction-and-shaping",
+      "slug": "extinction-and-shaping",
+      "title": "消退与塑造",
+      "enTitle": "Extinction & Shaping by Successive Approximations",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 12,
+      "definition": "停止强化使旧反应逐步减退并可能短暂自发恢复，而强化渐近微步则能塑造原本罕见的复杂新技能。",
+      "points": [
+        "消退并非彻底擦除：中断强化后旧行为频率下降前常先短暂反弹（消退爆发），日后未再训练仍可能自发恢复。",
+        "逐步逼近塑造法：不坐等复杂动作凭空出现，而是立即奖励朝目标迈近的一小步，再逐级抬高标准。",
+        "微步构建日常习惯：有效习惯养成强调拆解门槛并即时反馈，而非依赖抽象意志力硬撑一步到位。"
+      ],
+      "quote": {
+        "text": "Operant shaping reinforces successive approximations toward a desired target behavior, while extinction weakens conditioned responding by withholding reinforcement.",
+        "attribution": "据 APA Dictionary of Psychology: shaping & extinction 词条机制综述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Operant conditioning: Shaping | Behavior | MCAT | Khan Academy",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "kexFINXbJo4",
+          "bilibiliBvid": "BV1Hs411d7LY",
+          "bilibiliSearchKeyword": "Khan Academy Operant conditioning Shaping 行为塑造",
+          "duration": "07:20"
+        },
+        {
+          "title": "Classical conditioning: Extinction, spontaneous recovery, generalization, discrimination",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "qaOC_3KA3P8",
+          "bilibiliBvid": "BV1vWNy6AEHV",
+          "bilibiliPage": 8,
+          "bilibiliSearchKeyword": "Khan Academy 消退 自发恢复 泛化 分化",
+          "duration": "05:34"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "APA Dictionary of Psychology: shaping",
+          "url": "https://dictionary.apa.org/shaping"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: extinction",
+          "url": "https://dictionary.apa.org/extinction"
+        }
+      ],
+      "tags": [
+        "行为塑造",
+        "消退",
+        "自发恢复"
+      ]
+    },
+    {
+      "id": "behaviorism:concept:law-of-effect",
+      "slug": "law-of-effect",
+      "title": "效果律",
+      "enTitle": "Law of Effect",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 58,
+      "definition": "桑代克总结的基础学习律：伴随满意结果的反应与情境联结增强、更易重现，伴随烦扰结果的反应则趋于减弱。",
+      "points": [
+        "盲目试误到筛选：迷箱里的猫起初胡乱抓挠，偶中机关脱困后，通向成功的多余无效动作随轮次急剧减少。",
+        "结果回溯塑形联结：学习不必先靠深思熟虑，现实后果本身就能筛选特定刺激情境下应保留哪条行动路径。",
+        "操作主义历史基石：早于斯金纳系统化前便以实证曲线揭示后果反作用机制，桑代克后期进一步强调强化主导效应。"
+      ],
+      "quote": {
+        "text": "Consequences of behavior act to modify the future probability of occurrence of that behavior.",
+        "attribution": "APA Dictionary of Psychology: law of effect 现代综述定义"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Lec 9 | MIT 9.00SC Introduction to Psychology, Spring 2011",
+          "channel": "MIT OpenCourseWare",
+          "channelType": "university",
+          "youtubeId": "SBrCPDC21f4",
+          "bilibiliBvid": "BV1TPZKYmEuf",
+          "bilibiliPage": 9,
+          "bilibiliSearchKeyword": "MIT 心理学导论 第9讲 学习 Learning 桑代克",
+          "duration": "46:43"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Edward L. Thorndike, Animal Intelligence (1911)",
+          "year": 1911
+        },
+        {
+          "citation": "APA Dictionary of Psychology: law of effect",
+          "url": "https://dictionary.apa.org/law-of-effect"
+        }
+      ],
+      "tags": [
+        "效果律",
+        "试误学习",
+        "迷箱实验"
+      ]
+    },
+    {
+      "id": "behaviorism:concept:stimulus-generalization",
+      "slug": "stimulus-generalization",
+      "title": "刺激泛化与分化",
+      "enTitle": "Stimulus Generalization & Discrimination",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 106,
+      "definition": "有机体倾向把习得反应迁移至相似新刺激（泛化），同时能学会识别微细差异并仅对特定线索作答（分化）。",
+      "points": [
+        "泛化梯度决定迁移：新线索与原条件刺激越相似，唤起的反应强度越高，帮助个体在相似环境中举一反三。",
+        "过度泛化诱发泛焦虑：若创伤相关线索未经界定，类似场景均触发警报，常令反应扩散成广泛不适。",
+        "分化训练精准校准：仅强化特定特征线索而不强化相似干扰项，可教会有机体清晰辨别安全与危险信号。"
+      ],
+      "quote": {
+        "text": "Stimulus generalization enables organisms to respond adaptively across similar cues, whereas discrimination restricts responding to the specific reinforced cue.",
+        "attribution": "据 APA Dictionary of Psychology: stimulus generalization & discrimination 核心对比"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Classical conditioning: Extinction, spontaneous recovery, generalization, discrimination",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "qaOC_3KA3P8",
+          "bilibiliBvid": "BV1vWNy6AEHV",
+          "bilibiliPage": 8,
+          "bilibiliSearchKeyword": "Khan Academy 刺激泛化 刺激分化",
+          "duration": "05:34"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "APA Dictionary of Psychology: stimulus generalization",
+          "url": "https://dictionary.apa.org/stimulus-generalization"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: discrimination",
+          "url": "https://dictionary.apa.org/discrimination"
+        }
+      ],
+      "tags": [
+        "泛化",
+        "分化",
+        "线索辨别"
+      ]
+    },
+    {
+      "id": "behaviorism:concept:observational-learning",
+      "slug": "observational-learning",
+      "title": "观察学习与社会学习",
+      "enTitle": "Observational Learning / Social Learning",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 152,
+      "definition": "不必亲身挨罚或领赏，人仅通过观察他人示范行动及其所获结果，便能在认知编码后习得新行为模式。",
+      "points": [
+        "突破直接试错限制：波波玩偶实验证实儿童观察成人举动后，即便未当场获得任何奖赏也能复现对应攻击或助人行为。",
+        "替代性强化机制：看到榜样行为受奖会提高模仿意愿，看到榜样受罚则抑制模仿，但行为表征其实已被记住。",
+        "从行为走向社会认知：班杜拉在注意、保持、复制与动机四阶段中引入期待与自我效能感，架起行为与认知间桥梁。"
+      ],
+      "quote": {
+        "text": "Learning would be exceedingly laborious, not to mention hazardous, if people had to rely solely on the effects of their own actions to inform them what to do.",
+        "attribution": "阿尔伯特·班杜拉，《社会学习理论》(1977) 核心论点"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "The Bobo Beatdown: Crash Course Psychology #12",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "128Ts5r9NRE",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 12,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 12 波波玩偶 观察学习 班杜拉",
+          "duration": "09:35"
+        },
+        {
+          "title": "Observational learning: Bobo doll experiment and social cognitive theory | MCAT | Khan Academy",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "wf3-tRpmGmY",
+          "bilibiliBvid": "BV12g41167WW",
+          "bilibiliSearchKeyword": "Khan Academy Bobo doll Observational learning",
+          "duration": "09:46"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Albert Bandura, Social Learning Theory (1977)",
+          "year": 1977
+        },
+        {
+          "citation": "APA Dictionary of Psychology: observational learning",
+          "url": "https://dictionary.apa.org/observational-learning"
+        }
+      ],
+      "tags": [
+        "观察学习",
+        "替代强化",
+        "社会认知",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "behaviorism:concept:radical-behaviorism",
+      "slug": "radical-behaviorism",
+      "title": "激进行为主义与环境决定",
+      "enTitle": "Radical Behaviorism",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -170,
+      "definition": "斯金纳提出的方法哲学立场：并非否认内心体验，而是把思想与感受也视作有待环境史解释的“私人行为”。",
+      "points": [
+        "皮肤之内仍是自然界：感受、内心独白与念头客观存在，只是不能充当解释行为的“第一原因”。",
+        "拒绝幽灵式心理归因：指“因感到愤怒所以打人”是循环解释；临床介入应追问环境强化史如何塑成此反应。",
+        "重塑环境提升自主：通过改良物理与社会强化条件，而非空谈抽象意志，系统提升教育与协作质量。"
+      ],
+      "quote": {
+        "text": "Radical behaviorism regards private events such as thoughts and feelings as behaviors subject to the same environmental principles as overt action, rather than autonomous internal causes.",
+        "attribution": "据 George Graham, SEP: Behaviorism (2023) 与 APA 词典综述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "4. Foundations: Skinner",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "rCKK6r15fro",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 4,
+          "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第4讲 激进行为主义",
+          "duration": "58:47"
+        },
+        {
+          "title": "Determinism vs Free Will: Crash Course Philosophy #24",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "vCGtkDzELAI",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 24,
+          "bilibiliSearchKeyword": "CrashCourse 哲学 24 决定论与自由意志",
+          "duration": "09:27"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "George Graham, \"Behaviorism\", SEP (2000/2023)",
+          "url": "https://plato.stanford.edu/entries/behaviorism/",
+          "year": 2023
+        },
+        {
+          "citation": "APA Dictionary of Psychology: radical behaviorism",
+          "url": "https://dictionary.apa.org/radical-behaviorism"
+        }
+      ],
+      "tags": [
+        "激进行为主义",
+        "私人事件",
+        "跨世界桥",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "behaviorism:figure:ivan-pavlov",
+      "slug": "ivan-pavlov",
+      "title": "伊万·巴甫洛夫",
+      "enTitle": "Ivan Petrovich Pavlov (1849–1936)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -112,
+      "definition": "诺贝尔生理学奖得主与俄国神经生理学家，在消化实验意外中敏锐捕捉“心理性分泌”，揭示经典条件反射规律。",
+      "points": [
+        "从消化腺转向大脑皮层：原初研究狗的胃液与唾液分泌机制，发现动物听见饲养员脚步便先流唾液，由此转向高级神经活动。",
+        "建立严格实验定量法：精确测量唾液滴数与反应潜伏期，证明联想学习完全可用客观生理指标反复检验。",
+        "影响现代行为干预：为系统消退、实验性神经症研究及后续行为心理治疗提供最早的神经反射范式。"
+      ],
+      "quote": {
+        "text": "It is precisely these conditioned reflexes which constitute the essential mechanism of the organism's highest adaptation to surrounding reality.",
+        "attribution": "伊万·巴甫洛夫，《条件反射》(1927) 大脑皮层适应功能核心论断"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "How to Train a Brain: Crash Course Psychology #11",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "qG2SwE_6uVM",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 11,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 11 巴甫洛夫",
+          "duration": "11:49"
+        },
+        {
+          "title": "Lec 9 | MIT 9.00SC Introduction to Psychology, Spring 2011",
+          "channel": "MIT OpenCourseWare",
+          "channelType": "university",
+          "youtubeId": "SBrCPDC21f4",
+          "bilibiliBvid": "BV1TPZKYmEuf",
+          "bilibiliPage": 9,
+          "bilibiliSearchKeyword": "MIT 9.00SC Lecture 9 巴甫洛夫",
+          "duration": "46:43"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Ivan Pavlov, Conditioned Reflexes (1927)",
+          "year": 1927
+        },
+        {
+          "citation": "APA Dictionary of Psychology: classical conditioning",
+          "url": "https://dictionary.apa.org/classical-conditioning"
+        }
+      ],
+      "tags": [
+        "巴甫洛夫",
+        "生理学",
+        "经典条件反射"
+      ]
+    },
+    {
+      "id": "behaviorism:figure:edward-thorndike",
+      "slug": "edward-thorndike",
+      "title": "爱德华·桑代克",
+      "enTitle": "Edward Lee Thorndike (1874–1949)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -52,
+      "definition": "美国比较心理学与教育心理学奠基人，自创迷箱装置首次将动物问题解决量化为“学习曲线”并提出效果律。",
+      "points": [
+        "告别轶事崇拜转向测量：在实验室系统计时猫犬逃出机械迷箱的时间变化，反对仅凭零星宠物趣闻夸大动物拟人顿悟。",
+        "联结主义与试误学说：把学习刻画为情境与反应之间神经联结因成功脱困而逐步加固，随重复练习淘汰错误。",
+        "深耕教育迁移与测验：将其联结规律延展至课堂练习、阅读迁移测量与教育心理评估体系建设。"
+      ],
+      "quote": {
+        "text": "The main conclusion of Thorndike's puzzle-box experiments is that animal learning is typically gradual rather than sudden, shaped incrementally by satisfying consequences.",
+        "attribution": "据《动物智慧》(1911) 实验结论与 APA 词典历史评述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Edward L. Thorndike, Animal Intelligence (1911)",
+          "year": 1911
+        },
+        {
+          "citation": "APA Dictionary of Psychology: law of effect",
+          "url": "https://dictionary.apa.org/law-of-effect"
+        }
+      ],
+      "tags": [
+        "桑代克",
+        "迷箱实验",
+        "比较心理学"
+      ]
+    },
+    {
+      "id": "behaviorism:figure:john-watson",
+      "slug": "john-watson",
+      "title": "约翰·华生",
+      "enTitle": "John Broadus Watson (1878–1958)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": 10,
+      "definition": "方法论行为主义宣言作者与学派奠基人，主张摒弃内省法，将心理学重建为预测与控制行为的自然科学。",
+      "points": [
+        "1913 年演讲革命：批判内省报告无法独立复现，主张以可观察刺激与反应重建心理学客观基线。",
+        "环境主义育人宣言：曾宣称掌控婴儿成长环境即可将其塑造成任意专家，后转入消费者行为研究。",
+        "划界影响与历史局限：虽早期排斥内在认知过激，却确立了心理学严格的实证实验标准。"
+      ],
+      "quote": {
+        "text": "Give me a dozen healthy infants, well-formed, and my own specified world to bring them up in...",
+        "attribution": "约翰·华生，《行为主义》(1924/1930 修订版)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "How to Train a Brain: Crash Course Psychology #11",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "qG2SwE_6uVM",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 11,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 11 华生",
+          "duration": "11:49"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "John B. Watson, \"Psychology as the Behaviorist Views It\" (1913)",
+          "url": "https://psychclassics.yorku.ca/Watson/views.htm",
+          "year": 1913
+        },
+        {
+          "citation": "APA Dictionary of Psychology: behaviorism",
+          "url": "https://dictionary.apa.org/behaviorism"
+        }
+      ],
+      "tags": [
+        "华生",
+        "行为主义宣言",
+        "方法论行为主义"
+      ]
+    },
+    {
+      "id": "behaviorism:figure:bf-skinner",
+      "slug": "bf-skinner",
+      "title": "伯尔赫斯·斯金纳",
+      "enTitle": "Burrhus Frederic Skinner (1904–1990)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": 72,
+      "definition": "20 世纪最具影响力的操作条件作用大师与激进行为主义代表，发明斯金纳箱并系统绘制强化程序。",
+      "points": [
+        "聚焦自发反应频率：用杠杆与啄键箱追踪有机体连续操作环境产生的频率变化曲线，让“行为后果塑形”清晰可见。",
+        "程序教学先驱：主张将复杂知识拆解为递进小步并配以即时反馈，奠基计算机辅助教学。",
+        "引发认知革命交锋：1957 年出版《言语行为》遭乔姆斯基犀利书评挑战，客观上催化了认知心理学与语言学转向。"
+      ],
+      "quote": {
+        "text": "A failure is not always a mistake, it may simply be the best one can do under the circumstances. The real mistake is to stop trying.",
+        "attribution": "B. F. 斯金纳关于实验观察与环境条件之实证态度述评"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "4. Foundations: Skinner",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "rCKK6r15fro",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 4,
+          "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第4讲 斯金纳",
+          "duration": "58:47"
+        },
+        {
+          "title": "The difference between classical and operant conditioning - Peggy Andover",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "H6LEcM0E0io",
+          "bilibiliBvid": "BV189Ase9EW6",
+          "bilibiliSearchKeyword": "TED-Ed 斯金纳 操作性条件作用",
+          "duration": "04:13"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "B. F. Skinner, The Behavior of Organisms (1938) & About Behaviorism (1974)",
+          "year": 1938
+        },
+        {
+          "citation": "George Graham, \"Behaviorism\", SEP (2023)",
+          "url": "https://plato.stanford.edu/entries/behaviorism/",
+          "year": 2023
+        }
+      ],
+      "tags": [
+        "斯金纳",
+        "斯金纳箱",
+        "操作行为分析"
+      ]
+    },
+    {
+      "id": "behaviorism:figure:edward-tolman",
+      "slug": "edward-tolman",
+      "title": "爱德华·托尔曼",
+      "enTitle": "Edward Chace Tolman (1886–1959)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": 134,
+      "definition": "目的性行为主义先驱与认知革命关键桥梁，通过迷宫实验揭示大鼠在无直接奖励下依然能悄悄绘出内在空间地图。",
+      "points": [
+        "潜伏学习颠覆纯粹强化论：未获食物奖赏的大鼠前期自由逛迷宫看似毫无长进，一旦放入食饵成绩瞬间追平全程受奖组。",
+        "引入“中介变量”理念：主张纯客观 S-R 模型需引入目的、预期与认知地图等可由行为推断的中间表征状态。",
+        "严谨而不狭隘的实验派：严守客观行为测量规范，同时果断把目的性空间思维迎回实验心理学。"
+      ],
+      "quote": {
+        "text": "Something like a field map of the environment gets established in the rat's brain.",
+        "attribution": "爱德华·托尔曼，〈大鼠与人的认知地图〉(Psychological Review, 1948) 核心发现"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Edward C. Tolman, \"Cognitive Maps in Rats and Men\" (1948)",
+          "url": "https://psychclassics.yorku.ca/Tolman/Maps/maps.htm",
+          "year": 1948
+        },
+        {
+          "citation": "APA Dictionary of Psychology: cognitive map",
+          "url": "https://dictionary.apa.org/cognitive-map"
+        }
+      ],
+      "tags": [
+        "托尔曼",
+        "潜伏学习",
+        "认知地图"
+      ]
+    },
+    {
+      "id": "behaviorism:figure:albert-bandura",
+      "slug": "albert-bandura",
+      "title": "阿尔伯特·班杜拉",
+      "enTitle": "Albert Bandura (1925–2021)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -160,
+      "definition": "社会认知理论创始人，将传统单一条件强化扩展为结合示范观察、三元交互决定论与自我效能感的现代学习体系。",
+      "points": [
+        "波波玩偶经典实验：用可重复控制实验表明榜样示范直接改变儿童模仿表达，彻底打破“无奖惩不学习”教条。",
+        "自我效能感关键变量：人是否愿迎接困难不仅看外部赏罚预期，更取决于自己“能否做好这件事”的能力信念。",
+        "三元交互决定论：个人信念与认知、实际行为、外部社会环境三者双向互为因果，人既是环境产物也是主动塑造者。"
+      ],
+      "quote": {
+        "text": "Self-efficacy beliefs determine how people feel, think, motivate themselves and behave.",
+        "attribution": "阿尔伯特·班杜拉社会认知理论与自我效能感核心命题"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "The Bobo Beatdown: Crash Course Psychology #12",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "128Ts5r9NRE",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 12,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 12 班杜拉",
+          "duration": "09:35"
+        },
+        {
+          "title": "Observational learning: Bobo doll experiment and social cognitive theory | MCAT | Khan Academy",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "wf3-tRpmGmY",
+          "bilibiliBvid": "BV12g41167WW",
+          "bilibiliSearchKeyword": "Khan Academy Bandura Observational learning",
+          "duration": "09:46"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Albert Bandura, Social Learning Theory (1977)",
+          "year": 1977
+        },
+        {
+          "citation": "APA Dictionary of Psychology: observational learning",
+          "url": "https://dictionary.apa.org/observational-learning"
+        }
+      ],
+      "tags": [
+        "班杜拉",
+        "自我效能感",
+        "社会认知论"
+      ]
+    },
+    {
+      "id": "behaviorism:book:conditioned-reflexes",
+      "slug": "conditioned-reflexes",
+      "title": "《条件反射》",
+      "enTitle": "Conditioned Reflexes: An Investigation of the Physiological Activity of the Cerebral Cortex (1927)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -128,
+      "definition": "巴甫洛夫二十余年圣彼得堡实验室研究系统结集与英文权威首译本，完整公开经典条件反射实验程序与皮层机理解读。",
+      "points": [
+        "系统梳理获得与消退：详述铃声、灯光乃至温和触觉如何转化为信号，又如何随停喂逐步消退、停歇后再度恢复。",
+        "揭示大脑抑制双机制：分析兴奋扩散与精细分化抑制在适应多变环境中的协同调节作用。",
+        "确立客观实验室规范：提供可严密控制隔音室、信号时序与分泌量测量的实验蓝图，至今仍写入每本心理学导论。"
+      ],
+      "quote": {
+        "text": "The temporary nervous connection is a universal physiological phenomenon both in the animal world and in ourselves.",
+        "attribution": "伊万·巴甫洛夫，《条件反射》(Anrep 1927 牛津译本核心主旨)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Classical conditioning: Neutral, conditioned, and unconditioned stimuli and responses | Khan Academy",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "-6KzZKuQ1lk",
+          "bilibiliBvid": "BV1Bb411Y7fP",
+          "bilibiliSearchKeyword": "Khan Academy Classical conditioning 巴甫洛夫 条件反射",
+          "duration": "05:46"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Ivan P. Pavlov, Conditioned Reflexes (trans. G. V. Anrep, Oxford Univ. Press, 1927)",
+          "year": 1927
+        },
+        {
+          "citation": "APA Dictionary of Psychology: classical conditioning",
+          "url": "https://dictionary.apa.org/classical-conditioning"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "巴甫洛夫",
+        "条件反射"
+      ]
+    },
+    {
+      "id": "behaviorism:book:animal-intelligence",
+      "slug": "animal-intelligence",
+      "title": "《动物智慧》",
+      "enTitle": "Animal Intelligence: Experimental Studies (1911)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -62,
+      "definition": "桑代克汇编其博士阶段猫、犬、雏鸡迷箱系列实验的重磅专著，正式奠基比较实验心理学并系统阐发效果律与练习律。",
+      "points": [
+        "首绘实测学习时间曲线：用连续试验逃脱秒数图像直觉呈现“缓慢渐变进步”，挑战当时流行的高阶推理顿悟假说。",
+        "归并早期实验三大报告：完整保留木栓开关迷箱尺寸、尝试次数及错误逐步削减的原始观察数据。",
+        "直接启发工具性学习：为后来华生和斯金纳以纯实验操作定义动物习得规律搭好关键跳板。"
+      ],
+      "quote": {
+        "text": "Of several responses made to the same situation, those which are accompanied or closely followed by satisfaction to the animal will be more firmly connected with the situation.",
+        "attribution": "爱德华·桑代克，《动物智慧》(1911) 效果律经典表述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Edward L. Thorndike, Animal Intelligence: Experimental Studies (Macmillan, 1911)",
+          "year": 1911
+        },
+        {
+          "citation": "APA Dictionary of Psychology: law of effect",
+          "url": "https://dictionary.apa.org/law-of-effect"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "桑代克",
+        "效果律"
+      ]
+    },
+    {
+      "id": "behaviorism:book:behaviorism-watson",
+      "slug": "behaviorism-watson",
+      "title": "《行为主义》",
+      "enTitle": "Behaviorism (1924 / rev. ed. 1930)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": 4,
+      "definition": "华生面向大众与学界撰写的系统科普宣言著作，用通俗例证阐释习惯养成、情绪条件化与极端环境塑形主张。",
+      "points": [
+        "将思维拆解为潜语音：试图把默读与内在思考重构为喉舌肌肉微弱运动习惯，展现早期学派彻底客观化的企图。",
+        "情绪的早期学习塑造：讨论害怕、愤怒与亲近如何在幼年经历中通过简单关联配对扩散至具体对象。",
+        "推动公众育儿与科学讨论：虽部分激进结论在后来实证中遭修正，却极大扩展行为主义在北美社会文化中的声望。"
+      ],
+      "quote": {
+        "text": "Psychology as a science is concerned with the prediction and control of human action, not with an analysis of consciousness.",
+        "attribution": "约翰·华生，《行为主义》(1924/1930) 核心纲领"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "John B. Watson, Behaviorism (People's Institute Publishing, 1924 / rev. 1930)",
+          "year": 1924
+        },
+        {
+          "citation": "George Graham, \"Behaviorism\", SEP (2023)",
+          "url": "https://plato.stanford.edu/entries/behaviorism/",
+          "year": 2023
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "华生",
+        "环境塑形"
+      ]
+    },
+    {
+      "id": "behaviorism:book:behavior-of-organisms",
+      "slug": "behavior-of-organisms",
+      "title": "《有机体的行为》",
+      "enTitle": "The Behavior of Organisms: An Experimental Analysis (1938)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": 36,
+      "definition": "斯金纳奠定操作性条件作用科学版图的开山专著，划清反应性行为（S-型）与操作性行为（R-型）界限。",
+      "points": [
+        "自动累积记录曲线：通过机械纸带连续记录按压杠杆时间戳，让动态行为速率清晰可见。",
+        "区分两类学习机制：阐明经典反射仅解释被动应答，多数日常技能属于后果强化的 R-型操作。",
+        "催生应用行为分析：书中所确立的基线对照、即时强化与消退分析至今仍是特教与临床法则。"
+      ],
+      "quote": {
+        "text": "Behavior is shaped and maintained by its consequences.",
+        "attribution": "B. F. 斯金纳操作行为分析总纲（参考《有机体的行为》1938）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Operant conditioning: Positive-and-negative reinforcement and punishment | MCAT | Khan Academy",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "ut1zmfolM9E",
+          "bilibiliBvid": "BV1NXbGzqE5A",
+          "bilibiliSearchKeyword": "Khan Academy Operant conditioning 操作行为分析",
+          "duration": "06:59"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "B. F. Skinner, The Behavior of Organisms: An Experimental Analysis (Appleton-Century, 1938)",
+          "year": 1938
+        },
+        {
+          "citation": "APA Dictionary of Psychology: operant conditioning",
+          "url": "https://dictionary.apa.org/operant-conditioning"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "斯金纳",
+        "应用行为分析"
+      ]
+    },
+    {
+      "id": "behaviorism:book:beyond-freedom-and-dignity",
+      "slug": "beyond-freedom-and-dignity",
+      "title": "《超越自由与尊严》",
+      "enTitle": "Beyond Freedom and Dignity (1971)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": 68,
+      "definition": "斯金纳晚年面向社会哲学的激进专著，论证传统“自主人与个人尊严”叙事反常阻碍了科学的社会设计。",
+      "points": [
+        "对自由感去神秘化：“不受强迫的感觉”多半源自避开显性惩罚而顺从隐蔽强化，人并非因果孤岛。",
+        "反思“全归自律”弊病：过度赞美内在尊严，反而令人怠于动手改良充满匮乏与误导的社会环境制度。",
+        "激起自由伦理大辩论：虽被批有技术控制风险，却迫使伦理学严肃重审环境设计对个体选择的权重。"
+      ],
+      "quote": {
+        "text": "What is being abolished is autonomous man—the inner man, the homunculus, the possessing demon, the man defended by the literatures of freedom and dignity.",
+        "attribution": "B. F. 斯金纳，《超越自由与尊严》(1971)｜被废除的是那个内在操纵小人式的“自主人”"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Determinism vs Free Will: Crash Course Philosophy #24",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "vCGtkDzELAI",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 24,
+          "bilibiliSearchKeyword": "CrashCourse Philosophy 24 自由意志 斯金纳",
+          "duration": "09:27"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "B. F. Skinner, Beyond Freedom and Dignity (Alfred A. Knopf, 1971)",
+          "year": 1971
+        },
+        {
+          "citation": "George Graham, \"Behaviorism\", SEP (2023)",
+          "url": "https://plato.stanford.edu/entries/behaviorism/",
+          "year": 2023
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "斯金纳",
+        "自由与决定"
+      ]
+    },
+    {
+      "id": "behaviorism:book:social-learning-theory",
+      "slug": "social-learning-theory",
+      "title": "《社会学习理论》",
+      "enTitle": "Social Learning Theory (1977)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -158,
+      "definition": "班杜拉总结社会学习与榜样观察研究的总成专著，清晰界定示范学习四阶段与认知调节在人类习得中的核心地位。",
+      "points": [
+        "梳理观察习得四环节：完整拆解注意焦点、符号记忆保持、动作复制输出及强化诱因动机四道心理工序。",
+        "区分“学到”与“表现出”：孩子即使学全了一套动作，若预计外在会受罚就不会做，说明强化往往管“表现”而非“学习”。",
+        "引领现代认知行为融合：为行为疗法吸纳信念改变、归因重建与榜样脱敏提供扎实理论根基。"
+      ],
+      "quote": {
+        "text": "In social learning theory, behavior, personal factors, and environmental events operate as interlocking determinants of each other.",
+        "attribution": "阿尔伯特·班杜拉，《社会学习理论》(1977) 交互决定论核心表述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Observational learning: Bobo doll experiment and social cognitive theory | MCAT | Khan Academy",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "wf3-tRpmGmY",
+          "bilibiliBvid": "BV12g41167WW",
+          "bilibiliSearchKeyword": "Khan Academy Social learning theory 班杜拉",
+          "duration": "09:46"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Albert Bandura, Social Learning Theory (Prentice-Hall, 1977)",
+          "year": 1977
+        },
+        {
+          "citation": "APA Dictionary of Psychology: observational learning",
+          "url": "https://dictionary.apa.org/observational-learning"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "班杜拉",
+        "社会学习"
+      ]
+    },
+    {
+      "id": "behaviorism:article:sep-behaviorism",
+      "slug": "sep-behaviorism",
+      "title": "SEP: Behaviorism",
+      "enTitle": "Stanford Encyclopedia of Philosophy: Behaviorism",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": 102,
+      "definition": "斯坦福哲学百科全书行为主义旗舰词条，严谨区分方法论、心理学与分析行为主义并梳理当代哲学评价。",
+      "points": [
+        "划清三重行为主义：辨析限制研究手段的方法论派、解释学习律的心理学派及语义还原的分析派。",
+        "厘清激进派心智观：解释为何斯金纳承认“私人事件”而不否认意识，将其纳入行为框架因果追溯。",
+        "均衡呈现支持与批评：综述乔姆斯基语言批判、感受质 (qualia) 争论及循证行为疗法的长远遗产。"
+      ],
+      "quote": {
+        "text": "It has sometimes been said that 'behave is what organisms do.' Behaviorism is built on this assumption, and its goal is to promote the scientific study of behavior.",
+        "attribution": "George Graham, SEP (Revised Jan 13, 2023)｜行为是有机体之所作所为，行为主义以此推动客观行为研究"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "4. Foundations: Skinner",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "rCKK6r15fro",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 4,
+          "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第4讲 行为主义",
+          "duration": "58:47"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "George Graham, \"Behaviorism\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/behaviorism/",
+          "year": 2023
+        }
+      ],
+      "tags": [
+        "SEP",
+        "斯坦福百科",
+        "行为主义哲学"
+      ]
+    },
+    {
+      "id": "behaviorism:article:watson-1913-manifesto",
+      "slug": "watson-1913-manifesto",
+      "title": "华生〈行为主义者眼中的心理学〉(1913)",
+      "enTitle": "John B. Watson, Psychology as the Behaviorist Views It (1913)",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": -96,
+      "definition": "史称《行为主义宣言》的心理学分水岭名篇，公然向结构主义内省传统宣战，将学科目标确立为预测与控制行为。",
+      "points": [
+        "批判意识内省不可重复：指出不同实验室观察者对同一体验给出矛盾报告，迫使心理学停留在哲学臆测阶段。",
+        "人兽连续研究同一律：主张人类与动物在学习法则上高度连续，从而打破必须依赖口头报告的研究束缚。",
+        "确立应用导向实证范式：宣称只要把心理科学改造成自然科学分支，法律、教育与临床均能直接受惠于规律控制。"
+      ],
+      "quote": {
+        "text": "Psychology as the behaviorist views it is a purely objective experimental branch of natural science. Its theoretical goal is the prediction and control of behavior.",
+        "attribution": "John B. Watson, Psychological Review, 20, 158–177 (1913)｜理论目标是预测并控制行为"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "How to Train a Brain: Crash Course Psychology #11",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "qG2SwE_6uVM",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 11,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 11 华生 行为主义宣言",
+          "duration": "11:49"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "John B. Watson, \"Psychology as the Behaviorist Views It\", Psychological Review, 20, 158–177 (1913)",
+          "url": "https://psychclassics.yorku.ca/Watson/views.htm",
+          "year": 1913
+        }
+      ],
+      "tags": [
+        "原始论文",
+        "华生1913",
+        "心理学史"
+      ]
+    },
+    {
+      "id": "behaviorism:article:apa-behaviorism",
+      "slug": "apa-behaviorism",
+      "title": "APA: Behaviorism & Conditioning",
+      "enTitle": "APA Dictionary of Psychology: Behaviorism, Classical & Operant Conditioning",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": -28,
+      "definition": "美国心理学会官方权威术语词典总览组合，以现代学科标准界定行为主义谱系及两类条件反射核心概念。",
+      "points": [
+        "历史流派精准分型：按年代分梳古典行为主义、方法论派、新行为主义（托尔曼）与激进派。",
+        "双向区分主动与被动：用环境触发反射对比有机体操作后果塑形，防止日常术语混用。",
+        "连接当代循证治疗：指出极端的排斥意识论已退场，但条件律仍是暴露疗法与 CBT 核心。"
+      ],
+      "quote": {
+        "text": "An approach to psychology, founded by John B. Watson, that focuses on the study of objective, observable environmental stimuli and the behavioral responses they elicit.",
+        "attribution": "APA Dictionary of Psychology: behaviorism"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Lec 9 | MIT 9.00SC Introduction to Psychology, Spring 2011",
+          "channel": "MIT OpenCourseWare",
+          "channelType": "university",
+          "youtubeId": "SBrCPDC21f4",
+          "bilibiliBvid": "BV1TPZKYmEuf",
+          "bilibiliPage": 9,
+          "bilibiliSearchKeyword": "MIT 9.00SC Lecture 9 Learning Conditioning",
+          "duration": "46:43"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "APA Dictionary of Psychology: behaviorism",
+          "url": "https://dictionary.apa.org/behaviorism"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: classical conditioning",
+          "url": "https://dictionary.apa.org/classical-conditioning"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: operant conditioning",
+          "url": "https://dictionary.apa.org/operant-conditioning"
+        }
+      ],
+      "tags": [
+        "APA词典",
+        "标准术语",
+        "循证治疗"
+      ]
+    },
+    {
+      "id": "behaviorism:article:tolman-cognitive-maps",
+      "slug": "tolman-cognitive-maps",
+      "title": "托尔曼〈大鼠与人的认知地图〉(1948)",
+      "enTitle": "Edward C. Tolman, Cognitive Maps in Rats and Men (1948)",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": 136,
+      "definition": "新行为主义向认知科学转折的经典论文，基于迷宫实验首次系统论证动物建构内部空间认知地图的假说。",
+      "points": [
+        "反驳电话交换机隐喻：大脑不是机械接通“刺激-反应”的接线板，而是主动绘制路线关系的控制室。",
+        "绕道选径实验取证：习惯通道突遭封闭时，大鼠能迅速改选此前未受奖却直指终点的替代新路。",
+        "警示狭窄地图与偏见：篇末还将动物实验延伸至人类社会，提醒高压恐惧会使人的视野压缩成偏执。"
+      ],
+      "quote": {
+        "text": "into a tentative, cognitive-like map of the environment. And it is this tentative map, indicating routes and paths and environmental relationships, which finally determines what responses, if any, the animal will finally release.",
+        "attribution": "Edward C. Tolman, Psychological Review, 55(4), p. 193 (1948)｜标注路线关系的心智地图决定最终反应释放"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Edward C. Tolman, \"Cognitive Maps in Rats and Men\", Psychological Review, 55(4), 189–208 (1948)",
+          "url": "https://psychclassics.yorku.ca/Tolman/Maps/maps.htm",
+          "year": 1948
+        },
+        {
+          "citation": "APA Dictionary of Psychology: cognitive map",
+          "url": "https://dictionary.apa.org/cognitive-map"
+        }
+      ],
+      "tags": [
+        "原始论文",
+        "托尔曼1948",
+        "认知革命桥梁"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:classical-conditioning",
+      "kind": "belong",
+      "label": "入门起点"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:operant-conditioning",
+      "kind": "belong",
+      "label": "操作核心"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:reinforcement-schedules",
+      "kind": "belong",
+      "label": "强化学律"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:extinction-and-shaping",
+      "kind": "belong",
+      "label": "改变机制"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:law-of-effect",
+      "kind": "belong",
+      "label": "联结基石"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:stimulus-generalization",
+      "kind": "belong",
+      "label": "线索泛化"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:observational-learning",
+      "kind": "belong",
+      "label": "社会拓展"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:concept:radical-behaviorism",
+      "kind": "belong",
+      "label": "科学哲学"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:figure:ivan-pavlov",
+      "kind": "belong",
+      "label": "经典条件反射奠基"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:figure:edward-thorndike",
+      "kind": "belong",
+      "label": "联结主义先驱"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:figure:john-watson",
+      "kind": "belong",
+      "label": "学派创始人"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:figure:bf-skinner",
+      "kind": "belong",
+      "label": "操作行为大师"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:figure:edward-tolman",
+      "kind": "belong",
+      "label": "目的性行为主义"
+    },
+    {
+      "from": "ism:behaviorism",
+      "to": "behaviorism:figure:albert-bandura",
+      "kind": "belong",
+      "label": "社会认知转向"
+    },
+    {
+      "from": "behaviorism:figure:ivan-pavlov",
+      "to": "behaviorism:concept:classical-conditioning",
+      "kind": "belong",
+      "label": "揭示"
+    },
+    {
+      "from": "behaviorism:figure:ivan-pavlov",
+      "to": "behaviorism:concept:stimulus-generalization",
+      "kind": "belong",
+      "label": "研究分化泛化"
+    },
+    {
+      "from": "behaviorism:figure:ivan-pavlov",
+      "to": "behaviorism:book:conditioned-reflexes",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "behaviorism:figure:edward-thorndike",
+      "to": "behaviorism:concept:law-of-effect",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "behaviorism:figure:edward-thorndike",
+      "to": "behaviorism:book:animal-intelligence",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "behaviorism:figure:john-watson",
+      "to": "behaviorism:concept:classical-conditioning",
+      "kind": "belong",
+      "label": "拓展情绪条件化"
+    },
+    {
+      "from": "behaviorism:figure:john-watson",
+      "to": "behaviorism:book:behaviorism-watson",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "behaviorism:figure:bf-skinner",
+      "to": "behaviorism:concept:operant-conditioning",
+      "kind": "belong",
+      "label": "体系化"
+    },
+    {
+      "from": "behaviorism:figure:bf-skinner",
+      "to": "behaviorism:concept:reinforcement-schedules",
+      "kind": "belong",
+      "label": "实验测定"
+    },
+    {
+      "from": "behaviorism:figure:bf-skinner",
+      "to": "behaviorism:concept:extinction-and-shaping",
+      "kind": "belong",
+      "label": "系统化塑造"
+    },
+    {
+      "from": "behaviorism:figure:bf-skinner",
+      "to": "behaviorism:concept:radical-behaviorism",
+      "kind": "belong",
+      "label": "倡导"
+    },
+    {
+      "from": "behaviorism:figure:bf-skinner",
+      "to": "behaviorism:book:behavior-of-organisms",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "behaviorism:figure:bf-skinner",
+      "to": "behaviorism:book:beyond-freedom-and-dignity",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "behaviorism:figure:albert-bandura",
+      "to": "behaviorism:concept:observational-learning",
+      "kind": "belong",
+      "label": "创立"
+    },
+    {
+      "from": "behaviorism:figure:albert-bandura",
+      "to": "behaviorism:book:social-learning-theory",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "behaviorism:concept:classical-conditioning",
+      "to": "behaviorism:concept:operant-conditioning",
+      "kind": "related",
+      "label": "路径①→②"
+    },
+    {
+      "from": "behaviorism:concept:operant-conditioning",
+      "to": "behaviorism:concept:reinforcement-schedules",
+      "kind": "related",
+      "label": "路径②→③"
+    },
+    {
+      "from": "behaviorism:concept:reinforcement-schedules",
+      "to": "behaviorism:concept:observational-learning",
+      "kind": "related",
+      "label": "路径③→④"
+    },
+    {
+      "from": "behaviorism:concept:observational-learning",
+      "to": "behaviorism:concept:radical-behaviorism",
+      "kind": "related",
+      "label": "路径④→⑤"
+    },
+    {
+      "from": "behaviorism:concept:law-of-effect",
+      "to": "behaviorism:concept:operant-conditioning",
+      "kind": "related",
+      "label": "历史先声"
+    },
+    {
+      "from": "behaviorism:concept:classical-conditioning",
+      "to": "behaviorism:concept:extinction-and-shaping",
+      "kind": "related",
+      "label": "消退与恢复"
+    },
+    {
+      "from": "behaviorism:figure:edward-tolman",
+      "to": "behaviorism:concept:radical-behaviorism",
+      "kind": "related",
+      "label": "中介变量 vs 纯强化"
+    },
+    {
+      "from": "behaviorism:figure:edward-tolman",
+      "to": "behaviorism:article:tolman-cognitive-maps",
+      "kind": "related",
+      "label": "里程碑论文"
+    },
+    {
+      "from": "behaviorism:figure:john-watson",
+      "to": "behaviorism:article:watson-1913-manifesto",
+      "kind": "related",
+      "label": "1913 宣言"
+    },
+    {
+      "from": "behaviorism:figure:bf-skinner",
+      "to": "behaviorism:article:sep-behaviorism",
+      "kind": "related",
+      "label": "学术词条"
+    },
+    {
+      "from": "behaviorism:figure:ivan-pavlov",
+      "to": "behaviorism:article:apa-behaviorism",
+      "kind": "related",
+      "label": "学科术语总览"
+    }
+  ],
+  "crossWorldLinks": [
+    {
+      "fromNodeId": "behaviorism:concept:radical-behaviorism",
+      "targetWorld": "sky",
+      "targetIsmId": "existentialism",
+      "targetNodeId": "existentialism:concept:radical-freedom",
+      "targetLabel": "存在主义 · 绝对自由",
+      "relation": "环境强化决定论 vs 存在主义绝对自由与自我选择"
+    },
+    {
+      "fromNodeId": "behaviorism:concept:operant-conditioning",
+      "targetWorld": "sky",
+      "targetIsmId": "stoicism",
+      "targetNodeId": "stoicism:concept:dichotomy-of-control",
+      "targetLabel": "斯多葛主义 · 控制二分法",
+      "relation": "外部刺激强化塑形 vs 内在判断主权边界"
+    },
+    {
+      "fromNodeId": "behaviorism:concept:classical-conditioning",
+      "targetWorld": "sea",
+      "targetIsmId": "psychoanalysis",
+      "targetNodeId": "psychoanalysis:concept:anxiety",
+      "targetLabel": "精神分析 · 信号焦虑",
+      "relation": "习得性条件恐惧反应 vs 无意识冲突预警焦虑"
+    }
+  ]
+}

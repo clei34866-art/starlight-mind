@@ -1,0 +1,1489 @@
+{
+  "id": "positive-psychology",
+  "title": "积极心理学",
+  "enTitle": "POSITIVE PSYCHOLOGY",
+  "world": "sea",
+  "status": "ready",
+  "order": 5,
+  "estimatedMinutes": 25,
+  "epigraph": "心理学不只修补创伤，也研究是什么让普通人的生命向阳生长、涌现心流与意义。",
+  "summary": "聚焦主观幸福感、心流体验（Flow）、优势品格、韧性与 PERMA 模型。",
+  "visual": {
+    "world": "sea",
+    "titleAnchor": "left",
+    "scrim": "linear-gradient(90deg, rgba(2,10,19,0.93) 0%, rgba(3,13,24,0.78) 38%, rgba(3,14,25,0.34) 66%, rgba(3,14,25,0.16) 100%)",
+    "palette": {
+      "primary": "#03101b",
+      "secondary": "#0c3242",
+      "accent": "#6ae6d8"
+    },
+    "video": {
+      "mp4": "/media/wallpapers/positive-psych.mp4",
+      "poster": "/media/wallpapers/positive-psych-poster.webp",
+      "caption": "海底阳光层（50–200m）· 积极心理学专属动态壁纸"
+    },
+    "depthLayer": "sunlight",
+    "depthMeters": "50–200m · 阳光层"
+  },
+  "readingPath": {
+    "id": "positive-psychology-intro",
+    "title": "5 步潜入阳光层",
+    "description": "从 PERMA 繁荣五维出发，依次体验心流、习得性乐观、心理韧性与自我决定内驱成长。",
+    "steps": [
+      "positive-psychology:concept:perma-model",
+      "positive-psychology:concept:flow",
+      "positive-psychology:concept:learned-optimism",
+      "positive-psychology:concept:resilience",
+      "positive-psychology:concept:self-determination"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "positive-psychology:concept:perma-model",
+      "slug": "perma-model",
+      "title": "PERMA 幸福模型",
+      "enTitle": "PERMA Model of Well-Being",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -132,
+      "definition": "塞利格曼提出的繁荣五维框架，将幸福拆解为积极情绪、全身心投入、关系、意义与成就。",
+      "points": [
+        "超越单一快乐感受：兴盛不止追求感官愉悦，更依赖投入、关系、意义与胜任成就。",
+        "五大可培育支柱：积极情绪 (P)、投入 (E)、人际关系 (R)、意义 (M) 与成就 (A) 均独立可测。",
+        "由修补转向滋养：从减轻抑郁症状转向培育使生命充盈的正向心理要素。"
+      ],
+      "quote": {
+        "text": "Well-being cannot exist just in your own head: well-being is a combination of feeling good as well as actually having meaning, good relationships and accomplishment.",
+        "attribution": "马丁·塞利格曼，《持续的幸福》(2011) 核心纲领"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "The new era of positive psychology | Martin Seligman",
+          "channel": "TED",
+          "channelType": "education_nonprofit",
+          "youtubeId": "9FBxfd7DL3E",
+          "bilibiliBvid": "BV1KB4y1N7AH",
+          "bilibiliSearchKeyword": "TED 马丁塞利格曼 积极心理学新时代",
+          "duration": "23:43"
+        },
+        {
+          "title": "20. The Good Life: Happiness",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "7dep9KPWp3g",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 20,
+          "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第20讲 幸福",
+          "duration": "47:36"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Martin E. P. Seligman, Flourish (2011)",
+          "year": 2011
+        },
+        {
+          "citation": "APA Dictionary of Psychology: positive psychology",
+          "url": "https://dictionary.apa.org/positive-psychology"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: well-being",
+          "url": "https://dictionary.apa.org/well-being"
+        }
+      ],
+      "tags": [
+        "PERMA",
+        "繁荣",
+        "幸福测量",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "positive-psychology:concept:flow",
+      "slug": "flow",
+      "title": "心流",
+      "enTitle": "Flow / Optimal Experience",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -86,
+      "definition": "全神贯注投入一项挑战与自身技能恰好匹配的活动时进入的最优意识状态，自我感暂隐而时间飞逝。",
+      "points": [
+        "挑战与技能黄金区：任务过易令人倦怠，过难诱发焦虑；唯难度略高于当前能力才触发高度专注的心流。",
+        "清晰目标与即时反馈：活动本身持续回传微小胜负或音符正误信号，让人立刻调校动作而不分神自我评判。",
+        "自成目的的回报：快乐不是事后奖赏而是沉浸本身，高心流体验常发生于全情创造、演奏、编程与攀登之中。"
+      ],
+      "quote": {
+        "text": "The best moments usually occur when a person's body or mind is stretched to its limits in a voluntary effort to accomplish something difficult and worthwhile.",
+        "attribution": "米哈里·契克森米哈赖，《心流》(1990)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Mihaly Csikszentmihalyi: Flow, the secret to happiness",
+          "channel": "TED",
+          "channelType": "education_nonprofit",
+          "youtubeId": "fXIeFJCqsPs",
+          "bilibiliBvid": "BV1ut411x7f5",
+          "bilibiliSearchKeyword": "TED 契克森米哈赖 心流 幸福的秘密",
+          "duration": "18:56"
+        },
+        {
+          "title": "How to enter flow state",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "0rIjFCNay2Q",
+          "bilibiliBvid": "BV1HktzzNEEu",
+          "bilibiliSearchKeyword": "TED-Ed How to enter flow state 如何进入心流",
+          "duration": "05:03"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Mihaly Csikszentmihalyi, Flow (1990)",
+          "year": 1990
+        },
+        {
+          "citation": "APA Dictionary of Psychology: flow",
+          "url": "https://dictionary.apa.org/flow"
+        }
+      ],
+      "tags": [
+        "心流",
+        "专注",
+        "最优体验",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "positive-psychology:concept:learned-optimism",
+      "slug": "learned-optimism",
+      "title": "习得性乐观与归因风格",
+      "enTitle": "Learned Optimism & Explanatory Style",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -38,
+      "definition": "通过训练自己察觉并修正遇到挫折时的解释习惯，将无助自责转化为局部、暂时与可行动的建设性视角。",
+      "points": [
+        "三条归因维度（3P）：乐观者倾向将挫折视作暂时的、局部的且非个人固有缺陷，把好运看作自身与普遍能力的延展。",
+        "乐观并非盲目鸡汤：核心在于“有理有据的反驳”，用 ABCDE 认知检视取代灾难化或永久化消极自我对话。",
+        "可经由练习重塑：从早期动物“习得性无助”研究逆向提炼，证明应对顺逆的归因习惯可通过后天训练重构。"
+      ],
+      "quote": {
+        "text": "The basis of optimism does not lie in positive phrases or images of victory, but in the way you think about causes.",
+        "attribution": "马丁·塞利格曼，《习得性乐观》(1991) 归因风格主旨"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "How to increase your happiness",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "m4Ics03xzUQ",
+          "bilibiliBvid": "BV1jqr8YsEcq",
+          "bilibiliSearchKeyword": "TED-Ed How to increase your happiness 幸福感",
+          "duration": "06:09"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Martin E. P. Seligman, Learned Optimism (1991)",
+          "year": 1991
+        },
+        {
+          "citation": "APA Dictionary of Psychology: learned optimism",
+          "url": "https://dictionary.apa.org/learned-optimism"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: explanatory style",
+          "url": "https://dictionary.apa.org/explanatory-style"
+        }
+      ],
+      "tags": [
+        "习得性乐观",
+        "归因风格",
+        "反驳练习",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "positive-psychology:concept:resilience",
+      "slug": "resilience",
+      "title": "心理韧性与创伤后成长",
+      "enTitle": "Resilience & Post-Traumatic Growth",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 12,
+      "definition": "面对重大挫折、丧失或高压逆境时的复原与调适能力，有时伴随对关系、意义与个人力量的深层重塑。",
+      "points": [
+        "韧性不是毫无痛感：真正适应并非否认苦难麻木硬抗，而是在波动冲击中借助支持系统与灵活应对稳住重心。",
+        "并非人人都应硬夸创伤：创伤后成长是部分人经由痛苦重建价值排序后的真实变化，不应强行要求受苦者感恩磨难。",
+        "跨世界呼应古代操练：现代心理韧性建构与斯多葛主义“逆境预演”在认知预期缓冲层面形成跨时空映照。"
+      ],
+      "quote": {
+        "text": "Resilience is the process and outcome of successfully adapting to difficult or challenging life experiences, especially through mental, emotional, and behavioral flexibility.",
+        "attribution": "APA Dictionary of Psychology: resilience"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "7. Flourishing and Attachment",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "5JMNOKVeA9Q",
+          "bilibiliBvid": "BV181YjzaEA7",
+          "bilibiliPage": 7,
+          "bilibiliSearchKeyword": "耶鲁公开课 哲学与人性科学 第7讲 依恋与繁荣",
+          "duration": "37:46"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "APA Dictionary of Psychology: resilience",
+          "url": "https://dictionary.apa.org/resilience"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: posttraumatic growth",
+          "url": "https://dictionary.apa.org/posttraumatic-growth"
+        }
+      ],
+      "tags": [
+        "心理韧性",
+        "创伤后成长",
+        "跨世界桥",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "positive-psychology:concept:growth-mindset",
+      "slug": "growth-mindset",
+      "title": "成长型思维",
+      "enTitle": "Growth Mindset",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 58,
+      "definition": "相信智力与核心能力并非出生即封顶的固定标签，而是可以经由刻意策略练习、有效反馈与坚持逐步拓展。",
+      "points": [
+        "两种内隐能力观：固定型思维视错误为“证明我笨”的耻辱，成长型思维将卡壳看作大脑重建突触的信号。",
+        "夸努力过程胜于夸聪明：盲目赞美“你真聪明”会让人畏惧挑战，鼓励具体投入方法与复盘更能培育内在耐挫力。",
+        "警惕误用成只问态度：真成长思维包含寻找合适策略、请求协助与有效反馈，而非空喊“再努力一点”自我消耗。"
+      ],
+      "quote": {
+        "text": "In a growth mindset, people believe that their most basic abilities can be developed through dedication and hard work—brains and talent are just the starting point.",
+        "attribution": "卡罗尔·德韦克，《终身成长》(2006) 核心定义"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "The power of believing that you can improve | Carol Dweck | TED",
+          "channel": "TED",
+          "channelType": "education_nonprofit",
+          "youtubeId": "_X0mgOOSpLU",
+          "bilibiliBvid": "BV17t411j7CH",
+          "bilibiliSearchKeyword": "TED 卡罗尔德韦克 成长型思维 尚未达成",
+          "duration": "10:25"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Carol S. Dweck, Mindset (2006)",
+          "year": 2006
+        },
+        {
+          "citation": "APA Dictionary of Psychology: mindset",
+          "url": "https://dictionary.apa.org/mindset"
+        }
+      ],
+      "tags": [
+        "成长型思维",
+        "能力可塑",
+        "教育反馈"
+      ]
+    },
+    {
+      "id": "positive-psychology:concept:character-strengths",
+      "slug": "character-strengths",
+      "title": "品格优势与美德 (VIA)",
+      "enTitle": "Character Strengths and Virtues (VIA)",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 106,
+      "definition": "彼得森与塞利格曼跨文化梳理的 6 大核心美德与 24 项优势谱系，主张发挥标志优势可获持久满足。",
+      "points": [
+        "构建正向健康语言：相对疾病分类手册，VIA 旨在建立可观察的人格健康正向量表。",
+        "六类核心美德框架：涵盖智慧、勇气、仁爱、公正、节制与超越六类，下分 24 项优势。",
+        "运用而非空谈优势：比起死盯短板，在工作与关系中有意识运用标志优势更点燃活力。"
+      ],
+      "quote": {
+        "text": "Strengths of character are the psychological ingredients—processes or mechanisms—that define the virtues.",
+        "attribution": "彼得森与塞利格曼，《品格优势与美德》(2004) 框架总论"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "What Makes a Good Life? Lessons from the Longest Study on Happiness | Robert Waldinger | TED",
+          "channel": "TED",
+          "channelType": "education_nonprofit",
+          "youtubeId": "8KkKuTCFvzI",
+          "bilibiliBvid": "BV1Uk4y1g7kG",
+          "bilibiliSearchKeyword": "TED 哈佛成人发展研究 幸福 瓦尔丁格",
+          "duration": "12:47"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Christopher Peterson & Martin E. P. Seligman, Character Strengths and Virtues (2004)",
+          "year": 2004
+        },
+        {
+          "citation": "APA Dictionary of Psychology: character strength",
+          "url": "https://dictionary.apa.org/character-strength"
+        }
+      ],
+      "tags": [
+        "品格优势",
+        "VIA分类",
+        "跨世界桥"
+      ]
+    },
+    {
+      "id": "positive-psychology:concept:self-determination",
+      "slug": "self-determination",
+      "title": "自我决定论",
+      "enTitle": "Self-Determination Theory (SDT)",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 152,
+      "definition": "德西与瑞安创立的动机理论，指出人类内在生长动力立基于自主感、胜任感与关系归属三大基本心理需要。",
+      "points": [
+        "三大心理营养素：自主（感到行动发自本心）、胜任（掌控并突破任务）与归属（与人真实联结）缺一不可。",
+        "内在动机的“挤出效应”：对本来发自兴趣的探索施以机械物质奖惩或严密监视，反易削弱内在热情。",
+        "从外在强迫到认同内化：人可通过价值认同将社会要求内化为主动选择，实现兼顾社会职责与自由本真感。"
+      ],
+      "quote": {
+        "text": "Self-determination theory proposes that human motivation, development, and wellness depend on satisfying three basic psychological needs: autonomy, competence, and relatedness.",
+        "attribution": "据 Deci & Ryan (1985/2000) 及 APA 词典核心定义综述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "The Power of Motivation: Crash Course Psychology #17",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "9hdSLiHaJz8",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 17,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 17 动机 自我决定论",
+          "duration": "11:20"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Edward L. Deci & Richard M. Ryan, Intrinsic Motivation and Self-Determination in Human Behavior (1985)",
+          "year": 1985
+        },
+        {
+          "citation": "APA Dictionary of Psychology: self-determination theory",
+          "url": "https://dictionary.apa.org/self-determination-theory"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: intrinsic motivation",
+          "url": "https://dictionary.apa.org/intrinsic-motivation"
+        }
+      ],
+      "tags": [
+        "自我决定论",
+        "内在动机",
+        "跨世界桥",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "positive-psychology:concept:broaden-and-build",
+      "slug": "broaden-and-build",
+      "title": "积极情绪的拓展与建构",
+      "enTitle": "Broaden-and-Build Theory of Positive Emotions",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -170,
+      "definition": "弗雷德里克森阐明喜悦、敬畏与感恩并非瞬间享乐副产品，而是拓宽认知视野并长期积淀身心适应资源的关键机制。",
+      "points": [
+        "对比负面情绪的“窄化”：恐惧与愤怒把注意聚焦于逃生或攻击的单一通道；积极情绪则打开想象与探索边界。",
+        "短暂情绪积淀持久资本：看似无目的的好奇玩耍与感恩分享，日积月累出体能、认知创造力与可靠社会支持网络。",
+        "“消解效应”加速复原：轻度愉悦体验还能帮助经受压力后的心血管唤醒更快回落基线，缓冲负性耗竭。"
+      ],
+      "quote": {
+        "text": "Positive emotions broaden people's momentary thought-action repertoires and build their enduring personal resources, ranging from physical and intellectual resources to social and psychological resources.",
+        "attribution": "Barbara L. Fredrickson, American Psychologist, 56(3), 218–226 (2001)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Feeling All the Feels: Crash Course Psychology #25",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "gAMbkJk6gnE",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 25,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 25 情绪",
+          "duration": "10:51"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Barbara L. Fredrickson, \"The Role of Positive Emotions in Positive Psychology\", American Psychologist, 56(3), 218–226 (2001)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3122271/",
+          "year": 2001
+        }
+      ],
+      "tags": [
+        "拓展与建构",
+        "积极情绪",
+        "心理资源"
+      ]
+    },
+    {
+      "id": "positive-psychology:figure:martin-seligman",
+      "slug": "martin-seligman",
+      "title": "马丁·塞利格曼",
+      "enTitle": "Martin E. P. Seligman (1942–)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -112,
+      "definition": "现代积极心理学运动发起人，从早期“习得性无助”转向研究乐观可塑性、品格优势与 PERMA 幸福框架。",
+      "points": [
+        "1998 年 APA 就职演讲转折：呼吁心理学走出只诊治病痛的单一模式，把“让普通人生活得更有价值”同等列入学科核心使命。",
+        "从无助到乐观的学术跨越：年轻时揭示不可控打击会诱导被动放弃，随后反思为何仍有部分被试未被击垮。",
+        "推动跨学科实证整合：带领多所大学把幸福测量、学校抗逆力课程与临床干预纳入可检验临床试验架构。"
+      ],
+      "quote": {
+        "text": "Psychology is not just the study of weakness and damage; it is also the study of strength and virtue. Treatment is not just fixing what is broken; it is nurturing what is best within ourselves.",
+        "attribution": "Martin Seligman & Mihaly Csikszentmihalyi (2000) 主旨纲领"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "The new era of positive psychology | Martin Seligman",
+          "channel": "TED",
+          "channelType": "education_nonprofit",
+          "youtubeId": "9FBxfd7DL3E",
+          "bilibiliBvid": "BV1KB4y1N7AH",
+          "bilibiliSearchKeyword": "TED 马丁塞利格曼 积极心理学",
+          "duration": "23:43"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Martin E. P. Seligman, Learned Optimism (1991) & Flourish (2011)",
+          "year": 2011
+        },
+        {
+          "citation": "APA Dictionary of Psychology: learned helplessness",
+          "url": "https://dictionary.apa.org/learned-helplessness"
+        }
+      ],
+      "tags": [
+        "塞利格曼",
+        "积极心理学之父",
+        "PERMA"
+      ]
+    },
+    {
+      "id": "positive-psychology:figure:mihaly-csikszentmihalyi",
+      "slug": "mihaly-csikszentmihalyi",
+      "title": "米哈里·契克森米哈赖",
+      "enTitle": "Mihaly Csikszentmihalyi (1934–2021)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -52,
+      "definition": "心流理论与积极心理学共同奠基人，终身探索艺术家、棋手、外科医生及普通劳动者沉浸于创造时的内在奖赏。",
+      "points": [
+        "经历二战后探寻“真满足”：童年亲历战乱物资匮乏却发现有些人凭借精神投入保持完整，激发他研究最优体验。",
+        "首创经验取样法 (ESM)：让被试随身携带传呼机随机记录当下所做所感，实时采集海量日常专注数据。",
+        "反对被动消遣取代主动创造：揭示散漫无结构闲暇常感空虚，而调动技能迎难而上的主动投入反而孕育深度幸福。"
+      ],
+      "quote": {
+        "text": "Happiness is not something that happens. It is not the result of good fortune or random chance... It depends on how we interpret external events.",
+        "attribution": "米哈里·契克森米哈赖，《心流》(1990) 对主观体验掌控权之述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Mihaly Csikszentmihalyi: Flow, the secret to happiness",
+          "channel": "TED",
+          "channelType": "education_nonprofit",
+          "youtubeId": "fXIeFJCqsPs",
+          "bilibiliBvid": "BV1ut411x7f5",
+          "bilibiliSearchKeyword": "TED 契克森米哈赖 心流",
+          "duration": "18:56"
+        },
+        {
+          "title": "How to enter flow state",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "0rIjFCNay2Q",
+          "bilibiliBvid": "BV1HktzzNEEu",
+          "bilibiliSearchKeyword": "TED-Ed 进入心流状态",
+          "duration": "05:03"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Mihaly Csikszentmihalyi, Flow (1990)",
+          "year": 1990
+        },
+        {
+          "citation": "APA Dictionary of Psychology: flow",
+          "url": "https://dictionary.apa.org/flow"
+        }
+      ],
+      "tags": [
+        "契克森米哈赖",
+        "心流",
+        "经验取样"
+      ]
+    },
+    {
+      "id": "positive-psychology:figure:barbara-fredrickson",
+      "slug": "barbara-fredrickson",
+      "title": "芭芭拉·弗雷德里克森",
+      "enTitle": "Barbara L. Fredrickson (1964–)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": 10,
+      "definition": "当代情绪心理学核心学者，创立积极情绪拓展与建构理论，揭示微小的正向感受怎样改写思维广度与生理韧性。",
+      "points": [
+        "回应传统情绪演化难题：解释为何愉快、爱与好奇不直接触发“战斗或逃跑”，依然在自然选择中保留演化价值。",
+        "实验室实证注意广度：用全局—局部视觉测验证明微弱愉悦情绪即可拓宽人的视野范围与联想弹性。",
+        "微时刻之爱与正念联结：晚近聚焦日常生活里彼此真诚注视与善意共鸣的微小瞬间，证明关系连接塑造身心健康。"
+      ],
+      "quote": {
+        "text": "Positive emotions are worth cultivating, not just as end states in themselves, but also as a means to achieving psychological growth and improved well-being over time.",
+        "attribution": "Barbara L. Fredrickson, American Psychologist (2001)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Feeling All the Feels: Crash Course Psychology #25",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "gAMbkJk6gnE",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 25,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 25 情绪心理学",
+          "duration": "10:51"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Barbara L. Fredrickson, \"The Role of Positive Emotions in Positive Psychology\", American Psychologist, 56(3), 218–226 (2001)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3122271/",
+          "year": 2001
+        }
+      ],
+      "tags": [
+        "弗雷德里克森",
+        "拓展建构",
+        "情绪科学"
+      ]
+    },
+    {
+      "id": "positive-psychology:figure:carol-dweck",
+      "slug": "carol-dweck",
+      "title": "卡罗尔·德韦克",
+      "enTitle": "Carol S. Dweck (1946–)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": 72,
+      "definition": "斯坦福发展与社会心理学家，用数十年课堂实验区分“表现证明型”与“学习成长型”目标取向。",
+      "points": [
+        "源于无助差异的追问：观察同等聪明孩子遇难题后表现迥异，揭示能力观背后的心理机制。",
+        "“尚未完成”(Not Yet)：用“尚未达标”取代零分定性，传递能力尚在生长中的信息。",
+        "严防“假成长思维”：纠偏只喊努力口号却不讲策略、不接纳情绪的流行误读。"
+      ],
+      "quote": {
+        "text": "Becoming is better than being.",
+        "attribution": "卡罗尔·德韦克，《终身成长》(2006) 成长观凝练宣言"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "The power of believing that you can improve | Carol Dweck | TED",
+          "channel": "TED",
+          "channelType": "education_nonprofit",
+          "youtubeId": "_X0mgOOSpLU",
+          "bilibiliBvid": "BV17t411j7CH",
+          "bilibiliSearchKeyword": "TED Carol Dweck 成长型思维",
+          "duration": "10:25"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Carol S. Dweck, Mindset: The New Psychology of Success (2006)",
+          "year": 2006
+        },
+        {
+          "citation": "APA Dictionary of Psychology: mindset",
+          "url": "https://dictionary.apa.org/mindset"
+        }
+      ],
+      "tags": [
+        "德韦克",
+        "成长型思维",
+        "斯坦福"
+      ]
+    },
+    {
+      "id": "positive-psychology:figure:christopher-peterson",
+      "slug": "christopher-peterson",
+      "title": "克里斯托弗·彼得森",
+      "enTitle": "Christopher Peterson (1950–2012)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": 134,
+      "definition": "积极心理学品格分类联合开创者，主持编纂《品格优势与美德》并留下著名精炼结语“他人即重要”。",
+      "points": [
+        "构建正向精神健康字典：跨越亚里士多德、儒家、佛教等古今传统文献梳理共通美德，筑牢 VIA 24 项优势分类体系。",
+        "主张心理学回归温暖人际：多次提醒所有实证因子分析最终都指向一个核心真理——良善人际连结最能支撑幸福。",
+        "坚守严密实证与幽默谦逊：反对浮夸成功学承诺，坚持以可重复调查与长期追踪校准每一条正向干预建议。"
+      ],
+      "quote": {
+        "text": "Other people matter.",
+        "attribution": "克里斯托弗·彼得森对积极心理学全领域发现的三词终极概括"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Christopher Peterson & Martin E. P. Seligman, Character Strengths and Virtues (2004)",
+          "year": 2004
+        },
+        {
+          "citation": "APA Dictionary of Psychology: character strength",
+          "url": "https://dictionary.apa.org/character-strength"
+        }
+      ],
+      "tags": [
+        "彼得森",
+        "VIA分类",
+        "关系即幸福"
+      ]
+    },
+    {
+      "id": "positive-psychology:figure:ed-diener",
+      "slug": "ed-diener",
+      "title": "埃德·迪纳",
+      "enTitle": "Ed Diener (1946–2021)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -160,
+      "definition": "人称“幸福博士”，首次建立“主观幸福感”(SWB) 科学测量规范并考察财富、文化与气质对满意度的影响。",
+      "points": [
+        "主观幸福感三分结构：清晰界定认知维度的“生活满意度”加上情感维度的“较多积极情感”与“较少消极情感”。",
+        "跨越享乐跑步机与基线：发现收入越过基本温饱线后边际幸福递减显著，紧密社交与可控目标权重更大。",
+        "兼顾文化比较视域：揭示个人主义与集体主义社会中，人际和谐、自尊与生活意义对幸福贡献比例各有侧重。"
+      ],
+      "quote": {
+        "text": "Subjective well-being (SWB) refers to how people experience and evaluate their lives and specific domains and activities in their lives.",
+        "attribution": "Ed Diener, Psychological Bulletin (1984) 及后续 SWB 标准定义"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Would winning the lottery make you happier? - Raj Raghunathan",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "juO4zxsjSjw",
+          "bilibiliBvid": "BV1HJ41127Km",
+          "bilibiliSearchKeyword": "TED-Ed 中彩票会更幸福吗 幸福基线",
+          "duration": "04:36"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Ed Diener, \"Subjective Well-Being\", Psychological Bulletin, 95(3), 542–575 (1984)",
+          "year": 1984
+        },
+        {
+          "citation": "APA Dictionary of Psychology: subjective well-being",
+          "url": "https://dictionary.apa.org/subjective-well-being"
+        }
+      ],
+      "tags": [
+        "埃德迪纳",
+        "主观幸福感",
+        "跨文化幸福"
+      ]
+    },
+    {
+      "id": "positive-psychology:book:flow-book",
+      "slug": "flow-book",
+      "title": "《心流：最优体验心理学》",
+      "enTitle": "Flow: The Psychology of Optimal Experience (1990)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -62,
+      "definition": "契克森米哈赖集三十年实验采样之大成代表作，系统阐述心流八大特征与如何主动秩序化意识经验。",
+      "points": [
+        "对抗心理熵混乱：闲暇若无明确注意锚点极易滑向涣散烦躁（心理熵），设立心流结构能令意识自我整序。",
+        "勾勒最优体验特征：包括专一注意、行动与意识融合、明确反馈、失去时间感以及掌控感无虞担心失控。",
+        "日常万物皆可成契机：不仅限于极致竞技或艺术，连专注谈话、走路乃至日常家务也能改造为蕴含心流的创造。"
+      ],
+      "quote": {
+        "text": "Contrary to what we usually believe, moments like these, the best moments in our lives, are not the passive, receptive, relaxing times.",
+        "attribution": "米哈里·契克森米哈赖，《心流》(1990)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Mihaly Csikszentmihalyi: Flow, the secret to happiness",
+          "channel": "TED",
+          "channelType": "education_nonprofit",
+          "youtubeId": "fXIeFJCqsPs",
+          "bilibiliBvid": "BV1ut411x7f5",
+          "bilibiliSearchKeyword": "TED 心流 契克森米哈赖",
+          "duration": "18:56"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Mihaly Csikszentmihalyi, Flow: The Psychology of Optimal Experience (Harper & Row, 1990)",
+          "year": 1990
+        },
+        {
+          "citation": "APA Dictionary of Psychology: flow",
+          "url": "https://dictionary.apa.org/flow"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "心流",
+        "心理熵"
+      ]
+    },
+    {
+      "id": "positive-psychology:book:learned-optimism-book",
+      "slug": "learned-optimism-book",
+      "title": "《习得性乐观》",
+      "enTitle": "Learned Optimism: How to Change Your Mind and Your Life (1991)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -128,
+      "definition": "塞利格曼从认知疗法与抑郁预防实验中凝练的开创名著，系统给出测算归因分数并练习认知反驳的实操法。",
+      "points": [
+        "由习得性无助反推解法：在经历不可控打击引发泛化无力感前，个体如何解释坏事件直接决定了韧性还是崩溃。",
+        "提供日常自我反驳步骤：用理性证据质询自己悲观断言中的最坏可能，把绝对化灾难拆成有限可解的问题。",
+        "界定何时不该“盲目乐观”：明确指出飞行安全、外科风险决策时需用适度审慎现实主义，而非一概正念打气。"
+      ],
+      "quote": {
+        "text": "The defining characteristic of pessimists is that they tend to believe bad events will last a long time, will undermine everything they do, and are their own fault.",
+        "attribution": "马丁·塞利格曼，《习得性乐观》(1991)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Martin E. P. Seligman, Learned Optimism (Knopf, 1991)",
+          "year": 1991
+        },
+        {
+          "citation": "APA Dictionary of Psychology: optimism",
+          "url": "https://dictionary.apa.org/optimism"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "乐观训练",
+        "塞利格曼"
+      ]
+    },
+    {
+      "id": "positive-psychology:book:flourish",
+      "slug": "flourish",
+      "title": "《持续的幸福》",
+      "enTitle": "Flourish: A Visionary New Understanding of Happiness and Well-Being (2011)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -158,
+      "definition": "塞利格曼发表自我修正代表作，告别早年单一“真实幸福感”满意量表，提出包含意义与成就的 PERMA 五维繁荣观。",
+      "points": [
+        "修正早期重情绪轻投入局限：承认单靠自我打分“现在多快乐”，会遗漏那些艰辛却充满意义与成就的深层人类追求。",
+        "确立 PERMA 为学科新纲：把积极关系、深沉意义和胜任成就置于同等地位，使教育与临床目标更立体完整。",
+        "记录韧性教育大规模推广：详解宾大抗逆力课程在学校与军旅压力预防中的一线经验反思。"
+      ],
+      "quote": {
+        "text": "The gold standard for measuring well-being is flourishing, and the goal of positive psychology is to increase flourishing.",
+        "attribution": "马丁·塞利格曼，《持续的幸福》(2011)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "The new era of positive psychology | Martin Seligman",
+          "channel": "TED",
+          "channelType": "education_nonprofit",
+          "youtubeId": "9FBxfd7DL3E",
+          "bilibiliBvid": "BV1KB4y1N7AH",
+          "bilibiliSearchKeyword": "TED Seligman Flourish PERMA",
+          "duration": "23:43"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Martin E. P. Seligman, Flourish (Free Press, 2011)",
+          "year": 2011
+        },
+        {
+          "citation": "APA Dictionary of Psychology: well-being",
+          "url": "https://dictionary.apa.org/well-being"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "PERMA",
+        "繁荣心理学"
+      ]
+    },
+    {
+      "id": "positive-psychology:book:character-strengths-virtues",
+      "slug": "character-strengths-virtues",
+      "title": "《品格优势与美德》",
+      "enTitle": "Character Strengths and Virtues: A Handbook and Classification (2004)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": 136,
+      "definition": "彼得森与塞利格曼耗时多年合著的大型分类参考全书，为心理健康界确立与疾病手册对称的人格强项实证标准。",
+      "points": [
+        "跨三大千年文化圈考辨：汇总儒家、道家、古希腊哲学及印度传统对道德品格的经典界定，筛选出跨文化核心美德。",
+        "24 项优势的严格入围标准：须符合全球普遍珍视、日常践行本身即有回馈且不为剥夺他人幸福而存在等十余条准则。",
+        "区分禀赋天赋与道德优势：乐感、短跑属中性才能，而公平、善良、审慎与宽恕则是后天可以涵养的品格。"
+      ],
+      "quote": {
+        "text": "We can describe our classification of strengths and virtues as the 'manual of the sanities,' intended to complement the Diagnostic and Statistical Manual of Mental Disorders.",
+        "attribution": "Peterson & Seligman, Character Strengths and Virtues (2004)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Christopher Peterson & Martin E. P. Seligman, Character Strengths and Virtues: A Handbook and Classification (Oxford Univ. Press / APA, 2004)",
+          "year": 2004
+        },
+        {
+          "citation": "APA Dictionary of Psychology: character strength",
+          "url": "https://dictionary.apa.org/character-strength"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "美德词典",
+        "VIA手册"
+      ]
+    },
+    {
+      "id": "positive-psychology:book:mindset",
+      "slug": "mindset",
+      "title": "《终身成长》",
+      "enTitle": "Mindset: The New Psychology of Success (2006)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": 68,
+      "definition": "德韦克面向公众的系统代表作，依托课堂、体育界与团队实证揭示“固定 vs 成长”两套信念怎样分岔人生路径。",
+      "points": [
+        "解读挫败感的关键分化：把困难解读为“我天生不行”会让人回避学习；看成“方法尚待升级”则激发探索尝试。",
+        "重塑亲子与教练反馈语言：阐明赞美努力路径、策略调整与求助勇气远比贴“神童”标签更有长久护航力量。",
+        "团队心理安全的观念基石：当组织容许试错与诚实汇报缺陷，整个团队才能在迭代学习中超越个人天分总和。"
+      ],
+      "quote": {
+        "text": "Why waste time proving over and over how great you are, when you could be getting better?",
+        "attribution": "卡罗尔·德韦克，《终身成长》(2006)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "The power of believing that you can improve | Carol Dweck | TED",
+          "channel": "TED",
+          "channelType": "education_nonprofit",
+          "youtubeId": "_X0mgOOSpLU",
+          "bilibiliBvid": "BV17t411j7CH",
+          "bilibiliSearchKeyword": "TED Carol Dweck Mindset 终身成长",
+          "duration": "10:25"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Carol S. Dweck, Mindset: The New Psychology of Success (Random House, 2006)",
+          "year": 2006
+        },
+        {
+          "citation": "APA Dictionary of Psychology: mindset",
+          "url": "https://dictionary.apa.org/mindset"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "成长思维",
+        "德韦克"
+      ]
+    },
+    {
+      "id": "positive-psychology:book:positivity",
+      "slug": "positivity",
+      "title": "《积极情绪的力量》",
+      "enTitle": "Positivity: Groundbreaking Research Reveals How to Embrace the Hidden Strength of Positive Emotions (2009)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": 4,
+      "definition": "弗雷德里克森将十年“拓展与建构”实验成果写进日常实践的代表作，探索温和正向情绪如何构建长期复原资本。",
+      "points": [
+        "辨析十类核心正向体验：详述喜悦、感恩、宁静、兴趣、希望、敬畏、爱等如何拓展思维广度、缓解紧张唤醒。",
+        "日常真实正向比强颜欢笑重要：刻意压抑难过贴假笑毫无益处，微小而真诚的好奇、感恩与共情才驱动持久韧性。",
+        "螺旋上升的正向复原力：温和积极情绪促成更大胆灵活的应对行为，反过来持续积累未来度过危机的心理资源。"
+      ],
+      "quote": {
+        "text": "Positivity opens our hearts and minds, making us more receptive and more creative.",
+        "attribution": "芭芭拉·弗雷德里克森，《积极情绪的力量》(2009) 核心主旨"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Barbara L. Fredrickson, Positivity (Crown, 2009)",
+          "year": 2009
+        },
+        {
+          "citation": "Barbara L. Fredrickson, \"The Role of Positive Emotions in Positive Psychology\", American Psychologist (2001)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3122271/",
+          "year": 2001
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "积极情绪",
+        "弗雷德里克森"
+      ]
+    },
+    {
+      "id": "positive-psychology:article:seligman-csikszentmihalyi-2000",
+      "slug": "seligman-csikszentmihalyi-2000",
+      "title": "〈积极心理学导论〉(2000)",
+      "enTitle": "Martin E. P. Seligman & Mihaly Csikszentmihalyi, Positive Psychology: An Introduction (2000)",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": -96,
+      "definition": "标志着现代积极心理学学科正式启幕的新千年纲领名篇，将研究划分为主观、个体特质与良善共同体三层次。",
+      "points": [
+        "三层面学科建构地图：主观层面关注幸福满足；个体层面探究爱、勇气与坚毅；群体层面研究公民德性与包容制度。",
+        "回应战后偏重病症失衡：反省心理学在二战后几乎退化成专治损伤的“受害者科学”，倡导均衡恢复健康成长实证。",
+        "与普通励志书划界：声明必须坚持可证伪、纵向追踪与对照实验等科学方法检验每一条幸福主张。"
+      ],
+      "quote": {
+        "text": "The aim of positive psychology is to begin to catalyze a change in the focus of psychology from preoccupation only with repairing the worst things in life to also building positive qualities.",
+        "attribution": "Seligman & Csikszentmihalyi, American Psychologist, 55(1), 5–14 (2000)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "20. The Good Life: Happiness",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "7dep9KPWp3g",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 20,
+          "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 第20讲 幸福",
+          "duration": "47:36"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Martin E. P. Seligman & Mihaly Csikszentmihalyi, \"Positive Psychology: An Introduction\", American Psychologist, 55(1), 5–14 (2000)",
+          "year": 2000
+        },
+        {
+          "citation": "APA Dictionary of Psychology: positive psychology",
+          "url": "https://dictionary.apa.org/positive-psychology"
+        }
+      ],
+      "tags": [
+        "原始论文",
+        "新千年纲领",
+        "学科奠基"
+      ]
+    },
+    {
+      "id": "positive-psychology:article:fredrickson-2001-broaden-build",
+      "slug": "fredrickson-2001-broaden-build",
+      "title": "弗雷德里克森〈积极情绪的作用〉(2001)",
+      "enTitle": "Barbara L. Fredrickson, The Broaden-and-Build Theory of Positive Emotions (2001)",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": 36,
+      "definition": "以演化心理学与实验室证据确立“拓展—建构”理论的里程碑论文，论证积极情绪既拓宽当下思维又储蓄长远适应资本。",
+      "points": [
+        "确立“拓展假设”实验范式：证明激发温和喜悦或兴趣显著扩大个体的视觉注意全局度与行为可能性清单。",
+        "验证“消解假说”复原速率：高压演讲焦虑之后播放自然平静短片组的心血管指标明显比中性组更快回归基线。",
+        "长远螺旋积累心理韧性：把一闪而过的喜悦与严肃探讨人类韧性、创造力及社会适应连结到同一机制里。"
+      ],
+      "quote": {
+        "text": "The broaden-and-build theory describes the form and function of a subset of positive emotions, including joy, interest, contentment and love.",
+        "attribution": "Barbara L. Fredrickson, American Psychologist, 56(3), 218–226 (2001)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "How to increase your happiness",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "m4Ics03xzUQ",
+          "bilibiliBvid": "BV1jqr8YsEcq",
+          "bilibiliSearchKeyword": "TED-Ed 如何提升幸福感 拓展与建构",
+          "duration": "06:09"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Barbara L. Fredrickson, \"The Role of Positive Emotions in Positive Psychology: The Broaden-and-Build Theory of Positive Emotions\", American Psychologist, 56(3), 218–226 (2001)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3122271/",
+          "year": 2001
+        }
+      ],
+      "tags": [
+        "原始论文",
+        "拓展假设",
+        "消解效应"
+      ]
+    },
+    {
+      "id": "positive-psychology:article:sep-well-being",
+      "slug": "sep-well-being",
+      "title": "SEP: Well-Being",
+      "enTitle": "Stanford Encyclopedia of Philosophy: Well-Being",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": 102,
+      "definition": "斯坦福哲学百科全书探讨“何为好生活”的旗舰词条，系统对比快乐论、欲望满足论与客观清单理论。",
+      "points": [
+        "厘清哲学对话基准：区分纯粹感官快感与亚里士多德式实现潜能与美德的繁荣。",
+        "“体验机器”思想实验：借诺齐克快乐模拟舱之问揭示真实成就与关系无法仅靠快感替代。",
+        "照亮 PERMA 哲学源头：解释为何心理学者把意义、真实关系与德性纳入幸福维度。"
+      ],
+      "quote": {
+        "text": "The concept of well-being is most commonly used in philosophy to describe what is non-instrumentally or ultimately good for a person – what it is in their life, such as pleasure or friendship, that makes that life go well.",
+        "attribution": "Roger Crisp, SEP (Revised Jan 13, 2026)｜福祉探讨何物对个体本身具有终极善"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "What Makes a Good Life? Lessons from the Longest Study on Happiness | Robert Waldinger | TED",
+          "channel": "TED",
+          "channelType": "education_nonprofit",
+          "youtubeId": "8KkKuTCFvzI",
+          "bilibiliBvid": "BV1Uk4y1g7kG",
+          "bilibiliSearchKeyword": "TED 哈佛成人发展研究 什么成就美好人生",
+          "duration": "12:47"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Roger Crisp, \"Well-Being\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/well-being/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "SEP",
+        "好生活",
+        "福祉哲学"
+      ]
+    },
+    {
+      "id": "positive-psychology:article:apa-positive-psychology",
+      "slug": "apa-positive-psychology",
+      "title": "APA: Positive Psychology & Happiness",
+      "enTitle": "APA Dictionary of Psychology: Positive Psychology, Happiness & Subjective Well-Being",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": -28,
+      "definition": "美国心理学会官方术语词典总览组合，界定积极心理学与主观幸福感等核心测量界线，防止与庸俗成功学混同。",
+      "points": [
+        "严守科学实证定义边界：明确该分支探究支撑个人与共同体兴盛的优势与条件，必须依据心理学对照验证。",
+        "区分快乐情绪与生活满意：避免把“一时心情不错”等价于长期“生活值得而充盈”的稳态幸福。",
+        "连接当代循证干预应用：关联感恩日志、优势发挥、正念呼吸及以科学为基础的健康行为转变模型。"
+      ],
+      "quote": {
+        "text": "Positive psychology is a field of psychological theory and research that focuses on the psychological states (e.g., contentment, joy), individual traits or character strengths, and social institutions that enhance subjective well-being...",
+        "attribution": "APA Dictionary of Psychology: positive psychology"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Would winning the lottery make you happier? - Raj Raghunathan",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "juO4zxsjSjw",
+          "bilibiliBvid": "BV1HJ41127Km",
+          "bilibiliSearchKeyword": "TED-Ed 中彩票会更幸福吗 APA",
+          "duration": "04:36"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "APA Dictionary of Psychology: positive psychology",
+          "url": "https://dictionary.apa.org/positive-psychology"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: happiness",
+          "url": "https://dictionary.apa.org/happiness"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: subjective well-being",
+          "url": "https://dictionary.apa.org/subjective-well-being"
+        }
+      ],
+      "tags": [
+        "APA词典",
+        "标准术语",
+        "循证幸福"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:perma-model",
+      "kind": "belong",
+      "label": "繁荣总纲"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:flow",
+      "kind": "belong",
+      "label": "最优体验"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:learned-optimism",
+      "kind": "belong",
+      "label": "归因重塑"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:resilience",
+      "kind": "belong",
+      "label": "复原成长"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:growth-mindset",
+      "kind": "belong",
+      "label": "能力生长"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:character-strengths",
+      "kind": "belong",
+      "label": "品格优势"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:self-determination",
+      "kind": "belong",
+      "label": "内驱需要"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:concept:broaden-and-build",
+      "kind": "belong",
+      "label": "拓展建构"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:figure:martin-seligman",
+      "kind": "belong",
+      "label": "运动发起人"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:figure:mihaly-csikszentmihalyi",
+      "kind": "belong",
+      "label": "共同奠基人"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:figure:barbara-fredrickson",
+      "kind": "belong",
+      "label": "情绪建构领军"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:figure:carol-dweck",
+      "kind": "belong",
+      "label": "思维模式奠基"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:figure:christopher-peterson",
+      "kind": "belong",
+      "label": "VIA 联合主编"
+    },
+    {
+      "from": "ism:positive-psychology",
+      "to": "positive-psychology:figure:ed-diener",
+      "kind": "belong",
+      "label": "SWB 奠基人"
+    },
+    {
+      "from": "positive-psychology:figure:martin-seligman",
+      "to": "positive-psychology:concept:perma-model",
+      "kind": "belong",
+      "label": "提出五维"
+    },
+    {
+      "from": "positive-psychology:figure:martin-seligman",
+      "to": "positive-psychology:concept:learned-optimism",
+      "kind": "belong",
+      "label": "创立"
+    },
+    {
+      "from": "positive-psychology:figure:martin-seligman",
+      "to": "positive-psychology:concept:character-strengths",
+      "kind": "belong",
+      "label": "联合建构"
+    },
+    {
+      "from": "positive-psychology:figure:martin-seligman",
+      "to": "positive-psychology:book:learned-optimism-book",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "positive-psychology:figure:martin-seligman",
+      "to": "positive-psychology:book:flourish",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "positive-psychology:figure:mihaly-csikszentmihalyi",
+      "to": "positive-psychology:concept:flow",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "positive-psychology:figure:mihaly-csikszentmihalyi",
+      "to": "positive-psychology:book:flow-book",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "positive-psychology:figure:barbara-fredrickson",
+      "to": "positive-psychology:concept:broaden-and-build",
+      "kind": "belong",
+      "label": "创立"
+    },
+    {
+      "from": "positive-psychology:figure:barbara-fredrickson",
+      "to": "positive-psychology:book:positivity",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "positive-psychology:figure:carol-dweck",
+      "to": "positive-psychology:concept:growth-mindset",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "positive-psychology:figure:carol-dweck",
+      "to": "positive-psychology:book:mindset",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "positive-psychology:figure:christopher-peterson",
+      "to": "positive-psychology:concept:character-strengths",
+      "kind": "belong",
+      "label": "主持"
+    },
+    {
+      "from": "positive-psychology:figure:christopher-peterson",
+      "to": "positive-psychology:book:character-strengths-virtues",
+      "kind": "belong",
+      "label": "主编"
+    },
+    {
+      "from": "positive-psychology:figure:ed-diener",
+      "to": "positive-psychology:concept:perma-model",
+      "kind": "belong",
+      "label": "测量先驱"
+    },
+    {
+      "from": "positive-psychology:concept:perma-model",
+      "to": "positive-psychology:concept:flow",
+      "kind": "related",
+      "label": "路径①→②"
+    },
+    {
+      "from": "positive-psychology:concept:flow",
+      "to": "positive-psychology:concept:learned-optimism",
+      "kind": "related",
+      "label": "路径②→③"
+    },
+    {
+      "from": "positive-psychology:concept:learned-optimism",
+      "to": "positive-psychology:concept:resilience",
+      "kind": "related",
+      "label": "路径③→④"
+    },
+    {
+      "from": "positive-psychology:concept:resilience",
+      "to": "positive-psychology:concept:self-determination",
+      "kind": "related",
+      "label": "路径④→⑤"
+    },
+    {
+      "from": "positive-psychology:concept:broaden-and-build",
+      "to": "positive-psychology:concept:resilience",
+      "kind": "related",
+      "label": "积累复原资本"
+    },
+    {
+      "from": "positive-psychology:concept:growth-mindset",
+      "to": "positive-psychology:concept:learned-optimism",
+      "kind": "related",
+      "label": "可塑与归因共鸣"
+    },
+    {
+      "from": "positive-psychology:concept:character-strengths",
+      "to": "positive-psychology:concept:resilience",
+      "kind": "related",
+      "label": "优势护航逆境"
+    },
+    {
+      "from": "positive-psychology:figure:martin-seligman",
+      "to": "positive-psychology:article:seligman-csikszentmihalyi-2000",
+      "kind": "related",
+      "label": "2000 纲领论文"
+    },
+    {
+      "from": "positive-psychology:figure:mihaly-csikszentmihalyi",
+      "to": "positive-psychology:article:seligman-csikszentmihalyi-2000",
+      "kind": "related",
+      "label": "合著"
+    },
+    {
+      "from": "positive-psychology:figure:barbara-fredrickson",
+      "to": "positive-psychology:article:fredrickson-2001-broaden-build",
+      "kind": "related",
+      "label": "奠基论文"
+    },
+    {
+      "from": "positive-psychology:concept:perma-model",
+      "to": "positive-psychology:article:sep-well-being",
+      "kind": "related",
+      "label": "好生活哲学源头"
+    },
+    {
+      "from": "positive-psychology:figure:ed-diener",
+      "to": "positive-psychology:article:apa-positive-psychology",
+      "kind": "related",
+      "label": "学科测量总览"
+    }
+  ],
+  "crossWorldLinks": [
+    {
+      "fromNodeId": "positive-psychology:concept:resilience",
+      "targetWorld": "sky",
+      "targetIsmId": "stoicism",
+      "targetNodeId": "stoicism:concept:premeditatio-malorum",
+      "targetLabel": "斯多葛主义 · 逆境预演",
+      "relation": "现代心理韧性建构 vs 古代逆境预演心理接种"
+    },
+    {
+      "fromNodeId": "positive-psychology:concept:character-strengths",
+      "targetWorld": "sky",
+      "targetIsmId": "stoicism",
+      "targetNodeId": "stoicism:concept:virtue-as-sole-good",
+      "targetLabel": "斯多葛主义 · 美德即唯一之善",
+      "relation": "实证品格分类与古希腊罗马四主德的跨千年回响"
+    },
+    {
+      "fromNodeId": "positive-psychology:concept:self-determination",
+      "targetWorld": "sky",
+      "targetIsmId": "existentialism",
+      "targetNodeId": "existentialism:concept:subjectivity",
+      "targetLabel": "存在主义 · 主体性",
+      "relation": "自主内驱心理需要 vs 存在主义主体选择承责"
+    }
+  ]
+}

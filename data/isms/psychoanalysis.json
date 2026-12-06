@@ -1,0 +1,1522 @@
+{
+  "id": "psychoanalysis",
+  "title": "精神分析",
+  "enTitle": "PSYCHOANALYSIS",
+  "world": "sea",
+  "status": "ready",
+  "order": 4,
+  "estimatedMinutes": 25,
+  "epigraph": "海面之上只见意识的冰山一角，真正牵引心灵潮汐的欲望、压抑与防御，都潜行在幽暗深水之中。",
+  "summary": "从弗洛伊德到荣格与拉康，潜入无意识冰山之下，探寻梦境、防御机制、客体关系与人格结构。",
+  "visual": {
+    "world": "sea",
+    "titleAnchor": "left",
+    "scrim": "linear-gradient(90deg, rgba(2,9,18,0.90) 0%, rgba(2,9,18,0.72) 34%, rgba(2,9,18,0.28) 60%, rgba(2,9,18,0.16) 100%)",
+    "palette": {
+      "primary": "#020912",
+      "secondary": "#0a253b",
+      "accent": "#5ce1e6"
+    },
+    "video": {
+      "mp4": "/media/wallpapers/psychoanalysis.mp4",
+      "poster": "/media/wallpapers/psychoanalysis-poster.webp",
+      "caption": "冰山深海 · 精神分析动态壁纸"
+    },
+    "depthLayer": "abyss",
+    "depthMeters": "1000m+ · 深海"
+  },
+  "readingPath": {
+    "id": "psychoanalysis-intro",
+    "title": "5 步潜入深海路径",
+    "description": "从潜意识冰山出发，依次认识人格结构、防御机制、梦的转译与分析室移情。",
+    "steps": [
+      "psychoanalysis:concept:unconscious",
+      "psychoanalysis:concept:id-ego-superego",
+      "psychoanalysis:concept:defense-mechanisms",
+      "psychoanalysis:concept:dream-work",
+      "psychoanalysis:concept:transference"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "psychoanalysis:concept:unconscious",
+      "slug": "unconscious",
+      "title": "潜意识",
+      "enTitle": "The Unconscious / Das Unbewusste",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -130,
+      "definition": "意识水面之下持续运转的心智动力领域，汇聚被压抑的记忆、冲动与情感并在暗中牵引日常言行。",
+      "points": [
+        "地形模型三层：心灵划分为意识、前意识与潜意识，大量冲突深埋于前两者无法直接触及的深水区。",
+        "非静态仓库：潜意识里的愿望并非沉睡废料，而是时刻试图通过口误、梦境与症状绕过稽查重返意识。",
+        "去中心化心灵观：与笛卡尔式的完全理性主体不同，弗洛伊德认为自觉意识只是冰山露出的微小一角。"
+      ],
+      "quote": {
+        "text": "自我甚至不再是自己居所中的主人。",
+        "attribution": "西格蒙德·弗洛伊德，〈精神分析的一个困难〉（1917）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "3. Foundations: Freud",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "7emS3ye3cVU",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 3,
+          "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 Paul Bloom 弗洛伊德",
+          "duration": "56:30"
+        },
+        {
+          "title": "Psychoanalytic theory | Behavior | MCAT | Khan Academy",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "jdawTFsCNtc",
+          "bilibiliBvid": "BV1vWNy6AEHV",
+          "bilibiliPage": 15,
+          "bilibiliSearchKeyword": "Khan Academy Psychoanalytic theory 精神分析",
+          "duration": "07:42"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Sigmund Freud, Das Unbewusste (The Unconscious, 1915)",
+          "year": 1915
+        },
+        {
+          "citation": "APA Dictionary of Psychology: unconscious (Ucs)",
+          "url": "https://dictionary.apa.org/unconscious"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: topographic model",
+          "url": "https://dictionary.apa.org/topographic-model"
+        }
+      ],
+      "tags": [
+        "潜意识",
+        "地形模型",
+        "压抑",
+        "冰山"
+      ]
+    },
+    {
+      "id": "psychoanalysis:concept:id-ego-superego",
+      "slug": "id-ego-superego",
+      "title": "本我、自我与超我",
+      "enTitle": "Structural Model: Id, Ego & Superego",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -85,
+      "definition": "弗洛伊德后期人格结构三元组，将心理冲突描述为原始本能冲动、现实调节功能与内化道德规范的持续博弈。",
+      "points": [
+        "本我遵循快乐原则：承载体内的盲目冲动与欲望，只求即时释放满足，不顾逻辑矛盾或现实代价。",
+        "自我遵循现实原则：夹在外界环境、本我欲望与严苛超我之间，负责感知判断、延迟满足并协调平衡。",
+        "超我源于权威内化：凝聚父母与社会准则化成的良心与自我理想，以羞耻感与内疚感监督自我行动。"
+      ],
+      "quote": {
+        "text": "本我所在之处，自我必将生成。",
+        "attribution": "西格蒙德·弗洛伊德，《精神分析新论》（1933）第 31 讲"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Rorschach and Freudians: Crash Course Psychology #21",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "mUELAiHbCxc",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 21,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 21 弗洛伊德 本我 自我",
+          "duration": "12:23"
+        },
+        {
+          "title": "Psychoanalytic theory | Behavior | MCAT | Khan Academy",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "jdawTFsCNtc",
+          "bilibiliBvid": "BV1vWNy6AEHV",
+          "bilibiliPage": 15,
+          "bilibiliSearchKeyword": "Khan Academy id ego superego 本我 自我 超我",
+          "duration": "07:42"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Sigmund Freud, Das Ich und das Es (The Ego and the Id, 1923)",
+          "year": 1923
+        },
+        {
+          "citation": "APA Dictionary of Psychology: structural model",
+          "url": "https://dictionary.apa.org/structural-model"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: id & ego",
+          "url": "https://dictionary.apa.org/id"
+        }
+      ],
+      "tags": [
+        "本我",
+        "自我",
+        "超我",
+        "人格结构"
+      ]
+    },
+    {
+      "id": "psychoanalysis:concept:defense-mechanisms",
+      "slug": "defense-mechanisms",
+      "title": "防御机制",
+      "enTitle": "Defense Mechanisms",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -35,
+      "definition": "自我在面对本能冲动与严苛超我引发的剧痛焦虑时，于无意识层面自动启动的扭曲或掩饰现实策略。",
+      "points": [
+        "自动而非蓄意作假：不同于清醒时的刻意说谎，防御在意识觉察之前即完成对威胁念头的隔离。",
+        "常见机制谱系：包含将痛苦记忆推入深水的压抑、把自身欲望归因于他人的投射及冷静空谈化的理智化。",
+        "双刃剑效应：短期维系人格平衡以防崩溃，但僵化过度则会耗竭精力、扭曲亲密关系与现实判断。"
+      ],
+      "quote": {
+        "text": "自我采取一切手段保卫自身以抵御来自内部的威胁。",
+        "attribution": "安娜·弗洛伊德，《自我与防御机制》（1936）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "3. Foundations: Freud",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "7emS3ye3cVU",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 3,
+          "bilibiliSearchKeyword": "耶鲁公开课 弗洛伊德 防御机制",
+          "duration": "56:30"
+        },
+        {
+          "title": "Rorschach and Freudians: Crash Course Psychology #21",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "mUELAiHbCxc",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 21,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 21 防御机制",
+          "duration": "12:23"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Anna Freud, Das Ich und die Abwehrmechanismen (1936)",
+          "year": 1936
+        },
+        {
+          "citation": "APA Dictionary of Psychology: defense mechanism",
+          "url": "https://dictionary.apa.org/defense-mechanism"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: repression",
+          "url": "https://dictionary.apa.org/repression"
+        }
+      ],
+      "tags": [
+        "防御机制",
+        "压抑",
+        "投射",
+        "安娜·弗洛伊德"
+      ]
+    },
+    {
+      "id": "psychoanalysis:concept:dream-work",
+      "slug": "dream-work",
+      "title": "梦的工作与显隐梦",
+      "enTitle": "Dream-Work: Manifest & Latent Content",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 10,
+      "definition": "无意识愿望为避开睡眠审查，通过凝缩与移置将真实欲望改写为荒诞显梦故事的加密转译过程。",
+      "points": [
+        "显梦与隐梦之分：醒来记住的画面只是伪装后的“显梦”，其下隐藏被压抑的情感冲突（“隐梦”）。",
+        "凝缩与移置：多个念头压缩成一个荒谬形象，重要情绪转嫁到无关琐事上，让人醒后难以一眼识破本意。",
+        "睡眠的守卫者：即使在伴随不安情绪的梦中，心灵仍试图以扭曲意象给躁动冲动提供微弱出口。"
+      ],
+      "quote": {
+        "text": "释梦是通往心灵中潜意识活动的康庄大道。",
+        "attribution": "西格蒙德·弗洛伊德，《梦的解析》（1899/1900）第七章"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "To Sleep, Perchance to Dream: Crash Course Psychology #9",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "rMHus-0wFSo",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 9,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 9 睡眠与梦 弗洛伊德",
+          "duration": "10:40"
+        },
+        {
+          "title": "Why do we dream? - Amy Adkins",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "2W85Dwxx218",
+          "bilibiliBvid": "BV1yE411Y7Hd",
+          "bilibiliSearchKeyword": "TED-Ed Why do we dream 人为什么要做梦",
+          "duration": "05:38"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Sigmund Freud, Die Traumdeutung (The Interpretation of Dreams, 1899/1900)",
+          "year": 1900
+        },
+        {
+          "citation": "APA Dictionary of Psychology: dream interpretation",
+          "url": "https://dictionary.apa.org/dream-interpretation"
+        }
+      ],
+      "tags": [
+        "梦的解析",
+        "显梦",
+        "隐梦",
+        "凝缩",
+        "移置"
+      ]
+    },
+    {
+      "id": "psychoanalysis:concept:anxiety",
+      "slug": "anxiety",
+      "title": "信号焦虑",
+      "enTitle": "Signal Anxiety / Angst",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 55,
+      "definition": "自我在觉察到被压抑欲望即将冲破防线或早期依恋面临丧失时，主动发出以动员防御机制的内部预警。",
+      "points": [
+        "后期理论转向：早期弗洛伊德认为压抑制造焦虑；1926 年修正为自我先触发小剂量焦虑，再唤醒防御。",
+        "三类焦虑来源：面对外部危险的现实焦虑、怕本我失控的神经症焦虑与违背超我准则的道德内疚焦虑。",
+        "与存在眩晕对话：存在哲学视焦虑为自由敞开的眩晕，精神分析则循线索追索其背后的潜意识危险记忆。"
+      ],
+      "quote": {
+        "text": "焦虑是处于危险境地中的自我做出的反应。",
+        "attribution": "西格蒙德·弗洛伊德，《抑制、症状与焦虑》（1926）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Psychological Disorders: Crash Course Psychology #28",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "wuhJ-GkRRQc",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 28,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 28 心理障碍 焦虑",
+          "duration": "10:09"
+        },
+        {
+          "title": "19. What Happens When Things Go Wrong: Mental Illness, Part II",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "4wtl3q87Rn8",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 19,
+          "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 19 焦虑与精神障碍",
+          "duration": "56:47"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Sigmund Freud, Hemmung, Symptom und Angst (1926)",
+          "year": 1926
+        },
+        {
+          "citation": "APA Dictionary of Psychology: signal anxiety",
+          "url": "https://dictionary.apa.org/signal-anxiety"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: anxiety",
+          "url": "https://dictionary.apa.org/anxiety"
+        }
+      ],
+      "tags": [
+        "焦虑",
+        "信号焦虑",
+        "防御机制",
+        "跨世界"
+      ]
+    },
+    {
+      "id": "psychoanalysis:concept:transference",
+      "slug": "transference",
+      "title": "移情与自由联想",
+      "enTitle": "Transference & Free Association",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 105,
+      "definition": "自由联想敞开潜意识碎片，移情则让来访者将早年重要关系的情感模板无意识重演于分析室此刻。",
+      "points": [
+        "基本规则（自由联想）：请来访者不加审查地说出脑中闪过的一切杂念，借此暂时松动理性防御的筛选。",
+        "移情重演而非回忆：过去对父母的依赖、怨恨或期待被投射到分析师身上，使隐秘历史变成可触摸的现场。",
+        "修通与转化契机：分析工作并非顺从或拒斥移情，而是在安全抱持中看清这套旧脚本并获得重新选择的自由。"
+      ],
+      "quote": {
+        "text": "没有人能在缺席中或肖像中被消灭。",
+        "attribution": "西格蒙德·弗洛伊德，〈移情的动力学〉（1912）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Getting Help - Psychotherapy: Crash Course Psychology #35",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "6nEL44QkL9w",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 35,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 35 心理治疗 精神分析",
+          "duration": "11:22"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Sigmund Freud, Zur Dynamik der Übertragung (The Dynamics of Transference, 1912)",
+          "year": 1912
+        },
+        {
+          "citation": "APA Dictionary of Psychology: transference",
+          "url": "https://dictionary.apa.org/transference"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: free association",
+          "url": "https://dictionary.apa.org/free-association"
+        }
+      ],
+      "tags": [
+        "移情",
+        "自由联想",
+        "心理治疗",
+        "修通"
+      ]
+    },
+    {
+      "id": "psychoanalysis:concept:collective-unconscious",
+      "slug": "collective-unconscious",
+      "title": "集体无意识与原型",
+      "enTitle": "Collective Unconscious & Archetypes",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 150,
+      "definition": "荣格提出的超个体心灵深层结构，承载全人类跨文化共享的原型模式，而非仅仅来自个人被压抑经验。",
+      "points": [
+        "个人与集体之分：个人潜意识存放自身遗忘与压抑内容，更深处的集体无意识则属于人类共有的心理遗传。",
+        "原型作为空形式：阴影、阿尼玛/阿尼姆斯与自性等并非现成画面，而是组织人类应对命运意象的普遍倾向。",
+        "个性化旅程：健康成长重在把被否定投射的“阴影”纳入意识，使整个人格趋向分裂之后的整合。"
+      ],
+      "quote": {
+        "text": "在一切之上更深之处，躺着并非源于个人经验的集体无意识。",
+        "attribution": "卡尔·古斯塔夫·荣格，《原型与集体无意识》（1959）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Carl Gustav Jung, The Archetypes and the Collective Unconscious (Collected Works, Vol. 9i, 1959)",
+          "year": 1959
+        },
+        {
+          "citation": "APA Dictionary of Psychology: collective unconscious",
+          "url": "https://dictionary.apa.org/collective-unconscious"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: archetype",
+          "url": "https://dictionary.apa.org/archetype"
+        }
+      ],
+      "tags": [
+        "集体无意识",
+        "原型",
+        "阴影",
+        "荣格"
+      ]
+    },
+    {
+      "id": "psychoanalysis:concept:object-relations",
+      "slug": "object-relations",
+      "title": "客体关系与过渡性客体",
+      "enTitle": "Object Relations & Transitional Object",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -170,
+      "definition": "古典驱力转向关系联结的临床革命，探讨婴幼儿内化照料者形象及借过渡性客体迈向独立的心灵过程。",
+      "points": [
+        "从本能转向关系：心灵成长的根本动力不仅是发泄躯体欲望，更是寻求并与真实及内在化的人建立依恋。",
+        "克莱因的两种心理位置：从非黑即白的偏执分裂位走向哀悼整合、能承载爱恨交织的抑郁位。",
+        "过渡空间与小毯子：温尼科特指出安抚物既是母亲的替代也是自身创造，在主观幻想与客观现实之间架桥。"
+      ],
+      "quote": {
+        "text": "根本不存在所谓仅仅一个婴儿——凡有婴儿之处，必有母婴照料关系。",
+        "attribution": "唐纳德·温尼科特（1940/1960）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Donald W. Winnicott, Transitional Objects and Transitional Phenomena (1953); Playing and Reality (1971)",
+          "year": 1971
+        },
+        {
+          "citation": "APA Dictionary of Psychology: object relations theory",
+          "url": "https://dictionary.apa.org/object-relations-theory"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: transitional object",
+          "url": "https://dictionary.apa.org/transitional-object"
+        }
+      ],
+      "tags": [
+        "客体关系",
+        "过渡性客体",
+        "克莱因",
+        "温尼科特"
+      ]
+    },
+    {
+      "id": "psychoanalysis:figure:sigmund-freud",
+      "slug": "sigmund-freud",
+      "title": "西格蒙德·弗洛伊德",
+      "enTitle": "Sigmund Freud (1856–1939)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -108,
+      "definition": "奥地利神经学家与精神分析创立者，系统揭示潜意识动力、梦境工作与人格内部冲突对人类心智的塑造。",
+      "points": [
+        "谈话疗法起点：从催眠转向自由联想，奠定了通过倾听语言裂缝与回忆创伤开展现代心理治疗的框架。",
+        "两次深层拓扑：先后提出意识/前意识/潜意识模型及本我/自我/超我结构模型，贯穿一生自我修正理论。",
+        "跨学科震撼：使人类不得不直面理性并非心灵全部的主宰，深远改写现代心理学、文学与哲学。"
+      ],
+      "quote": {
+        "text": "未被表达的情绪永远不会消亡；它们只是被活埋，并在日后以更丑陋的方式涌现。",
+        "attribution": "参见弗洛伊德与布洛伊尔《歇斯底里研究》早期临床观察（1895）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "History vs. Sigmund Freud - Todd Dufresne",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "mKG-PEVYOR8",
+          "bilibiliBvid": "BV17y4y1S71V",
+          "bilibiliSearchKeyword": "TED-Ed History vs Sigmund Freud 弗洛伊德",
+          "duration": "05:54"
+        },
+        {
+          "title": "3. Foundations: Freud",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "7emS3ye3cVU",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 3,
+          "bilibiliSearchKeyword": "耶鲁公开课 心理学导论 3 弗洛伊德",
+          "duration": "56:30"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Sigmund Freud, The Standard Edition of the Complete Psychological Works (1953–1974)",
+          "year": 1953
+        },
+        {
+          "citation": "APA Dictionary of Psychology: psychoanalysis",
+          "url": "https://dictionary.apa.org/psychoanalysis"
+        }
+      ],
+      "tags": [
+        "弗洛伊德",
+        "创始人",
+        "潜意识",
+        "维也纳"
+      ]
+    },
+    {
+      "id": "psychoanalysis:figure:carl-jung",
+      "slug": "carl-jung",
+      "title": "卡尔·古斯塔夫·荣格",
+      "enTitle": "Carl Gustav Jung (1875–1961)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -162,
+      "definition": "瑞士精神科医师与分析心理学创立者，突破泛性驱力框架，提出集体无意识、原型与心理类型理论。",
+      "points": [
+        "与弗洛伊德分道扬镳：拒绝将一切心理能量还原为性力，转而重视灵性追寻、神话象征与中年后人格整合。",
+        "内外向心理类型：确立外倾与内倾两种能量取向及思维/情感/感觉/直觉四功能，影响深远。",
+        "共时性与阴影整合：主张疗愈不仅在于挖掘童年创伤，更在于承认自己不愿示人的暗面并走向完整性。"
+      ],
+      "quote": {
+        "text": "直到你将潜意识意识化，否则它将指引你的人生，而你称之为命运。",
+        "attribution": "荣格分析心理学核心格言（见《集体全集》相关论述）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Rorschach and Freudians: Crash Course Psychology #21",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "mUELAiHbCxc",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 21,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 21 新弗洛伊德派 荣格",
+          "duration": "12:23"
+        },
+        {
+          "title": "Measuring Personality: Crash Course Psychology #22",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "sUrV6oZ3zsk",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 22,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 22 人格测量 荣格",
+          "duration": "11:07"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Carl Gustav Jung, The Archetypes and the Collective Unconscious (1959); Psychological Types (1921)",
+          "year": 1959
+        },
+        {
+          "citation": "APA Dictionary of Psychology: collective unconscious",
+          "url": "https://dictionary.apa.org/collective-unconscious"
+        }
+      ],
+      "tags": [
+        "荣格",
+        "分析心理学",
+        "原型",
+        "心理类型"
+      ]
+    },
+    {
+      "id": "psychoanalysis:figure:anna-freud",
+      "slug": "anna-freud",
+      "title": "安娜·弗洛伊德",
+      "enTitle": "Anna Freud (1895–1982)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -48,
+      "definition": "儿童精神分析先驱与自我心理学重要奠基人，将临床观察焦点从盲目本我移向精密运转的自我防御机制。",
+      "points": [
+        "系统梳理防御谱系：清晰界定压抑、反向形成、升华、投射与向攻击者认同等十余种自我防卫模式。",
+        "发展线视野：用儿童游戏与观察弥补纯言语自由联想限制，关注成长阶段中真实能力与情感任务的演变。",
+        "连接治疗与教育：把精神分析洞见引入二战战时托儿所与汉普斯特德临床诊所，重塑儿童养育评估。"
+      ],
+      "quote": {
+        "text": "自我正是我们用来观察本我与超我的唯一窗格。",
+        "attribution": "安娜·弗洛伊德，《自我与防御机制》（1936）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Anna Freud, Das Ich und die Abwehrmechanismen (The Ego and the Mechanisms of Defense, 1936)",
+          "year": 1936
+        },
+        {
+          "citation": "APA Dictionary of Psychology: ego psychology",
+          "url": "https://dictionary.apa.org/ego-psychology"
+        },
+        {
+          "citation": "APA Dictionary of Psychology: defense mechanism",
+          "url": "https://dictionary.apa.org/defense-mechanism"
+        }
+      ],
+      "tags": [
+        "安娜·弗洛伊德",
+        "自我心理学",
+        "防御机制",
+        "儿童分析"
+      ]
+    },
+    {
+      "id": "psychoanalysis:figure:melanie-klein",
+      "slug": "melanie-klein",
+      "title": "梅兰妮·克莱因",
+      "enTitle": "Melanie Klein (1882–1960)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": 132,
+      "definition": "客体关系学派核心奠基人，创立儿童游戏分析技术，将潜意识幻想与依恋冲突的起源推至生命最早数月。",
+      "points": [
+        "以游戏替代自由联想：发现两三岁幼儿通过摆弄小玩具呈现出的破坏与修复幻想，同样表达深层无意识。",
+        "偏执分裂与抑郁位置：婴儿早先将同一母亲劈分为“全好/全坏”乳房，随后逐步整合为一个立体的真实对象。",
+        "嫉羡与感恩动力：深刻剖析早期内疚、修复愿望与内摄认同如何成为终身审美与爱的能力之根基。"
+      ],
+      "quote": {
+        "text": "婴儿从生命之初便与一个外在及内在客体建立着关系。",
+        "attribution": "梅兰妮·克莱因，《儿童精神分析》（1932）后续客体关系阐述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Melanie Klein, Die Psychoanalyse des Kindes (The Psychoanalysis of Children, 1932); Envy and Gratitude (1957)",
+          "year": 1932
+        },
+        {
+          "citation": "APA Dictionary of Psychology: object relations theory",
+          "url": "https://dictionary.apa.org/object-relations-theory"
+        }
+      ],
+      "tags": [
+        "克莱因",
+        "客体关系",
+        "游戏分析",
+        "心理位置"
+      ]
+    },
+    {
+      "id": "psychoanalysis:figure:donald-winnicott",
+      "slug": "donald-winnicott",
+      "title": "唐纳德·温尼科特",
+      "enTitle": "Donald W. Winnicott (1896–1971)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": 12,
+      "definition": "英国儿科医师与独立学派精神分析师，提出足够好的母亲、过渡空间及真自体与假自体等温润临床概念。",
+      "points": [
+        "足够好的母亲与抱持：恰到好处的共情与渐进失调比完美无缺更重要，让孩子学会独处与自我安抚。",
+        "真自体与顺从的假自体：当照料环境屡屡强加意志，婴儿会筑起过度讨好的假外壳来保护脆嫩的真实核。",
+        "游戏与创造性生活：将文化、艺术与心理治疗视作发生于主客观交界“潜在空间”里的创造性游戏。"
+      ],
+      "quote": {
+        "text": "唯有在游戏之时，无论孩子还是成人才真正能够发挥创造力。",
+        "attribution": "唐纳德·温尼科特，《游戏与现实》（1971）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Donald W. Winnicott, Playing and Reality (Tavistock Publications, 1971)",
+          "year": 1971
+        },
+        {
+          "citation": "APA Dictionary of Psychology: transitional object",
+          "url": "https://dictionary.apa.org/transitional-object"
+        }
+      ],
+      "tags": [
+        "温尼科特",
+        "足够好的母亲",
+        "真自体",
+        "过渡空间"
+      ]
+    },
+    {
+      "id": "psychoanalysis:figure:jacques-lacan",
+      "slug": "jacques-lacan",
+      "title": "雅克·拉康",
+      "enTitle": "Jacques Lacan (1901–1981)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": 72,
+      "definition": "法国精神分析家与哲学思想家，借结构主义语言学提出“重返弗洛伊德”及想象界、象征界与实在界三界。",
+      "points": [
+        "潜意识像语言一样结构化：将弗洛伊德梦的凝缩与移置对应至修辞学隐喻和转喻，打破生物本能还原论。",
+        "镜像阶段误认：婴儿在镜中首次获得统整幻象，却也将“我”建立在一个外在于自身且异化的虚像上。",
+        "大他者与欲望欠缺：主体被卷入先在的语言象征秩序，欲望永远朝向难以填满的缺失本身不断滑动。"
+      ],
+      "quote": {
+        "text": "无意识正如一种语言那样被结构起来。",
+        "attribution": "雅克·拉康，《第十一期研讨班：精神分析的四个基本概念》（1964）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Jacques Lacan, Écrits (Éditions du Seuil, 1966); Seminar XI (1964/1973)",
+          "year": 1966
+        },
+        {
+          "citation": "Adrian Johnston, \"Jacques Lacan\", SEP (Revised Jan 16, 2026)",
+          "url": "https://plato.stanford.edu/entries/lacan/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "拉康",
+        "镜像阶段",
+        "三界",
+        "语言学"
+      ]
+    },
+    {
+      "id": "psychoanalysis:book:interpretation-of-dreams",
+      "slug": "interpretation-of-dreams",
+      "title": "《梦的解析》",
+      "enTitle": "Die Traumdeutung (1899/1900)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -124,
+      "definition": "弗洛伊德奠定精神分析理论大厦的开山之作，首次从潜意识愿望满足与心理审查角度解码人类梦境机制。",
+      "points": [
+        "确立无意识心理学：借助梦、清醒白日与精神官能症共用同一转化规则，证明普通人也有运作的潜意识。",
+        "解剖四种梦的工作：系统阐明凝缩、移置、形象化表现与二度修饰如何把危险念头伪装为离奇片段。",
+        "首次呈现地形图景：在第七章提出意识—前意识—潜意识心理装置，开启 20 世纪深层心理学纪元。"
+      ],
+      "quote": {
+        "text": "梦是被压抑愿望的伪装满足。",
+        "attribution": "西格蒙德·弗洛伊德，《梦的解析》（1899/1900）第三/四章核心命题"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "To Sleep, Perchance to Dream: Crash Course Psychology #9",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "rMHus-0wFSo",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 9,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 9 梦的解析",
+          "duration": "10:40"
+        },
+        {
+          "title": "Why do we dream? - Amy Adkins",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "2W85Dwxx218",
+          "bilibiliBvid": "BV1yE411Y7Hd",
+          "bilibiliSearchKeyword": "TED-Ed Why do we dream 梦的解析",
+          "duration": "05:38"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Sigmund Freud, Die Traumdeutung (Franz Deuticke, 1899, dated 1900)",
+          "year": 1900
+        },
+        {
+          "citation": "APA Dictionary of Psychology: dream interpretation",
+          "url": "https://dictionary.apa.org/dream-interpretation"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "梦的解析",
+        "弗洛伊德",
+        "潜意识"
+      ]
+    },
+    {
+      "id": "psychoanalysis:book:ego-and-the-id",
+      "slug": "ego-and-the-id",
+      "title": "《自我与本我》",
+      "enTitle": "Das Ich und das Es (1923)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -64,
+      "definition": "弗洛伊德后期人格结构模型确立之作，指出自我自身部分亦处于无意识状态，并正式命名超我。",
+      "points": [
+        "补齐地形模型缺陷：发现压抑主体即“自我”的抗拒往往也在不自知中发动，无法简单归入清醒意识层。",
+        "一仆侍三主：描绘自我艰难斡旋于本我汹涌驱动、现实限制以及超我严厉道德审视之间的孤危处境。",
+        "无意识内疚感来源：揭示许多来访者看似阻碍康复的自我惩罚，实则源于深层内化的严酷良知。"
+      ],
+      "quote": {
+        "text": "自我起初首先是一个身体性的自我。",
+        "attribution": "西格蒙德·弗洛伊德，《自我与本我》（1923）第二章"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Psychoanalytic theory | Behavior | MCAT | Khan Academy",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "jdawTFsCNtc",
+          "bilibiliBvid": "BV1vWNy6AEHV",
+          "bilibiliPage": 15,
+          "bilibiliSearchKeyword": "Khan Academy The Ego and the Id 自我与本我",
+          "duration": "07:42"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Sigmund Freud, Das Ich und das Es (Internationaler Psychoanalytischer Verlag, 1923)",
+          "year": 1923
+        },
+        {
+          "citation": "APA Dictionary of Psychology: structural model",
+          "url": "https://dictionary.apa.org/structural-model"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "自我与本我",
+        "结构模型"
+      ]
+    },
+    {
+      "id": "psychoanalysis:book:civilization-and-its-discontents",
+      "slug": "civilization-and-its-discontents",
+      "title": "《文明及其不满》",
+      "enTitle": "Das Unbehagen in der Kultur (1930)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": 128,
+      "definition": "弗洛伊德将精神分析推向社会历史诊察的晚期巨著，探讨现代文明秩序与个体本能压抑之间不可调和的代价。",
+      "points": [
+        "以压抑换取安全：社会要求成员克制攻击性与直接占有冲动，人从而用自由宣泄换来了秩序保障，却感莫名烦闷。",
+        "内疚感的文化机制：文明将原本指向外界的攻击能量折回内部化为超我自责，使越自律之人越感隐痛。",
+        "爱欲与死欲对峙：描绘追求联结创造的生本能与趋向瓦解毁灭的死本能在历史长河中的永恒博弈。"
+      ],
+      "quote": {
+        "text": "文明人为了一丁点安全感，出让了一部分获得幸福的可能。",
+        "attribution": "西格蒙德·弗洛伊德，《文明及其不满》（1930）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Sigmund Freud, Das Unbehagen in der Kultur (Internationaler Psychoanalytischer Verlag, 1930)",
+          "year": 1930
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "文化哲学",
+        "内疚感",
+        "生与死本能"
+      ]
+    },
+    {
+      "id": "psychoanalysis:book:ego-and-mechanisms-of-defense",
+      "slug": "ego-and-mechanisms-of-defense",
+      "title": "《自我与防御机制》",
+      "enTitle": "Das Ich und die Abwehrmechanismen (1936)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -30,
+      "definition": "安娜·弗洛伊德奠定当代自我心理学基石的代表作，精密建构了常见防御机制的临床识别与分类清单。",
+      "points": [
+        "将防御带回临床前沿：改变早期分析单纯挖掘本我冲动的习惯，主张优先观察自我如何阻断联想。",
+        "定义经典防御形态：清晰辨析孤立、反向形成、合理化、退行以及青少年应对矛盾冲突的禁欲与理智化。",
+        "向攻击者认同：阐明弱者面对持续压迫威胁时，会无意识模仿施害者姿态从而缓解无力恐惧。"
+      ],
+      "quote": {
+        "text": "自我是所有防御操作实际发生的舞台。",
+        "attribution": "安娜·弗洛伊德，《自我与防御机制》（1936）第一章主旨论述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Anna Freud, Das Ich und die Abwehrmechanismen (1936)",
+          "year": 1936
+        },
+        {
+          "citation": "APA Dictionary of Psychology: defense mechanism",
+          "url": "https://dictionary.apa.org/defense-mechanism"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "防御机制",
+        "安娜·弗洛伊德"
+      ]
+    },
+    {
+      "id": "psychoanalysis:book:archetypes-collective-unconscious",
+      "slug": "archetypes-collective-unconscious",
+      "title": "《原型与集体无意识》",
+      "enTitle": "The Archetypes and the Collective Unconscious (1959)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -154,
+      "definition": "系统汇总荣格三十年象征研究的核心文集，阐释阴影、人格面具、阿尼玛与曼陀罗等普遍心灵意象。",
+      "points": [
+        "剥除虚假人格面具：个体必须穿透为迎合社会而戴上的面具角色，直面背后被自己否定的内在阴影。",
+        "核心整合符号（自性）：借东西方炼金术、神话与曼陀罗几何图像，辨认深层心理渴求整合的内在罗盘。",
+        "经验先验交汇：证明跨文化童话和失序妄想中反复浮现着并非学自书本的人类共通意象语法。"
+      ],
+      "quote": {
+        "text": "一个人若不通过观照自身阴影，是无法真正被照亮的。",
+        "attribution": "卡尔·古斯塔夫·荣格，〈炼金术与心理学中的哲学树〉（《荣格全集》第 13 卷）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "C. G. Jung, The Archetypes and the Collective Unconscious (Collected Works, Vol. 9i, 1959)",
+          "year": 1959
+        },
+        {
+          "citation": "APA Dictionary of Psychology: archetype",
+          "url": "https://dictionary.apa.org/archetype"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "荣格",
+        "原型",
+        "阴影"
+      ]
+    },
+    {
+      "id": "psychoanalysis:book:playing-and-reality",
+      "slug": "playing-and-reality",
+      "title": "《游戏与现实》",
+      "enTitle": "Playing and Reality (1971)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": 52,
+      "definition": "温尼科特晚期思想结晶之作，围绕过渡性客体、潜在空间与真自体探索人类创造性生存的心理学源头。",
+      "points": [
+        "第三地带（潜在空间）：在纯粹内心幻想与冷硬外在客观世界之间，划出一片容许创造力生长的安全缓冲域。",
+        "客体的使用与存留：婴儿借幻想破坏母亲仍见其安然无恙，方能跨越自恋掌控，确认对方作为真实他人而存在。",
+        "治疗即学会共同游戏：如果来访者丧失游戏的能力，治疗师首要任务是陪其重新走进那个可以自由探索的区域。"
+      ],
+      "quote": {
+        "text": "心理治疗发生于患者与治疗师两个游戏区域的重叠之处。",
+        "attribution": "唐纳德·温尼科特，《游戏与现实》（1971）第三章"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Donald W. Winnicott, Playing and Reality (Tavistock Publications, 1971)",
+          "year": 1971
+        },
+        {
+          "citation": "APA Dictionary of Psychology: transitional object",
+          "url": "https://dictionary.apa.org/transitional-object"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "温尼科特",
+        "潜在空间",
+        "游戏"
+      ]
+    },
+    {
+      "id": "psychoanalysis:article:apa-psychoanalysis",
+      "slug": "apa-psychoanalysis",
+      "title": "APA: Psychoanalysis",
+      "enTitle": "APA Dictionary of Psychology: Psychoanalysis",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": -92,
+      "definition": "美国心理学会官方权威术语词典总览条目，以现代学科史标准界定古典精神分析理论与临床诊疗界线。",
+      "points": [
+        "三层规范定义：既指探究潜意识的心理学理论、深入挖掘潜意识冲突的方法，也是特定频次的临床治疗技术。",
+        "核心机制串联：简要关联自由联想、阻抗、移情、反移情与童年早期情感体验五大经典临床枢纽。",
+        "区分当代演进：清晰辨析经典弗洛伊德体系与后期新精神分析、动力学心理治疗之间的概念传承与差异。"
+      ],
+      "quote": {
+        "text": "An approach to the mind, personality, psychological disorders, and psychological treatment originally developed by Sigmund Freud at the beginning of the 20th century.",
+        "attribution": "APA Dictionary of Psychology: psychoanalysis"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Psychoanalytic theory | Behavior | MCAT | Khan Academy",
+          "channel": "khanacademymedicine",
+          "channelType": "education_nonprofit",
+          "youtubeId": "jdawTFsCNtc",
+          "bilibiliBvid": "BV1vWNy6AEHV",
+          "bilibiliPage": 15,
+          "bilibiliSearchKeyword": "Khan Academy Psychoanalytic theory",
+          "duration": "07:42"
+        },
+        {
+          "title": "3. Foundations: Freud",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "7emS3ye3cVU",
+          "bilibiliBvid": "BV13pkFBdEtG",
+          "bilibiliPage": 3,
+          "bilibiliSearchKeyword": "YaleCourses Paul Bloom Freud",
+          "duration": "56:30"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "American Psychological Association, \"psychoanalysis\", APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/psychoanalysis"
+        }
+      ],
+      "tags": [
+        "APA",
+        "权威词典",
+        "文献"
+      ]
+    },
+    {
+      "id": "psychoanalysis:article:sep-lacan",
+      "slug": "sep-lacan",
+      "title": "SEP: Jacques Lacan",
+      "enTitle": "Stanford Encyclopedia of Philosophy: Jacques Lacan",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": 88,
+      "definition": "斯坦福哲学百科关于拉康的权威学术词条，系统剖析三界理论、镜像阶段以及精神分析与欧陆哲学之交汇。",
+      "points": [
+        "跨越医学与哲学：考证拉康如何借助黑格尔、海德格尔及索绪尔重塑精神分析主体的当代哲学坐标。",
+        "精密界定三界拓扑：梳理想象界的自恋镜像、象征界的能指链律法与实在界无法被象征化之创伤内核。",
+        "厘清欲望与享乐：对比生物学需求、向他者倾诉的要求以及永远错位的欲望（对象 a），纠正通俗误读。"
+      ],
+      "quote": {
+        "text": "Jacques Marie Émile Lacan (April 13, 1901 to September 9, 1981) was a celebrity thinker in Parisian intellectual life for much of the twentieth century. Sometimes referred to as 'the French Freud,' he is a towering figure in the history of psychoanalysis.",
+        "attribution": "Adrian Johnston, Stanford Encyclopedia of Philosophy (2013/2026)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Adrian Johnston, \"Jacques Lacan\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/lacan/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "SEP",
+        "拉康",
+        "欧陆哲学",
+        "文献"
+      ]
+    },
+    {
+      "id": "psychoanalysis:article:sep-dreams",
+      "slug": "sep-dreams",
+      "title": "SEP: Dreams & Dreaming",
+      "enTitle": "Stanford Encyclopedia of Philosophy: Dreams and Dreaming",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": 24,
+      "definition": "斯坦福哲学百科全书睡眠与梦研究总览条目，在当代认知科学与心智哲学视野中审视弗洛伊德解梦传统。",
+      "points": [
+        "意识哲学视角中的梦：检验梦境体验究竟属于真实知觉还是生动的想象建构，探讨清醒梦中的主体觉知。",
+        "定位精神分析解梦地位：梳理《梦的解析》如何在二十世纪与当代实证神经科学、情绪调节假说展开对话与争议。",
+        "连接深层认知图景：引导读者在实证科学批判与诗意隐喻意义之间维持冷静辨别，而非盲从神秘解梦。"
+      ],
+      "quote": {
+        "text": "Dreams, dreaming, and sleep have been discussed in diverse areas of philosophy ranging from epistemology to ethics, ontology, and more recently philosophy of mind and philosophy of cognitive science.",
+        "attribution": "Jennifer M. Windt, Stanford Encyclopedia of Philosophy (2015/2026)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "Why do we dream? - Amy Adkins",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "2W85Dwxx218",
+          "bilibiliBvid": "BV1yE411Y7Hd",
+          "bilibiliSearchKeyword": "TED-Ed Why do we dream",
+          "duration": "05:38"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Jennifer M. Windt, \"Dreams and Dreaming\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/dreams-dreaming/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "SEP",
+        "梦研究",
+        "心智哲学",
+        "文献"
+      ]
+    },
+    {
+      "id": "psychoanalysis:article:sep-self-deception",
+      "slug": "sep-self-deception",
+      "title": "SEP: Self-Deception",
+      "enTitle": "Stanford Encyclopedia of Philosophy: Self-Deception",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": -4,
+      "definition": "深入对比无意识心理防御、意向分裂论与萨特式存在自欺的斯坦福学术词条，沟通心理学与哲学核心命题。",
+      "points": [
+        "破解自我欺骗悖论：人如何同时身为“施骗者”知道真相又作为“受骗者”信以为真？条理对比多种心智拆分模型。",
+        "联结精神分析机制：说明弗洛伊德式压抑和情感偏向如何解释动机驱动的无意识证据遮蔽与选择性盲区。",
+        "跨世界桥接论证：呈现精神分析“保护脆弱自我”与存在主义“推卸自由责任”在人类自我欺瞒问题上的交锋。"
+      ],
+      "quote": {
+        "text": "Virtually every aspect of self-deception, including its definition and paradigmatic cases, is a matter of controversy among philosophers.",
+        "attribution": "Ian Deweese-Boyd, Stanford Encyclopedia of Philosophy (2006/2023)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
+      "videos": [
+        {
+          "title": "How does the Rorschach inkblot test work? - Damion Searls",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "LYi19-Vx6go",
+          "bilibiliBvid": "BV1RorABKEtC",
+          "bilibiliSearchKeyword": "TED-Ed Rorschach inkblot 罗夏墨迹",
+          "duration": "04:58"
+        },
+        {
+          "title": "Rorschach and Freudians: Crash Course Psychology #21",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "mUELAiHbCxc",
+          "bilibiliBvid": "BV1ZA1xBjEwW",
+          "bilibiliPage": 21,
+          "bilibiliSearchKeyword": "CrashCourse 心理学 21 罗夏墨迹 防御机制",
+          "duration": "12:23"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Ian Deweese-Boyd, \"Self-Deception\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/self-deception/",
+          "year": 2023
+        }
+      ],
+      "tags": [
+        "SEP",
+        "自我欺骗",
+        "防御",
+        "跨世界"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:unconscious",
+      "kind": "belong",
+      "label": "深海核心"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:id-ego-superego",
+      "kind": "belong",
+      "label": "人格模型"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:defense-mechanisms",
+      "kind": "belong",
+      "label": "核心机制"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:dream-work",
+      "kind": "belong",
+      "label": "解梦理论"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:anxiety",
+      "kind": "belong",
+      "label": "预警信号"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:transference",
+      "kind": "belong",
+      "label": "临床技术"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:collective-unconscious",
+      "kind": "belong",
+      "label": "分析心理学"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:concept:object-relations",
+      "kind": "belong",
+      "label": "关系转向"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:figure:sigmund-freud",
+      "kind": "belong",
+      "label": "创立者"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:figure:carl-jung",
+      "kind": "belong",
+      "label": "分析心理学开创"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:figure:anna-freud",
+      "kind": "belong",
+      "label": "自我心理学"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:figure:melanie-klein",
+      "kind": "belong",
+      "label": "客体关系先驱"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:figure:donald-winnicott",
+      "kind": "belong",
+      "label": "英国独立学派"
+    },
+    {
+      "from": "ism:psychoanalysis",
+      "to": "psychoanalysis:figure:jacques-lacan",
+      "kind": "belong",
+      "label": "法国结构主义转向"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:concept:unconscious",
+      "kind": "belong",
+      "label": "系统揭示"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:concept:id-ego-superego",
+      "kind": "belong",
+      "label": "建构"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:concept:dream-work",
+      "kind": "belong",
+      "label": "发现"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:concept:anxiety",
+      "kind": "belong",
+      "label": "提出信号焦虑"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:concept:transference",
+      "kind": "belong",
+      "label": "建立分析技术"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:book:interpretation-of-dreams",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:book:ego-and-the-id",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:book:civilization-and-its-discontents",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "psychoanalysis:figure:carl-jung",
+      "to": "psychoanalysis:concept:collective-unconscious",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "psychoanalysis:figure:carl-jung",
+      "to": "psychoanalysis:book:archetypes-collective-unconscious",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "psychoanalysis:figure:anna-freud",
+      "to": "psychoanalysis:concept:defense-mechanisms",
+      "kind": "belong",
+      "label": "系统化"
+    },
+    {
+      "from": "psychoanalysis:figure:anna-freud",
+      "to": "psychoanalysis:book:ego-and-mechanisms-of-defense",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "psychoanalysis:figure:melanie-klein",
+      "to": "psychoanalysis:concept:object-relations",
+      "kind": "belong",
+      "label": "奠基"
+    },
+    {
+      "from": "psychoanalysis:figure:donald-winnicott",
+      "to": "psychoanalysis:concept:object-relations",
+      "kind": "belong",
+      "label": "深化过渡空间"
+    },
+    {
+      "from": "psychoanalysis:figure:donald-winnicott",
+      "to": "psychoanalysis:book:playing-and-reality",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "psychoanalysis:figure:jacques-lacan",
+      "to": "psychoanalysis:article:sep-lacan",
+      "kind": "related",
+      "label": "学术词条"
+    },
+    {
+      "from": "psychoanalysis:concept:unconscious",
+      "to": "psychoanalysis:concept:id-ego-superego",
+      "kind": "related",
+      "label": "地形演进至结构"
+    },
+    {
+      "from": "psychoanalysis:concept:id-ego-superego",
+      "to": "psychoanalysis:concept:defense-mechanisms",
+      "kind": "related",
+      "label": "自我的保护策"
+    },
+    {
+      "from": "psychoanalysis:concept:anxiety",
+      "to": "psychoanalysis:concept:defense-mechanisms",
+      "kind": "related",
+      "label": "预警唤醒防御"
+    },
+    {
+      "from": "psychoanalysis:concept:defense-mechanisms",
+      "to": "psychoanalysis:concept:dream-work",
+      "kind": "related",
+      "label": "梦中审查伪装"
+    },
+    {
+      "from": "psychoanalysis:concept:dream-work",
+      "to": "psychoanalysis:concept:transference",
+      "kind": "related",
+      "label": "分析工作双路径"
+    },
+    {
+      "from": "psychoanalysis:book:interpretation-of-dreams",
+      "to": "psychoanalysis:article:sep-dreams",
+      "kind": "related",
+      "label": "哲学与认知互证"
+    },
+    {
+      "from": "psychoanalysis:concept:defense-mechanisms",
+      "to": "psychoanalysis:article:sep-self-deception",
+      "kind": "related",
+      "label": "无意识防御 vs 自欺"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:article:apa-psychoanalysis",
+      "kind": "related",
+      "label": "学科总览词条"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:figure:carl-jung",
+      "kind": "related",
+      "label": "分流与拓展"
+    },
+    {
+      "from": "psychoanalysis:figure:sigmund-freud",
+      "to": "psychoanalysis:figure:jacques-lacan",
+      "kind": "related",
+      "label": "重返弗洛伊德"
+    }
+  ],
+  "crossWorldLinks": [
+    {
+      "fromNodeId": "psychoanalysis:concept:anxiety",
+      "targetWorld": "sky",
+      "targetIsmId": "existentialism",
+      "targetNodeId": "existentialism:concept:angst",
+      "targetLabel": "存在主义 · 焦虑 (Angst)",
+      "relation": "信号焦虑 vs 存在自由眩晕"
+    },
+    {
+      "fromNodeId": "psychoanalysis:concept:defense-mechanisms",
+      "targetWorld": "sky",
+      "targetIsmId": "existentialism",
+      "targetNodeId": "existentialism:concept:bad-faith",
+      "targetLabel": "存在主义 · 自欺",
+      "relation": "无意识防御 vs 意识自欺"
+    },
+    {
+      "fromNodeId": "psychoanalysis:concept:unconscious",
+      "targetWorld": "sky",
+      "targetIsmId": "existentialism",
+      "targetNodeId": "existentialism:concept:radical-freedom",
+      "targetLabel": "存在主义 · 绝对自由",
+      "relation": "无意识动力 vs 绝对自由"
+    }
+  ]
+}

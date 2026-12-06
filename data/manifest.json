@@ -1,0 +1,192 @@
+{
+  "generatedAt": "2026-12-06T14:46:35.440Z",
+  "isms": [
+    {
+      "id": "existentialism",
+      "title": "存在主义",
+      "enTitle": "EXISTENTIALISM",
+      "world": "sky",
+      "status": "ready",
+      "order": 1,
+      "estimatedMinutes": 25,
+      "epigraph": "「存在先于本质」—— 在没有预先脚本的荒诞世界里，人凭借绝对自由与自我选择，亲手雕刻自己的意义。",
+      "summary": "追问个体在荒诞与自由中的选择、焦虑、本真性与责任。",
+      "nodeCount": 24,
+      "videoCount": 16,
+      "visual": {
+        "world": "sky",
+        "titleAnchor": "left",
+        "scrim": "linear-gradient(90deg, rgba(5,7,14,0.88) 0%, rgba(5,7,14,0.70) 32%, rgba(5,7,14,0.32) 58%, rgba(5,7,14,0.14) 84%, rgba(5,7,14,0.22) 100%)",
+        "palette": {
+          "primary": "#05070e",
+          "secondary": "#162238",
+          "accent": "#e4b363"
+        },
+        "video": {
+          "mp4": "/media/wallpapers/existentialism.mp4",
+          "poster": "/media/wallpapers/existentialism-poster.webp",
+          "caption": "荒漠孤影 · 存在主义动态壁纸"
+        },
+        "starCoord": {
+          "xPct": 50,
+          "yPct": 44
+        }
+      }
+    },
+    {
+      "id": "stoicism",
+      "title": "斯多葛主义",
+      "enTitle": "STOICISM",
+      "world": "sky",
+      "status": "ready",
+      "order": 2,
+      "estimatedMinutes": 25,
+      "epigraph": "区分可控与不可控，在命运的激流中守住内心的平静城堡。",
+      "summary": "古希腊罗马理性实践哲学，专注控制二分法、美德与内心宁静（Apatheia）。",
+      "nodeCount": 24,
+      "videoCount": 17,
+      "visual": {
+        "world": "sky",
+        "titleAnchor": "left",
+        "scrim": "linear-gradient(90deg, rgba(5,8,18,0.96) 0%, rgba(6,10,22,0.88) 38%, rgba(8,12,26,0.52) 66%, rgba(8,12,26,0.22) 100%)",
+        "palette": {
+          "primary": "#070b16",
+          "secondary": "#1a2236",
+          "accent": "#d9b99b"
+        },
+        "video": {
+          "mp4": "/media/wallpapers/stoicism.mp4",
+          "poster": "/media/wallpapers/stoicism-poster.webp",
+          "caption": "石柱静海 · 斯多葛主义动态壁纸"
+        },
+        "videoFilter": "brightness(0.76) contrast(1.08) saturate(0.74) hue-rotate(-10deg)",
+        "starCoord": {
+          "xPct": 78,
+          "yPct": 24
+        }
+      }
+    },
+    {
+      "id": "nihilism",
+      "title": "虚无主义",
+      "enTitle": "NIHILISM",
+      "world": "sky",
+      "status": "ready",
+      "order": 3,
+      "estimatedMinutes": 25,
+      "epigraph": "当一切现成价值失去效力，真正的问题才刚刚开始：之后如何重估一切价值？",
+      "summary": "直面终极意义、价值与目的的消解，梳理消极虚无与积极创造的哲学分野。",
+      "nodeCount": 24,
+      "videoCount": 15,
+      "visual": {
+        "world": "sky",
+        "titleAnchor": "left",
+        "scrim": "linear-gradient(90deg, rgba(4,6,14,0.94) 0%, rgba(5,8,18,0.80) 38%, rgba(5,8,18,0.34) 68%, rgba(5,8,18,0.16) 100%)",
+        "palette": {
+          "primary": "#04060d",
+          "secondary": "#10182b",
+          "accent": "#a9b8d9"
+        },
+        "video": {
+          "mp4": "/media/wallpapers/nihilism.mp4",
+          "poster": "/media/wallpapers/nihilism-poster.webp",
+          "caption": "静夜星岭 · 虚无主义动态壁纸"
+        },
+        "starCoord": {
+          "xPct": 28,
+          "yPct": 20
+        }
+      }
+    },
+    {
+      "id": "psychoanalysis",
+      "title": "精神分析",
+      "enTitle": "PSYCHOANALYSIS",
+      "world": "sea",
+      "status": "ready",
+      "order": 4,
+      "estimatedMinutes": 25,
+      "epigraph": "海面之上只见意识的冰山一角，真正牵引心灵潮汐的欲望、压抑与防御，都潜行在幽暗深水之中。",
+      "summary": "从弗洛伊德到荣格与拉康，潜入无意识冰山之下，探寻梦境、防御机制、客体关系与人格结构。",
+      "nodeCount": 24,
+      "videoCount": 13,
+      "visual": {
+        "world": "sea",
+        "titleAnchor": "left",
+        "scrim": "linear-gradient(90deg, rgba(2,9,18,0.90) 0%, rgba(2,9,18,0.72) 34%, rgba(2,9,18,0.28) 60%, rgba(2,9,18,0.16) 100%)",
+        "palette": {
+          "primary": "#020912",
+          "secondary": "#0a253b",
+          "accent": "#5ce1e6"
+        },
+        "video": {
+          "mp4": "/media/wallpapers/psychoanalysis.mp4",
+          "poster": "/media/wallpapers/psychoanalysis-poster.webp",
+          "caption": "冰山深海 · 精神分析动态壁纸"
+        },
+        "depthLayer": "abyss",
+        "depthMeters": "1000m+ · 深海"
+      }
+    },
+    {
+      "id": "positive-psychology",
+      "title": "积极心理学",
+      "enTitle": "POSITIVE PSYCHOLOGY",
+      "world": "sea",
+      "status": "ready",
+      "order": 5,
+      "estimatedMinutes": 25,
+      "epigraph": "心理学不只修补创伤，也研究是什么让普通人的生命向阳生长、涌现心流与意义。",
+      "summary": "聚焦主观幸福感、心流体验（Flow）、优势品格、韧性与 PERMA 模型。",
+      "nodeCount": 24,
+      "videoCount": 20,
+      "visual": {
+        "world": "sea",
+        "titleAnchor": "left",
+        "scrim": "linear-gradient(90deg, rgba(2,10,19,0.93) 0%, rgba(3,13,24,0.78) 38%, rgba(3,14,25,0.34) 66%, rgba(3,14,25,0.16) 100%)",
+        "palette": {
+          "primary": "#03101b",
+          "secondary": "#0c3242",
+          "accent": "#6ae6d8"
+        },
+        "video": {
+          "mp4": "/media/wallpapers/positive-psych.mp4",
+          "poster": "/media/wallpapers/positive-psych-poster.webp",
+          "caption": "海底阳光层（50–200m）· 积极心理学专属动态壁纸"
+        },
+        "depthLayer": "sunlight",
+        "depthMeters": "50–200m · 阳光层"
+      }
+    },
+    {
+      "id": "behaviorism",
+      "title": "行为主义",
+      "enTitle": "BEHAVIORISM",
+      "world": "sea",
+      "status": "ready",
+      "order": 6,
+      "estimatedMinutes": 25,
+      "epigraph": "越过不可观测的内省黑箱，从看得见的环境刺激与行为强化规律理解习惯的形成与改变。",
+      "summary": "经典条件反射、操作性条件作用、习惯回路与认知行为流派的科学源头。",
+      "nodeCount": 24,
+      "videoCount": 19,
+      "visual": {
+        "world": "sea",
+        "titleAnchor": "left",
+        "scrim": "linear-gradient(90deg, rgba(4,16,28,0.92) 0%, rgba(4,16,28,0.74) 40%, rgba(4,16,28,0.28) 100%)",
+        "palette": {
+          "primary": "#041422",
+          "secondary": "#0c3148",
+          "accent": "#7ed8e8"
+        },
+        "video": {
+          "mp4": "/media/wallpapers/behaviorism.mp4",
+          "poster": "/media/wallpapers/behaviorism-poster.webp",
+          "caption": "微光浅滩 · 行为主义动态壁纸"
+        },
+        "depthLayer": "shallow",
+        "depthMeters": "0–50m · 浅滩"
+      }
+    }
+  ]
+}

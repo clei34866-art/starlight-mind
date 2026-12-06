@@ -1,0 +1,1475 @@
+{
+  "id": "existentialism",
+  "title": "存在主义",
+  "enTitle": "EXISTENTIALISM",
+  "world": "sky",
+  "status": "ready",
+  "order": 1,
+  "estimatedMinutes": 25,
+  "epigraph": "「存在先于本质」—— 在没有预先脚本的荒诞世界里，人凭借绝对自由与自我选择，亲手雕刻自己的意义。",
+  "summary": "追问个体在荒诞与自由中的选择、焦虑、本真性与责任。",
+  "visual": {
+    "world": "sky",
+    "titleAnchor": "left",
+    "scrim": "linear-gradient(90deg, rgba(5,7,14,0.88) 0%, rgba(5,7,14,0.70) 32%, rgba(5,7,14,0.32) 58%, rgba(5,7,14,0.14) 84%, rgba(5,7,14,0.22) 100%)",
+    "palette": {
+      "primary": "#05070e",
+      "secondary": "#162238",
+      "accent": "#e4b363"
+    },
+    "video": {
+      "mp4": "/media/wallpapers/existentialism.mp4",
+      "poster": "/media/wallpapers/existentialism-poster.webp",
+      "caption": "荒漠孤影 · 存在主义动态壁纸"
+    },
+    "starCoord": {
+      "xPct": 50,
+      "yPct": 44
+    }
+  },
+  "readingPath": {
+    "id": "intro-existentialism",
+    "title": "存在主义入门路径",
+    "description": "从“存在先于本质”出发，经由自由、自欺与人道主义宣言，走向加缪的清醒反抗。",
+    "steps": [
+      "existentialism:concept:existence-precedes-essence",
+      "existentialism:concept:radical-freedom",
+      "existentialism:concept:bad-faith",
+      "existentialism:book:existentialism-is-a-humanism",
+      "existentialism:concept:absurd"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "existentialism:concept:existence-precedes-essence",
+      "slug": "existence-precedes-essence",
+      "title": "存在先于本质",
+      "enTitle": "Existence Precedes Essence",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -124,
+      "definition": "人并非预先按某种固定蓝图被制造出来，而是先投入世界存在，再通过自由选择塑造自己成为什么样的人。",
+      "points": [
+        "反本质主义：世上没有预设的人性模板，人的价值不在出生前决定，而在行动中生成。",
+        "绝对责任：人在为自己做选择时，实际上也在树立所有人的价值尺度，无可推诿。",
+        "向未来敞开：人始终是未完成的“筹划”，不能用过去的标签或身份为自己开脱。"
+      ],
+      "quote": {
+        "text": "人首先存在，遭遇自身，在世界中涌现，然后才定义自身。",
+        "attribution": "让-保罗·萨特，《存在主义是一种人道主义》（1946）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "truman-show"
+      ],
+      "videos": [
+        {
+          "title": "Existentialism: Crash Course Philosophy #16",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "YaDvRdLMkHs",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 16,
+          "bilibiliSearchKeyword": "CrashCourse 哲学 16 存在主义",
+          "duration": "08:51"
+        },
+        {
+          "title": "What is existentialism? | A-Z of ISMs Episode 5",
+          "channel": "BBC Ideas",
+          "channelType": "public_media",
+          "youtubeId": "H_tgqj9MU8M",
+          "bilibiliBvid": "BV1XL411h72c",
+          "bilibiliPage": 14,
+          "bilibiliSearchKeyword": "BBC Ideas existentialism",
+          "duration": "03:38"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Jean-Paul Sartre, L'existentialisme est un humanisme (Éditions Nagel, 1946)",
+          "year": 1946
+        },
+        {
+          "citation": "Kevin Aho, \"Existentialism\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/existentialism/",
+          "year": 2023
+        }
+      ],
+      "tags": [
+        "自由",
+        "人道主义",
+        "自我塑造"
+      ]
+    },
+    {
+      "id": "existentialism:concept:radical-freedom",
+      "slug": "radical-freedom",
+      "title": "绝对自由",
+      "enTitle": "Radical Freedom",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -78,
+      "definition": "人无法逃避选择的处境——哪怕拒绝做出选择，本身也是一种选择，且人必须独自承担由此带来的后果。",
+      "points": [
+        "处境中的自由：自由不是随心所欲，而是在历史、身体与环境限制中仍拥有态度和行动的决断权。",
+        "无法豁免：神明、天性或时代潮流都无法替人做决定，推卸选择权本身就是逃避自由。",
+        "自由与重负共生：自由带来无限可能，也伴随无所依托的孤独与沉重责任。"
+      ],
+      "quote": {
+        "text": "人被判处了自由。",
+        "attribution": "让-保罗·萨特，《存在主义是一种人道主义》（1946；亦见《存在与虚无》1943）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [
+        {
+          "title": "Determinism vs Free Will: Crash Course Philosophy #24",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "vCGtkDzELAI",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 24,
+          "bilibiliSearchKeyword": "CrashCourse 哲学 24 自由意志",
+          "duration": "09:27"
+        },
+        {
+          "title": "PHILOSOPHY - Metaphysics: The Problem of Free Will [HD]",
+          "channel": "Wireless Philosophy",
+          "channelType": "university",
+          "youtubeId": "iSfXdNIolQA",
+          "bilibiliBvid": "BV1qb411S7WD",
+          "bilibiliSearchKeyword": "Wireless Philosophy Free Will",
+          "duration": "07:03"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Jean-Paul Sartre, L'Être et le Néant (1943) & L'existentialisme est un humanisme (1946)",
+          "year": 1946
+        },
+        {
+          "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP",
+          "url": "https://plato.stanford.edu/entries/sartre/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "自由",
+        "选择",
+        "责任"
+      ]
+    },
+    {
+      "id": "existentialism:concept:bad-faith",
+      "slug": "bad-faith",
+      "title": "自欺 (Bad Faith)",
+      "enTitle": "Bad Faith / Mauvaise Foi",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -30,
+      "definition": "人明明拥有自由选择的能力，却在自我欺骗中把自己当成受社会角色、天性或宿命支配的固定物件。",
+      "points": [
+        "双重分裂的自我欺瞒：自欺并非被他人欺骗，而是意识向自身隐瞒了原本敞开的可能性。",
+        "角色物化（咖啡馆侍者）：过度扮演社会头衔与标准动作，借此假装“我别无选择”。",
+        "逃避责任的代价：虽然暂时缓解选择带来的焦虑，却让人丧失了本真生活的可能。"
+      ],
+      "quote": {
+        "text": "他在扮演一名咖啡馆侍者。",
+        "attribution": "让-保罗·萨特，《存在与虚无》（1943）第一部第二章〈自欺〉"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "truman-show"
+      ],
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Jean-Paul Sartre, L'Être et le Néant (1943), Part I, Ch. 2 \"La mauvaise foi\"",
+          "year": 1943
+        },
+        {
+          "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP",
+          "url": "https://plato.stanford.edu/entries/sartre/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "自欺",
+        "防御",
+        "本真性",
+        "自由"
+      ]
+    },
+    {
+      "id": "existentialism:concept:absurd",
+      "slug": "absurd",
+      "title": "荒诞",
+      "enTitle": "The Absurd",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 14,
+      "definition": "荒诞并非世界本身荒谬，而是人类对秩序与意义的永恒渴望，撞上宇宙绝对沉默时产生的撕裂与张力。",
+      "points": [
+        "关系性冲突：只有同时存在“追问意义的人”与“不予回答的世界”，荒诞才会诞生。",
+        "拒绝双重逃避：加缪既反对肉体自杀，也反对依靠宗教或乌托邦幻觉完成“哲学自杀”。",
+        "清醒反抗：看清生活没有预设答案后，依然全力生活、热爱当下，才是对荒诞的真正反抗。"
+      ],
+      "quote": {
+        "text": "荒诞源于人的呼唤与世界那非理性的沉默之间的对峙。",
+        "attribution": "阿尔贝·加缪，《西西弗神话》（1942）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "seventh-seal"
+      ],
+      "videos": [
+        {
+          "title": "The philosophy of absurdism | What is the point of life? | A-Z of ISMs Episode 1",
+          "channel": "BBC Ideas",
+          "channelType": "public_media",
+          "youtubeId": "QoePDl14Eyc",
+          "bilibiliBvid": "BV1XL411h72c",
+          "bilibiliPage": 18,
+          "bilibiliSearchKeyword": "BBC Ideas absurdism 荒诞主义",
+          "duration": "03:35"
+        },
+        {
+          "title": "Is life meaningless? And other absurd questions",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "vPtzpjC7TF4",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 11,
+          "bilibiliSearchKeyword": "TED-Ed Is life meaningless 加缪",
+          "duration": "05:19"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Albert Camus, Le Mythe de Sisyphe (Gallimard, 1942)",
+          "year": 1942
+        },
+        {
+          "citation": "Ronald Aronson, \"Albert Camus\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/camus/",
+          "year": 2021
+        }
+      ],
+      "tags": [
+        "荒诞",
+        "意义",
+        "反抗"
+      ]
+    },
+    {
+      "id": "existentialism:concept:angst",
+      "slug": "angst",
+      "title": "焦虑 (Angst)",
+      "enTitle": "Angst / Anxiety / Dread",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 56,
+      "definition": "不同于面对具体危险时的恐惧，存在主义焦虑是没有特定对象的精神悬空感，源于自由选择的无限深渊。",
+      "points": [
+        "恐惧与焦虑之分：恐惧指向具体的外部威胁（如野兽），焦虑面对的却是“我能做任何决定”的虚无感。",
+        "自由的信号：站在悬崖边既怕坠落又意识到自己能主动跳下，这种眩晕恰恰证明人是自由的。",
+        "本真觉醒的契机：焦虑把人从日常从众的麻木中抽离出来，逼人直面自己的真实存在。"
+      ],
+      "quote": {
+        "text": "焦虑是自由的眩晕。",
+        "attribution": "索伦·克尔凯郭尔，《焦虑的概念》（1844）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [
+        {
+          "title": "Existentialism: Crash Course Philosophy #16",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "YaDvRdLMkHs",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 16,
+          "bilibiliSearchKeyword": "CrashCourse 哲学 16 存在主义",
+          "duration": "08:51"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Søren Kierkegaard, Begrebet Angest (1844)",
+          "year": 1844
+        },
+        {
+          "citation": "Kevin Aho, \"Existentialism\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/existentialism/",
+          "year": 2023
+        }
+      ],
+      "tags": [
+        "焦虑",
+        "自由",
+        "精神分析桥梁"
+      ]
+    },
+    {
+      "id": "existentialism:concept:being-towards-death",
+      "slug": "being-towards-death",
+      "title": "向死而生",
+      "enTitle": "Being-towards-Death / Sein zum Tode",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 102,
+      "definition": "死亡并非生命终点才发生的外在事件，而是人从诞生起就背负的有限边界，正视它能让人回到本真的当下。",
+      "points": [
+        "不可替代的个体性：别人可以替你排队或工作，但谁也无法替你死；死亡让“我”成为不可替代的个体。",
+        "打破常人沉沦：日常琐事让人忘记时间尽头，常人话语（“人总是要死的”）掩盖了死亡的切身性。",
+        "有限激发决断：先行领会有限性，人才能辨别什么才真正值得投入生命。"
+      ],
+      "quote": {
+        "text": "死亡是此在最本己的、无所关联的、不可逾越的可能性。",
+        "attribution": "马丁·海德格尔，《存在与时间》（1927）第二篇第一章（§50）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "wild-strawberries"
+      ],
+      "videos": [
+        {
+          "title": "22. Fear of death (Yale PHIL 176: Death)",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "-lF-uMIfL6s",
+          "bilibiliBvid": "BV1VD4y1G7T4",
+          "bilibiliPage": 22,
+          "bilibiliSearchKeyword": "耶鲁大学 死亡 公开课 存在主义",
+          "duration": "45:23"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Martin Heidegger, Sein und Zeit (1927), §50–§53",
+          "year": 1927
+        },
+        {
+          "citation": "Mark Wrathall, \"Martin Heidegger\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/heidegger/",
+          "year": 2025
+        }
+      ],
+      "tags": [
+        "死亡",
+        "本真性",
+        "时间性"
+      ]
+    },
+    {
+      "id": "existentialism:concept:subjectivity",
+      "slug": "subjectivity",
+      "title": "主体性",
+      "enTitle": "Subjectivity",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 148,
+      "definition": "人的真实存在无法被科学公式或外部标签穷尽，真理与意义必须经由个人内在的生命体验与决断去承担。",
+      "points": [
+        "对抗客观化抹平：纯粹客观视角把人简化为样本或零件，遗漏了“此刻该如何活着”的第一人称发问。",
+        "激情与投入：克尔凯郭尔指出，人生关键命题不靠旁观推理验证，而靠个人全身心投入的激情。",
+        "主体间关联：萨特强调人的主体性并非封闭孤岛，人在选择自己时必然与他人和世界发生牵连。"
+      ],
+      "quote": {
+        "text": "主体性即是真理。",
+        "attribution": "索伦·克尔凯郭尔，《对〈哲学片断〉的总结性非科学附言》（1846）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [
+        {
+          "title": "Existentialism: Crash Course Philosophy #16",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "YaDvRdLMkHs",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 16,
+          "bilibiliSearchKeyword": "CrashCourse 哲学 16 存在主义",
+          "duration": "08:51"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Søren Kierkegaard, Concluding Unscientific Postscript (1846)",
+          "year": 1846
+        },
+        {
+          "citation": "Jean-Paul Sartre, L'existentialisme est un humanisme (1946)",
+          "year": 1946
+        }
+      ],
+      "tags": [
+        "主体性",
+        "真理",
+        "体验"
+      ]
+    },
+    {
+      "id": "existentialism:concept:the-other",
+      "slug": "the-other",
+      "title": "他者",
+      "enTitle": "The Other / L'Autre",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -168,
+      "definition": "他人的目光不仅照见我的存在，也可能把我钉死在某副面具里；真正成熟的共处源于彼此承认对方的自由。",
+      "points": [
+        "目光的对象化：被他人注视时，人瞬间意识到自己成了别人眼中的一个“角色”或客体，从而产生羞耻与紧张。",
+        "“他人即地狱”的真义：地狱不是他人太坏，而是人放弃自主、完全活在他人评价里造成的自我囚禁。",
+        "互为主体：波伏娃主张突破支配与被支配，让两个自由主体在相互承认中共同创造空间。"
+      ],
+      "quote": {
+        "text": "他人即地狱。（萨特 1965 年澄清：指人被他人眼光固化并放弃自由时的囚禁处境，并非否定交往本身。）",
+        "attribution": "让-保罗·萨特，《禁闭》（Huis clos, 1944）",
+        "paraphrase": true
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "relatedFilms": [
+        "birdman"
+      ],
+      "videos": [
+        {
+          "title": "The meaning of life according to Simone de Beauvoir",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "Ws2Y2cWme8c",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 16,
+          "bilibiliSearchKeyword": "TED-Ed Simone de Beauvoir 波伏娃",
+          "duration": "04:49"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Jean-Paul Sartre, Huis clos (1944) & L'Être et le Néant (1943)",
+          "year": 1944
+        },
+        {
+          "citation": "Simone de Beauvoir, Le Deuxième Sexe (1949)",
+          "year": 1949
+        }
+      ],
+      "tags": [
+        "他者",
+        "目光",
+        "关系"
+      ]
+    },
+    {
+      "id": "existentialism:figure:sartre",
+      "slug": "sartre",
+      "title": "让-保罗·萨特",
+      "enTitle": "Jean-Paul Sartre (1905–1980)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -58,
+      "definition": "二十世纪存在主义最核心的旗手，用“存在先于本质”与“绝对自由”重新定义了现代人的道德责任。",
+      "points": [
+        "人道主义重塑：人没有上帝赋予的固定本性，人的尊严恰恰在于自己替自己立法。",
+        "区分“自在”与“自为”：石头是封闭固定的“自在存在”，人则是不断否定现状、投向未来的“自为存在”。",
+        "介入时代的知识分子：拒绝躲进书斋，主张哲学家必须在现实政治与公共伦理中表态并担责。"
+      ],
+      "quote": {
+        "text": "存在主义首先是一种人道主义，因为它提醒人除了他自己之外没有别的立法者。",
+        "attribution": "让-保罗·萨特，《存在主义是一种人道主义》（1946）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [
+        {
+          "title": "Existentialism: Crash Course Philosophy #16",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "YaDvRdLMkHs",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 16,
+          "bilibiliSearchKeyword": "CrashCourse 哲学 16 存在主义 萨特",
+          "duration": "08:51"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP",
+          "url": "https://plato.stanford.edu/entries/sartre/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "萨特",
+        "法国",
+        "哲学家",
+        "自由"
+      ]
+    },
+    {
+      "id": "existentialism:figure:camus",
+      "slug": "camus",
+      "title": "阿尔贝·加缪",
+      "enTitle": "Albert Camus (1913–1960)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -2,
+      "definition": "虽多次婉拒“存在主义者”标签，却以《西西弗神话》和《局外人》把“荒诞与清醒反抗”刻进了现代心灵。",
+      "points": [
+        "荒诞的诊断：人生本无现成答案，但人执意追求秩序，二者的撞击造就了现代人的荒诞感。",
+        "反抗而非虚无：拒绝用“既然无意义就一切皆可”为暴行开脱，反抗应当守住人性的底线。",
+        "现世的充盈：在苦难与荒原之中，依然对阳光、海洋、友谊与创造保有滚烫的挚爱。"
+      ],
+      "quote": {
+        "text": "真正严肃的哲学问题只有一个，那就是自杀。判断生活是否值得经历，这本身就是在回答哲学的根本问题。",
+        "attribution": "阿尔贝·加缪，《西西弗神话》（1942）开篇"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [
+        {
+          "title": "The myth of Sisyphus - Alex Gendler",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "q4pDUxth5fQ",
+          "bilibiliBvid": "BV1hhStYFEpU",
+          "bilibiliSearchKeyword": "TED-Ed 西西弗神话 加缪",
+          "duration": "04:41"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Ronald Aronson, \"Albert Camus\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/camus/",
+          "year": 2021
+        }
+      ],
+      "tags": [
+        "加缪",
+        "荒诞",
+        "反抗"
+      ]
+    },
+    {
+      "id": "existentialism:figure:kierkegaard",
+      "slug": "kierkegaard",
+      "title": "索伦·克尔凯郭尔",
+      "enTitle": "Søren Kierkegaard (1813–1855)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": 78,
+      "definition": "反抗体系哲学对个人生命的吞并，把“个体面对选择的孤独与信仰跳跃”推向现代思想舞台中央。",
+      "points": [
+        "重估个体价值：严厉批评黑格尔式的宏大历史体系，认为“普遍理性”抹杀了具体的血肉个体。",
+        "人生三阶段：人生常在感官享乐的“审美阶段”、守规则尽义务的“伦理阶段”与终极投入的“宗教阶段”间跃迁。",
+        "非理性一跃：人生根本选择不能靠纯逻辑算出来，必须由个体承担风险纵身一跃。"
+      ],
+      "quote": {
+        "text": "关键在于找到一个对我而言为真的真理，找到一个我愿意为之生、为之死的理念。",
+        "attribution": "索伦·克尔凯郭尔，日记（1835 年 8 月 1 日）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "John Lippitt & C. Stephen Evans, \"Søren Kierkegaard\", SEP",
+          "url": "https://plato.stanford.edu/entries/kierkegaard/",
+          "year": 2023
+        }
+      ],
+      "tags": [
+        "克尔凯郭尔",
+        "先驱",
+        "焦虑"
+      ]
+    },
+    {
+      "id": "existentialism:figure:heidegger",
+      "slug": "heidegger",
+      "title": "马丁·海德格尔",
+      "enTitle": "Martin Heidegger (1889–1976)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": 132,
+      "definition": "通过《存在与时间》追问“存在本身的意义”，深刻剖析了人类被抛入世、沉沦与本真觉醒的结构。",
+      "points": [
+        "“此在”总是已在世界之中：人不是脱离环境的孤立大脑，而是始终与工具、他人和历史交织在一起的存在。",
+        "被抛性与筹划：我们无法选择自己的出生（被抛），但能主动决定如何面向未来展开生活（筹划）。",
+        "从“常人”中醒来：警惕盲从大众舆论与闲谈，经由焦虑与向死而生找回自己的决断。"
+      ],
+      "quote": {
+        "text": "语言是存在的家。人就居住在语言的家园中。",
+        "attribution": "马丁·海德格尔，《关于人道主义的书信》（1947）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Mark Wrathall, \"Martin Heidegger\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/heidegger/",
+          "year": 2025
+        }
+      ],
+      "tags": [
+        "海德格尔",
+        "此在",
+        "向死而生"
+      ]
+    },
+    {
+      "id": "existentialism:figure:beauvoir",
+      "slug": "beauvoir",
+      "title": "西蒙娜·德·波伏娃",
+      "enTitle": "Simone de Beauvoir (1908–1986)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -148,
+      "definition": "将存在主义带入性别、身体与伦理境遇，指出自由从来不是抽空条件的口号，而是相互承认的实践。",
+      "points": [
+        "境遇中的自由：纠正早年萨特式的绝对自由观，强调社会制度、经济结构与性别偏见真实限制着选择的边界。",
+        "模棱两可的伦理：人既是自由主体又是血肉之躯，道德任务不是追求虚假的绝对纯洁，而是在具体处境中守护他人自由。",
+        "“第二性”的揭示：社会文化把男性设为普遍标准，却把女性建构为被定义的“他者”。"
+      ],
+      "quote": {
+        "text": "女人不是天生的，而是后天变成的。",
+        "attribution": "西蒙娜·德·波伏娃，《第二性》（1949）第二卷开篇"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [
+        {
+          "title": "The meaning of life according to Simone de Beauvoir",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "Ws2Y2cWme8c",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 16,
+          "bilibiliSearchKeyword": "TED-Ed Simone de Beauvoir 波伏娃",
+          "duration": "04:49"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Debra Bergoffen & Megan Burke, \"Simone de Beauvoir\", SEP",
+          "url": "https://plato.stanford.edu/entries/beauvoir/",
+          "year": 2023
+        }
+      ],
+      "tags": [
+        "波伏娃",
+        "境遇",
+        "他者"
+      ]
+    },
+    {
+      "id": "existentialism:figure:nietzsche",
+      "slug": "nietzsche",
+      "title": "弗里德里希·尼采",
+      "enTitle": "Friedrich Nietzsche (1844–1900)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -102,
+      "definition": "宣告传统形而上学与“上帝”终结后，呼唤个体走出虚无，自我创造价值并对生命热烈肯定。",
+      "points": [
+        "“上帝死了”的诊断：不是庆祝无神论胜利，而是警示欧洲旧有道德根基崩塌后即将到来的虚无主义危机。",
+        "重估一切价值：反对盲从奴隶式或羊群式的平庸道德，主张从生命创造力出发重新建立价值。",
+        "命运之爱与永恒轮回：如果此生一分一秒都要无限次重演，你能否依然骄傲地对它说“是的”？"
+      ],
+      "quote": {
+        "text": "上帝死了。上帝一直死着。是我们杀死了他。",
+        "attribution": "弗里德里希·尼采，《快乐的科学》（1882）第 125 节"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [
+        {
+          "title": "PHILOSOPHY - The Good Life: Nietzsche [HD]",
+          "channel": "Wireless Philosophy",
+          "channelType": "university",
+          "youtubeId": "AMFkSM5bHMo",
+          "bilibiliBvid": "BV16apazcE7W",
+          "bilibiliSearchKeyword": "Wireless Philosophy Nietzsche 尼采",
+          "duration": "07:20"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "R. Lanier Anderson, \"Friedrich Nietzsche\", SEP",
+          "url": "https://plato.stanford.edu/entries/nietzsche/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "尼采",
+        "价值重估",
+        "虚无主义"
+      ]
+    },
+    {
+      "id": "existentialism:book:existentialism-is-a-humanism",
+      "slug": "existentialism-is-a-humanism",
+      "title": "《存在主义是一种人道主义》",
+      "enTitle": "L'existentialisme est un humanisme (1946)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -34,
+      "definition": "萨特 1945 年巴黎公开演讲的结集，是整个存在主义运动传播最广、最平易近人的核心宣言书。",
+      "points": [
+        "正面回应两大批评：驳斥存在主义“令人绝望”“鼓吹自私”的指责，阐明其核心是行动与担当。",
+        "明确核心命题：系统给出“存在先于本质”与“主体性”的通俗定义，适合零基础读者入门。",
+        "个人选择连带全人类：每一次真实选择都在为人类勾勒“人应当成为什么样”的蓝图。"
+      ],
+      "quote": {
+        "text": "人在造就自己的同时，也在造就整个人类的形象。",
+        "attribution": "让-保罗·萨特，《存在主义是一种人道主义》（1946）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [
+        {
+          "title": "Existentialism: Crash Course Philosophy #16",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "YaDvRdLMkHs",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 16,
+          "bilibiliSearchKeyword": "CrashCourse 哲学 16 存在主义",
+          "duration": "08:51"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Jean-Paul Sartre, L'existentialisme est un humanisme (Éditions Nagel, 1946)",
+          "year": 1946
+        },
+        {
+          "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP",
+          "url": "https://plato.stanford.edu/entries/sartre/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "萨特",
+        "入门著作",
+        "自由"
+      ]
+    },
+    {
+      "id": "existentialism:book:being-and-nothingness",
+      "slug": "being-and-nothingness",
+      "title": "《存在与虚无》",
+      "enTitle": "L'Être et le Néant (1943)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -126,
+      "definition": "萨特最厚重的哲学奠基巨著，以现象学方法剖析意识、虚无、自欺、自由与人际关系的本质。",
+      "points": [
+        "虚无由意识带入世界：正是人类能够“设想没有、提出质疑与否定现状”，自由才得以成为可能。",
+        "自欺的精密解剖：通过“咖啡馆侍者”等经典案例，揭露人如何在自我欺骗中逃避选择重负。",
+        "他人目光下的自我：系统论证“注视”如何把主体的自由冻结为他者眼中的客体形象。"
+      ],
+      "quote": {
+        "text": "人是一种无用的激情。",
+        "attribution": "让-保罗·萨特，《存在与虚无》（1943）第四部第二章结语"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Jean-Paul Sartre, L'Être et le Néant: Essai d'ontologie phénoménologique (Gallimard, 1943)",
+          "year": 1943
+        },
+        {
+          "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP",
+          "url": "https://plato.stanford.edu/entries/sartre/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "萨特",
+        "现象学",
+        "自欺",
+        "自由"
+      ]
+    },
+    {
+      "id": "existentialism:book:myth-of-sisyphus",
+      "slug": "myth-of-sisyphus",
+      "title": "《西西弗神话》",
+      "enTitle": "Le Mythe de Sisyphe (1942)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": 16,
+      "definition": "加缪的荒诞哲学随笔集，探讨当生命失去既定终极意义时，人如何既不自杀也不欺骗自己地活着。",
+      "points": [
+        "直面生命根本问题：开篇即提问“生命是否值得度过”，将哲学从学院书斋拉回肉身生死现场。",
+        "三大荒诞回应原则：反抗（不妥协）、自由（拒绝预设枷锁）、激情（追求体验的广度与强度）。",
+        "西西弗的幸福：在滚石周而复始的徒劳中，西西弗因清醒地藐视命运而高于自己的巨石。"
+      ],
+      "quote": {
+        "text": "向着高处挣扎本身足以充实一颗人心。人们必须想象西西弗是幸福的。",
+        "attribution": "阿尔贝·加缪，《西西弗神话》（1942）末章结语"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [
+        {
+          "title": "The myth of Sisyphus - Alex Gendler",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "q4pDUxth5fQ",
+          "bilibiliBvid": "BV1hhStYFEpU",
+          "bilibiliSearchKeyword": "TED-Ed 西西弗神话 加缪",
+          "duration": "04:41"
+        },
+        {
+          "title": "The philosophy of absurdism | What is the point of life? | A-Z of ISMs Episode 1",
+          "channel": "BBC Ideas",
+          "channelType": "public_media",
+          "youtubeId": "QoePDl14Eyc",
+          "bilibiliBvid": "BV1XL411h72c",
+          "bilibiliPage": 18,
+          "bilibiliSearchKeyword": "BBC Ideas absurdism",
+          "duration": "03:35"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Albert Camus, Le Mythe de Sisyphe (Gallimard, 1942)",
+          "year": 1942
+        },
+        {
+          "citation": "Ronald Aronson, \"Albert Camus\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/camus/",
+          "year": 2021
+        }
+      ],
+      "tags": [
+        "加缪",
+        "荒诞",
+        "西西弗"
+      ]
+    },
+    {
+      "id": "existentialism:book:being-and-time",
+      "slug": "being-and-time",
+      "title": "《存在与时间》",
+      "enTitle": "Sein und Zeit (1927)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": 164,
+      "definition": "二十世纪极具影响力的哲学著作，虽旨在追问“存在”，却对日常生存、畏与时间性作出了划时代分析。",
+      "points": [
+        "人即“在世之在”：打破主客二分的传统认识论，人总是在使用事物与关联他人的实践中被理解。",
+        "沉沦与本真：人在“常人”的闲言碎语和好奇中分散自己，唯有经由“畏”与良知召唤才能回归本真。",
+        "时间性是存在视域：过去（被抛）、未来（筹划）与当下共同织就了人的生存结构。"
+      ],
+      "quote": {
+        "text": "此在的‘本质’在于它的生存。",
+        "attribution": "马丁·海德格尔，《存在与时间》（1927）第一篇第一章（§9）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Martin Heidegger, Sein und Zeit (Max Niemeyer Verlag, 1927)",
+          "year": 1927
+        },
+        {
+          "citation": "Mark Wrathall, \"Martin Heidegger\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/heidegger/",
+          "year": 2025
+        }
+      ],
+      "tags": [
+        "海德格尔",
+        "时间",
+        "向死而生"
+      ]
+    },
+    {
+      "id": "existentialism:book:the-second-sex",
+      "slug": "the-second-sex",
+      "title": "《第二性》",
+      "enTitle": "Le Deuxième Sexe (1949)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -174,
+      "definition": "存在主义哲学的里程碑巨著，首次用“主体与他者”的哲学框架全面拆解女性处境与自由解放之路。",
+      "points": [
+        "拒绝生物决定论：解剖学差异并不自动导致社会不平等，决定地位的是人类历史对差异赋予的价值。",
+        "揭示“他者化”机制：在父权话语中，女性常被塑造成衬托男性主体性的客体或神话。",
+        "经济独立与相互承认：真正的解放不只是观念觉醒，还需要工作权利、社会结构改变与两性平等互认。"
+      ],
+      "quote": {
+        "text": "男人在定义女人时，不是就她自身，而是相对于他来界定她；她不被视为一个自主的存在。",
+        "attribution": "西蒙娜·德·波伏娃，《第二性》（1949）导言"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [
+        {
+          "title": "The meaning of life according to Simone de Beauvoir",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "Ws2Y2cWme8c",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 16,
+          "bilibiliSearchKeyword": "TED-Ed Simone de Beauvoir 第二性",
+          "duration": "04:49"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Simone de Beauvoir, Le Deuxième Sexe (Gallimard, 1949)",
+          "year": 1949
+        },
+        {
+          "citation": "Debra Bergoffen & Megan Burke, \"Simone de Beauvoir\", SEP",
+          "url": "https://plato.stanford.edu/entries/beauvoir/",
+          "year": 2023
+        }
+      ],
+      "tags": [
+        "波伏娃",
+        "他者",
+        "自由"
+      ]
+    },
+    {
+      "id": "existentialism:book:fear-and-trembling",
+      "slug": "fear-and-trembling",
+      "title": "《恐惧与颤栗》",
+      "enTitle": "Frygt og Bæven (1843)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": 100,
+      "definition": "克尔凯郭尔借亚伯拉罕献祭以撒的《圣经》故事，深刻叩问个人信仰决断与普遍伦理法则间的剧烈冲突。",
+      "points": [
+        "伦理之外的孤绝处境：常规社会道德只能裁决“普遍情形”，却无法替人在生死抉择前代劳。",
+        "“信仰骑士”与“无限放弃骑士”：后者因绝望而抽离世界，前者却在看穿苦难后仍怀荒诞般的信任回到尘世。",
+        "不可言说的重担：真正的存在性决断往往无法向旁人完全解释清楚，个体必须独自承受颤栗。"
+      ],
+      "quote": {
+        "text": "信仰正是这样一个悖论：单个的个体高于普遍者。",
+        "attribution": "索伦·克尔凯郭尔，《恐惧与颤栗》（1843）〈问题一〉"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Søren Kierkegaard (Johannes de silentio), Frygt og Bæven (1843)",
+          "year": 1843
+        },
+        {
+          "citation": "John Lippitt & C. Stephen Evans, \"Søren Kierkegaard\", SEP",
+          "url": "https://plato.stanford.edu/entries/kierkegaard/",
+          "year": 2023
+        }
+      ],
+      "tags": [
+        "克尔凯郭尔",
+        "抉择",
+        "信仰"
+      ]
+    },
+    {
+      "id": "existentialism:article:sep-existentialism",
+      "slug": "sep-existentialism",
+      "title": "SEP: Existentialism",
+      "enTitle": "Stanford Encyclopedia of Philosophy: Existentialism",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": -92,
+      "definition": "斯坦福哲学百科全书关于存在主义的权威总览词条，系统梳理了该思潮的历史语境、核心主题与当代延展。",
+      "points": [
+        "界定核心母题：将“存在、自由、焦虑、死亡、本真性与荒诞”归纳为跨思想家共享的问题域。",
+        "历史与地域脉络：追溯从 19 世纪克尔凯郭尔、尼采到二战后法国存在主义风潮与全球回响。",
+        "严谨文献索引：附带全套一手原著书目与二手研究文献，是学术查证的最高可信入口。"
+      ],
+      "quote": {
+        "text": "As an intellectual movement that exploded on the scene in mid-twentieth-century France, 'existentialism' is often viewed as a historically situated event that emerged against the backdrop of the Second World War...（译意：存在主义作为战后爆发的思想运动，迫使整整一代人直面死亡、自由与无意义。）",
+        "attribution": "Kevin Aho, Stanford Encyclopedia of Philosophy (2023)",
+        "paraphrase": true
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [
+        {
+          "title": "What is existentialism? | A-Z of ISMs Episode 5",
+          "channel": "BBC Ideas",
+          "channelType": "public_media",
+          "youtubeId": "H_tgqj9MU8M",
+          "bilibiliBvid": "BV1XL411h72c",
+          "bilibiliPage": 14,
+          "bilibiliSearchKeyword": "BBC Ideas existentialism",
+          "duration": "03:38"
+        },
+        {
+          "title": "Existentialism: Crash Course Philosophy #16",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "YaDvRdLMkHs",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 16,
+          "bilibiliSearchKeyword": "CrashCourse 哲学 16 存在主义",
+          "duration": "08:51"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Kevin Aho, \"Existentialism\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/existentialism/",
+          "year": 2023
+        }
+      ],
+      "tags": [
+        "SEP",
+        "百科综述",
+        "文献"
+      ]
+    },
+    {
+      "id": "existentialism:article:sep-sartre",
+      "slug": "sep-sartre",
+      "title": "SEP: Jean-Paul Sartre",
+      "enTitle": "Stanford Encyclopedia of Philosophy: Jean-Paul Sartre",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": -12,
+      "definition": "系统考据萨特从现象学心理学、早期本体论到后期马克思主义与伦理转向的权威学术词条。",
+      "points": [
+        "厘清思想分期：辨析早期《存在与虚无》绝对自由观与后期《辩证理性批判》历史实践观的演进。",
+        "精准概念界定：以哲学史标准界定自欺、自在/自为、他者凝视与介入文学。",
+        "纠偏常见误读：用原始文献还原“存在先于本质”与“他人即地狱”的准确哲学术语脉络。"
+      ],
+      "quote": {
+        "text": "Few philosophers have been as famous in their own life-time as Jean-Paul Sartre (1905–80).（译意：极少有哲学家能在有生之年像让-保罗·萨特那样享有盛名。）",
+        "attribution": "Jack Reynolds & Pierre-Jean Renaudie, SEP (2022/2026)",
+        "paraphrase": true
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Jack Reynolds & Pierre-Jean Renaudie, \"Jean-Paul Sartre\", SEP",
+          "url": "https://plato.stanford.edu/entries/sartre/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "SEP",
+        "萨特",
+        "文献"
+      ]
+    },
+    {
+      "id": "existentialism:article:sep-camus",
+      "slug": "sep-camus",
+      "title": "SEP: Albert Camus",
+      "enTitle": "Stanford Encyclopedia of Philosophy: Albert Camus",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": 66,
+      "definition": "全面评述加缪的荒诞哲学、反抗伦理及其与萨特决裂背后的政治哲学分歧。",
+      "points": [
+        "澄清学派归属：详细说明加缪为何拒绝存在主义称号，以及其“荒诞—反抗”两部曲的思想定位。",
+        "伦理与政治张力：剖析《反抗者》中“反抗有度”原则与 1950 年代法国知识界大论战的脉络。",
+        "文学与哲学互证：对照《局外人》《鼠疫》与随笔专著，展示文学叙事如何承载哲学追问。"
+      ],
+      "quote": {
+        "text": "Albert Camus (1913–1960) was a journalist, editor and editorialist, playwright and director, novelist and author of short stories, political essayist and activist—and, although he more than once denied it, a philosopher.（译意：加缪集多种身份于一身——尽管多次否认，他仍是一位哲学家。）",
+        "attribution": "Ronald Aronson, Stanford Encyclopedia of Philosophy (2011/2021)",
+        "paraphrase": true
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [
+        {
+          "title": "Is life meaningless? And other absurd questions",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "vPtzpjC7TF4",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 11,
+          "bilibiliSearchKeyword": "TED-Ed Is life meaningless 加缪",
+          "duration": "05:19"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Ronald Aronson, \"Albert Camus\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/camus/",
+          "year": 2021
+        }
+      ],
+      "tags": [
+        "SEP",
+        "加缪",
+        "文献"
+      ]
+    },
+    {
+      "id": "existentialism:article:sep-kierkegaard",
+      "slug": "sep-kierkegaard",
+      "title": "SEP: Kierkegaard",
+      "enTitle": "Stanford Encyclopedia of Philosophy: Søren Kierkegaard",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": 134,
+      "definition": "深入解析克尔凯郭尔化名写作策略、生存三阶段及对后世哲学与存在心理学的深远影响。",
+      "points": [
+        "解读化名体例：提示读者不能简单把化名作者的观点直接等同于克尔凯郭尔本人主张，需结合“间接沟通”理解。",
+        "生存辩证法：梳理审美、伦理与宗教三种生命形态间的内在危机与跃迁机制。",
+        "心理学洞见：说明他对焦虑、绝望（《致死之疾》）与自我认同的分析如何启发后世心理治疗。"
+      ],
+      "quote": {
+        "text": "Søren Aabye Kierkegaard (1813–1855) was an astonishingly prolific writer whose work—almost all of which was written in the 1840s—is difficult to categorize, spanning philosophy, theology, literary criticism, psychology and social critique.（译意：克尔凯郭尔作品横跨哲学、神学、文学批评、心理学与社会批判。）",
+        "attribution": "John Lippitt & C. Stephen Evans, SEP (2023)",
+        "paraphrase": true
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v2.0 自动初核完成（字数与出处校对通过），译本页码与精确引文待哲学专业人工终审"
+      },
+      "videos": [],
+      "sources": [
+        {
+          "citation": "John Lippitt & C. Stephen Evans, \"Søren Kierkegaard\", SEP",
+          "url": "https://plato.stanford.edu/entries/kierkegaard/",
+          "year": 2023
+        }
+      ],
+      "tags": [
+        "SEP",
+        "克尔凯郭尔",
+        "文献"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:existence-precedes-essence",
+      "kind": "belong",
+      "label": "核心命题"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:radical-freedom",
+      "kind": "belong",
+      "label": "核心命题"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:bad-faith",
+      "kind": "belong",
+      "label": "核心概念"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:absurd",
+      "kind": "belong",
+      "label": "核心命题"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:angst",
+      "kind": "belong",
+      "label": "核心体验"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:being-towards-death",
+      "kind": "belong",
+      "label": "核心概念"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:subjectivity",
+      "kind": "belong",
+      "label": "核心立场"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:concept:the-other",
+      "kind": "belong",
+      "label": "关系维度"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:figure:sartre",
+      "kind": "belong",
+      "label": "核心旗手"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:figure:camus",
+      "kind": "belong",
+      "label": "荒诞哲学家"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:figure:kierkegaard",
+      "kind": "belong",
+      "label": "思想先驱"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:figure:heidegger",
+      "kind": "belong",
+      "label": "存在论奠基"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:figure:beauvoir",
+      "kind": "belong",
+      "label": "伦理与女性主义"
+    },
+    {
+      "from": "ism:existentialism",
+      "to": "existentialism:figure:nietzsche",
+      "kind": "belong",
+      "label": "思想先驱"
+    },
+    {
+      "from": "existentialism:figure:sartre",
+      "to": "existentialism:concept:existence-precedes-essence",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "existentialism:figure:sartre",
+      "to": "existentialism:concept:radical-freedom",
+      "kind": "belong",
+      "label": "论证"
+    },
+    {
+      "from": "existentialism:figure:sartre",
+      "to": "existentialism:concept:bad-faith",
+      "kind": "belong",
+      "label": "提出并阐释"
+    },
+    {
+      "from": "existentialism:figure:sartre",
+      "to": "existentialism:concept:the-other",
+      "kind": "belong",
+      "label": "凝视理论"
+    },
+    {
+      "from": "existentialism:figure:sartre",
+      "to": "existentialism:book:existentialism-is-a-humanism",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "existentialism:figure:sartre",
+      "to": "existentialism:book:being-and-nothingness",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "existentialism:figure:camus",
+      "to": "existentialism:concept:absurd",
+      "kind": "belong",
+      "label": "系统阐述"
+    },
+    {
+      "from": "existentialism:figure:camus",
+      "to": "existentialism:book:myth-of-sisyphus",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "existentialism:figure:kierkegaard",
+      "to": "existentialism:concept:angst",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "existentialism:figure:kierkegaard",
+      "to": "existentialism:concept:subjectivity",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "existentialism:figure:kierkegaard",
+      "to": "existentialism:book:fear-and-trembling",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "existentialism:figure:heidegger",
+      "to": "existentialism:concept:being-towards-death",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "existentialism:figure:heidegger",
+      "to": "existentialism:book:being-and-time",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "existentialism:figure:beauvoir",
+      "to": "existentialism:concept:the-other",
+      "kind": "belong",
+      "label": "深化发展"
+    },
+    {
+      "from": "existentialism:figure:beauvoir",
+      "to": "existentialism:book:the-second-sex",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "existentialism:concept:existence-precedes-essence",
+      "to": "existentialism:concept:radical-freedom",
+      "kind": "related",
+      "label": "必然导出"
+    },
+    {
+      "from": "existentialism:concept:radical-freedom",
+      "to": "existentialism:concept:bad-faith",
+      "kind": "related",
+      "label": "逃避诱因"
+    },
+    {
+      "from": "existentialism:concept:bad-faith",
+      "to": "existentialism:book:existentialism-is-a-humanism",
+      "kind": "related",
+      "label": "通俗回应"
+    },
+    {
+      "from": "existentialism:book:existentialism-is-a-humanism",
+      "to": "existentialism:concept:absurd",
+      "kind": "related",
+      "label": "战后思潮对照"
+    },
+    {
+      "from": "existentialism:concept:angst",
+      "to": "existentialism:concept:being-towards-death",
+      "kind": "related",
+      "label": "畏与有限性"
+    },
+    {
+      "from": "existentialism:figure:nietzsche",
+      "to": "existentialism:concept:subjectivity",
+      "kind": "related",
+      "label": "价值创造"
+    },
+    {
+      "from": "existentialism:figure:beauvoir",
+      "to": "existentialism:figure:sartre",
+      "kind": "related",
+      "label": "相互对话与修正"
+    },
+    {
+      "from": "existentialism:book:existentialism-is-a-humanism",
+      "to": "existentialism:article:sep-existentialism",
+      "kind": "related",
+      "label": "学术词条索引"
+    },
+    {
+      "from": "existentialism:book:being-and-nothingness",
+      "to": "existentialism:article:sep-sartre",
+      "kind": "related",
+      "label": "学术词条索引"
+    },
+    {
+      "from": "existentialism:book:myth-of-sisyphus",
+      "to": "existentialism:article:sep-camus",
+      "kind": "related",
+      "label": "学术词条索引"
+    },
+    {
+      "from": "existentialism:book:fear-and-trembling",
+      "to": "existentialism:article:sep-kierkegaard",
+      "kind": "related",
+      "label": "学术词条索引"
+    }
+  ],
+  "crossWorldLinks": [
+    {
+      "fromNodeId": "existentialism:concept:angst",
+      "targetWorld": "sea",
+      "targetIsmId": "psychoanalysis",
+      "targetNodeId": "psychoanalysis:concept:anxiety",
+      "targetLabel": "精神分析 · 焦虑",
+      "relation": "存在眩晕 vs 信号焦虑"
+    },
+    {
+      "fromNodeId": "existentialism:concept:bad-faith",
+      "targetWorld": "sea",
+      "targetIsmId": "psychoanalysis",
+      "targetNodeId": "psychoanalysis:concept:defense-mechanisms",
+      "targetLabel": "精神分析 · 防御机制",
+      "relation": "意识自欺 vs 无意识防御"
+    },
+    {
+      "fromNodeId": "existentialism:concept:absurd",
+      "targetWorld": "sea",
+      "targetIsmId": "positive-psychology",
+      "targetNodeId": "positive-psychology:concept:perma-model",
+      "targetLabel": "积极心理学 · PERMA 幸福模型",
+      "relation": "直面无预设意义 vs 意义与投入主动建构"
+    }
+  ]
+}

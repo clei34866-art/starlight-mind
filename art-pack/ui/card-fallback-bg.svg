@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" fill="none">
+  <!-- v1.5 在世/待补学者「徽章+首字」典藏卡底纹（2:3，匹配肖像规格） -->
+  <defs>
+    <radialGradient id="medallionGlow" cx="50%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#1B2350" stop-opacity="0.88"/>
+      <stop offset="60%" stop-color="#0A0F24" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#070B1A" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="goldAura" cx="50%" cy="44%" r="36%">
+      <stop offset="0%" stop-color="#D9A441" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#D9A441" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="300" fill="url(#medallionGlow)"/>
+  <rect width="200" height="300" fill="url(#goldAura)"/>
+  <g stroke="#D9A441" stroke-linecap="round">
+    <circle cx="100" cy="132" r="64" stroke-width="0.6" opacity="0.42"/>
+    <circle cx="100" cy="132" r="56" stroke-width="0.45" stroke-dasharray="1.8 4.2" opacity="0.32"/>
+    <circle cx="100" cy="132" r="46" stroke-width="0.8" opacity="0.58"/>
+    <line x1="100" y1="22" x2="100" y2="62" stroke-width="0.5" opacity="0.32"/>
+    <line x1="100" y1="202" x2="100" y2="274" stroke-width="0.5" opacity="0.28"/>
+    <line x1="22" y1="132" x2="32" y2="132" stroke-width="0.5" opacity="0.32"/>
+    <line x1="168" y1="132" x2="178" y2="132" stroke-width="0.5" opacity="0.32"/>
+    <path d="M24 276 V92 A76 76 0 0 1 176 92 V276" stroke-width="0.5" opacity="0.24"/>
+  </g>
+  <path d="M100 58 L101.2 61.8 L105 63 L101.2 64.2 L100 68 L98.8 64.2 L95 63 L98.8 61.8 Z" fill="#E8C47A" opacity="0.85"/>
+  <path d="M100 198 L101 200.5 L103.5 201.5 L101 202.5 L100 205 L99 202.5 L96.5 201.5 L99 200.5 Z" fill="#D9A441" opacity="0.65"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- 星空心灵 favicon：深空底 + 金线细环 + 一笔连星浪 -->
+  <defs>
+    <radialGradient id="favBg" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#1B2350"/>
+      <stop offset="100%" stop-color="#070B1A"/>
+    </radialGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="url(#favBg)"/>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="5.8" stroke="#D9A441" stroke-width="0.7" opacity="0.45"/>
+  <g transform="translate(4, 4)" stroke="#E8C47A" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M12 16 C10.8 12 9.5 10.5 5.5 9.5 C9.5 8.5 10.8 7 12 3 C13.2 7 14.5 8.5 18.5 9.5 C14.5 10.5 13.2 12 12 16 C11 17.5 7 18.5 3.5 19 C6 17.5 8.5 20.5 12 19 C15.5 17.5 18 20.5 20.5 19"/>
+  </g>
+</svg>

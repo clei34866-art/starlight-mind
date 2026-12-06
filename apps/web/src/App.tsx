@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import type { Manifest } from '@starlight/schema';
 import { GraphPageSkeleton, HeroPageSkeleton, SubPageSkeleton } from './components/PageSkeletons';
+import { ShortcutsModal } from './components/ShortcutsModal';
 import { WorldTransition } from './components/WorldTransition';
 import { dataProvider } from './data/provider';
 import { CoverPage } from './pages/CoverPage';
@@ -81,6 +82,7 @@ export function App() {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchMounted, setSearchMounted] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
   useEffect(() => {
     void dataProvider.getManifest().then(setManifest);
@@ -90,19 +92,37 @@ export function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setShortcutsOpen(false);
         setSearchMounted(true);
         setSearchOpen((prev) => !prev);
+        return;
+      }
+
+      if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const activeEl = document.activeElement as HTMLElement | null;
+        const tag = activeEl?.tagName?.toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || activeEl?.isContentEditable) return;
+        e.preventDefault();
+        setSearchOpen(false);
+        setShortcutsOpen((prev) => !prev);
       }
     };
     const onCustomOpen = () => {
+      setShortcutsOpen(false);
       setSearchMounted(true);
       setSearchOpen(true);
     };
+    const onCustomShortcuts = () => {
+      setSearchOpen(false);
+      setShortcutsOpen(true);
+    };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('starlight:open-search', onCustomOpen);
+    window.addEventListener('starlight:open-shortcuts', onCustomShortcuts);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('starlight:open-search', onCustomOpen);
+      window.removeEventListener('starlight:open-shortcuts', onCustomShortcuts);
     };
   }, []);
 
@@ -192,6 +212,7 @@ export function App() {
           <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
         </Suspense>
       )}
+      <ShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
       <WorldTransition />
       <ToastHost />
     </BrowserRouter>

@@ -1,161 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
 import type { Manifest, WorldId } from '@starlight/schema';
+import { EmblemDraw } from './art';
 import { TopHudBar } from './TopHudBar';
-
-interface ConvergingStarfieldProps {
-  world: WorldId;
-  targetLayout: 'hero' | 'graph' | 'subpage';
-}
-
-function ConvergingStarfield({ world, targetLayout }: ConvergingStarfieldProps) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [showObserving, setShowObserving] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setShowObserving(true), 1500);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const isSea = world === 'sea';
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    const resize = () => {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
-      return { w, h };
-    };
-
-    let { w, h } = resize();
-    const onResize = () => {
-      ({ w, h } = resize());
-    };
-    window.addEventListener('resize', onResize);
-
-    // Deterministic seeded particles converging toward layout anchors
-    let seed = isSea ? 7391 : 20261204;
-    const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
-
-    const particles = Array.from({ length: 46 }, (_, i) => {
-      const sx = rand() * w;
-      const sy = isSea ? h * (0.55 + rand() * 0.5) : rand() * h;
-
-      let tx = w * 0.5;
-      let ty = h * 0.5;
-      if (targetLayout === 'hero') {
-        // Converge into left editorial headline & right distant star
-        if (i < 34) {
-          tx = w * 0.08 + rand() * Math.min(340, w * 0.34);
-          ty = h * 0.28 + rand() * 210;
-        } else {
-          tx = w * (0.68 + rand() * 0.22);
-          ty = h * (0.2 + rand() * 0.55);
-        }
-      } else if (targetLayout === 'graph') {
-        // Converge onto concentric orbital rings
-        const ring = i < 12 ? 120 : i < 28 ? 220 : 320;
-        const ang = (Math.PI * 2 * i) / 24 + rand() * 0.3;
-        tx = w * 0.5 + Math.cos(ang) * ring * Math.min(1, w / 1280);
-        ty = h * 0.5 + Math.sin(ang) * ring * 0.85 * Math.min(1, h / 820);
-      } else {
-        tx = w * (0.12 + rand() * 0.76);
-        ty = h * (0.2 + rand() * 0.56);
-      }
-
-      return {
-        sx,
-        sy,
-        tx,
-        ty,
-        r: i % 5 === 0 ? 2.6 : 1.5,
-        speed: 0.4 + rand() * 0.55,
-        phase: rand() * Math.PI * 2,
-      };
-    });
-
-    const start = performance.now();
-    let raf = 0;
-
-    const draw = (now: number) => {
-      const elapsed = (now - start) * 0.001;
-      const t = reduced ? 0.85 : Math.min(1, elapsed / 1.4);
-      const ease = 1 - Math.pow(1 - t, 3);
-
-      ctx.save();
-      ctx.scale(dpr, dpr);
-      ctx.clearRect(0, 0, w, h);
-
-      if (targetLayout === 'graph') {
-        ctx.strokeStyle = isSea ? 'rgba(111, 214, 210, 0.08)' : 'rgba(242, 196, 109, 0.07)';
-        ctx.lineWidth = 0.75;
-        for (const rad of [120, 220, 320]) {
-          ctx.beginPath();
-          ctx.arc(w / 2, h / 2, rad * Math.min(1, w / 1280) * (0.7 + 0.3 * ease), 0, Math.PI * 2);
-          ctx.stroke();
-        }
-      }
-
-      for (const p of particles) {
-        let x: number;
-        let y: number;
-        if (isSea) {
-          // Gently rising bioluminescent bubbles
-          const drift = reduced ? 0 : (elapsed * 26 * p.speed) % (h * 0.45);
-          x = p.sx + (p.tx - p.sx) * ease + Math.sin(elapsed * 1.4 + p.phase) * 6;
-          y = p.sy + (p.ty - p.sy) * ease - drift * 0.18;
-          ctx.beginPath();
-          ctx.arc(x, y, p.r * 1.35, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(111, 214, 210, ${0.28 + 0.42 * ease})`;
-          ctx.lineWidth = 0.85;
-          ctx.stroke();
-        } else {
-          x = p.sx + (p.tx - p.sx) * ease;
-          y = p.sy + (p.ty - p.sy) * ease;
-          const twinkle = 0.45 + 0.45 * Math.sin(elapsed * 2.2 + p.phase);
-          ctx.beginPath();
-          ctx.arc(x, y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(242, 196, 109, ${twinkle * (0.35 + 0.65 * ease)})`;
-          ctx.fill();
-        }
-      }
-
-      ctx.restore();
-      if (!reduced) {
-        raf = requestAnimationFrame(draw);
-      }
-    };
-
-    raf = requestAnimationFrame(draw);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('resize', onResize);
-    };
-  }, [world, targetLayout]);
-
-  return (
-    <div className="pointer-events-none fixed inset-0 z-10 overflow-hidden">
-      <canvas ref={canvasRef} className="block h-full w-full" />
-      {showObserving && (
-        <div
-          data-testid="observing-loader-label"
-          className="label-mono absolute inset-x-0 bottom-10 text-center text-[var(--text-muted)]"
-        >
-          OBSERVING…
-        </div>
-      )}
-    </div>
-  );
-}
 
 interface HeroPageSkeletonProps {
   world: WorldId;
@@ -164,41 +9,87 @@ interface HeroPageSkeletonProps {
   onOpenSearch?: () => void;
 }
 
+/**
+ * 主义页骨架屏（项目书 §5.5 & §6.1）：
+ * 加载时播放徽章描线动画 + 骨架占位，不留空白等待，无英文调试字样。
+ */
 export function HeroPageSkeleton({
   world,
+  activeIsmId,
   onOpenSearch = () => {},
 }: HeroPageSkeletonProps) {
+  const bgGradient = world === 'sea' ? 'var(--bg-sea-gradient)' : 'var(--bg-sky-gradient)';
+
   return (
     <div
       data-testid="hero-page-skeleton"
       className="min-h-screen w-full text-[var(--text-primary)]"
-      style={{ backgroundColor: world === 'sea' ? '#020d14' : '#05070f' }}
+      style={{ background: bgGradient }}
     >
       <TopHudBar mode="hero" activeWorld={world} onOpenSearch={onOpenSearch} />
-      <ConvergingStarfield world={world} targetLayout="hero" />
+      <main className="mx-auto grid max-w-[1280px] grid-cols-12 gap-8 px-10 pb-20 pt-28">
+        <div className="col-span-12 space-y-6 lg:col-span-6">
+          <div className="flex items-center gap-4">
+            <EmblemDraw ismId={activeIsmId ?? 'mark'} size={72} duration={750} stagger={120} />
+            <div className="h-4 w-36 animate-pulse rounded-[var(--radius-tag)] bg-[var(--gold-veil)]" />
+          </div>
+          <div className="h-16 w-72 animate-pulse rounded-[var(--radius-control)] bg-[var(--gold-veil)]" />
+          <div className="space-y-3">
+            <div className="h-4 w-full max-w-[460px] animate-pulse rounded-[var(--radius-tag)] bg-[var(--gold-veil)]" />
+            <div className="h-4 w-3/4 max-w-[360px] animate-pulse rounded-[var(--radius-tag)] bg-[var(--gold-veil)]" />
+          </div>
+          <div className="flex gap-3 pt-2">
+            <div className="h-11 w-36 animate-pulse rounded-[var(--radius-control)] bg-[var(--accent-gold-border)]" />
+            <div className="h-11 w-32 animate-pulse rounded-[var(--radius-control)] bg-[var(--gold-veil)]" />
+          </div>
+          <p className="pt-4 text-[14px] text-[var(--text-muted)]">正在展开星图与阅读路径…</p>
+        </div>
+      </main>
     </div>
   );
 }
 
+/**
+ * 2D 网络图骨架屏
+ */
 export function GraphPageSkeleton({ world = 'sky' }: { world?: WorldId }) {
+  const bgGradient = world === 'sea' ? 'var(--bg-sea-gradient)' : 'var(--bg-sky-gradient)';
+
   return (
     <main
       data-testid="graph-page-skeleton"
-      className="relative h-screen w-screen overflow-hidden"
-      style={{ backgroundColor: world === 'sea' ? '#020d14' : '#05070f' }}
+      className="relative flex h-screen w-screen flex-col items-center justify-center overflow-hidden"
+      style={{ background: bgGradient }}
     >
-      <ConvergingStarfield world={world} targetLayout="graph" />
+      <div className="relative flex flex-col items-center gap-5">
+        <div className="relative flex h-48 w-48 items-center justify-center rounded-full border border-[var(--gold-hairline)]">
+          <div className="absolute inset-6 rounded-full border border-[var(--gold-hairline)]" />
+          <EmblemDraw ismId="mark" size={76} duration={800} stagger={130} />
+        </div>
+        <p className="text-[15px] tracking-[0.14em] text-[var(--text-secondary)]">
+          正在绘制思想网络星图…
+        </p>
+      </div>
     </main>
   );
 }
 
+/**
+ * 通用子页骨架屏
+ */
 export function SubPageSkeleton() {
   return (
     <div
       data-testid="subpage-skeleton"
-      className="min-h-screen w-full bg-[#05070f] text-[var(--text-primary)]"
+      className="flex min-h-screen w-full flex-col items-center justify-center bg-[var(--bg-sky-obsidian)] px-6 text-[var(--text-primary)]"
     >
-      <ConvergingStarfield world="sky" targetLayout="subpage" />
+      <EmblemDraw ismId="mark" size={72} duration={750} stagger={120} />
+      <div className="mt-6 w-full max-w-[560px] space-y-3">
+        <div className="mx-auto h-6 w-48 animate-pulse rounded-[var(--radius-tag)] bg-[var(--gold-veil)]" />
+        <div className="h-4 w-full animate-pulse rounded-[var(--radius-tag)] bg-[var(--gold-veil)]" />
+        <div className="mx-auto h-4 w-4/5 animate-pulse rounded-[var(--radius-tag)] bg-[var(--gold-veil)]" />
+      </div>
+      <p className="mt-5 text-[14px] text-[var(--text-muted)]">正在载入典藏页面…</p>
     </div>
   );
 }

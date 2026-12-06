@@ -326,7 +326,7 @@ export function StarSea3DCanvas({
     const seaDustMat = new THREE.PointsMaterial({
       size: 1.75,
       map: glowTexture,
-      color: new THREE.Color('#5ce1e6'),
+      color: new THREE.Color('#D9A441'),
       transparent: true,
       opacity: 0.42,
       depthWrite: false,
@@ -689,7 +689,7 @@ export function StarSea3DCanvas({
       const midPoint: [number, number, number] = [midVec.x, midVec.y, midVec.z];
 
       const fromCol = new THREE.Color(ISM_CLUSTER_CONFIG[bridge.fromIsmId]?.accent ?? '#f2c478');
-      const toCol = new THREE.Color(ISM_CLUSTER_CONFIG[bridge.targetIsmId]?.accent ?? '#5ce1e6');
+      const toCol = new THREE.Color(ISM_CLUSTER_CONFIG[bridge.targetIsmId]?.accent ?? '#D9A441');
       const phaseOffset = idx / Math.max(1, graph.bridges.length);
 
       const baseRadius = bridge.bidirectional ? 0.34 : bridge.isCrossWorld ? 0.28 : 0.19;

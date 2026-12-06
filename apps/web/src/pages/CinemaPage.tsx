@@ -84,7 +84,7 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
     <div
       className={`min-h-screen w-full transition-colors duration-300 ${
         cinemaMode
-          ? 'bg-[#03050a] text-[#f5f2eb]'
+          ? 'bg-[#03050a] text-[var(--text-primary)]'
           : 'bg-[var(--bg-canvas)] text-[var(--text-primary)]'
       }`}
     >
@@ -343,9 +343,9 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
               <h2 className="font-serif-display mt-2 text-[24px] font-bold text-[var(--text-primary)]">
                 {selectedFilm.title}
               </h2>
-              <p className="mt-0.5 text-[13px] text-[var(--text-muted)]">
+              <p className="mt-0.5 text-[14px] text-[var(--text-muted)]">
                 {selectedFilm.director} · {selectedFilm.year} ·{' '}
-                <span className="font-mono text-[12px]">{selectedFilm.enTitle}</span>
+                <span className="font-mono text-[14px]">{selectedFilm.enTitle}</span>
               </p>
             </div>
           ) : null

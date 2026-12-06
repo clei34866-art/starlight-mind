@@ -82,7 +82,7 @@ export function GlossaryPage({ onOpenSearch }: GlossaryPageProps) {
       <main className="mx-auto w-full max-w-[1280px] px-5 pb-20 pt-24 md:px-10 md:pt-28">
         <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
           <div>
-            <div className="flex items-center gap-2 text-[13px] text-[var(--text-muted)]">
+            <div className="flex items-center gap-2 text-[14px] text-[var(--text-muted)]">
               <BookMarked className="h-4 w-4 text-[var(--accent-sea)]" />
               <span>核心概念术语索引（A–Z 拼音排序）</span>
             </div>
@@ -95,7 +95,7 @@ export function GlossaryPage({ onOpenSearch }: GlossaryPageProps) {
           </div>
           <Link
             to="/quotes"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-4 py-2 text-[14px] text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+            className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-4 py-2 text-[14px] text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
           >
             <Quote className="h-4 w-4 text-[var(--accent-sky)]" />
             <span>查看名句墙</span>
@@ -130,7 +130,7 @@ export function GlossaryPage({ onOpenSearch }: GlossaryPageProps) {
                 key={lt}
                 type="button"
                 onClick={() => setLetterFilter(lt)}
-                className={`min-w-[34px] cursor-pointer rounded-[8px] border px-2 py-1 font-mono text-[12px] transition ${
+                className={`min-w-[34px] cursor-pointer rounded-[8px] border px-2 py-1 font-mono text-[14px] transition ${
                   letterFilter === lt
                     ? 'border-[var(--accent-sky-border)] bg-[var(--accent-sky-soft)] font-semibold text-[var(--text-primary)]'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -147,12 +147,12 @@ export function GlossaryPage({ onOpenSearch }: GlossaryPageProps) {
             <Card key={item.node.id} world={item.world} className="p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="inline-grid h-6 w-6 place-items-center rounded-[4px] bg-[var(--bg-hover)] font-mono text-[12px] font-bold text-[var(--text-primary)]">
+                  <span className="inline-grid h-6 w-6 place-items-center rounded-[4px] bg-[var(--bg-hover)] font-mono text-[14px] font-bold text-[var(--text-primary)]">
                     {item.initial}
                   </span>
                   <Tag tone={item.world}>{item.ismTitle}</Tag>
                 </div>
-                <span className="font-mono text-[12px] text-[var(--text-muted)]">
+                <span className="font-mono text-[14px] text-[var(--text-muted)]">
                   {item.node.enTitle}
                 </span>
               </div>
@@ -164,7 +164,7 @@ export function GlossaryPage({ onOpenSearch }: GlossaryPageProps) {
                 {item.node.definition}
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[13px]">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[14px]">
                 <button
                   type="button"
                   onClick={() => navigate(`/compare?a=${encodeURIComponent(item.node.id)}`)}

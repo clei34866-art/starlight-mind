@@ -84,7 +84,7 @@ export function DesignSystemPage() {
                   style={{ backgroundColor: sw.hex }}
                 />
                 <div className="text-[15px] font-medium">{sw.label}</div>
-                <div className="font-mono text-[13px] text-[var(--text-secondary)]">{sw.hex}</div>
+                <div className="font-mono text-[14px] text-[var(--text-secondary)]">{sw.hex}</div>
               </Card>
             ))}
           </div>
@@ -99,7 +99,7 @@ export function DesignSystemPage() {
             <p className="reading-measure text-[17px] text-[var(--text-primary)]">
               17px / 正文阅读基准：单行不超过 36 个汉字，行高 1.7，确保长时间在星空或纸质主题下阅读不产生视觉疲劳。
             </p>
-            <div className="flex flex-wrap items-center gap-4 text-[13px] text-[var(--text-secondary)]">
+            <div className="flex flex-wrap items-center gap-4 text-[14px] text-[var(--text-secondary)]">
               <span>13px / 最小中文辅助文本</span>
               <span>·</span>
               <span className="text-[14px] text-[var(--text-muted)]">14px+ / 弱化辅助色（0.50 透明）</span>

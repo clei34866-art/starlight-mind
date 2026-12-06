@@ -54,7 +54,7 @@ export function BooksPage({ onOpenSearch }: BooksPageProps) {
 
       <main className="mx-auto w-full max-w-[1280px] px-5 pb-20 pt-24 md:px-10 md:pt-28">
         <header className="mb-8 border-b border-[var(--border-subtle)] pb-6">
-          <div className="flex flex-wrap items-center gap-2 text-[13px] text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center gap-2 text-[14px] text-[var(--text-muted)]">
             <BookOpen className="h-4 w-4 text-[var(--accent-sky)]" />
             <span>原典书架与阅读阶梯</span>
           </div>
@@ -89,13 +89,13 @@ export function BooksPage({ onOpenSearch }: BooksPageProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[13px] text-[var(--text-muted)]">阅读难度：</span>
+            <span className="text-[14px] text-[var(--text-muted)]">阅读难度：</span>
             {(['all', '入门', '进阶', '硬核'] as const).map((lvl) => (
               <button
                 key={lvl}
                 type="button"
                 onClick={() => setDifficultyFilter(lvl)}
-                className={`cursor-pointer rounded-full border px-3.5 py-1 text-[13px] transition ${
+                className={`cursor-pointer rounded-[var(--radius-control)] border px-3.5 py-1 text-[14px] transition ${
                   difficultyFilter === lvl
                     ? 'border-[var(--accent-sky-border)] bg-[var(--accent-sky-soft)] font-medium text-[var(--text-primary)]'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -104,7 +104,7 @@ export function BooksPage({ onOpenSearch }: BooksPageProps) {
                 {lvl === 'all' ? '全部级别' : lvl}
               </button>
             ))}
-            <span className="ml-auto text-[13px] text-[var(--text-muted)]">
+            <span className="ml-auto text-[14px] text-[var(--text-muted)]">
               共 {filteredBooks.length} 部典籍
             </span>
           </div>
@@ -128,7 +128,7 @@ export function BooksPage({ onOpenSearch }: BooksPageProps) {
                       <Tag tone={book.world}>{book.ismTitle}</Tag>
                       <Tag tone={DIFFICULTY_TONE[book.difficulty]}>{book.difficulty}</Tag>
                     </div>
-                    <span className="inline-flex items-center gap-1 font-mono text-[12px] text-[var(--text-muted)]">
+                    <span className="inline-flex items-center gap-1 font-mono text-[14px] text-[var(--text-muted)]">
                       <Clock className="h-3.5 w-3.5" />
                       <span>约 {book.estimatedHours} 小时</span>
                     </span>
@@ -137,21 +137,21 @@ export function BooksPage({ onOpenSearch }: BooksPageProps) {
                   <h2 className="font-serif-display mt-3.5 text-[20px] font-bold text-[var(--text-primary)]">
                     {book.title}
                   </h2>
-                  <p className="mt-0.5 text-[13px] text-[var(--text-muted)]">
-                    {book.author} · {book.year} · <span className="font-mono text-[12px]">{book.enTitle}</span>
+                  <p className="mt-0.5 text-[14px] text-[var(--text-muted)]">
+                    {book.author} · {book.year} · <span className="font-mono text-[14px]">{book.enTitle}</span>
                   </p>
 
                   <p className="mt-3 text-[14px] leading-[1.65] text-[var(--text-secondary)]">
                     {book.readingAdvice}
                   </p>
 
-                  <div className="mt-3 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[13px] text-[var(--text-secondary)]">
+                  <div className="mt-3 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[14px] text-[var(--text-secondary)]">
                     <span className="text-[var(--text-muted)]">常见中文版参考：</span>
                     {book.recommendedEdition}
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[13px]">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[14px]">
                   <button
                     type="button"
                     onClick={() => navigate(`/${book.world}/${book.ismId}/node/${book.slug}`)}

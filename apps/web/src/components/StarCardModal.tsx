@@ -73,7 +73,7 @@ export function StarCardModal({
       if (!ctx) return;
 
       const isSea = ism.world === 'sea';
-      const accent = isSea ? '#6fd6d2' : '#f2c46d';
+      const accent = isSea ? '#D9A441' : '#D9A441';
       const accentSoft = isSea ? 'rgba(111, 214, 210, 0.45)' : 'rgba(242, 196, 109, 0.45)';
       const bgTop = isSea ? '#041723' : '#0c0f1e';
       const bgBottom = isSea ? '#020d14' : '#05070f';
@@ -335,7 +335,7 @@ export function StarCardModal({
         </div>
 
         <div className="mt-4 flex items-center justify-between gap-3">
-          <span className="text-[12px] text-[var(--text-muted)]">
+          <span className="text-[14px] text-[var(--text-muted)]">
             3:4 竖版 · 适配小红书 / 朋友圈
           </span>
           <button
@@ -343,7 +343,7 @@ export function StarCardModal({
             data-testid="starcard-download-btn"
             onClick={handleDownload}
             disabled={!dataUrl}
-            className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full bg-[var(--star)] px-5 text-[13px] font-medium text-[var(--text-on-accent)] transition hover:brightness-105 disabled:opacity-45"
+            className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] bg-[var(--star)] px-5 text-[14px] font-medium text-[var(--text-on-accent)] transition hover:brightness-105 disabled:opacity-45"
           >
             <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>导出 PNG</span>

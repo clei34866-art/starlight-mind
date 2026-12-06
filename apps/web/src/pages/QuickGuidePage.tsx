@@ -57,7 +57,7 @@ function renderQuickGuidePng(ism: IsmData, concepts: KnowledgeNode[], figure: Kn
   if (!ctx) return '';
 
   const isSea = ism.world === 'sea';
-  const accent = isSea ? '#5ce1e6' : '#e4b363';
+  const accent = isSea ? '#D9A441' : '#D9A441';
 
   const bg = ctx.createLinearGradient(0, 0, 0, H);
   bg.addColorStop(0, isSea ? '#04131c' : '#070b1a');
@@ -232,7 +232,7 @@ export function QuickGuidePage({ onOpenSearch }: QuickGuidePageProps) {
               key={item.id}
               type="button"
               onClick={() => navigate(`/quick/${item.id}`)}
-              className={`cursor-pointer rounded-full border px-4 py-1.5 text-[14px] transition ${
+              className={`cursor-pointer rounded-[var(--radius-control)] border px-4 py-1.5 text-[14px] transition ${
                 item.id === ismId
                   ? item.world === 'sea'
                     ? 'border-[var(--accent-sea-border)] bg-[var(--accent-sea-soft)] font-medium text-[var(--text-primary)]'
@@ -311,13 +311,13 @@ export function QuickGuidePage({ onOpenSearch }: QuickGuidePageProps) {
                       <p className="mt-2 text-[14px] leading-[1.7] text-[var(--text-secondary)]">
                         {c.definition}
                       </p>
-                      <ul className="mt-3 space-y-1 text-[13px] text-[var(--text-muted)]">
+                      <ul className="mt-3 space-y-1 text-[14px] text-[var(--text-muted)]">
                         {c.points.slice(0, 2).map((pt, pIdx) => (
                           <li key={pIdx}>· {pt}</li>
                         ))}
                       </ul>
                     </div>
-                    <div className="mt-4 inline-flex items-center gap-1 text-[13px] text-[var(--accent-sky)]">
+                    <div className="mt-4 inline-flex items-center gap-1 text-[14px] text-[var(--accent-sky)]">
                       <span>阅读完整卡片</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </div>
@@ -345,7 +345,7 @@ export function QuickGuidePage({ onOpenSearch }: QuickGuidePageProps) {
                   <p className="mt-2 text-[14px] leading-[1.7] text-[var(--text-secondary)]">
                     {primer.figure.definition}
                   </p>
-                  <blockquote className="mt-3 border-l-2 border-[var(--border-subtle)] pl-3 text-[13px] italic text-[var(--text-muted)]">
+                  <blockquote className="mt-3 border-l-2 border-[var(--border-subtle)] pl-3 text-[14px] italic text-[var(--text-muted)]">
                     “{primer.figure.quote.text}”
                   </blockquote>
                 </Card>
@@ -368,7 +368,7 @@ export function QuickGuidePage({ onOpenSearch }: QuickGuidePageProps) {
                   <p className="mt-2 text-[14px] leading-[1.7] text-[var(--text-secondary)]">
                     {primer.book.definition}
                   </p>
-                  <blockquote className="mt-3 border-l-2 border-[var(--border-subtle)] pl-3 text-[13px] italic text-[var(--text-muted)]">
+                  <blockquote className="mt-3 border-l-2 border-[var(--border-subtle)] pl-3 text-[14px] italic text-[var(--text-muted)]">
                     “{primer.book.quote.text}”
                   </blockquote>
                 </Card>
@@ -394,12 +394,12 @@ export function QuickGuidePage({ onOpenSearch }: QuickGuidePageProps) {
                           <h3 className="mt-2.5 text-[16px] font-semibold text-[var(--text-primary)]">
                             {p.title}
                           </h3>
-                          <p className="mt-1 text-[13px] text-[var(--text-muted)]">{p.subtitle}</p>
+                          <p className="mt-1 text-[14px] text-[var(--text-muted)]">{p.subtitle}</p>
                         </div>
                         <button
                           type="button"
                           onClick={() => navigate(`/${ism.world}/${ism.id}/node/${firstSlug}`)}
-                          className="mt-4 inline-flex cursor-pointer items-center gap-1 text-[13px] font-medium text-[var(--accent-sky)] hover:underline"
+                          className="mt-4 inline-flex cursor-pointer items-center gap-1 text-[14px] font-medium text-[var(--accent-sky)] hover:underline"
                         >
                           <span>从第一站读起</span>
                           <ArrowRight className="h-3.5 w-3.5" />

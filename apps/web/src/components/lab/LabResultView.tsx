@@ -13,6 +13,8 @@ import {
 import { renderCoordinatePoster, type NodeLookupEntry } from '../../lab/posterRenderer';
 import { buildLabShareUrl, type SharedLabProfile } from '../../lab/urlCodec';
 import { useToastStore } from '../../ui';
+import { getEmblemUrl } from '../../utils/artPack';
+import { AstrolabeRing, CornerFrame, Divider, Quote } from '../art';
 import { DualWorldRadarSvg } from './DualWorldRadarSvg';
 
 interface LabResultViewProps {
@@ -78,67 +80,68 @@ export function LabResultView({
 
   const skyMeta = ISM_DISPLAY[result.topSkyIsmId];
   const seaMeta = ISM_DISPLAY[result.topSeaIsmId];
+  const skyEmblem = getEmblemUrl(result.topSkyIsmId, 24);
+  const seaEmblem = getEmblemUrl(result.topSeaIsmId, 24);
 
   return (
-    <div className="mx-auto w-full max-w-[1040px] space-y-5">
-      {/* Main Result Card */}
-      <section className="rounded-3xl border border-white/14 bg-[#070c17]/88 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.68)] backdrop-blur-2xl">
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-          {/* Left Narrative Column */}
-          <div className="flex flex-col justify-between space-y-4 lg:col-span-7">
+    <div className="mx-auto w-full max-w-[1040px] space-y-6">
+      {/* Poster-Style Result Card (§5.5: 结果页人格卡为海报式大标题，标明「仅供自我探索，非心理测评」) */}
+      <CornerFrame testId="lab-result-card" className="relative overflow-hidden p-7 md:p-9">
+        <AstrolabeRing size={380} opacity={0.14} className="absolute -right-24 -top-24" />
+
+        <div className="relative z-10 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+          {/* Left Poster Narrative Column */}
+          <div className="flex flex-col justify-between space-y-5 lg:col-span-7">
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full border border-[#e4b363]/45 bg-[#e4b363]/14 px-3 py-1 text-[13px] text-[#f6dfb2]">
-                  星空主峰 · {skyMeta?.title}
+              <div className="flex flex-wrap items-center gap-2.5 text-[14px]">
+                <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-tag)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-3 py-1 text-[var(--accent-gold-light)]">
+                  {skyEmblem && <img src={skyEmblem} alt="" aria-hidden="true" className="h-4 w-4" />}
+                  <span>星空主峰 · {skyMeta?.title}</span>
                 </span>
-                <span className="text-[13px] text-[#7c89a0]">×</span>
-                <span className="rounded-full border border-[#5ce1e6]/45 bg-[#5ce1e6]/14 px-3 py-1 text-[13px] text-[#bff6fa]">
-                  深海潜流 · {seaMeta?.title}
+                <span className="text-[var(--text-muted)]">×</span>
+                <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-tag)] border border-[var(--accent-gold-border)] bg-[var(--bg-sea-deep)]/80 px-3 py-1 text-[var(--accent-gold-light)]">
+                  {seaEmblem && <img src={seaEmblem} alt="" aria-hidden="true" className="h-4 w-4" />}
+                  <span>深海潜流 · {seaMeta?.title}</span>
                 </span>
                 {isSharedPreview && (
-                  <span className="rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[13px] text-[#dce3ef]">
-                    来自好友分享档案
+                  <span className="rounded-[var(--radius-tag)] border border-[var(--border-subtle)] px-2.5 py-1 text-[var(--text-secondary)]">
+                    好友分享档案
                   </span>
                 )}
               </div>
 
               <div>
-                <div className="font-mono text-[12px] uppercase tracking-[0.14em] text-[#7c89a0]">
-                  {result.archetypeEnTitle}
-                </div>
-                <h1
+                <h2
                   data-testid="lab-result-archetype"
-                  className="font-serif-display mt-1 text-[36px] font-bold leading-tight text-[#f6f3ec] md:text-[42px]"
+                  className="font-serif-display text-[40px] font-bold leading-[1.12] tracking-[0.06em] text-[var(--text-ivory)] md:text-[52px]"
                 >
                   {result.archetypeTitle}
-                </h1>
-                <p className="mt-1.5 text-[15px] font-medium text-[#e4b363]">
+                </h2>
+                <p className="mt-2 text-[17px] font-medium text-[var(--accent-gold-light)]">
                   {result.archetypeTagline}
                 </p>
               </div>
 
-              <p className="text-[15px] leading-[1.7] text-[#dce3ef]">{result.archetypePortrait}</p>
+              <p className="max-w-[36em] text-[15px] leading-[1.7] text-[var(--text-secondary)]">
+                {result.archetypePortrait}
+              </p>
 
-              <blockquote className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5">
-                <p className="font-serif-display text-[15px] leading-relaxed text-[#f5f2eb]">
-                  {result.tensionQuote.text}
-                </p>
-                <footer className="mt-1.5 text-[13px] text-[#98a6bd]">
-                  —— {result.tensionQuote.attribution}
-                </footer>
-              </blockquote>
+              <Quote
+                text={result.tensionQuote.text}
+                citation={result.tensionQuote.attribution}
+              />
             </div>
 
             {/* Action Bar */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
                 data-testid="lab-goto-universe-btn"
                 onClick={() => navigate('/universe?profile=1')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e4b363]/65 bg-gradient-to-r from-[#e4b363]/25 to-[#5ce1e6]/25 px-5 py-2.5 text-[14px] font-semibold text-[#f6f3ec] transition hover:scale-[1.02]"
+                className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] bg-[var(--accent-gold)] px-6 text-[15px] font-semibold text-[var(--text-on-accent)] transition hover:bg-[var(--accent-gold-light)] glow-cta-hover"
               >
-                <Compass className="h-4 w-4 text-[#e4b363]" />
-                <span>在 3D 星海中点亮坐标</span>
+                <Compass className="h-4 w-4" strokeWidth={1.75} />
+                <span>在全景星海点亮坐标</span>
               </button>
 
               <button
@@ -146,9 +149,9 @@ export function LabResultView({
                 data-testid="lab-open-poster-btn"
                 disabled={posterLoading}
                 onClick={() => void handleOpenPoster()}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#5ce1e6]/45 bg-[#5ce1e6]/14 px-4 py-2.5 text-[13px] font-medium text-[#bff6fa] transition hover:bg-[#5ce1e6]/24 disabled:opacity-60"
+                className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-4 text-[14px] font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-gold)] disabled:opacity-60"
               >
-                <ImageIcon className="h-3.5 w-3.5" />
+                <ImageIcon className="h-4 w-4 text-[var(--accent-gold-light)]" strokeWidth={1.5} />
                 <span>{posterLoading ? '生成海报中…' : '生成扫码海报'}</span>
               </button>
 
@@ -156,26 +159,26 @@ export function LabResultView({
                 type="button"
                 data-testid="lab-copy-compare-btn"
                 onClick={() => void handleCopyCompareLink()}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/6 px-4 py-2.5 text-[13px] text-[#dce3ef] transition hover:bg-white/12"
+                className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-subtle)] px-4 text-[14px] text-[var(--text-secondary)] transition hover:border-[var(--accent-gold-border)] hover:text-[var(--text-primary)]"
               >
-                <Share2 className="h-3.5 w-3.5" />
-                <span>复制好友对比链接</span>
+                <Share2 className="h-4 w-4" strokeWidth={1.5} />
+                <span>复制对比链接</span>
               </button>
 
               <button
                 type="button"
                 onClick={onRetake}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/12 bg-white/5 px-3.5 py-2.5 text-[13px] text-[#b9c3d4] hover:text-white"
+                className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-subtle)] px-4 text-[14px] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
                 <span>{isSharedPreview ? '我也要测一次' : '重测实验'}</span>
               </button>
             </div>
           </div>
 
-          {/* Right Radar Column (Equal height, zero debug labels) */}
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#040812]/80 p-5 lg:col-span-5">
-            <div className="mb-2 text-[13px] font-medium text-[#b9c3d4]">
+          {/* Right Radar Column */}
+          <div className="flex flex-col items-center justify-center rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 p-6 lg:col-span-5">
+            <div className="mb-2 text-[14px] font-medium text-[var(--accent-gold-light)]">
               六维双界共鸣图谱
             </div>
             <DualWorldRadarSvg
@@ -184,24 +187,29 @@ export function LabResultView({
               compareScores={compareProfile?.scores}
               compareLabel={compareProfile ? `对比 · ${compareProfile.archetypeTitle}` : undefined}
             />
-            <p className="mt-2 text-center text-[13px] text-[#7c89a0]">
-              仅供自我探索与哲学思辨启发 · 非专业心理测评
+            <p
+              data-testid="lab-disclaimer"
+              className="mt-3 rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-1.5 text-center text-[14px] text-[var(--text-muted)]"
+            >
+              仅供自我探索，非心理测评
             </p>
           </div>
         </div>
-      </section>
+      </CornerFrame>
+
+      <Divider />
 
       {/* Connected 5-Step Personal Reading Trail */}
-      <section className="rounded-3xl border border-white/12 bg-[#070c17]/84 p-5 backdrop-blur-xl">
-        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-[15px] font-medium text-[#f5f2eb]">
-            <Sparkles className="h-4 w-4 text-[#e4b363]" />
+      <section className="rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 backdrop-blur-md">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-[17px] font-medium text-[var(--text-primary)]">
+            <Sparkles className="h-4 w-4 text-[var(--accent-gold)]" strokeWidth={1.5} />
             <span>为你连结的 5 步专属思想路径</span>
           </div>
-          <span className="text-[13px] text-[#98a6bd]">点击任意站直达对应知识节点</span>
+          <span className="text-[14px] text-[var(--text-muted)]">点击任意站直达对应知识节点</span>
         </div>
 
-        <div className="flex flex-col items-stretch gap-2 lg:flex-row lg:items-center">
+        <div className="flex flex-col items-stretch gap-2.5 lg:flex-row lg:items-center">
           {result.recommendedNodeIds.slice(0, 5).map((nid, idx) => {
             const meta = nodeLookup[nid];
             const isSky = meta ? meta.world === 'sky' : idx < 2;
@@ -213,28 +221,22 @@ export function LabResultView({
                 <button
                   type="button"
                   onClick={() => navigate(`/${world}/${ismId}/node/${slug}`)}
-                  className={`flex h-full w-full flex-1 cursor-pointer flex-col justify-between rounded-2xl border p-3.5 text-left transition hover:scale-[1.02] ${
-                    isSky
-                      ? 'border-[#e4b363]/35 bg-[#e4b363]/10 hover:border-[#e4b363]/70'
-                      : 'border-[#5ce1e6]/35 bg-[#5ce1e6]/10 hover:border-[#5ce1e6]/70'
-                  }`}
+                  className="flex h-full w-full flex-1 cursor-pointer flex-col justify-between rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-4 text-left transition hover:border-[var(--accent-gold)] hover:bg-[var(--gold-veil)]"
                 >
                   <div>
-                    <div className="font-mono text-[12px] text-[#b9c3d4]">STEP 0{idx + 1}</div>
-                    <div className="font-serif-display mt-1 text-[16px] font-bold text-[#f5f2eb]">
+                    <div className="num text-[14px] text-[var(--accent-gold-light)]">
+                      第 0{idx + 1} 站
+                    </div>
+                    <div className="font-serif-display mt-1 text-[17px] font-bold text-[var(--text-primary)]">
                       {meta ? meta.title : nid}
                     </div>
                   </div>
-                  <div
-                    className={`mt-2 text-[13px] ${
-                      isSky ? 'text-[#f6dfb2]' : 'text-[#bff6fa]'
-                    }`}
-                  >
+                  <div className="mt-2 text-[14px] text-[var(--text-muted)]">
                     {meta ? meta.ismTitle : ''}
                   </div>
                 </button>
                 {idx < 4 && (
-                  <ChevronRight className="hidden h-4 w-4 shrink-0 text-[#7c89a0] lg:block" />
+                  <ChevronRight className="hidden h-4 w-4 shrink-0 text-[var(--text-muted)] lg:block" />
                 )}
               </div>
             );
@@ -245,33 +247,33 @@ export function LabResultView({
       {/* Poster Preview & PNG Download Modal */}
       {posterUrl && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/78 p-4 backdrop-blur-md md:p-6">
-          <div className="flex max-h-[90vh] w-full max-w-[540px] flex-col overflow-hidden rounded-3xl border border-white/18 bg-[#090e1a] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-              <div className="text-[14px] font-medium text-[#f5f2eb]">
-                个人精神坐标海报（含分享二维码 · 1080 × 1520）
+          <div className="flex max-h-[90vh] w-full max-w-[540px] flex-col overflow-hidden rounded-[var(--radius-card)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel-solid)] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3.5">
+              <div className="text-[15px] font-medium text-[var(--text-primary)]">
+                个人精神坐标海报（1080 × 1520）
               </div>
               <button
                 type="button"
                 aria-label="关闭海报预览"
                 onClick={() => setPosterUrl(null)}
-                className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-white/12 bg-white/5 text-[#b9c3d4] hover:text-white"
+                className="grid h-9 w-9 cursor-pointer place-items-center rounded-[var(--radius-control)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </div>
-            <div className="thin-scroll flex-1 overflow-y-auto bg-[#040812] p-4 text-center">
+            <div className="thin-scroll flex-1 overflow-y-auto bg-[var(--bg-sky-obsidian)] p-4 text-center">
               <img
                 data-testid="lab-poster-img"
                 src={posterUrl}
                 alt="个人双界思想坐标海报"
-                className="mx-auto max-h-[62vh] w-auto rounded-xl border border-white/10 shadow-xl"
+                className="mx-auto max-h-[62vh] w-auto rounded-[var(--radius-control)] border border-[var(--border-subtle)] shadow-xl"
               />
             </div>
-            <div className="flex items-center justify-end gap-2.5 border-t border-white/10 px-5 py-3">
+            <div className="flex items-center justify-end gap-3 border-t border-[var(--border-subtle)] px-5 py-3.5">
               <button
                 type="button"
                 onClick={() => setPosterUrl(null)}
-                className="cursor-pointer rounded-full border border-white/12 px-4 py-1.5 text-[13px] text-[#b9c3d4] hover:text-white"
+                className="cursor-pointer rounded-[var(--radius-control)] border border-[var(--border-subtle)] px-4 py-2 text-[14px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 关闭
               </button>
@@ -279,9 +281,9 @@ export function LabResultView({
                 type="button"
                 data-testid="lab-download-poster-btn"
                 onClick={() => void handleDownloadPoster()}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#e4b363]/60 bg-[#e4b363]/20 px-4 py-1.5 text-[13px] font-medium text-[#f6dfb2] hover:bg-[#e4b363]/30"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-control)] bg-[var(--accent-gold)] px-5 py-2 text-[14px] font-semibold text-[var(--text-on-accent)] hover:bg-[var(--accent-gold-light)]"
               >
-                <Download className="h-3.5 w-3.5" />
+                <Download className="h-4 w-4" strokeWidth={1.75} />
                 <span>下载高清 PNG</span>
               </button>
             </div>

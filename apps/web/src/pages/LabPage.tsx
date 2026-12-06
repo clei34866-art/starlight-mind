@@ -26,7 +26,10 @@ export function LabPage({ onOpenSearch }: LabPageProps) {
 
   const sharedResultToken = searchParams.get('r');
   const compareToken = searchParams.get('compare');
-  const sharedProfile = useMemo(() => decodeLabSharePayload(sharedResultToken), [sharedResultToken]);
+  const sharedProfile = useMemo(
+    () => decodeLabSharePayload(sharedResultToken),
+    [sharedResultToken],
+  );
   const compareProfile = useMemo(() => decodeLabSharePayload(compareToken), [compareToken]);
 
   const [bundle, setBundle] = useState<UniverseBundle | null>(null);
@@ -94,69 +97,68 @@ export function LabPage({ onOpenSearch }: LabPageProps) {
   const activeResult: SharedLabProfile | null = sharedProfile ?? savedResult;
 
   return (
-    <main className="relative min-h-screen w-full overflow-x-hidden bg-[#040812]">
-      {/* Split Star-Sky & Deep-Sea Ambient Backdrop */}
-      <div
-        className="pointer-events-none fixed inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse 70% 50% at 30% 18%, rgba(228, 179, 99, 0.14), transparent 70%), radial-gradient(ellipse 75% 55% at 72% 85%, rgba(92, 225, 230, 0.13), transparent 70%), linear-gradient(180deg, #03060f 0%, #071224 50%, #020710 100%)',
-        }}
-      />
-
+    <>
       <TopHudBar mode="lab" onOpenSearch={onOpenSearch} />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1040px] px-5 pb-14 pt-24 md:px-8 md:pt-[96px]">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <div className="text-[13px] text-[#e4b363]">
-              哲学与心理学的 6 站直觉测试
+      <main
+        className="relative min-h-screen w-full overflow-x-hidden text-[var(--text-primary)]"
+        style={{ background: 'var(--bg-sky-gradient)' }}
+      >
+        <div className="wallpaper-engraving-overlay fixed inset-0 z-0" aria-hidden="true" />
+        <div className="wallpaper-grain-overlay fixed inset-0 z-0" aria-hidden="true" />
+
+        <div className="relative z-10 mx-auto w-full max-w-[1080px] px-6 pb-14 pt-20 md:px-10 md:pt-24">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div className="text-[14px] text-[var(--accent-gold-light)]">
+                哲学与心理学 · 6 站直觉思想实验
+              </div>
+              <h1 className="font-serif-display mt-1 text-[28px] font-bold text-[var(--text-ivory)] md:text-[32px]">
+                {mode === 'result' && activeResult
+                  ? '你的个人思想坐标档案'
+                  : '思想实验 · 找到你的双界坐标'}
+              </h1>
             </div>
-            <h1 className="font-serif-display mt-1 text-[26px] font-bold text-[#f6f3ec] md:text-[32px]">
-              {mode === 'result' && activeResult
-                ? '你的个人精神坐标档案'
-                : '做个思想小实验 · 找到你的精神坐标'}
-            </h1>
+
+            {savedResult && mode === 'experiment' && (
+              <button
+                type="button"
+                onClick={() => setMode('result')}
+                className="cursor-pointer rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-4 py-2 text-[14px] text-[var(--accent-gold-light)] transition hover:border-[var(--accent-gold)]"
+              >
+                返回上次结果：{savedResult.archetypeTitle}
+              </button>
+            )}
           </div>
 
-          {savedResult && mode === 'experiment' && (
-            <button
-              type="button"
-              onClick={() => setMode('result')}
-              className="cursor-pointer rounded-full border border-[#5ce1e6]/40 bg-[#5ce1e6]/12 px-4 py-1.5 text-[13px] text-[#bff6fa] transition hover:bg-[#5ce1e6]/20"
-            >
-              返回上次结果：{savedResult.archetypeTitle}
-            </button>
+          {compareProfile && (
+            <div className="mb-5 rounded-[var(--radius-card)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-5 py-3 text-[14px] text-[var(--accent-gold-light)]">
+              {mode === 'experiment'
+                ? `好友「${compareProfile.archetypeTitle}」邀请你同图对比：完成下面 6 站实验即可叠加雷达图`
+                : `正在叠加对比好友「${compareProfile.archetypeTitle}」的双界思想坐标`}
+            </div>
+          )}
+
+          {mode === 'result' && activeResult ? (
+            <LabResultView
+              result={activeResult}
+              nodeLookup={nodeLookup}
+              compareProfile={compareProfile}
+              isSharedPreview={Boolean(sharedProfile)}
+              onRetake={handleRetake}
+            />
+          ) : (
+            <ExperimentStage
+              stepIndex={stepIndex}
+              answers={answers}
+              nodeLookup={nodeLookup}
+              onChangeAnswers={setAnswers}
+              onStepChange={setStepIndex}
+              onFinish={handleFinish}
+            />
           )}
         </div>
-
-        {compareProfile && (
-          <div className="mb-4 rounded-2xl border border-[#fbbf24]/45 bg-[#fbbf24]/10 px-4 py-2.5 text-[13px] text-[#f6dfb2]">
-            {mode === 'experiment'
-              ? `好友「${compareProfile.archetypeTitle}」邀请你同图对比：完成下面 6 站实验即可叠加雷达图`
-              : `正在叠加对比好友「${compareProfile.archetypeTitle}」的双界思想坐标`}
-          </div>
-        )}
-
-        {mode === 'result' && activeResult ? (
-          <LabResultView
-            result={activeResult}
-            nodeLookup={nodeLookup}
-            compareProfile={compareProfile}
-            isSharedPreview={Boolean(sharedProfile)}
-            onRetake={handleRetake}
-          />
-        ) : (
-          <ExperimentStage
-            stepIndex={stepIndex}
-            answers={answers}
-            nodeLookup={nodeLookup}
-            onChangeAnswers={setAnswers}
-            onStepChange={setStepIndex}
-            onFinish={handleFinish}
-          />
-        )}
-      </div>
-    </main>
+      </main>
+    </>
   );
 }

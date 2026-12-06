@@ -484,14 +484,14 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
           </div>
         )
       ) : (
-        <div className="flex h-full w-full items-center justify-center text-sm text-[#b9c3d4]">
+        <div className="flex h-full w-full items-center justify-center text-sm text-[var(--text-secondary)]">
           {loadError ? (
             <div className="rounded-xl border border-red-400/30 bg-red-950/30 px-5 py-3 text-red-200">
               {loadError}
             </div>
           ) : (
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-[#080c16]/80 px-5 py-2.5 backdrop-blur-md">
-              <Sparkles className="h-4 w-4 animate-pulse text-[#e4b363]" />
+            <div className="inline-flex items-center gap-2.5 rounded-[var(--radius-control)] border border-white/12 bg-[var(--bg-panel-solid)]/80 px-5 py-2.5 backdrop-blur-md">
+              <Sparkles className="h-4 w-4 animate-pulse text-[var(--accent-gold-light)]" />
               <span>正在编织 144 颗双界星辰与 18 条跨界光弧…</span>
             </div>
           )}
@@ -503,13 +503,13 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
         <section className="pointer-events-none fixed left-3 right-3 top-[76px] z-20 flex flex-col gap-2.5 md:left-6 md:right-auto md:w-[376px]">
           <div
             data-testid="universe-stats"
-            className="pointer-events-auto flex items-center justify-between gap-2 rounded-2xl border border-white/12 bg-[#070b15]/84 px-4 py-2.5 backdrop-blur-xl"
+            className="pointer-events-auto flex items-center justify-between gap-2 rounded-2xl border border-white/12 bg-[var(--bg-panel-solid)]/84 px-4 py-2.5 backdrop-blur-xl"
           >
             <div className="min-w-0">
-              <div className="text-[13px] font-medium text-[#b9c3d4]">双界全息坐标宇宙</div>
-              <div className="mt-0.5 whitespace-nowrap font-mono text-[12.5px] text-[#f5f2eb]">
-                6 大主义 · <span className="text-[#e4b363]">{graph.nodes.length}</span> 节点 ·{' '}
-                <span className="text-[#5ce1e6]">{graph.bridges.length}</span> 条星桥
+              <div className="text-[14px] font-medium text-[var(--text-secondary)]">双界全息坐标宇宙</div>
+              <div className="mt-0.5 whitespace-nowrap font-mono text-[14px] text-[var(--text-primary)]">
+                6 大主义 · <span className="text-[var(--accent-gold-light)]">{graph.nodes.length}</span> 节点 ·{' '}
+                <span className="text-[var(--accent-gold-light)]">{graph.bridges.length}</span> 条星桥
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
@@ -517,15 +517,15 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                 type="button"
                 data-testid="toggle-2d-view-btn"
                 onClick={() => setViewMode('2d')}
-                className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-white/15 bg-white/6 px-2.5 py-0.5 text-[13px] text-[#dce3ef] hover:text-white"
+                className="shrink-0 cursor-pointer whitespace-nowrap rounded-[var(--radius-control)] border border-white/15 bg-white/6 px-2.5 py-0.5 text-[14px] text-[var(--text-secondary)] hover:text-white"
               >
                 2D 列表
               </button>
               <span
-                className={`shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[13px] ${
+                className={`shrink-0 whitespace-nowrap rounded-[var(--radius-control)] border px-2.5 py-0.5 text-[14px] ${
                   horizonWorld === 'sky'
-                    ? 'border-[#e4b363]/40 bg-[#e4b363]/14 text-[#f6dfb2]'
-                    : 'border-[#5ce1e6]/40 bg-[#5ce1e6]/14 text-[#bff6fa]'
+                    ? 'border-[var(--accent-gold)]/40 bg-[var(--accent-gold)]/14 text-[var(--text-primary)]'
+                    : 'border-[var(--accent-gold)]/40 bg-[var(--accent-gold)]/14 text-[var(--text-primary)]'
                 }`}
               >
                 {horizonWorld === 'sky' ? '星空' : '深海'}
@@ -536,19 +536,19 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
           {onboardingOpen && (
             <div
               data-testid="universe-onboarding-card"
-              className="pointer-events-auto rounded-2xl border border-[#e4b363]/40 bg-[#070b15]/92 p-3.5 text-[13px] text-[#dce3ef] shadow-xl backdrop-blur-xl"
+              className="pointer-events-auto rounded-2xl border border-[var(--accent-gold)]/40 bg-[var(--bg-panel-solid)]/92 p-3.5 text-[14px] text-[var(--text-secondary)] shadow-xl backdrop-blur-xl"
             >
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#f6dfb2]">3D 星海探索指南（3 步）</span>
+                <span className="font-semibold text-[var(--text-primary)]">3D 星海探索指南（3 步）</span>
                 <button
                   type="button"
                   onClick={dismissOnboarding}
-                  className="cursor-pointer text-[13px] text-[#b9c3d4] hover:text-white"
+                  className="cursor-pointer text-[14px] text-[var(--text-secondary)] hover:text-white"
                 >
                   知道了
                 </button>
               </div>
-              <ol className="mt-2 space-y-1 text-[13px] text-[#b9c3d4]">
+              <ol className="mt-2 space-y-1 text-[14px] text-[var(--text-secondary)]">
                 <li>1. 拖拽旋转、滚轮缩放穿行星空与深海</li>
                 <li>2. 点击任意星辰展开知识卡并点亮坐标</li>
                 <li>3. 展开下方「跨界星桥」发现哲学与心理学共鸣</li>
@@ -560,22 +560,22 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
           {labResult && showPersonalProfile && (
             <div
               data-testid="universe-personal-badge"
-              className="pointer-events-auto rounded-2xl border border-[#e4b363]/35 bg-[#080e1c]/86 p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl"
+              className="pointer-events-auto rounded-2xl border border-[var(--accent-gold)]/35 bg-[#080e1c]/86 p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="text-[10.5px] tracking-[0.14em] text-[#e4b363]">
+                  <div className="text-[14px] tracking-[0.14em] text-[var(--accent-gold-light)]">
                     ✦ 我的星海坐标灯塔已点亮
                   </div>
-                  <div className="font-serif-display mt-0.5 text-[17px] font-bold text-[#f6f3ec]">
+                  <div className="font-serif-display mt-0.5 text-[17px] font-bold text-[var(--text-primary)]">
                     {labResult.archetypeTitle}
                   </div>
-                  <div className="text-[11px] text-[#b9c3d4]/80">{labResult.archetypeTagline}</div>
+                  <div className="text-[14px] text-[var(--text-secondary)]/80">{labResult.archetypeTagline}</div>
                 </div>
                 <button
                   type="button"
                   onClick={() => navigate('/lab')}
-                  className="shrink-0 cursor-pointer rounded-lg border border-white/12 bg-white/6 px-2.5 py-1 text-[11px] text-[#bff6fa] transition hover:border-[#5ce1e6]/50"
+                  className="shrink-0 cursor-pointer rounded-lg border border-white/12 bg-white/6 px-2.5 py-1 text-[14px] text-[var(--text-primary)] transition hover:border-[var(--accent-gold)]/50"
                 >
                   看海报
                 </button>
@@ -589,10 +589,10 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                       key={nid}
                       type="button"
                       onClick={() => handleSelectNode(nid)}
-                      className={`cursor-pointer rounded-full border px-2 py-0.5 text-[10.5px] transition ${
+                      className={`cursor-pointer rounded-[var(--radius-control)] border px-2 py-0.5 text-[14px] transition ${
                         un.world === 'sky'
-                          ? 'border-[#e4b363]/35 bg-[#e4b363]/12 text-[#f6dfb2] hover:border-[#e4b363]/70'
-                          : 'border-[#5ce1e6]/35 bg-[#5ce1e6]/12 text-[#bff6fa] hover:border-[#5ce1e6]/70'
+                          ? 'border-[var(--accent-gold)]/35 bg-[var(--accent-gold)]/12 text-[var(--text-primary)] hover:border-[var(--accent-gold)]/70'
+                          : 'border-[var(--accent-gold)]/35 bg-[var(--accent-gold)]/12 text-[var(--text-primary)] hover:border-[var(--accent-gold)]/70'
                       }`}
                     >
                       ✦ {un.title}
@@ -604,7 +604,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
           )}
 
           {/* Shortest Path Accordion */}
-          <div className="pointer-events-auto overflow-hidden rounded-2xl border border-white/12 bg-[#070b15]/84 backdrop-blur-xl">
+          <div className="pointer-events-auto overflow-hidden rounded-2xl border border-white/12 bg-[var(--bg-panel-solid)]/84 backdrop-blur-xl">
             <button
               type="button"
               data-testid="path-panel-toggle"
@@ -617,11 +617,11 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
               }}
               className="flex w-full cursor-pointer items-center justify-between px-4 py-2.5 text-left transition hover:bg-white/4"
             >
-              <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#f5f2eb]">
-                <GitBranch className="h-3.5 w-3.5 text-[#5ce1e6]" />
+              <span className="inline-flex items-center gap-2 text-[14px] font-medium text-[var(--text-primary)]">
+                <GitBranch className="h-3.5 w-3.5 text-[var(--accent-gold-light)]" />
                 <span>思想最短路径寻路</span>
               </span>
-              <span className="text-[11px] text-[#7c89a0]">
+              <span className="text-[14px] text-[var(--text-muted)]">
                 {activePath ? `已亮起 ${activePath.steps.length} 跳` : pathPanelOpen ? '收起' : '展开'}
               </span>
             </button>
@@ -629,7 +629,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
             {pathPanelOpen && (
               <div className="thin-scroll max-h-[calc(100vh-295px)] space-y-2.5 overflow-y-auto border-t border-white/10 p-3.5">
                 <div>
-                  <div className="mb-1.5 text-[10.5px] tracking-[0.12em] text-[#7c89a0]">
+                  <div className="mb-1.5 text-[14px] tracking-[0.12em] text-[var(--text-muted)]">
                     一键体验跨时空代表路径
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -641,12 +641,12 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                         onClick={() => handleApplyCuratedPath(idx)}
                         className={`cursor-pointer rounded-xl border px-3 py-2 text-left transition ${
                           pathActive && fromNodeId === cp.fromNodeId && toNodeId === cp.toNodeId
-                            ? 'border-[#5ce1e6]/55 bg-[#5ce1e6]/14 text-[#ebfdff]'
-                            : 'border-white/10 bg-white/4 text-[#dce3ef] hover:border-white/25 hover:bg-white/8'
+                            ? 'border-[var(--accent-gold)]/55 bg-[var(--accent-gold)]/14 text-[var(--text-primary)]'
+                            : 'border-white/10 bg-white/4 text-[var(--text-secondary)] hover:border-white/25 hover:bg-white/8'
                         }`}
                       >
-                        <div className="text-[12px] font-medium">{cp.title}</div>
-                        <div className="mt-0.5 text-[10.5px] text-[#7c89a0]">{cp.subtitle}</div>
+                        <div className="text-[14px] font-medium">{cp.title}</div>
+                        <div className="mt-0.5 text-[14px] text-[var(--text-muted)]">{cp.subtitle}</div>
                       </button>
                     ))}
                   </div>
@@ -654,7 +654,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
 
                 {/* Custom From/To selectors */}
                 <div className="space-y-2 border-t border-white/8 pt-2.5">
-                  <div className="flex items-center justify-between text-[10.5px] text-[#7c89a0]">
+                  <div className="flex items-center justify-between text-[14px] text-[var(--text-muted)]">
                     <span>自定义起止星辰</span>
                     <button
                       type="button"
@@ -664,7 +664,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                         setToNodeId(tmp);
                         if (pathActive) setPathActive(true);
                       }}
-                      className="inline-flex cursor-pointer items-center gap-1 text-[#bff6fa] hover:underline"
+                      className="inline-flex cursor-pointer items-center gap-1 text-[var(--text-primary)] hover:underline"
                     >
                       <ArrowLeftRight className="h-3 w-3" />
                       <span>对调</span>
@@ -678,7 +678,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                       setFromNodeId(e.target.value);
                       setPathActive(true);
                     }}
-                    className="w-full rounded-lg border border-white/12 bg-[#040812] px-2.5 py-1.5 text-[12px] text-[#f5f2eb] outline-none focus:border-[#5ce1e6]/60"
+                    className="w-full rounded-lg border border-white/12 bg-[var(--bg-panel-solid)] px-2.5 py-1.5 text-[14px] text-[var(--text-primary)] outline-none focus:border-[var(--accent-gold)]/60"
                   >
                     {groupedNodesByIsm.map((grp) => (
                       <optgroup key={grp.ismId} label={`${grp.world === 'sky' ? '↑ ' : '↓ '}${grp.title}`}>
@@ -698,7 +698,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                       setToNodeId(e.target.value);
                       setPathActive(true);
                     }}
-                    className="w-full rounded-lg border border-white/12 bg-[#040812] px-2.5 py-1.5 text-[12px] text-[#f5f2eb] outline-none focus:border-[#e4b363]/60"
+                    className="w-full rounded-lg border border-white/12 bg-[var(--bg-panel-solid)] px-2.5 py-1.5 text-[14px] text-[var(--text-primary)] outline-none focus:border-[var(--accent-gold)]/60"
                   >
                     {groupedNodesByIsm.map((grp) => (
                       <optgroup key={grp.ismId} label={`${grp.world === 'sky' ? '↑ ' : '↓ '}${grp.title}`}>
@@ -718,7 +718,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                         setPathActive(true);
                         setSliderVal(100);
                       }}
-                      className="flex-1 cursor-pointer rounded-lg border border-[#5ce1e6]/45 bg-[#5ce1e6]/16 py-1.5 text-[12px] font-medium text-[#bff6fa] transition hover:bg-[#5ce1e6]/25"
+                      className="flex-1 cursor-pointer rounded-lg border border-[var(--accent-gold)]/45 bg-[var(--accent-gold)]/16 py-1.5 text-[14px] font-medium text-[var(--text-primary)] transition hover:bg-[var(--accent-gold)]/25"
                     >
                       点亮思想链路
                     </button>
@@ -726,7 +726,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                       <button
                         type="button"
                         onClick={() => setPathActive(false)}
-                        className="cursor-pointer rounded-lg border border-white/12 bg-white/5 px-3 py-1.5 text-[12px] text-[#b9c3d4] hover:text-white"
+                        className="cursor-pointer rounded-lg border border-white/12 bg-white/5 px-3 py-1.5 text-[14px] text-[var(--text-secondary)] hover:text-white"
                       >
                         清除
                       </button>
@@ -754,21 +754,21 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                           }}
                           className={`block w-full cursor-pointer rounded-lg border px-2.5 py-1.5 text-left transition ${
                             step.kind === 'bridge'
-                              ? 'border-[#e4b363]/45 bg-[#e4b363]/12 text-[#f6dfb2]'
-                              : 'border-white/8 bg-white/3 text-[#b9c3d4] hover:border-white/20'
+                              ? 'border-[var(--accent-gold)]/45 bg-[var(--accent-gold)]/12 text-[var(--text-primary)]'
+                              : 'border-white/8 bg-white/3 text-[var(--text-secondary)] hover:border-white/20'
                           }`}
                         >
-                          <div className="flex items-center justify-between text-[11px]">
-                            <span className="font-medium text-[#f5f2eb]">
+                          <div className="flex items-center justify-between text-[14px]">
+                            <span className="font-medium text-[var(--text-primary)]">
                               {i + 1}. → {toName}
                             </span>
                             {step.kind === 'bridge' && (
-                              <span className="rounded bg-[#e4b363]/20 px-1.5 py-0.5 text-[9.5px] text-[#f6dfb2]">
+                              <span className="rounded bg-[var(--accent-gold)]/20 px-1.5 py-0.5 text-[9.5px] text-[var(--text-primary)]">
                                 跨界星桥
                               </span>
                             )}
                           </div>
-                          <div className="mt-0.5 text-[10.5px] opacity-80">{step.label}</div>
+                          <div className="mt-0.5 text-[14px] opacity-80">{step.label}</div>
                         </button>
                       );
                     })}
@@ -779,7 +779,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
           </div>
 
           {/* Interactive Star-Bridge Directory Accordion */}
-          <div className="pointer-events-auto overflow-hidden rounded-2xl border border-white/12 bg-[#070b15]/84 backdrop-blur-xl">
+          <div className="pointer-events-auto overflow-hidden rounded-2xl border border-white/12 bg-[var(--bg-panel-solid)]/84 backdrop-blur-xl">
             <button
               type="button"
               data-testid="bridge-panel-toggle"
@@ -792,11 +792,11 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
               }}
               className="flex w-full cursor-pointer items-center justify-between px-4 py-2.5 text-left transition hover:bg-white/4"
             >
-              <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#f5f2eb]">
-                <Sparkles className="h-3.5 w-3.5 text-[#e4b363]" />
+              <span className="inline-flex items-center gap-2 text-[14px] font-medium text-[var(--text-primary)]">
+                <Sparkles className="h-3.5 w-3.5 text-[var(--accent-gold-light)]" />
                 <span>跨界星桥导览（{graph.bridges.length}）</span>
               </span>
-              <span className="text-[11px] text-[#7c89a0]">
+              <span className="text-[14px] text-[var(--text-muted)]">
                 {selectedBridgeData
                   ? `${selectedBridgeData.fromNode.title} ↔ ${selectedBridgeData.toNode.title}`
                   : bridgePanelOpen
@@ -808,7 +808,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
             {bridgePanelOpen && (
               <div className="thin-scroll max-h-[calc(100vh-318px)] space-y-2.5 overflow-y-auto border-t border-white/10 p-3.5">
                 <div>
-                  <div className="mb-1.5 text-[10.5px] tracking-[0.12em] text-[#e4b363]">
+                  <div className="mb-1.5 text-[14px] tracking-[0.12em] text-[var(--accent-gold-light)]">
                     跨双界星桥 · 星空 ⇄ 深海（{groupedBridges.cross.length}）
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -825,21 +825,21 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                           onClick={() => handleSelectBridge(br.id)}
                           className={`cursor-pointer rounded-xl border px-3 py-2 text-left transition ${
                             active
-                              ? 'border-[#e4b363]/70 bg-[#e4b363]/16 text-[#f6f3ec]'
-                              : 'border-white/10 bg-white/4 text-[#dce3ef] hover:border-white/25 hover:bg-white/8'
+                              ? 'border-[var(--accent-gold)]/70 bg-[var(--accent-gold)]/16 text-[var(--text-primary)]'
+                              : 'border-white/10 bg-white/4 text-[var(--text-secondary)] hover:border-white/25 hover:bg-white/8'
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-2 text-[12px] font-medium">
+                          <div className="flex items-center justify-between gap-2 text-[14px] font-medium">
                             <span>
                               {fNode.title} {br.bidirectional ? '⇄' : '→'} {tNode.title}
                             </span>
                             {br.bidirectional && (
-                              <span className="shrink-0 rounded bg-[#e4b363]/20 px-1.5 py-0.5 text-[9.5px] text-[#f6dfb2]">
+                              <span className="shrink-0 rounded bg-[var(--accent-gold)]/20 px-1.5 py-0.5 text-[9.5px] text-[var(--text-primary)]">
                                 双向共振
                               </span>
                             )}
                           </div>
-                          <div className="mt-0.5 truncate text-[10.5px] text-[#7c89a0]">
+                          <div className="mt-0.5 truncate text-[14px] text-[var(--text-muted)]">
                             {br.relation}
                           </div>
                         </button>
@@ -849,7 +849,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                 </div>
 
                 <div className="border-t border-white/8 pt-2.5">
-                  <div className="mb-1.5 text-[10.5px] tracking-[0.12em] text-[#5ce1e6]">
+                  <div className="mb-1.5 text-[14px] tracking-[0.12em] text-[var(--accent-gold-light)]">
                     同界哲学 / 心理星链（{groupedBridges.same.length}）
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -865,19 +865,19 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                           onClick={() => handleSelectBridge(br.id)}
                           className={`cursor-pointer rounded-xl border px-3 py-2 text-left transition ${
                             active
-                              ? 'border-[#5ce1e6]/70 bg-[#5ce1e6]/16 text-[#ebfdff]'
-                              : 'border-white/10 bg-white/4 text-[#dce3ef] hover:border-white/25 hover:bg-white/8'
+                              ? 'border-[var(--accent-gold)]/70 bg-[var(--accent-gold)]/16 text-[var(--text-primary)]'
+                              : 'border-white/10 bg-white/4 text-[var(--text-secondary)] hover:border-white/25 hover:bg-white/8'
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-2 text-[12px] font-medium">
+                          <div className="flex items-center justify-between gap-2 text-[14px] font-medium">
                             <span>
                               {fNode.title} {br.bidirectional ? '⇄' : '→'} {tNode.title}
                             </span>
-                            <span className="shrink-0 text-[10px] text-[#7c89a0]">
+                            <span className="shrink-0 text-[14px] text-[var(--text-muted)]">
                               {br.fromWorld === 'sky' ? '星空同界' : '深海同界'}
                             </span>
                           </div>
-                          <div className="mt-0.5 truncate text-[10.5px] text-[#7c89a0]">
+                          <div className="mt-0.5 truncate text-[14px] text-[var(--text-muted)]">
                             {br.relation}
                           </div>
                         </button>
@@ -895,16 +895,16 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
       {viewMode === '3d' && (
         <nav
           aria-label="三维视角预设"
-          className="pointer-events-auto fixed bottom-4 left-3 z-20 flex max-w-[calc(100vw-24px)] flex-wrap items-center gap-1 rounded-2xl border border-white/12 bg-[#070b15]/86 p-1.5 backdrop-blur-xl md:bottom-5 md:left-6"
+          className="pointer-events-auto fixed bottom-4 left-3 z-20 flex max-w-[calc(100vw-24px)] flex-wrap items-center gap-1 rounded-2xl border border-white/12 bg-[var(--bg-panel-solid)]/86 p-1.5 backdrop-blur-xl md:bottom-5 md:left-6"
         >
           <button
             type="button"
             data-testid="preset-overview"
             onClick={handleResetOverview}
-            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[13px] transition ${
+            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[14px] transition ${
               activePreset === 'overview' && !rightOverlayActive
-                ? 'bg-white/15 text-[#f5f2eb]'
-                : 'text-[#b9c3d4] hover:bg-white/6 hover:text-white'
+                ? 'bg-white/15 text-[var(--text-primary)]'
+                : 'text-[var(--text-secondary)] hover:bg-white/6 hover:text-white'
             }`}
           >
             <Compass className="h-3.5 w-3.5" />
@@ -918,13 +918,13 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
               setActivePreset('sky');
               issueCamera({ kind: 'sky' });
             }}
-            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[13px] transition ${
+            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[14px] transition ${
               activePreset === 'sky'
-                ? 'border border-[#e4b363]/40 bg-[#e4b363]/16 text-[#f6dfb2]'
-                : 'text-[#b9c3d4] hover:bg-white/6 hover:text-white'
+                ? 'border border-[var(--accent-gold)]/40 bg-[var(--accent-gold)]/16 text-[var(--text-primary)]'
+                : 'text-[var(--text-secondary)] hover:bg-white/6 hover:text-white'
             }`}
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#e4b363]" />
+            <Sparkles className="h-3.5 w-3.5 text-[var(--accent-gold-light)]" />
             <span>星空</span>
           </button>
 
@@ -935,13 +935,13 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
               setActivePreset('sea');
               issueCamera({ kind: 'sea' });
             }}
-            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[13px] transition ${
+            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[14px] transition ${
               activePreset === 'sea'
-                ? 'border border-[#5ce1e6]/40 bg-[#5ce1e6]/16 text-[#bff6fa]'
-                : 'text-[#b9c3d4] hover:bg-white/6 hover:text-white'
+                ? 'border border-[var(--accent-gold)]/40 bg-[var(--accent-gold)]/16 text-[var(--text-primary)]'
+                : 'text-[var(--text-secondary)] hover:bg-white/6 hover:text-white'
             }`}
           >
-            <Waves className="h-3.5 w-3.5 text-[#5ce1e6]" />
+            <Waves className="h-3.5 w-3.5 text-[var(--accent-gold-light)]" />
             <span>深海</span>
           </button>
 
@@ -952,10 +952,10 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
               setActivePreset('bridges');
               issueCamera({ kind: 'bridges' });
             }}
-            className={`hidden h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[13px] transition sm:inline-flex ${
+            className={`hidden h-8 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[14px] transition sm:inline-flex ${
               activePreset === 'bridges'
-                ? 'bg-white/15 text-[#f5f2eb]'
-                : 'text-[#b9c3d4] hover:bg-white/6 hover:text-white'
+                ? 'bg-white/15 text-[var(--text-primary)]'
+                : 'text-[var(--text-secondary)] hover:bg-white/6 hover:text-white'
             }`}
           >
             <span>星桥海平</span>
@@ -973,10 +973,10 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                   issueCamera({ kind: 'profile' });
                 }
               }}
-              className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border px-3 text-[13px] transition ${
+              className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border px-3 text-[14px] transition ${
                 showPersonalProfile
-                  ? 'border-[#e4b363]/55 bg-[#e4b363]/20 text-[#f6dfb2]'
-                  : 'border-white/12 bg-white/5 text-[#b9c3d4] hover:text-white'
+                  ? 'border-[var(--accent-gold)]/55 bg-[var(--accent-gold)]/20 text-[var(--text-primary)]'
+                  : 'border-white/12 bg-white/5 text-[var(--text-secondary)] hover:text-white'
               }`}
             >
               <span>我的坐标</span>
@@ -985,7 +985,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
             <button
               type="button"
               onClick={() => navigate('/lab')}
-              className="hidden h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-[#5ce1e6]/35 bg-[#5ce1e6]/12 px-3 text-[13px] text-[#bff6fa] transition hover:bg-[#5ce1e6]/22 sm:inline-flex"
+              className="hidden h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--accent-gold)]/35 bg-[var(--accent-gold)]/12 px-3 text-[14px] text-[var(--text-primary)] transition hover:bg-[var(--accent-gold)]/22 sm:inline-flex"
             >
               <span>测出个人坐标</span>
             </button>
@@ -1000,31 +1000,31 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
             type="button"
             data-testid="timeline-expand-btn"
             onClick={() => setTimelineOpen(true)}
-            className="pointer-events-auto fixed bottom-5 right-6 z-20 hidden cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-[#070b15]/86 px-4 py-2 text-[13px] text-[#f5f2eb] backdrop-blur-xl transition hover:border-[#e4b363]/55 md:inline-flex"
+            className="pointer-events-auto fixed bottom-5 right-6 z-20 hidden cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-white/15 bg-[var(--bg-panel-solid)]/86 px-4 py-2 text-[14px] text-[var(--text-primary)] backdrop-blur-xl transition hover:border-[var(--accent-gold)]/55 md:inline-flex"
           >
-            <History className="h-4 w-4 text-[#e4b363]" />
+            <History className="h-4 w-4 text-[var(--accent-gold-light)]" />
             <span>播放思想史</span>
           </button>
         ) : (
-          <div className="pointer-events-auto fixed bottom-5 right-6 z-20 flex w-[410px] items-center gap-3 rounded-2xl border border-white/12 bg-[#070b15]/88 px-4 py-2.5 backdrop-blur-xl">
+          <div className="pointer-events-auto fixed bottom-5 right-6 z-20 flex w-[410px] items-center gap-3 rounded-2xl border border-white/12 bg-[var(--bg-panel-solid)]/88 px-4 py-2.5 backdrop-blur-xl">
             <button
               type="button"
               data-testid="timeline-toggle"
               aria-label={timelinePlaying ? '暂停时间轴' : '播放思想时间轴'}
               onClick={handleTogglePlayTimeline}
-              className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-xl border border-[#e4b363]/35 bg-[#e4b363]/14 text-[#f6dfb2] transition hover:bg-[#e4b363]/25"
+              className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-xl border border-[var(--accent-gold)]/35 bg-[var(--accent-gold)]/14 text-[var(--text-primary)] transition hover:bg-[var(--accent-gold)]/25"
             >
               {timelinePlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             </button>
 
             <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between text-[13px]">
-                <span className="inline-flex items-center gap-1 font-medium text-[#f5f2eb]">
-                  <History className="h-3.5 w-3.5 text-[#e4b363]" />
+              <div className="flex items-center justify-between text-[14px]">
+                <span className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)]">
+                  <History className="h-3.5 w-3.5 text-[var(--accent-gold-light)]" />
                   <span>{formatHistoricalYear(activeYear)}</span>
-                  <span className="text-[#7c89a0]">· {activeEra.shortLabel}</span>
+                  <span className="text-[var(--text-muted)]">· {activeEra.shortLabel}</span>
                 </span>
-                <span data-testid="timeline-unlocked-count" className="font-mono text-[12px] text-[#5ce1e6]">
+                <span data-testid="timeline-unlocked-count" className="font-mono text-[14px] text-[var(--accent-gold-light)]">
                   {unlockedCount} / {graph.nodes.length}
                 </span>
               </div>
@@ -1040,7 +1040,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                   setTimelinePlaying(false);
                   setSliderVal(Number(e.target.value));
                 }}
-                className="mt-1 h-1.5 w-full cursor-pointer accent-[#e4b363]"
+                className="mt-1 h-1.5 w-full cursor-pointer accent-[#D9A441]"
               />
             </div>
 
@@ -1052,7 +1052,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                   setTimelinePlaying(false);
                   setSliderVal(yearToSlider(2026));
                 }}
-                className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-xl border border-white/12 bg-white/5 text-[#b9c3d4] hover:text-white"
+                className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-xl border border-white/12 bg-white/5 text-[var(--text-secondary)] hover:text-white"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
               </button>
@@ -1065,7 +1065,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                 setTimelinePlaying(false);
                 setTimelineOpen(false);
               }}
-              className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-xl border border-white/12 bg-white/5 text-[#b9c3d4] hover:text-white"
+              className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-xl border border-white/12 bg-white/5 text-[var(--text-secondary)] hover:text-white"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -1077,11 +1077,11 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
       {selectedBridgeData && !selectedUniverseNode && (
         <aside
           data-testid="bridge-dialogue-card"
-          className="fixed inset-x-3 bottom-3 top-20 z-30 flex flex-col overflow-hidden rounded-2xl border border-white/14 border-t-2 border-t-[#e4b363]/70 bg-[#0b0f1a]/95 shadow-[-20px_20px_70px_rgba(0,0,0,0.68)] backdrop-blur-2xl md:inset-x-auto md:bottom-5 md:right-3 md:top-[78px] md:w-[424px]"
+          className="fixed inset-x-3 bottom-3 top-20 z-30 flex flex-col overflow-hidden rounded-2xl border border-white/14 border-t-2 border-t-[#D9A441]/70 bg-[var(--bg-panel-solid)]/95 shadow-[-20px_20px_70px_rgba(0,0,0,0.68)] backdrop-blur-2xl md:inset-x-auto md:bottom-5 md:right-3 md:top-[78px] md:w-[424px]"
         >
           <div className="shrink-0 border-b border-white/8 px-5 pb-3.5 pt-4">
             <div className="flex items-center justify-between">
-              <span className="rounded-full border border-[#e4b363]/45 bg-[#e4b363]/14 px-2.5 py-0.5 text-[11px] text-[#f6dfb2]">
+              <span className="rounded-[var(--radius-control)] border border-[var(--accent-gold)]/45 bg-[var(--accent-gold)]/14 px-2.5 py-0.5 text-[14px] text-[var(--text-primary)]">
                 {selectedBridgeData.bridge.bidirectional
                   ? '✦ 双向共振星桥'
                   : selectedBridgeData.bridge.isCrossWorld
@@ -1093,14 +1093,14 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                 data-testid="close-bridge-card"
                 aria-label="关闭星桥对话"
                 onClick={() => setSelectedBridgeId(null)}
-                className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg border border-white/10 bg-white/5 text-[#b9c3d4] hover:text-white"
+                className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg border border-white/10 bg-white/5 text-[var(--text-secondary)] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <h2 className="font-serif-display mt-2.5 text-[21px] font-bold leading-snug text-[#f5f2eb]">
+            <h2 className="font-serif-display mt-2.5 text-[21px] font-bold leading-snug text-[var(--text-primary)]">
               {selectedBridgeData.fromNode.title}{' '}
-              <span className="text-[#5ce1e6]">
+              <span className="text-[var(--accent-gold-light)]">
                 {selectedBridgeData.bridge.bidirectional ? '⇄' : '↔'}
               </span>{' '}
               {selectedBridgeData.toNode.title}
@@ -1112,16 +1112,16 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
             <div
               className={`rounded-2xl border p-4 ${
                 selectedBridgeData.fromNode.world === 'sky'
-                  ? 'border-[#e4b363]/35 bg-[#e4b363]/[0.07]'
-                  : 'border-[#5ce1e6]/35 bg-[#5ce1e6]/[0.07]'
+                  ? 'border-[var(--accent-gold)]/35 bg-[var(--accent-gold)]/[0.07]'
+                  : 'border-[var(--accent-gold)]/35 bg-[var(--accent-gold)]/[0.07]'
               }`}
             >
-              <div className="flex items-center justify-between text-[11px]">
+              <div className="flex items-center justify-between text-[14px]">
                 <span
                   className={
                     selectedBridgeData.fromNode.world === 'sky'
-                      ? 'text-[#f6dfb2]'
-                      : 'text-[#bff6fa]'
+                      ? 'text-[var(--text-primary)]'
+                      : 'text-[var(--text-primary)]'
                   }
                 >
                   {selectedBridgeData.fromNode.world === 'sky' ? '↑ 星空 · ' : '↓ 深海 · '}
@@ -1131,19 +1131,19 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                   type="button"
                   data-testid="bridge-open-from-node"
                   onClick={() => handleSelectNode(selectedBridgeData.fromNode.id)}
-                  className="inline-flex cursor-pointer items-center gap-1 text-[#f5f2eb] underline decoration-white/25 underline-offset-2 hover:text-[#e4b363]"
+                  className="inline-flex cursor-pointer items-center gap-1 text-[var(--text-primary)] underline decoration-white/25 underline-offset-2 hover:text-[var(--accent-gold-light)]"
                 >
                   <span>展开完整节点卡片</span>
                   <ExternalLink className="h-3 w-3" />
                 </button>
               </div>
-              <div className="font-serif-display mt-1.5 text-[18px] font-bold text-[#f5f2eb]">
+              <div className="font-serif-display mt-1.5 text-[18px] font-bold text-[var(--text-primary)]">
                 {selectedBridgeData.fromNode.title}
               </div>
-              <div className="text-[11px] uppercase tracking-[0.06em] text-[#7c89a0]">
+              <div className="text-[14px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
                 {selectedBridgeData.fromNode.enTitle}
               </div>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-[#dce3ef]">
+              <p className="mt-2 text-[14px] leading-relaxed text-[var(--text-secondary)]">
                 {selectedBridgeData.fromNode.rawNode.definition}
               </p>
             </div>
@@ -1165,16 +1165,16 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
             <div
               className={`rounded-2xl border p-4 ${
                 selectedBridgeData.toNode.world === 'sky'
-                  ? 'border-[#e4b363]/35 bg-[#e4b363]/[0.07]'
-                  : 'border-[#5ce1e6]/35 bg-[#5ce1e6]/[0.07]'
+                  ? 'border-[var(--accent-gold)]/35 bg-[var(--accent-gold)]/[0.07]'
+                  : 'border-[var(--accent-gold)]/35 bg-[var(--accent-gold)]/[0.07]'
               }`}
             >
-              <div className="flex items-center justify-between text-[11px]">
+              <div className="flex items-center justify-between text-[14px]">
                 <span
                   className={
                     selectedBridgeData.toNode.world === 'sky'
-                      ? 'text-[#f6dfb2]'
-                      : 'text-[#bff6fa]'
+                      ? 'text-[var(--text-primary)]'
+                      : 'text-[var(--text-primary)]'
                   }
                 >
                   {selectedBridgeData.toNode.world === 'sky' ? '↑ 星空 · ' : '↓ 深海 · '}
@@ -1184,19 +1184,19 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                   type="button"
                   data-testid="bridge-open-to-node"
                   onClick={() => handleSelectNode(selectedBridgeData.toNode.id)}
-                  className="inline-flex cursor-pointer items-center gap-1 text-[#f5f2eb] underline decoration-white/25 underline-offset-2 hover:text-[#5ce1e6]"
+                  className="inline-flex cursor-pointer items-center gap-1 text-[var(--text-primary)] underline decoration-white/25 underline-offset-2 hover:text-[var(--accent-gold-light)]"
                 >
                   <span>展开完整节点卡片</span>
                   <ExternalLink className="h-3 w-3" />
                 </button>
               </div>
-              <div className="font-serif-display mt-1.5 text-[18px] font-bold text-[#f5f2eb]">
+              <div className="font-serif-display mt-1.5 text-[18px] font-bold text-[var(--text-primary)]">
                 {selectedBridgeData.toNode.title}
               </div>
-              <div className="text-[11px] uppercase tracking-[0.06em] text-[#7c89a0]">
+              <div className="text-[14px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
                 {selectedBridgeData.toNode.enTitle}
               </div>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-[#dce3ef]">
+              <p className="mt-2 text-[14px] leading-relaxed text-[var(--text-secondary)]">
                 {selectedBridgeData.toNode.rawNode.definition}
               </p>
             </div>
@@ -1213,7 +1213,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                 setPathActive(true);
                 setSelectedBridgeId(null);
               }}
-              className="flex-1 cursor-pointer rounded-xl border border-[#5ce1e6]/45 bg-[#5ce1e6]/16 py-2 text-[12px] font-medium text-[#bff6fa] transition hover:bg-[#5ce1e6]/25"
+              className="flex-1 cursor-pointer rounded-xl border border-[var(--accent-gold)]/45 bg-[var(--accent-gold)]/16 py-2 text-[14px] font-medium text-[var(--text-primary)] transition hover:bg-[var(--accent-gold)]/25"
             >
               设为最短路径起止
             </button>
@@ -1223,7 +1223,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                 setActivePreset('bridges');
                 issueCamera({ kind: 'bridges' });
               }}
-              className="cursor-pointer rounded-xl border border-white/12 bg-white/6 px-3.5 py-2 text-[12px] text-[#dce3ef] hover:bg-white/12"
+              className="cursor-pointer rounded-xl border border-white/12 bg-white/6 px-3.5 py-2 text-[14px] text-[var(--text-secondary)] hover:bg-white/12"
             >
               星桥海平视角
             </button>
@@ -1233,39 +1233,39 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
 
       {/* Selected Hub Floating Quick Card */}
       {selectedHubData && !selectedUniverseNode && (
-        <aside className="fixed inset-x-3 top-20 z-20 rounded-2xl border border-white/14 bg-[#0b0f1a]/92 p-5 shadow-2xl backdrop-blur-2xl md:inset-x-auto md:right-6 md:top-[78px] md:w-[340px]">
+        <aside className="fixed inset-x-3 top-20 z-20 rounded-2xl border border-white/14 bg-[var(--bg-panel-solid)]/92 p-5 shadow-2xl backdrop-blur-2xl md:inset-x-auto md:right-6 md:top-[78px] md:w-[340px]">
           <div className="flex items-start justify-between">
             <div>
               <span
-                className={`inline-block rounded-full border px-2.5 py-0.5 text-[10.5px] ${
+                className={`inline-block rounded-[var(--radius-control)] border px-2.5 py-0.5 text-[14px] ${
                   selectedHubData.ism.world === 'sky'
-                    ? 'border-[#e4b363]/40 bg-[#e4b363]/14 text-[#f6dfb2]'
-                    : 'border-[#5ce1e6]/40 bg-[#5ce1e6]/14 text-[#bff6fa]'
+                    ? 'border-[var(--accent-gold)]/40 bg-[var(--accent-gold)]/14 text-[var(--text-primary)]'
+                    : 'border-[var(--accent-gold)]/40 bg-[var(--accent-gold)]/14 text-[var(--text-primary)]'
                 }`}
               >
                 {selectedHubData.hub.subtitle}
               </span>
-              <h2 className="font-serif-display mt-2 text-2xl font-bold text-[#f5f2eb]">
+              <h2 className="font-serif-display mt-2 text-2xl font-bold text-[var(--text-primary)]">
                 {selectedHubData.ism.title}
               </h2>
-              <p className="mt-0.5 text-[11px] uppercase tracking-[0.12em] text-[#7c89a0]">
+              <p className="mt-0.5 text-[14px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
                 {selectedHubData.ism.enTitle}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setSelectedHubIsmId(null)}
-              className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg border border-white/10 bg-white/5 text-[#b9c3d4] hover:text-white"
+              className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg border border-white/10 bg-white/5 text-[var(--text-secondary)] hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
-          <p className="mt-3 text-[13px] leading-relaxed text-[#dce3ef]">{selectedHubData.ism.summary}</p>
+          <p className="mt-3 text-[14px] leading-relaxed text-[var(--text-secondary)]">{selectedHubData.ism.summary}</p>
           <div className="mt-4 flex gap-2">
             <button
               type="button"
               onClick={() => navigate(`/${selectedHubData.ism.world}/${selectedHubData.ism.id}`)}
-              className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/8 py-2 text-[12px] text-[#f5f2eb] transition hover:bg-white/15"
+              className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/8 py-2 text-[14px] text-[var(--text-primary)] transition hover:bg-white/15"
             >
               <span>主视界</span>
               <ExternalLink className="h-3 w-3" />
@@ -1273,10 +1273,10 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
             <button
               type="button"
               onClick={() => navigate(`/${selectedHubData.ism.world}/${selectedHubData.ism.id}/graph`)}
-              className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border py-2 text-[12px] font-medium transition ${
+              className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border py-2 text-[14px] font-medium transition ${
                 selectedHubData.ism.world === 'sky'
-                  ? 'border-[#e4b363]/50 bg-[#e4b363]/16 text-[#f6dfb2] hover:bg-[#e4b363]/26'
-                  : 'border-[#5ce1e6]/50 bg-[#5ce1e6]/16 text-[#bff6fa] hover:bg-[#5ce1e6]/26'
+                  ? 'border-[var(--accent-gold)]/50 bg-[var(--accent-gold)]/16 text-[var(--text-primary)] hover:bg-[var(--accent-gold)]/26'
+                  : 'border-[var(--accent-gold)]/50 bg-[var(--accent-gold)]/16 text-[var(--text-primary)] hover:bg-[var(--accent-gold)]/26'
               }`}
             >
               <span>2D 单主义星图</span>
@@ -1301,7 +1301,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                   setPathPanelOpen(true);
                   setPathActive(true);
                 }}
-                className="cursor-pointer rounded-lg border border-white/12 bg-white/6 px-2.5 py-1 text-[11px] text-[#b9c3d4] transition hover:border-[#5ce1e6]/50 hover:text-[#bff6fa]"
+                className="cursor-pointer rounded-lg border border-white/12 bg-white/6 px-2.5 py-1 text-[14px] text-[var(--text-secondary)] transition hover:border-[var(--accent-gold)]/50 hover:text-[var(--text-primary)]"
               >
                 设为寻路起点
               </button>
@@ -1312,7 +1312,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                   setPathPanelOpen(true);
                   setPathActive(true);
                 }}
-                className="cursor-pointer rounded-lg border border-white/12 bg-white/6 px-2.5 py-1 text-[11px] text-[#b9c3d4] transition hover:border-[#e4b363]/50 hover:text-[#f6dfb2]"
+                className="cursor-pointer rounded-lg border border-white/12 bg-white/6 px-2.5 py-1 text-[14px] text-[var(--text-secondary)] transition hover:border-[var(--accent-gold)]/50 hover:text-[var(--text-primary)]"
               >
                 设为寻路终点
               </button>
@@ -1323,10 +1323,10 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                     `/${selectedUniverseNode.world}/${selectedUniverseNode.ismId}/node/${selectedUniverseNode.slug}`,
                   )
                 }
-                className={`ml-auto inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] transition ${
+                className={`ml-auto inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 text-[14px] transition ${
                   selectedUniverseNode.world === 'sky'
-                    ? 'border-[#e4b363]/40 bg-[#e4b363]/14 text-[#f6dfb2] hover:bg-[#e4b363]/24'
-                    : 'border-[#5ce1e6]/40 bg-[#5ce1e6]/14 text-[#bff6fa] hover:bg-[#5ce1e6]/24'
+                    ? 'border-[var(--accent-gold)]/40 bg-[var(--accent-gold)]/14 text-[var(--text-primary)] hover:bg-[var(--accent-gold)]/24'
+                    : 'border-[var(--accent-gold)]/40 bg-[var(--accent-gold)]/14 text-[var(--text-primary)] hover:bg-[var(--accent-gold)]/24'
                 }`}
               >
                 <span>2D 星图</span>

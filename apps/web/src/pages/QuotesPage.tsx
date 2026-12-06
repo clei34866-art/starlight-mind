@@ -44,7 +44,7 @@ function exportQuoteCardPng(item: QuoteItem): string {
   if (!ctx) return '';
 
   const isSea = item.world === 'sea';
-  const accent = isSea ? '#5ce1e6' : '#e4b363';
+  const accent = isSea ? '#D9A441' : '#D9A441';
   const g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, isSea ? '#04131c' : '#070b1a');
   g.addColorStop(1, '#040812');
@@ -147,7 +147,7 @@ export function QuotesPage({ onOpenSearch }: QuotesPageProps) {
       <main className="mx-auto w-full max-w-[1280px] px-5 pb-20 pt-24 md:px-10 md:pt-28">
         <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
           <div>
-            <div className="flex items-center gap-2 text-[13px] text-[var(--text-muted)]">
+            <div className="flex items-center gap-2 text-[14px] text-[var(--text-muted)]">
               <Quote className="h-4 w-4 text-[var(--accent-sky)]" />
               <span>双界 144 节点引文墙</span>
             </div>
@@ -160,7 +160,7 @@ export function QuotesPage({ onOpenSearch }: QuotesPageProps) {
           </div>
           <Link
             to="/glossary"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-4 py-2 text-[14px] text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+            className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-4 py-2 text-[14px] text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
           >
             <BookMarked className="h-4 w-4 text-[var(--accent-sea)]" />
             <span>前往术语词典</span>
@@ -194,19 +194,19 @@ export function QuotesPage({ onOpenSearch }: QuotesPageProps) {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <Tag tone={item.world}>{item.ismTitle}</Tag>
-                  <span className="text-[13px] text-[var(--text-muted)]">{item.node.title}</span>
+                  <span className="text-[14px] text-[var(--text-muted)]">{item.node.title}</span>
                 </div>
                 <blockquote className="mt-4">
                   <p className="font-serif-display text-[17px] leading-[1.7] text-[var(--text-primary)]">
                     “{item.node.quote.text}”
                   </p>
-                  <footer className="mt-2.5 text-[13px] text-[var(--text-muted)]">
+                  <footer className="mt-2.5 text-[14px] text-[var(--text-muted)]">
                     —— {item.node.quote.attribution}
                   </footer>
                 </blockquote>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[13px]">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[14px]">
                 <div className="flex items-center gap-3">
                   <button
                     type="button"

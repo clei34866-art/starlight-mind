@@ -57,7 +57,7 @@ export function TimelinePage({ onOpenSearch }: TimelinePageProps) {
 
       <main className="mx-auto w-full max-w-[1280px] px-5 pb-20 pt-24 md:px-10 md:pt-28">
         <header className="mb-8 border-b border-[var(--border-subtle)] pb-6">
-          <div className="flex items-center gap-2 text-[13px] text-[var(--text-muted)]">
+          <div className="flex items-center gap-2 text-[14px] text-[var(--text-muted)]">
             <History className="h-4 w-4 text-[var(--accent-sky)]" />
             <span>人物年表与代际影响谱系</span>
           </div>
@@ -91,7 +91,7 @@ export function TimelinePage({ onOpenSearch }: TimelinePageProps) {
                     key={id}
                     type="button"
                     onClick={() => setWorldFilter(id)}
-                    className={`cursor-pointer rounded-full border px-3.5 py-1 text-[13px] transition ${
+                    className={`cursor-pointer rounded-[var(--radius-control)] border px-3.5 py-1 text-[14px] transition ${
                       worldFilter === id
                         ? 'border-[var(--accent-sky-border)] bg-[var(--accent-sky-soft)] text-[var(--text-primary)]'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]'
@@ -125,11 +125,11 @@ export function TimelinePage({ onOpenSearch }: TimelinePageProps) {
                   >
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-[12px] font-semibold text-[var(--accent-sky)]">
+                        <span className="font-mono text-[14px] font-semibold text-[var(--accent-sky)]">
                           {t.years}
                         </span>
                         <Tag tone={t.world}>{t.ismTitle}</Tag>
-                        <span className="text-[13px] text-[var(--text-muted)]">
+                        <span className="text-[14px] text-[var(--text-muted)]">
                           {ERA_LABELS[t.era]}
                         </span>
                       </div>
@@ -138,7 +138,7 @@ export function TimelinePage({ onOpenSearch }: TimelinePageProps) {
                       </h2>
                       <p className="mt-1 text-[14px] text-[var(--text-secondary)]">{t.headline}</p>
                     </div>
-                    <div className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-[var(--accent-sky)]">
+                    <div className="inline-flex shrink-0 items-center gap-1 text-[14px] font-medium text-[var(--accent-sky)]">
                       <span>打开人物卡片</span>
                       <ArrowRight className="h-4 w-4" />
                     </div>
@@ -153,7 +153,7 @@ export function TimelinePage({ onOpenSearch }: TimelinePageProps) {
         {tab === 'lineage' && (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="overflow-x-auto rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 lg:col-span-8">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[13px] text-[var(--text-muted)]">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[14px] text-[var(--text-muted)]">
                 <span>点击人物节点查看上下游「师承 / 批判 / 演化」脉络</span>
                 <div className="flex items-center gap-4">
                   <span className="inline-flex items-center gap-1.5">
@@ -163,7 +163,7 @@ export function TimelinePage({ onOpenSearch }: TimelinePageProps) {
                     <span className="h-0.5 w-4 border-t border-dashed border-[#f87171]" /> 批判反叛
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-0.5 w-4 bg-[#e4b363]" /> 演化融合
+                    <span className="h-0.5 w-4 bg-[var(--accent-gold)]" /> 演化融合
                   </span>
                 </div>
               </div>
@@ -182,7 +182,7 @@ export function TimelinePage({ onOpenSearch }: TimelinePageProps) {
                       ? '#34d399'
                       : rel.kind === '批判/反叛'
                         ? '#f87171'
-                        : '#e4b363';
+                        : '#D9A441';
                   return (
                     <line
                       key={`${rel.from}-${rel.to}`}
@@ -203,7 +203,7 @@ export function TimelinePage({ onOpenSearch }: TimelinePageProps) {
                   const { x, y } = nodePos(t);
                   const selected = t.id === activeThinker.id;
                   const fill = t.world === 'sea' ? '#0b2b3b' : '#1b1d33';
-                  const stroke = t.world === 'sea' ? '#5ce1e6' : '#e4b363';
+                  const stroke = t.world === 'sea' ? '#D9A441' : '#D9A441';
                   return (
                     <g
                       key={t.id}
@@ -251,7 +251,7 @@ export function TimelinePage({ onOpenSearch }: TimelinePageProps) {
                 <div>
                   <div className="flex items-center justify-between">
                     <Tag tone={activeThinker.world}>{activeThinker.ismTitle}</Tag>
-                    <span className="font-mono text-[12px] text-[var(--text-muted)]">
+                    <span className="font-mono text-[14px] text-[var(--text-muted)]">
                       {activeThinker.years}
                     </span>
                   </div>
@@ -264,7 +264,7 @@ export function TimelinePage({ onOpenSearch }: TimelinePageProps) {
                 </div>
 
                 <div className="space-y-2 border-t border-[var(--border-subtle)] pt-3">
-                  <div className="text-[13px] font-medium text-[var(--text-muted)]">
+                  <div className="text-[14px] font-medium text-[var(--text-muted)]">
                     直接思想脉络（{connectedRelations.length}）
                   </div>
                   {connectedRelations.map((rel) => {
@@ -279,11 +279,11 @@ export function TimelinePage({ onOpenSearch }: TimelinePageProps) {
                         onClick={() => setActiveId(other.id)}
                         className="w-full cursor-pointer rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-left transition hover:border-[var(--accent-sky-border)]"
                       >
-                        <div className="flex items-center justify-between text-[13px]">
+                        <div className="flex items-center justify-between text-[14px]">
                           <span className="font-semibold text-[var(--text-primary)]">{direction}</span>
                           <span className="text-[var(--accent-sky)]">{rel.kind}</span>
                         </div>
-                        <p className="mt-1 text-[13px] text-[var(--text-secondary)]">{rel.note}</p>
+                        <p className="mt-1 text-[14px] text-[var(--text-secondary)]">{rel.note}</p>
                       </button>
                     );
                   })}

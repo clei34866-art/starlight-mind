@@ -67,7 +67,7 @@ export function ComparePage({ onOpenSearch }: ComparePageProps) {
 
       <main className="mx-auto w-full max-w-[1280px] px-5 pb-20 pt-24 md:px-10 md:pt-28">
         <header className="mb-8 border-b border-[var(--border-subtle)] pb-6">
-          <div className="flex items-center gap-2 text-[13px] text-[var(--text-muted)]">
+          <div className="flex items-center gap-2 text-[14px] text-[var(--text-muted)]">
             <GitCompare className="h-4 w-4 text-[var(--accent-sky)]" />
             <span>双界对比与日常问题入口</span>
           </div>
@@ -103,7 +103,7 @@ export function ComparePage({ onOpenSearch }: ComparePageProps) {
                     key={p.id}
                     type="button"
                     onClick={() => setPair(p.aId, p.bId)}
-                    className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[13px] transition ${
+                    className={`cursor-pointer rounded-[var(--radius-control)] border px-3.5 py-1.5 text-[14px] transition ${
                       active
                         ? 'border-[var(--accent-sky-border)] bg-[var(--accent-sky-soft)] font-medium text-[var(--text-primary)]'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -125,7 +125,7 @@ export function ComparePage({ onOpenSearch }: ComparePageProps) {
                     <Card key={side} world={entry.world} className="flex flex-col justify-between p-6">
                       <div>
                         <div className="mb-3 flex items-center justify-between gap-2">
-                          <label className="text-[13px] font-medium text-[var(--text-muted)]">
+                          <label className="text-[14px] font-medium text-[var(--text-muted)]">
                             {side}
                           </label>
                           <Tag tone={entry.world}>{entry.ismTitle}</Tag>
@@ -155,7 +155,7 @@ export function ComparePage({ onOpenSearch }: ComparePageProps) {
                         <h2 className="font-serif-display mt-5 text-[24px] font-bold text-[var(--text-primary)]">
                           {entry.node.title}
                         </h2>
-                        <div className="mt-0.5 font-mono text-[12px] text-[var(--text-muted)]">
+                        <div className="mt-0.5 font-mono text-[14px] text-[var(--text-muted)]">
                           {entry.node.enTitle}
                         </div>
 
@@ -166,7 +166,7 @@ export function ComparePage({ onOpenSearch }: ComparePageProps) {
                           <ol className="space-y-1.5 text-[14px] leading-[1.65] text-[var(--text-secondary)]">
                             {entry.node.points.map((pt, i) => (
                               <li key={i} className="flex gap-2">
-                                <span className="font-mono text-[12px] text-[var(--text-muted)]">
+                                <span className="font-mono text-[14px] text-[var(--text-muted)]">
                                   0{i + 1}
                                 </span>
                                 <span>{pt}</span>
@@ -175,7 +175,7 @@ export function ComparePage({ onOpenSearch }: ComparePageProps) {
                           </ol>
                           <blockquote className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 text-[14px] italic text-[var(--text-secondary)]">
                             “{entry.node.quote.text}”
-                            <footer className="mt-1 text-right text-[13px] not-italic text-[var(--text-muted)]">
+                            <footer className="mt-1 text-right text-[14px] not-italic text-[var(--text-muted)]">
                               —— {entry.node.quote.attribution}
                             </footer>
                           </blockquote>
@@ -188,7 +188,7 @@ export function ComparePage({ onOpenSearch }: ComparePageProps) {
                           onClick={() =>
                             navigate(`/${entry.world}/${entry.ismId}/node/${entry.node.slug}`)
                           }
-                          className="inline-flex cursor-pointer items-center gap-1 text-[13px] font-medium text-[var(--accent-sky)] hover:underline"
+                          className="inline-flex cursor-pointer items-center gap-1 text-[14px] font-medium text-[var(--accent-sky)] hover:underline"
                         >
                           <span>在图谱中精读完整卡片</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -213,7 +213,7 @@ export function ComparePage({ onOpenSearch }: ComparePageProps) {
                     <button
                       type="button"
                       onClick={() => navigate('/universe')}
-                      className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] text-[var(--accent-sea)] hover:underline"
+                      className="inline-flex cursor-pointer items-center gap-1.5 text-[14px] text-[var(--accent-sea)] hover:underline"
                     >
                       <Compass className="h-3.5 w-3.5" />
                       <span>在 3D 星海中观察两极位置</span>
@@ -231,7 +231,7 @@ export function ComparePage({ onOpenSearch }: ComparePageProps) {
             <div className="hidden overflow-x-auto rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] lg:block">
               <table className="w-full border-collapse text-left text-[14px]">
                 <thead>
-                  <tr className="border-b border-[var(--border-subtle)] text-[13px] text-[var(--text-muted)]">
+                  <tr className="border-b border-[var(--border-subtle)] text-[14px] text-[var(--text-muted)]">
                     <th className="p-4">流派</th>
                     <th className="p-4">核心追问</th>
                     <th className="p-4">对人的基本看法</th>
@@ -247,18 +247,18 @@ export function ComparePage({ onOpenSearch }: ComparePageProps) {
                         <button
                           type="button"
                           onClick={() => navigate(`/${row.world}/${row.ismId}`)}
-                          className="mt-2 block cursor-pointer text-[13px] text-[var(--text-secondary)] hover:underline"
+                          className="mt-2 block cursor-pointer text-[14px] text-[var(--text-secondary)] hover:underline"
                         >
                           进入主视界 →
                         </button>
                       </td>
                       <td className="p-4 font-medium text-[var(--text-primary)]">{row.coreQuestion}</td>
                       <td className="p-4 text-[var(--text-secondary)]">{row.humanNature}</td>
-                      <td className="p-4 text-[13px] text-[var(--text-secondary)]">
+                      <td className="p-4 text-[14px] text-[var(--text-secondary)]">
                         <div>{row.keyFigures}</div>
                         <div className="mt-1 text-[var(--text-muted)]">{row.classicBook}</div>
                       </td>
-                      <td className="p-4 text-[13px]">
+                      <td className="p-4 text-[14px]">
                         <div className="text-[var(--text-primary)]">应用：{row.modernUse}</div>
                         <div className="mt-1 text-[var(--text-muted)]">误区：{row.misconception}</div>
                       </td>
@@ -277,15 +277,15 @@ export function ComparePage({ onOpenSearch }: ComparePageProps) {
                     <button
                       type="button"
                       onClick={() => navigate(`/${row.world}/${row.ismId}`)}
-                      className="cursor-pointer text-[13px] text-[var(--accent-sky)]"
+                      className="cursor-pointer text-[14px] text-[var(--accent-sky)]"
                     >
                       进入主视界 →
                     </button>
                   </div>
                   <p className="font-semibold text-[var(--text-primary)]">{row.coreQuestion}</p>
                   <p className="text-[var(--text-secondary)]">人性观：{row.humanNature}</p>
-                  <p className="text-[13px] text-[var(--text-secondary)]">人物：{row.keyFigures}</p>
-                  <p className="text-[13px] text-[var(--text-muted)]">常见误区：{row.misconception}</p>
+                  <p className="text-[14px] text-[var(--text-secondary)]">人物：{row.keyFigures}</p>
+                  <p className="text-[14px] text-[var(--text-muted)]">常见误区：{row.misconception}</p>
                 </Card>
               ))}
             </div>
@@ -318,7 +318,7 @@ export function ComparePage({ onOpenSearch }: ComparePageProps) {
                         <button
                           type="button"
                           onClick={() => navigate(`/${lens.world}/${lens.ismId}/node/${lens.slug}`)}
-                          className="inline-flex cursor-pointer items-center gap-1 text-[13px] font-medium text-[var(--accent-sky)] hover:underline"
+                          className="inline-flex cursor-pointer items-center gap-1 text-[14px] font-medium text-[var(--accent-sky)] hover:underline"
                         >
                           <span>读「{lens.nodeTitle}」</span>
                           <ArrowRight className="h-3.5 w-3.5" />

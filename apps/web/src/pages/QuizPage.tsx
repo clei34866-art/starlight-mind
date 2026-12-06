@@ -182,7 +182,7 @@ export function QuizPage({ onOpenSearch }: QuizPageProps) {
 
       <main className="mx-auto w-full max-w-[1160px] px-5 pb-20 pt-24 md:px-10 md:pt-28">
         <header className="mb-8 border-b border-[var(--border-subtle)] pb-6">
-          <div className="flex items-center gap-2 text-[13px] text-[var(--text-muted)]">
+          <div className="flex items-center gap-2 text-[14px] text-[var(--text-muted)]">
             <Trophy className="h-4 w-4 text-[var(--accent-sky)]" />
             <span>练习、记忆强化与遗忘曲线</span>
           </div>
@@ -215,7 +215,7 @@ export function QuizPage({ onOpenSearch }: QuizPageProps) {
                 key={item.id}
                 type="button"
                 onClick={() => setIsmFilter(item.id)}
-                className={`cursor-pointer rounded-full border px-3.5 py-1 text-[13px] transition ${
+                className={`cursor-pointer rounded-[var(--radius-control)] border px-3.5 py-1 text-[14px] transition ${
                   ismFilter === item.id
                     ? 'border-[var(--accent-sky-border)] bg-[var(--accent-sky-soft)] font-medium text-[var(--text-primary)]'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]'
@@ -229,7 +229,7 @@ export function QuizPage({ onOpenSearch }: QuizPageProps) {
               <button
                 type="button"
                 onClick={() => setDueOnly((v) => !v)}
-                className={`ml-auto cursor-pointer rounded-full border px-3.5 py-1 text-[13px] transition ${
+                className={`ml-auto cursor-pointer rounded-[var(--radius-control)] border px-3.5 py-1 text-[14px] transition ${
                   dueOnly
                     ? 'border-[var(--accent-sea-border)] bg-[var(--accent-sea-soft)] font-medium text-[var(--accent-sea)]'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]'
@@ -248,12 +248,12 @@ export function QuizPage({ onOpenSearch }: QuizPageProps) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Tag tone={currentQ.world}>{currentQ.ismTitle}</Tag>
-                  <span className="font-mono text-[12px] text-[var(--text-muted)]">
+                  <span className="font-mono text-[14px] text-[var(--text-muted)]">
                     第 {qIdx + 1} / {filteredQuestions.length} 题
                   </span>
                 </div>
                 {sessionStats.total > 0 && (
-                  <span className="text-[13px] text-[var(--text-secondary)]">
+                  <span className="text-[14px] text-[var(--text-secondary)]">
                     本次正确率：{Math.round((sessionStats.correct / sessionStats.total) * 100)}%（
                     {sessionStats.correct}/{sessionStats.total}）
                   </span>
@@ -291,7 +291,7 @@ export function QuizPage({ onOpenSearch }: QuizPageProps) {
                       className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-[12px] border px-4 py-3.5 text-left text-[15px] transition ${style}`}
                     >
                       <span>
-                        <span className="mr-2 font-mono text-[13px] text-[var(--text-muted)]">
+                        <span className="mr-2 font-mono text-[14px] text-[var(--text-muted)]">
                           {String.fromCharCode(65 + idx)}.
                         </span>
                         {opt}
@@ -320,7 +320,7 @@ export function QuizPage({ onOpenSearch }: QuizPageProps) {
                       onClick={() =>
                         navigate(`/${currentQ.world}/${currentQ.ismId}/node/${currentQ.slug}`)
                       }
-                      className="inline-flex cursor-pointer items-center gap-1 text-[13px] text-[var(--accent-sky)] hover:underline"
+                      className="inline-flex cursor-pointer items-center gap-1 text-[14px] text-[var(--accent-sky)] hover:underline"
                     >
                       <span>追溯对应节点卡片</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -381,7 +381,7 @@ export function QuizPage({ onOpenSearch }: QuizPageProps) {
                 <h2 className="font-serif-display text-[20px] font-bold text-[var(--text-primary)]">
                   概念与定义快速配对
                 </h2>
-                <p className="text-[13px] text-[var(--text-muted)]">
+                <p className="text-[14px] text-[var(--text-muted)]">
                   先点击左侧概念，再点击右侧对应定义（已完成 {matchedIds.size} / {matchPair.left.length} · 误选 {matchErrors} 次）
                 </p>
               </div>
@@ -455,7 +455,7 @@ export function QuizPage({ onOpenSearch }: QuizPageProps) {
         {/* Tab 3: Flashcards + Anki CSV Export */}
         {tab === 'flashcards' && currentFlash && (
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-[var(--text-muted)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[14px] text-[var(--text-muted)]">
               <span>
                 卡片 {(flashIdx % flashDeck.length) + 1} / {flashDeck.length} · 点击卡面翻转检验理解
               </span>
@@ -480,7 +480,7 @@ export function QuizPage({ onOpenSearch }: QuizPageProps) {
             >
               <div className="flex items-center justify-between">
                 <Tag tone={currentFlash.world}>{currentFlash.ismTitle}</Tag>
-                <span className="inline-flex items-center gap-1 text-[13px] text-[var(--text-muted)]">
+                <span className="inline-flex items-center gap-1 text-[14px] text-[var(--text-muted)]">
                   <FlipHorizontal className="h-4 w-4" />
                   <span>{flashFlipped ? '背面释义' : '正面概念（点击翻面）'}</span>
                 </span>
@@ -488,7 +488,7 @@ export function QuizPage({ onOpenSearch }: QuizPageProps) {
 
               {!flashFlipped ? (
                 <div className="my-auto py-8 text-center">
-                  <div className="font-mono text-[12px] text-[var(--text-muted)]">
+                  <div className="font-mono text-[14px] text-[var(--text-muted)]">
                     {currentFlash.node.enTitle}
                   </div>
                   <h2 className="font-serif-display mt-2 text-[32px] font-bold text-[var(--text-primary)]">
@@ -525,7 +525,7 @@ export function QuizPage({ onOpenSearch }: QuizPageProps) {
                       `/${currentFlash.world}/${currentFlash.ismId}/node/${currentFlash.node.slug}`,
                     )
                   }
-                  className="cursor-pointer text-[13px] text-[var(--accent-sky)] hover:underline"
+                  className="cursor-pointer text-[14px] text-[var(--accent-sky)] hover:underline"
                 >
                   查看完整原典与出处 →
                 </button>
@@ -574,19 +574,19 @@ export function QuizPage({ onOpenSearch }: QuizPageProps) {
           <div className="space-y-6">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <Card className="p-5">
-                <div className="text-[13px] text-[var(--text-muted)]">全站节点点亮数</div>
+                <div className="text-[14px] text-[var(--text-muted)]">全站节点点亮数</div>
                 <div className="font-serif-display mt-1 text-[34px] font-bold text-[var(--accent-sky)]">
                   {litTotal} <span className="text-[16px] font-normal text-[var(--text-muted)]">/ 144</span>
                 </div>
               </Card>
               <Card className="p-5">
-                <div className="text-[13px] text-[var(--text-muted)]">累计探索打卡天数</div>
+                <div className="text-[14px] text-[var(--text-muted)]">累计探索打卡天数</div>
                 <div className="font-serif-display mt-1 text-[34px] font-bold text-[var(--accent-sea)]">
                   {studyDates.length} <span className="text-[16px] font-normal text-[var(--text-muted)]">天</span>
                 </div>
               </Card>
               <Card className="p-5">
-                <div className="text-[13px] text-[var(--text-muted)]">SM-2 待复习巩固项</div>
+                <div className="text-[14px] text-[var(--text-muted)]">SM-2 待复习巩固项</div>
                 <div className="font-serif-display mt-1 text-[34px] font-bold text-[var(--status-warning)]">
                   {dueCount} <span className="text-[16px] font-normal text-[var(--text-muted)]">题</span>
                 </div>

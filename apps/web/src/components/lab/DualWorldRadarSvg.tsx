@@ -38,7 +38,7 @@ export function DualWorldRadarSvg({
         y: cy + Math.sin(rad) * r,
         rimX: cx + Math.cos(rad) * maxR,
         rimY: cy + Math.sin(rad) * maxR,
-        lblX: cx + Math.cos(rad) * (maxR + 30),
+        lblX: cx + Math.cos(rad) * (maxR + 32),
         lblY: cy + Math.sin(rad) * (maxR + 24),
       };
     });
@@ -53,17 +53,22 @@ export function DualWorldRadarSvg({
 
   return (
     <div className="w-full max-w-[380px]">
-      <svg viewBox="0 0 380 320" className="h-auto w-full select-none">
+      <svg
+        viewBox="0 0 380 320"
+        role="img"
+        aria-label="六大主义双界共鸣雷达图"
+        className="h-auto w-full select-none"
+      >
         <defs>
           <linearGradient id="radar-fill-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#e4b363" stopOpacity="0.46" />
-            <stop offset="50%" stopColor="#f5f2eb" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#5ce1e6" stopOpacity="0.48" />
+            <stop offset="0%" stopColor="#D9A441" stopOpacity="0.42" />
+            <stop offset="50%" stopColor="#E8C47A" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#9A7432" stopOpacity="0.34" />
           </linearGradient>
           <linearGradient id="radar-horizon" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#5ce1e6" stopOpacity="0" />
-            <stop offset="50%" stopColor="#f5f2eb" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#e4b363" stopOpacity="0" />
+            <stop offset="0%" stopColor="#D9A441" stopOpacity="0" />
+            <stop offset="50%" stopColor="#F2DCA8" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#D9A441" stopOpacity="0" />
           </linearGradient>
         </defs>
 
@@ -89,7 +94,7 @@ export function DualWorldRadarSvg({
               key={frac}
               points={ringPts}
               fill="none"
-              stroke={frac === 1 ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.08)'}
+              stroke={frac === 1 ? 'rgba(217,164,65,0.34)' : 'rgba(217,164,65,0.16)'}
               strokeWidth="1"
             />
           );
@@ -103,7 +108,7 @@ export function DualWorldRadarSvg({
             y1={cy}
             x2={p.rimX}
             y2={p.rimY}
-            stroke={p.world === 'sky' ? 'rgba(228,179,99,0.28)' : 'rgba(92,225,230,0.28)'}
+            stroke="rgba(217,164,65,0.25)"
             strokeWidth="1"
           />
         ))}
@@ -112,10 +117,10 @@ export function DualWorldRadarSvg({
         {comparePoints && (
           <polygon
             points={compareAttr}
-            fill="rgba(251, 191, 36, 0.10)"
-            stroke="#fbbf24"
+            fill="rgba(245, 241, 230, 0.08)"
+            stroke="#F5F1E6"
             strokeDasharray="5 4"
-            strokeWidth="2"
+            strokeWidth="1.8"
           />
         )}
 
@@ -123,40 +128,37 @@ export function DualWorldRadarSvg({
         <polygon
           points={pointsAttr}
           fill="url(#radar-fill-grad)"
-          stroke="rgba(246, 243, 236, 0.9)"
+          stroke="#F2DCA8"
           strokeWidth="2"
         />
 
-        {/* Vertices & Labels (>= 13px equivalent inside viewBox) */}
-        {polygonPoints.map((p) => {
-          const color = p.world === 'sky' ? '#e4b363' : '#5ce1e6';
-          return (
-            <g key={p.key}>
-              <circle cx={p.x} cy={p.y} r="4.2" fill={color} stroke="#ffffff" strokeWidth="1.4" />
-              <text
-                x={p.lblX}
-                y={p.lblY}
-                fill={color}
-                fontSize="13"
-                fontWeight="600"
-                textAnchor="middle"
-                dominantBaseline="middle"
-              >
-                {p.label} {p.score}
-              </text>
-            </g>
-          );
-        })}
+        {/* Vertices & Labels */}
+        {polygonPoints.map((p) => (
+          <g key={p.key}>
+            <circle cx={p.x} cy={p.y} r="4.2" fill="#D9A441" stroke="#F5F1E6" strokeWidth="1.4" />
+            <text
+              x={p.lblX}
+              y={p.lblY}
+              fill={p.world === 'sky' ? '#E8C47A' : '#F5F1E6'}
+              fontSize="14"
+              fontWeight="600"
+              textAnchor="middle"
+              dominantBaseline="middle"
+            >
+              {p.label} {p.score}
+            </text>
+          </g>
+        ))}
       </svg>
 
       {comparePoints && (
-        <div className="mt-1 flex items-center justify-center gap-5 text-[13px] text-[#dce3ef]">
+        <div className="mt-2 flex items-center justify-center gap-5 text-[14px] text-[var(--text-secondary)]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#5ce1e6]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-gold)]" />
             <span>{primaryLabel}</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full border border-dashed border-[#fbbf24]" />
+            <span className="h-2.5 w-2.5 rounded-full border border-dashed border-[var(--text-ivory)]" />
             <span>{compareLabel}</span>
           </span>
         </div>

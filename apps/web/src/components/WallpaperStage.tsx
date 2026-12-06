@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { VisualConfig } from '@starlight/schema';
 import { getIsmArt } from '../utils/artPack';
 import { assetUrl } from '../utils/assetUrl';
+import { WallpaperAtmosphereCanvas } from './WallpaperAtmosphereCanvas';
 
 interface WallpaperStageProps {
   visual: VisualConfig;
@@ -13,10 +14,13 @@ interface WallpaperStageProps {
   className?: string;
 }
 
+/**
+ * 项目书 §7 D 组：2.5D 视差近层最大位移 24px，按远/中/近层级平滑递进。
+ */
 const LAYER_SHIFT: Record<'far' | 'mid' | 'near', number> = {
-  far: 3,
-  mid: 7,
-  near: 12,
+  far: 6,
+  mid: 14,
+  near: 24,
 };
 
 export function WallpaperStage({
@@ -30,7 +34,10 @@ export function WallpaperStage({
 }: WallpaperStageProps) {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [idleParallaxReady, setIdleParallaxReady] = useState(false);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
+
+  const targetRef = useRef({ x: 0, y: 0 });
+  const currentRef = useRef({ x: 0, y: 0 });
+  const layerRefs = useRef<Partial<Record<'far' | 'mid' | 'near', HTMLImageElement | null>>>({});
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -59,13 +66,43 @@ export function WallpaperStage({
 
   useEffect(() => {
     if (!idleParallaxReady) return;
+
     const onMove = (e: MouseEvent) => {
-      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      setOffset({ x: nx, y: ny });
+      targetRef.current = {
+        x: Math.max(-1, Math.min(1, (e.clientX / window.innerWidth - 0.5) * 2)),
+        y: Math.max(-1, Math.min(1, (e.clientY / window.innerHeight - 0.5) * 2)),
+      };
     };
     window.addEventListener('mousemove', onMove, { passive: true });
-    return () => window.removeEventListener('mousemove', onMove);
+
+    let raf = 0;
+    let active = true;
+    const step = () => {
+      if (!active) return;
+      if (!document.hidden) {
+        const cur = currentRef.current;
+        const tgt = targetRef.current;
+        cur.x += (tgt.x - cur.x) * 0.08;
+        cur.y += (tgt.y - cur.y) * 0.08;
+
+        (['far', 'mid', 'near'] as const).forEach((layer) => {
+          const el = layerRefs.current[layer];
+          if (!el) return;
+          const shift = LAYER_SHIFT[layer];
+          const tx = (-cur.x * shift).toFixed(2);
+          const ty = (-cur.y * shift * 0.65).toFixed(2);
+          el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+        });
+      }
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+
+    return () => {
+      active = false;
+      cancelAnimationFrame(raf);
+      window.removeEventListener('mousemove', onMove);
+    };
   }, [idleParallaxReady]);
 
   const ismArt = ismId ? getIsmArt(ismId) : null;
@@ -100,28 +137,30 @@ export function WallpaperStage({
         />
       )}
 
-      {/* Optional Multi-layer Desktop Parallax (strictly reads assets-manifest.json layers array — nihilism has 2 layers only!) */}
+      {/* Multi-layer Desktop Inertia Parallax (max 24px shift; strictly reads assets-manifest.json layers array — nihilism 2 layers) */}
       {idleParallaxReady &&
         ismArt &&
         ismArt.parallaxLayers.length > 0 &&
-        ismArt.parallaxLayers.map(({ layer, desktopUrl }) => {
-          const shift = LAYER_SHIFT[layer];
-          return (
-            <img
-              key={`${ismArt.id}-${layer}`}
-              src={desktopUrl}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              className="absolute -inset-4 h-[calc(100%+32px)] w-[calc(100%+32px)] object-cover object-right transition-transform duration-300 ease-[var(--ease-standard)]"
-              style={{
-                transform: `translate3d(${(-offset.x * shift).toFixed(1)}px, ${(-offset.y * shift * 0.65).toFixed(1)}px, 0)`,
-              }}
-            />
-          );
-        })}
+        ismArt.parallaxLayers.map(({ layer, desktopUrl }) => (
+          <img
+            key={`${ismArt.id}-${layer}`}
+            ref={(el) => {
+              layerRefs.current[layer] = el;
+            }}
+            src={desktopUrl}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="absolute -inset-7 h-[calc(100%+56px)] w-[calc(100%+56px)] object-cover object-right will-change-transform"
+          />
+        ))}
 
-      {/* Unified Engraving + Film Grain Overlay (DESIGN.md §4.2: bridges painterly wallpaper to copperplate foreground) */}
+      {/* Per-Ism Atmospheric Particles + Sea-World Top-Down Caustics (§7 D 组) */}
+      {!dimmed && idleParallaxReady && !reducedMotion && (
+        <WallpaperAtmosphereCanvas ismId={ismId} world={visual.world} />
+      )}
+
+      {/* Unified Engraving + Film Grain Overlay (DESIGN.md §4.2) */}
       <div className="wallpaper-engraving-overlay" aria-hidden="true" />
       <div className="wallpaper-grain-overlay" aria-hidden="true" />
 

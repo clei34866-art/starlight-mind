@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { Manifest, UniverseBundle } from '@starlight/schema';
 import { TopHudBar } from '../components/TopHudBar';
+import { ClassicExperimentsSection } from '../components/lab/ClassicExperimentsSection';
 import { ExperimentStage } from '../components/lab/ExperimentStage';
 import { LabResultView } from '../components/lab/LabResultView';
 import { dataProvider } from '../data/provider';
+import type { ExperimentId } from '../three/experiments/types';
 import type { NodeLookupEntry } from '../lab/posterRenderer';
 import {
   DEFAULT_LAB_ANSWERS,
@@ -26,6 +28,30 @@ export function LabPage({ onOpenSearch }: LabPageProps) {
 
   const sharedResultToken = searchParams.get('r');
   const compareToken = searchParams.get('compare');
+  const expParam = searchParams.get('exp');
+  const modeParam = searchParams.get('mode');
+  const activeTab: 'self' | 'classics' =
+    modeParam === 'classics' ||
+    expParam === 'pavlov' ||
+    expParam === 'milgram' ||
+    expParam === 'hawthorne'
+      ? 'classics'
+      : 'self';
+  const activeExp: ExperimentId =
+    expParam === 'milgram' || expParam === 'hawthorne' ? expParam : 'pavlov';
+
+  const switchTab = (tab: 'self' | 'classics', exp: ExperimentId = activeExp) => {
+    const next = new URLSearchParams(searchParams);
+    if (tab === 'classics') {
+      next.set('mode', 'classics');
+      next.set('exp', exp);
+    } else {
+      next.delete('mode');
+      next.delete('exp');
+    }
+    setSearchParams(next, { replace: true });
+  };
+
   const sharedProfile = useMemo(
     () => decodeLabSharePayload(sharedResultToken),
     [sharedResultToken],
@@ -111,51 +137,93 @@ export function LabPage({ onOpenSearch }: LabPageProps) {
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
               <div className="text-[14px] text-[var(--accent-gold-light)]">
-                哲学与心理学 · 6 站直觉思想实验
+                {activeTab === 'classics'
+                  ? 'P3 · E 组经典心理学实验史复原（仅器物与空间，人物以平面剪影呈现）'
+                  : '哲学与心理学 · 6 站直觉思想实验'}
               </div>
               <h1 className="font-serif-display mt-1 text-[28px] font-bold text-[var(--text-ivory)] md:text-[32px]">
-                {mode === 'result' && activeResult
-                  ? '你的个人思想坐标档案'
-                  : '思想实验 · 找到你的双界坐标'}
+                {activeTab === 'classics'
+                  ? '经典实验仪器复原实验室'
+                  : mode === 'result' && activeResult
+                    ? '你的个人思想坐标档案'
+                    : '思想实验 · 找到你的双界坐标'}
               </h1>
             </div>
 
-            {savedResult && mode === 'experiment' && (
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => setMode('result')}
-                className="cursor-pointer rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-4 py-2 text-[14px] text-[var(--accent-gold-light)] transition hover:border-[var(--accent-gold)]"
+                data-testid="lab-tab-self"
+                onClick={() => switchTab('self')}
+                className={`cursor-pointer rounded-[var(--radius-control)] border px-3.5 py-2 text-[14px] transition ${
+                  activeTab === 'self'
+                    ? 'border-[var(--accent-gold)] bg-[var(--gold-veil)] font-medium text-[var(--accent-gold-light)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
               >
-                返回上次结果：{savedResult.archetypeTitle}
+                6 站直觉坐标测评
               </button>
-            )}
+              <button
+                type="button"
+                data-testid="lab-tab-classics"
+                onClick={() => switchTab('classics', activeExp)}
+                className={`cursor-pointer rounded-[var(--radius-control)] border px-3.5 py-2 text-[14px] transition ${
+                  activeTab === 'classics'
+                    ? 'border-[var(--accent-gold)] bg-[var(--gold-veil)] font-medium text-[var(--accent-gold-light)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                3D 经典实验复原
+              </button>
+            </div>
           </div>
 
-          {compareProfile && (
-            <div className="mb-5 rounded-[var(--radius-card)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-5 py-3 text-[14px] text-[var(--accent-gold-light)]">
-              {mode === 'experiment'
-                ? `好友「${compareProfile.archetypeTitle}」邀请你同图对比：完成下面 6 站实验即可叠加雷达图`
-                : `正在叠加对比好友「${compareProfile.archetypeTitle}」的双界思想坐标`}
-            </div>
-          )}
-
-          {mode === 'result' && activeResult ? (
-            <LabResultView
-              result={activeResult}
-              nodeLookup={nodeLookup}
-              compareProfile={compareProfile}
-              isSharedPreview={Boolean(sharedProfile)}
-              onRetake={handleRetake}
+          {activeTab === 'classics' ? (
+            <ClassicExperimentsSection
+              activeExp={activeExp}
+              onSelectExp={(id) => switchTab('classics', id)}
             />
           ) : (
-            <ExperimentStage
-              stepIndex={stepIndex}
-              answers={answers}
-              nodeLookup={nodeLookup}
-              onChangeAnswers={setAnswers}
-              onStepChange={setStepIndex}
-              onFinish={handleFinish}
-            />
+            <>
+              {savedResult && mode === 'experiment' && (
+                <div className="mb-4">
+                  <button
+                    type="button"
+                    onClick={() => setMode('result')}
+                    className="cursor-pointer rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-4 py-2 text-[14px] text-[var(--accent-gold-light)] transition hover:border-[var(--accent-gold)]"
+                  >
+                    返回上次结果：{savedResult.archetypeTitle}
+                  </button>
+                </div>
+              )}
+
+              {compareProfile && (
+                <div className="mb-5 rounded-[var(--radius-card)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-5 py-3 text-[14px] text-[var(--accent-gold-light)]">
+                  {mode === 'experiment'
+                    ? `好友「${compareProfile.archetypeTitle}」邀请你同图对比：完成下面 6 站实验即可叠加雷达图`
+                    : `正在叠加对比好友「${compareProfile.archetypeTitle}」的双界思想坐标`}
+                </div>
+              )}
+
+              {mode === 'result' && activeResult ? (
+                <LabResultView
+                  result={activeResult}
+                  nodeLookup={nodeLookup}
+                  compareProfile={compareProfile}
+                  isSharedPreview={Boolean(sharedProfile)}
+                  onRetake={handleRetake}
+                />
+              ) : (
+                <ExperimentStage
+                  stepIndex={stepIndex}
+                  answers={answers}
+                  nodeLookup={nodeLookup}
+                  onChangeAnswers={setAnswers}
+                  onStepChange={setStepIndex}
+                  onFinish={handleFinish}
+                />
+              )}
+            </>
           )}
         </div>
       </main>

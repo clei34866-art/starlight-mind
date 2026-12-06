@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Compass, FlaskConical, Lightbulb } from 'lucide-react';
+import { ArrowRight, Lightbulb } from 'lucide-react';
 import type { IsmData, KnowledgeNode, Manifest, WorldId } from '@starlight/schema';
 import { loadIsmCached, preloadGraphChunk } from '../data/provider';
 import { READING_PATHS_V2 } from '../data/readingPathsV2';
 import { useUserStore } from '../store/useUserStore';
 import { recordHeroBurst } from '../utils/burstBridge';
 import { pickTenMinutePrimer } from '../utils/ismHelpers';
-import { AstrolabeRing, CornerFrame, Divider, EmblemDraw, NodeTypeIcon, PortraitFrame } from './art';
+import { CornerFrame, Divider, EmblemDraw, NodeTypeIcon, PortraitFrame } from './art';
 import { HeroPageSkeleton } from './PageSkeletons';
+import { ThoughtInstallationSection } from './ThoughtInstallationSection';
 import { TopHudBar } from './TopHudBar';
 import { WallpaperStage } from './WallpaperStage';
 
@@ -63,55 +64,6 @@ const EVERYDAY_EXAMPLES: Record<string, { title: string; body: string; takeaway:
     title: '周末整理书房或练习乐器时忘记了看表',
     body: '任务既不枯燥到发困，也不难到令人崩溃，每一步都有即时反馈，注意力全部汇入眼前动作——这就是米哈里描述的“心流”。积极心理学不只修复创伤，也研究如何通过投入、连接与品格优势让日常长出持久充实感。',
     takeaway: '幸福不只是没有痛苦，更是能力与挑战恰好咬合时的全情投入。',
-  },
-};
-
-/** 项目书 §5.2 & §7 C 组：每个主义页正文之后的「思想装置」预览 */
-const INSTALLATION_PREVIEWS: Record<
-  string,
-  { title: string; subtitle: string; description: string; concepts: string[] }
-> = {
-  existentialism: {
-    title: '《禁闭》的房间',
-    subtitle: '第二帝国风格客厅 · 三张沙发、铜像、裁纸刀与无镜空间',
-    description:
-      '步入没有镜子也无需刑具的封闭客厅：在彼此的注视下观察「他人即地狱」如何生成，即使大门最终打开，看清人们为何依然迟疑不前。',
-    concepts: ['他人即地狱', '自欺', '绝对自由'],
-  },
-  stoicism: {
-    title: '控制二分天平',
-    subtitle: '石柱底座天平 · 左盘「在我」与右盘「不在我」',
-    description:
-      '把 12 张日常生活事件卡逐一放上石制天平左右两盘，在倾仰之间对照爱比克泰德《手册》第一章，区分可掌控的判断与外部偶然。',
-    concepts: ['控制二分法', '宁静无扰', '理性判断'],
-  },
-  nihilism: {
-    title: '熄灭的四角星',
-    subtitle: '星体裂隙与循环之环 · 三阶段进程演进',
-    description:
-      '凝视一颗星体依次经历开裂、崩塌与燃尽，随滚动走过「上帝死了」「价值重估」与「永恒轮回」，观察余烬重新聚拢为循环之环。',
-    concepts: ['价值重估', '永恒轮回', '积极虚无主义'],
-  },
-  psychoanalysis: {
-    title: '冰山剖切',
-    subtitle: '水线上下三维剖面 · 第一拓扑与第二拓扑双视图',
-    description:
-      '沿水线拖动剖切平面，依次显露意识、前意识与潜意识，并切换本我、自我、超我结构与防御机制发挥作用的边界位置。',
-    concepts: ['潜意识', '本我·自我·超我', '防御机制'],
-  },
-  behaviorism: {
-    title: '斯金纳箱与累积记录器',
-    subtitle: '杠杆、信号灯、食丸槽与实时反应曲线',
-    description:
-      '切换 FR、VR、FI、VI 四种强化程序与消退阶段，观察累积记录器如何即时绘出扇贝形或高而稳的斜线反应轨迹。',
-    concepts: ['操作性条件作用', '强化程序', '消退与塑造'],
-  },
-  'positive-psychology': {
-    title: 'PERMA 生长之树',
-    subtitle: '五维共生幼苗 · 枝、叶、花、根、光联动生长',
-    description:
-      '调节积极情绪（P）、投入（E）、关系（R）、意义（M）与成就（A）五组维度，观察树冠形态演变与对应实证研究出处。',
-    concepts: ['PERMA 模型', '心流', '品格优势'],
   },
 };
 
@@ -247,7 +199,6 @@ export function IsmHeroShell({
       : v2Paths.find((p) => p.level === pathLevel)?.subtitle ?? ism.summary;
 
   const everyday = EVERYDAY_EXAMPLES[ism.id];
-  const installation = INSTALLATION_PREVIEWS[ism.id];
 
   return (
     <div
@@ -588,84 +539,8 @@ export function IsmHeroShell({
 
           <Divider className="my-12" />
 
-          {/* 思想装置区（位于正文之后 — 项目书 §5.2 & §7 C 组） */}
-          {installation && (
-            <section
-              data-testid="hero-installation-section"
-              aria-labelledby="installation-heading"
-              className="grid grid-cols-12 gap-8"
-            >
-              <div className="col-span-12">
-                <CornerFrame
-                  seaSurface={isSea}
-                  className="relative overflow-hidden p-8 md:p-10"
-                >
-                  <AstrolabeRing
-                    size={360}
-                    opacity={0.14}
-                    className="absolute -bottom-24 -right-20"
-                  />
-
-                  <div className="relative z-10 grid grid-cols-12 items-center gap-8">
-                    <div className="col-span-12 space-y-4 lg:col-span-8">
-                      <div className="flex flex-wrap items-center gap-2.5 text-[14px]">
-                        <span className="rounded-[var(--radius-tag)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-2.5 py-0.5 text-[var(--accent-gold-light)]">
-                          思想装置 · 桌面 3D 蓝图
-                        </span>
-                        <span className="text-[var(--text-muted)]">
-                          可拆解交互装置将在 v3.0 阶段二（P3）上线
-                        </span>
-                      </div>
-
-                      <h2
-                        id="installation-heading"
-                        className="font-serif-display text-[24px] font-bold text-[var(--text-primary)] md:text-[32px]"
-                      >
-                        {installation.title}
-                      </h2>
-                      <p className="text-[15px] text-[var(--accent-gold-light)]">
-                        {installation.subtitle}
-                      </p>
-                      <p className="max-w-[36em] text-[15px] leading-[1.7] text-[var(--text-secondary)]">
-                        {installation.description}
-                      </p>
-
-                      <div className="flex flex-wrap items-center gap-2 pt-1">
-                        {installation.concepts.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/55 px-2.5 py-1 text-[14px] text-[var(--text-secondary)]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="col-span-12 flex flex-col items-start gap-3 lg:col-span-4 lg:items-end">
-                      <button
-                        type="button"
-                        onClick={handleEnterGraph}
-                        className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] bg-[var(--accent-gold)] px-6 text-[15px] font-semibold text-[var(--text-on-accent)] transition hover:bg-[var(--accent-gold-light)] glow-cta-hover"
-                      >
-                        <Compass className="h-4 w-4" strokeWidth={1.5} />
-                        <span>进入 2D 思想星图</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => navigate('/lab')}
-                        className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel)] px-5 text-[14px] text-[var(--text-primary)] transition hover:border-[var(--accent-gold)] hover:bg-[var(--gold-veil)]"
-                      >
-                        <FlaskConical className="h-4 w-4 text-[var(--accent-gold-light)]" strokeWidth={1.5} />
-                        <span>前往思想实验</span>
-                      </button>
-                    </div>
-                  </div>
-                </CornerFrame>
-              </div>
-            </section>
-          )}
+          {/* 交互式 3D 思想装置区（P3 C 组） */}
+          <ThoughtInstallationSection ism={ism} world={world} />
 
           {/* Single Canonical Bottom Reading Path Progress Bar (Project Book §4.3 & §5.2 — appears exactly ONCE!) */}
           <section

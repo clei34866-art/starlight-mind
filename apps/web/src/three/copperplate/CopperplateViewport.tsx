@@ -18,6 +18,7 @@ export interface CopperplateSceneSetupContext {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
   controls: OrbitControls;
+  flyTo: (pos: [number, number, number], target: [number, number, number]) => void;
 }
 
 export interface CopperplateSceneHooks {
@@ -32,6 +33,7 @@ interface CopperplateViewportProps {
   params?: Partial<CopperplateParams>;
   cameraPosition?: [number, number, number];
   cameraTarget?: [number, number, number];
+  renderTrigger?: number;
   ariaLabel: string;
   className?: string;
   testId?: string;
@@ -62,6 +64,7 @@ export function CopperplateViewport({
   params,
   cameraPosition = [4.6, 3.1, 5.4],
   cameraTarget = [0, 0.3, 0],
+  renderTrigger,
   ariaLabel,
   className = '',
   testId = 'copperplate-viewport',
@@ -141,6 +144,30 @@ export function CopperplateViewport({
     composer.setSize(width, height);
     composerRef.current = composer;
 
+    const reducedMotion = Boolean(
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+    );
+
+    let flyTarget: { pos: THREE.Vector3; target: THREE.Vector3 } | null = null;
+    const onControlsStart = () => {
+      flyTarget = null;
+    };
+    controls.addEventListener('start', onControlsStart);
+
+    const flyTo = (pos: [number, number, number], target: [number, number, number]) => {
+      if (reducedMotion) {
+        camera.position.set(pos[0], pos[1], pos[2]);
+        controls.target.set(target[0], target[1], target[2]);
+        controls.update();
+        composer.render();
+        return;
+      }
+      flyTarget = {
+        pos: new THREE.Vector3(pos[0], pos[1], pos[2]),
+        target: new THREE.Vector3(target[0], target[1], target[2]),
+      };
+    };
+
     const renderPass = new RenderPass(scene, camera);
     const mergedParams = paramsRef.current;
     const bloomPass = new UnrealBloomPass(
@@ -156,7 +183,7 @@ export function CopperplateViewport({
     composer.addPass(bloomPass);
     composer.addPass(outputPass);
 
-    const hooks = setupScene({ scene, camera, controls });
+    const hooks = setupScene({ scene, camera, controls, flyTo });
     updateCopperplateUniforms(scene, mergedParams, 0, world);
 
     // Raycasting for clickable / hoverable 3D parts
@@ -230,10 +257,6 @@ export function CopperplateViewport({
     });
     ro.observe(host);
 
-    const reducedMotion = Boolean(
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
-    );
-
     let raf = 0;
     let lastTs = performance.now();
     const startTs = lastTs;
@@ -248,6 +271,19 @@ export function CopperplateViewport({
       lastTs = now;
 
       if (!reducedMotion) {
+        if (flyTarget) {
+          const alpha = 1 - Math.exp(-5.5 * dt);
+          camera.position.lerp(flyTarget.pos, alpha);
+          controls.target.lerp(flyTarget.target, alpha);
+          if (
+            camera.position.distanceTo(flyTarget.pos) < 0.025 &&
+            controls.target.distanceTo(flyTarget.target) < 0.02
+          ) {
+            camera.position.copy(flyTarget.pos);
+            controls.target.copy(flyTarget.target);
+            flyTarget = null;
+          }
+        }
         hooks.update?.(dt, elapsed);
       }
       updateCopperplateUniforms(scene, paramsRef.current, elapsed, worldRef.current);
@@ -294,6 +330,7 @@ export function CopperplateViewport({
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+      controls.removeEventListener('start', onControlsStart);
       hooks.dispose?.();
       controls.dispose();
       scene.traverse((obj) => {
@@ -331,7 +368,7 @@ export function CopperplateViewport({
       bloom.radius = merged.bloomRadius;
     }
     composerRef.current?.render();
-  }, [world, params]);
+  }, [world, params, renderTrigger]);
 
   if (!glSupported) {
     return null;

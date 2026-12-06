@@ -1,25 +1,52 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import type { WorldId } from '@starlight/schema';
+import {
+  computeDiveMeta,
+  createDiveParticles,
+  easeInOutCubic,
+  renderDiveFrame,
+  type DiveFrameMeta,
+  type DiveParticle,
+} from './art';
 
-interface TransitionState {
-  active: boolean;
+interface ActiveDive {
   targetWorld: WorldId;
   reduced: boolean;
-  stage: 'enter' | 'flash' | 'exit';
+  fromP: number;
+  toP: number;
 }
 
+const DIVE_DURATION_MS = 1200;
+
+/**
+ * 路由驱动的双界下潜 / 上浮转场（项目书 §6.1）
+ * 复用 art-pack v1.5.1 `dive-transition` 纯渲染函数 render(p)：
+ * - 星空紫蓝（#0A0F24→#1B2350）↔ 深海青绿（#04141C→#0B3D44），1.2s easeInOutCubic
+ * - 70 颗金色四角星在穿越水线时化作上浮气泡
+ * - 开启「减少动态效果」时降级为快速淡入淡出
+ */
 export function WorldTransition() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const pathnameRef = useRef(pathname);
   pathnameRef.current = pathname;
 
-  const [state, setState] = useState<TransitionState | null>(null);
-  const timersRef = useRef<number[]>([]);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const particlesRef = useRef<DiveParticle[]>(createDiveParticles(70));
   const activeRef = useRef(false);
+  const rafRef = useRef(0);
+  const timersRef = useRef<number[]>([]);
 
-  const clearTimers = () => {
+  const [dive, setDive] = useState<ActiveDive | null>(null);
+  const [meta, setMeta] = useState<DiveFrameMeta>(() => computeDiveMeta(0));
+  const [overlayOpacity, setOverlayOpacity] = useState(0);
+
+  const clearScheduled = () => {
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
     for (const id of timersRef.current) window.clearTimeout(id);
     timersRef.current = [];
   };
@@ -28,37 +55,89 @@ export function WorldTransition() {
     const startTransition = (targetWorld: WorldId, destination: string) => {
       if (activeRef.current) return;
       activeRef.current = true;
-      clearTimers();
+      clearScheduled();
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const toP = targetWorld === 'sea' ? 1 : 0;
+      const fromP = targetWorld === 'sea' ? 0 : 1;
+
       if (reduced) {
-        setState({ active: true, targetWorld, reduced: true, stage: 'flash' });
+        setDive({ targetWorld, reduced: true, fromP: toP, toP });
+        setMeta(computeDiveMeta(toP));
+        setOverlayOpacity(1);
         timersRef.current.push(
           window.setTimeout(() => {
             navigate(destination);
-          }, 100),
+          }, 90),
           window.setTimeout(() => {
-            setState(null);
+            setOverlayOpacity(0);
+          }, 160),
+          window.setTimeout(() => {
+            setDive(null);
             activeRef.current = false;
-          }, 220),
+          }, 280),
         );
         return;
       }
 
-      setState({ active: true, targetWorld, reduced: false, stage: 'enter' });
-      timersRef.current.push(
-        window.setTimeout(() => {
-          setState({ active: true, targetWorld, reduced: false, stage: 'flash' });
+      setDive({ targetWorld, reduced: false, fromP, toP });
+      setMeta(computeDiveMeta(fromP));
+      setOverlayOpacity(1);
+
+      let navigated = false;
+      const startTime = performance.now();
+
+      const tick = (now: number) => {
+        const rawT = Math.min(1, (now - startTime) / DIVE_DURATION_MS);
+        const eased = easeInOutCubic(rawT);
+        const p = fromP + (toP - fromP) * eased;
+
+        const canvas = canvasRef.current;
+        if (canvas) {
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+              canvas.width = Math.floor(w * dpr);
+              canvas.height = Math.floor(h * dpr);
+              canvas.style.width = `${w}px`;
+              canvas.style.height = `${h}px`;
+            }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const nextMeta = renderDiveFrame(ctx, p, {
+              width: w,
+              height: h,
+              timeMs: now,
+              particles: particlesRef.current,
+              reducedMotion: false,
+            });
+            setMeta(nextMeta);
+          }
+        } else {
+          setMeta(computeDiveMeta(p));
+        }
+
+        if (!navigated && rawT >= 0.5) {
+          navigated = true;
           navigate(destination);
-        }, 430),
-        window.setTimeout(() => {
-          setState({ active: true, targetWorld, reduced: false, stage: 'exit' });
-        }, 620),
-        window.setTimeout(() => {
-          setState(null);
-          activeRef.current = false;
-        }, 920),
-      );
+        }
+
+        if (rawT < 1) {
+          rafRef.current = requestAnimationFrame(tick);
+        } else {
+          setOverlayOpacity(0);
+          timersRef.current.push(
+            window.setTimeout(() => {
+              setDive(null);
+              activeRef.current = false;
+            }, 260),
+          );
+        }
+      };
+
+      rafRef.current = requestAnimationFrame(tick);
     };
 
     const onCustomTransition = (e: Event) => {
@@ -95,84 +174,33 @@ export function WorldTransition() {
     };
   }, [navigate]);
 
-  useEffect(() => {
-    return () => {
-      clearTimers();
-    };
-  }, []);
+  useEffect(() => () => clearScheduled(), []);
 
-  if (!state?.active) return null;
-
-  const goingToSea = state.targetWorld === 'sea';
-
-  if (state.reduced) {
-    return (
-      <div
-        data-testid="world-transition-overlay"
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[70] transition-opacity duration-200"
-        style={{ backgroundColor: goingToSea ? '#020d14' : '#05070f' }}
-      />
-    );
-  }
-
-  // Horizon crosses screen vertically: diving to sea sweeps bottom->top; ascending sweeps top->bottom
-  const horizonTop =
-    state.stage === 'enter'
-      ? goingToSea
-        ? '102%'
-        : '-2%'
-      : state.stage === 'flash'
-        ? '50%'
-        : goingToSea
-          ? '-8%'
-          : '108%';
+  if (!dive) return null;
 
   return (
     <div
       data-testid="world-transition-overlay"
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-[70] overflow-hidden transition-opacity duration-300 ${
-        state.stage === 'exit' ? 'opacity-0' : 'opacity-100'
-      }`}
+      className="pointer-events-none fixed inset-0 z-[70] overflow-hidden transition-opacity duration-300 ease-[var(--ease-standard)]"
       style={{
-        background: goingToSea
-          ? 'linear-gradient(180deg, #05070f 0%, #03131e 50%, #020d14 100%)'
-          : 'linear-gradient(180deg, #05070f 0%, #0a1024 50%, #020d14 100%)',
+        opacity: overlayOpacity,
+        background: meta.backgroundCss,
       }}
     >
-      {/* Refracting Horizon Waterline */}
+      {!dive.reduced && (
+        <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" />
+      )}
       <div
-        className="absolute inset-x-0 transition-[top] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-        style={{ top: horizonTop }}
+        className="relative z-10 flex h-full w-full flex-col items-center justify-center px-6 text-center"
+        style={{ opacity: meta.titleOpacity }}
       >
-        <div
-          className="h-px w-full transition-opacity duration-150"
-          style={{
-            background: goingToSea
-              ? 'linear-gradient(90deg, transparent 0%, rgba(111,214,210,0.9) 35%, rgba(255,255,255,0.95) 50%, rgba(111,214,210,0.9) 65%, transparent 100%)'
-              : 'linear-gradient(90deg, transparent 0%, rgba(242,196,109,0.9) 35%, rgba(255,255,255,0.95) 50%, rgba(242,196,109,0.9) 65%, transparent 100%)',
-            boxShadow:
-              state.stage === 'flash'
-                ? goingToSea
-                  ? '0 0 42px 8px rgba(111,214,210,0.55)'
-                  : '0 0 42px 8px rgba(242,196,109,0.55)'
-                : '0 0 18px 2px rgba(255,255,255,0.28)',
-          }}
-        />
-        <div
-          className="h-14 w-full"
-          style={{
-            background: goingToSea
-              ? 'linear-gradient(180deg, rgba(111,214,210,0.16) 0%, transparent 100%)'
-              : 'linear-gradient(180deg, rgba(242,196,109,0.16) 0%, transparent 100%)',
-          }}
-        />
-      </div>
-
-      {/* Subtle observatory label during crossing */}
-      <div className="label-mono absolute inset-x-0 bottom-10 text-center text-[var(--text-muted)]">
-        {goingToSea ? 'DIVING · PSYCHOLOGY SEA' : 'ASCENDING · PHILOSOPHY SKY'}
+        <div className="font-serif-display text-[48px] font-normal tracking-[0.32em] text-[var(--text-primary)] drop-shadow-[0_0_24px_rgba(217,164,65,0.35)]">
+          {meta.title}
+        </div>
+        <div className="mt-5 text-[15px] tracking-[0.22em] text-[var(--text-secondary)]">
+          {meta.subtitle}
+        </div>
       </div>
     </div>
   );

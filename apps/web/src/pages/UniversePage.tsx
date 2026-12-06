@@ -25,6 +25,7 @@ import { dataProvider } from '../data/provider';
 import { useUserStore } from '../store/useUserStore';
 import { detectWebGLCapability } from '../utils/webglSupport';
 import {
+  ARMILLARY_META,
   CURATED_PATHS,
   buildUniverseGraph,
   findMindPath,
@@ -43,6 +44,7 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const labResult = useUserStore((s) => s.labResult);
+  const visitedNodeIds = useUserStore((s) => s.visitedNodeIds);
   const markVisited = useUserStore((s) => s.markVisited);
 
   const [bundle, setBundle] = useState<UniverseBundle | null>(null);
@@ -98,6 +100,8 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
   const [activePreset, setActivePreset] = useState<'overview' | 'sky' | 'sea' | 'bridges' | 'profile'>('overview');
   const [showPersonalProfile, setShowPersonalProfile] = useState(() => Boolean(labResult));
   const [horizonWorld, setHorizonWorld] = useState<WorldId>('sky');
+  const [ringOffsets, setRingOffsets] = useState<Record<string, number>>({});
+  const [armillaryOpen, setArmillaryOpen] = useState(false);
   const cmdSeqRef = useRef(1);
   const [cameraCommand, setCameraCommand] = useState<CameraFocusCommand | null>(null);
 
@@ -338,6 +342,8 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
             activePath={activePath}
             labResult={labResult}
             showPersonalProfile={showPersonalProfile}
+            visitedNodeIds={visitedNodeIds}
+            ringOffsets={ringOffsets}
             cameraCommand={cameraCommand}
             onSelectNode={handleSelectNode}
             onSelectHub={handleSelectHub}
@@ -892,6 +898,96 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
       )}
 
       {/* Bottom-Left Camera Presets & 回到全景 */}
+      {graph && viewMode === '3d' && !rightOverlayActive && (
+        <aside
+          data-testid="armillary-dial-panel"
+          className="pointer-events-auto fixed right-6 top-[76px] z-20 hidden w-[300px] overflow-hidden rounded-2xl border border-white/12 bg-[var(--bg-panel-solid)]/86 backdrop-blur-xl md:block"
+        >
+          <div className="flex items-center justify-between gap-2 px-4 py-2.5">
+            <div>
+              <div className="text-[14px] font-medium text-[var(--accent-gold-light)]">
+                天球仪铜环拨盘
+              </div>
+              <div className="text-[14px] text-[var(--text-muted)]">
+                已点亮 {Object.keys(visitedNodeIds).length} / {graph.nodes.length} 星
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                data-testid="armillary-spin-all-btn"
+                onClick={() =>
+                  setRingOffsets((prev) => {
+                    const next: Record<string, number> = { ...prev };
+                    for (const h of graph.hubs) {
+                      next[h.ismId] = (next[h.ismId] ?? 0) + 45;
+                    }
+                    return next;
+                  })
+                }
+                className="cursor-pointer rounded-[var(--radius-control)] border border-[var(--accent-gold)]/45 bg-[var(--gold-veil)] px-2.5 py-1 text-[14px] text-[var(--accent-gold-light)] transition hover:border-[var(--accent-gold)]"
+                title="整体拨动六座星环 +45°"
+              >
+                +45°
+              </button>
+              <button
+                type="button"
+                data-testid="armillary-dial-toggle"
+                onClick={() => setArmillaryOpen((v) => !v)}
+                className="cursor-pointer rounded-[var(--radius-control)] border border-white/15 bg-white/5 px-2.5 py-1 text-[14px] text-[var(--text-secondary)] hover:text-white"
+              >
+                {armillaryOpen ? '收起' : '分环'}
+              </button>
+            </div>
+          </div>
+
+          {armillaryOpen && (
+            <div className="space-y-1.5 border-t border-white/10 p-3">
+              {graph.hubs.map((hub) => {
+                const meta = ARMILLARY_META[hub.ismId];
+                const ismData = graph.ismsById.get(hub.ismId);
+                const litInIsm =
+                  ismData?.nodes.filter((n) => Boolean(visitedNodeIds[n.id])).length ?? 0;
+                const deg = ringOffsets[hub.ismId] ?? 0;
+                return (
+                  <div
+                    key={hub.ismId}
+                    className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/4 px-2.5 py-1.5 text-[14px]"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleSelectHub(hub.ismId)}
+                      className="min-w-0 flex-1 cursor-pointer text-left"
+                    >
+                      <div className="truncate font-medium text-[var(--text-primary)]">
+                        {hub.title} · {meta?.shapeName ?? '星环'}
+                      </div>
+                      <div className="text-[14px] text-[var(--text-muted)]">
+                        {hub.world === 'sky' ? '水上天球' : '水下深海环'} · 亮 {litInIsm}/{hub.nodeCount} · {deg % 360}°
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      data-testid={`armillary-dial-${hub.ismId}`}
+                      onClick={() => {
+                        setRingOffsets((p) => ({
+                          ...p,
+                          [hub.ismId]: (p[hub.ismId] ?? 0) + 45,
+                        }));
+                        issueCamera({ kind: 'hub', ismId: hub.ismId });
+                      }}
+                      className="shrink-0 cursor-pointer rounded-[var(--radius-tag)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-2 py-0.5 text-[14px] text-[var(--accent-gold-light)] hover:border-[var(--accent-gold)]"
+                    >
+                      拨环
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </aside>
+      )}
+
       {viewMode === '3d' && (
         <nav
           aria-label="三维视角预设"

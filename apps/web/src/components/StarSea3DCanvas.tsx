@@ -5,6 +5,12 @@ import type { DepthLayer, WorldId } from '@starlight/schema';
 import { ambientAudio } from '../audio/ambientAudio';
 import type { LabResult } from '../store/useUserStore';
 import {
+  COPPERPLATE_DEFAULTS,
+  createCopperplateMaterial,
+  updateCopperplateUniforms,
+} from '../three/copperplate/copperplateShader';
+import {
+  ARMILLARY_META,
   ISM_CLUSTER_CONFIG,
   type UniverseGraphData,
   type UniversePathResult,
@@ -31,6 +37,8 @@ interface StarSea3DCanvasProps {
   activePath: UniversePathResult | null;
   labResult: LabResult | null;
   showPersonalProfile: boolean;
+  visitedNodeIds?: Record<string, string | number | boolean>;
+  ringOffsets?: Record<string, number>;
   cameraCommand: CameraFocusCommand | null;
   onSelectNode: (nodeId: string) => void;
   onSelectHub: (ismId: string) => void;
@@ -136,6 +144,8 @@ export function StarSea3DCanvas({
   activePath,
   labResult,
   showPersonalProfile,
+  visitedNodeIds = {},
+  ringOffsets = {},
   cameraCommand,
   onSelectNode,
   onSelectHub,
@@ -158,6 +168,8 @@ export function StarSea3DCanvas({
     activePath,
     labResult,
     showPersonalProfile,
+    visitedNodeIds,
+    ringOffsets,
     hoveredId,
     hoveredBridgeId,
   });
@@ -169,6 +181,8 @@ export function StarSea3DCanvas({
     activePath,
     labResult,
     showPersonalProfile,
+    visitedNodeIds,
+    ringOffsets,
     hoveredId,
     hoveredBridgeId,
   };
@@ -385,7 +399,7 @@ export function StarSea3DCanvas({
     scene.add(waterMesh);
     disposables.push(waterGeo, waterMat);
 
-    // Subtle concentric horizon ring markers
+    // Subtle concentric horizon ring markers + Copperplate Armillary Sphere Chassis (§7 F Group)
     const ringGeo = new THREE.RingGeometry(108, 108.55, 128);
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0x8adff0,
@@ -398,6 +412,96 @@ export function StarSea3DCanvas({
     horizonRing.rotation.x = -Math.PI / 2;
     scene.add(horizonRing);
     disposables.push(ringGeo, ringMat);
+
+    const armillaryGroup = new THREE.Group();
+    scene.add(armillaryGroup);
+
+    const meridianGeo = new THREE.TorusGeometry(92, 0.72, 10, 112);
+    const meridianMat = createCopperplateMaterial({ world: 'sky', toneBias: 0.14, emissiveBoost: 0.1 });
+    const meridianRing = new THREE.Mesh(meridianGeo, meridianMat);
+    armillaryGroup.add(meridianRing);
+
+    const equatorialGeo = new THREE.TorusGeometry(95, 0.88, 10, 112);
+    const equatorialMat = createCopperplateMaterial({ world: 'sea', toneBias: 0.18, emissiveBoost: 0.14 });
+    const equatorialRing = new THREE.Mesh(equatorialGeo, equatorialMat);
+    equatorialRing.rotation.x = Math.PI / 2;
+    armillaryGroup.add(equatorialRing);
+
+    const eclipticGeo = new THREE.TorusGeometry(88, 0.56, 10, 112);
+    const eclipticMat = createCopperplateMaterial({ world: 'sky', toneBias: 0.16, emissiveBoost: 0.12 });
+    const eclipticRing = new THREE.Mesh(eclipticGeo, eclipticMat);
+    eclipticRing.rotation.set(Math.PI / 2 + (23.4 * Math.PI) / 180, 0.15, 0);
+    armillaryGroup.add(eclipticRing);
+
+    const polarAxisGeo = new THREE.CylinderGeometry(0.28, 0.28, 184, 12);
+    const polarAxisMat = createCopperplateMaterial({ world: 'sky', toneBias: 0.05, emissiveBoost: 0.08 });
+    const polarAxis = new THREE.Mesh(polarAxisGeo, polarAxisMat);
+    armillaryGroup.add(polarAxis);
+
+    // Submerged sea hemisphere dome visually embracing the lower 3 sea constellations beneath Y = 0
+    const seaBowlGeo = new THREE.SphereGeometry(94, 48, 20, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
+    const seaBowlMat = new THREE.MeshBasicMaterial({
+      color: 0x0b3d44,
+      transparent: true,
+      opacity: 0.1,
+      side: THREE.BackSide,
+      depthWrite: false,
+    });
+    const seaBowl = new THREE.Mesh(seaBowlGeo, seaBowlMat);
+    armillaryGroup.add(seaBowl);
+
+    disposables.push(
+      meridianGeo,
+      meridianMat,
+      equatorialGeo,
+      equatorialMat,
+      eclipticGeo,
+      eclipticMat,
+      polarAxisGeo,
+      polarAxisMat,
+      seaBowlGeo,
+      seaBowlMat,
+    );
+
+    // Per-Ism Orbital Armillary Groups (拨动各自的星座铜环)
+    interface IsmRingVisual {
+      ismId: string;
+      center: [number, number, number];
+      group: THREE.Group;
+      orbitalRing: THREE.Mesh;
+      currentAngle: number;
+    }
+    const ismRingVisuals = new Map<string, IsmRingVisual>();
+    for (const hub of graph.hubs) {
+      const grp = new THREE.Group();
+      grp.position.set(hub.position[0], hub.position[1], hub.position[2]);
+      scene.add(grp);
+
+      const meta = ARMILLARY_META[hub.ismId];
+      const radius = meta?.ringRadius ?? 26;
+      const ringTorusGeo = new THREE.TorusGeometry(radius, 0.36, 8, 84);
+      const ringTorusMat = createCopperplateMaterial({
+        world: hub.world === 'sea' ? 'sea' : 'sky',
+        toneBias: 0.14,
+        emissiveBoost: 0.12,
+      });
+      const orbitalRing = new THREE.Mesh(ringTorusGeo, ringTorusMat);
+      orbitalRing.rotation.set(
+        Math.PI / 2 + (meta?.ringTiltX ?? 0.25),
+        0,
+        meta?.ringTiltZ ?? 0.18,
+      );
+      grp.add(orbitalRing);
+      disposables.push(ringTorusGeo, ringTorusMat);
+
+      ismRingVisuals.set(hub.ismId, {
+        ismId: hub.ismId,
+        center: [...hub.position],
+        group: grp,
+        orbitalRing,
+        currentAngle: 0,
+      });
+    }
 
     // 3. Shared Geometries for Nodes & Hubs
     const geoConcept = new THREE.SphereGeometry(1.12, 20, 20);
@@ -423,6 +527,7 @@ export function StarSea3DCanvas({
 
     const hubVisuals: HubVisual[] = [];
     for (const hub of graph.hubs) {
+      const parentGroup = ismRingVisuals.get(hub.ismId)?.group ?? scene;
       const col = new THREE.Color(hub.accent);
       const mat = new THREE.MeshStandardMaterial({
         color: col,
@@ -434,9 +539,9 @@ export function StarSea3DCanvas({
         opacity: 0.96,
       });
       const mesh = new THREE.Mesh(geoHub, mat);
-      mesh.position.set(...hub.position);
+      mesh.position.set(0, 0, 0);
       mesh.userData = { pickType: 'hub', ismId: hub.ismId };
-      scene.add(mesh);
+      parentGroup.add(mesh);
       pickables.push(mesh);
 
       const spriteMat = new THREE.SpriteMaterial({
@@ -448,9 +553,9 @@ export function StarSea3DCanvas({
         blending: THREE.AdditiveBlending,
       });
       const sprite = new THREE.Sprite(spriteMat);
-      sprite.position.set(...hub.position);
+      sprite.position.set(0, 0, 0);
       sprite.scale.set(16, 16, 1);
-      scene.add(sprite);
+      parentGroup.add(sprite);
 
       disposables.push(mat, spriteMat);
       hubVisuals.push({ hub, mesh, mat, sprite, spriteMat, color: col });
@@ -464,10 +569,17 @@ export function StarSea3DCanvas({
       spriteMat: THREE.SpriteMaterial;
       color: THREE.Color;
       baseScale: number;
+      liveWorldPos: THREE.Vector3;
     }
 
     const nodeVisuals = new Map<string, NodeVisual>();
     for (const node of graph.nodes) {
+      const ismEntry = ismRingVisuals.get(node.ismId);
+      const parentGroup = ismEntry?.group ?? scene;
+      const cx = ismEntry?.center[0] ?? 0;
+      const cy = ismEntry?.center[1] ?? 0;
+      const cz = ismEntry?.center[2] ?? 0;
+
       const col = new THREE.Color(node.accent);
       const geo =
         node.type === 'figure'
@@ -490,13 +602,13 @@ export function StarSea3DCanvas({
         opacity: 0.95,
       });
       const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.set(...node.position);
+      mesh.position.set(node.position[0] - cx, node.position[1] - cy, node.position[2] - cz);
       mesh.scale.setScalar(baseScale);
       if (node.type === 'book') {
         mesh.rotation.set(0.45, 0.7, 0.2);
       }
       mesh.userData = { pickType: 'node', nodeId: node.id };
-      scene.add(mesh);
+      parentGroup.add(mesh);
       pickables.push(mesh);
 
       const spriteMat = new THREE.SpriteMaterial({
@@ -508,12 +620,70 @@ export function StarSea3DCanvas({
         blending: THREE.AdditiveBlending,
       });
       const sprite = new THREE.Sprite(spriteMat);
-      sprite.position.set(...node.position);
+      sprite.position.set(node.position[0] - cx, node.position[1] - cy, node.position[2] - cz);
       sprite.scale.setScalar(baseScale * 7.2);
-      scene.add(sprite);
+      parentGroup.add(sprite);
 
       disposables.push(mat, spriteMat);
-      nodeVisuals.set(node.id, { node, mesh, mat, sprite, spriteMat, color: col, baseScale });
+      nodeVisuals.set(node.id, {
+        node,
+        mesh,
+        mat,
+        sprite,
+        spriteMat,
+        color: col,
+        baseScale,
+        liveWorldPos: new THREE.Vector3(...node.position),
+      });
+    }
+
+    // 3b. Recognizable Gold Constellation Silhouettes inside each rotated Ism Group
+    interface ConstellationVisual {
+      ismId: string;
+      segments: Array<{ fromId: string; toId: string }>;
+      colorAttr: THREE.BufferAttribute;
+    }
+    const constellationVisuals: ConstellationVisual[] = [];
+    const byIsmSeg = new Map<string, Array<{ fromId: string; toId: string }>>();
+    for (const seg of graph.constellationSegments) {
+      const list = byIsmSeg.get(seg.ismId) ?? [];
+      list.push(seg);
+      byIsmSeg.set(seg.ismId, list);
+    }
+    for (const [ismId, segs] of byIsmSeg.entries()) {
+      const ismEntry = ismRingVisuals.get(ismId);
+      if (!ismEntry || segs.length === 0) continue;
+      const cx = ismEntry.center[0];
+      const cy = ismEntry.center[1];
+      const cz = ismEntry.center[2];
+      const posArr = new Float32Array(segs.length * 6);
+      const colArr = new Float32Array(segs.length * 6);
+      segs.forEach((seg, idx) => {
+        const a = graph.nodesById.get(seg.fromId);
+        const b = graph.nodesById.get(seg.toId);
+        if (!a || !b) return;
+        posArr[idx * 6] = a.position[0] - cx;
+        posArr[idx * 6 + 1] = a.position[1] - cy;
+        posArr[idx * 6 + 2] = a.position[2] - cz;
+        posArr[idx * 6 + 3] = b.position[0] - cx;
+        posArr[idx * 6 + 4] = b.position[1] - cy;
+        posArr[idx * 6 + 5] = b.position[2] - cz;
+      });
+      const cGeo = new THREE.BufferGeometry();
+      cGeo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+      const colorAttr = new THREE.BufferAttribute(colArr, 3);
+      cGeo.setAttribute('color', colorAttr);
+      const cMat = new THREE.LineBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.88,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const cLines = new THREE.LineSegments(cGeo, cMat);
+      ismEntry.group.add(cLines);
+      disposables.push(cGeo, cMat);
+      constellationVisuals.push({ ismId, segments: segs, colorAttr });
     }
 
     // 4. Batched 240 Intra-Ism Edges via Single Additive VertexColor LineSegments
@@ -1079,9 +1249,25 @@ export function StarSea3DCanvas({
         activePath: curPath,
         labResult: curLab,
         showPersonalProfile: showProf,
+        visitedNodeIds: curVisited,
+        ringOffsets: curRingOffsets,
         hoveredId: hovId,
         hoveredBridgeId: hovBridge,
       } = stateRef.current;
+
+      // Update copperplate shaders & rotate dialed armillary rings
+      updateCopperplateUniforms(armillaryGroup, COPPERPLATE_DEFAULTS, elapsed);
+      let anyRingMoving = false;
+      for (const [ismId, rv] of ismRingVisuals.entries()) {
+        updateCopperplateUniforms(rv.orbitalRing, COPPERPLATE_DEFAULTS, elapsed);
+        const targetRad = ((curRingOffsets?.[ismId] ?? 0) * Math.PI) / 180;
+        const diff = targetRad - rv.currentAngle;
+        if (Math.abs(diff) > 0.0008) {
+          anyRingMoving = true;
+          rv.currentAngle += diff * Math.min(1, dt * 7);
+          rv.group.rotation.y = rv.currentAngle;
+        }
+      }
 
       // Smooth camera fly-to
       const fly = flyTargetRef.current;
@@ -1153,12 +1339,15 @@ export function StarSea3DCanvas({
         hv.mesh.scale.setScalar(isSelHub ? 1.25 : pulse);
       }
 
-      // Update 144 nodes
+      // Update 144 nodes + live world position + 「我的星座」已学节点点亮
       for (const [id, nv] of nodeVisuals.entries()) {
         if (nv.node.type === 'figure' || nv.node.type === 'book') {
           nv.mesh.rotation.y += dt * 0.4;
         }
+        nv.mesh.getWorldPosition(nv.liveWorldPos);
+
         const unlocked = nv.node.historicalYear <= curYear;
+        const isLit = Boolean(curVisited?.[id]);
         const isFocus = selNode === id || hovId === id || activeBridgeEndpoints.has(id);
         const isPathNode = pathSet?.has(id) ?? false;
         const isRecNode = recSet?.has(id) ?? false;
@@ -1169,15 +1358,72 @@ export function StarSea3DCanvas({
 
         nv.mat.opacity = 0.95 * dim;
         nv.mat.emissiveIntensity =
-          isFocus || isPathNode || isRecNode ? 1.6 : unlocked ? 0.6 : 0.08;
+          isFocus || isPathNode || isRecNode
+            ? 1.65
+            : isLit && unlocked
+              ? 1.18
+              : unlocked
+                ? 0.42
+                : 0.08;
         nv.spriteMat.opacity =
-          isFocus || isPathNode || isRecNode ? 0.94 : unlocked ? 0.42 : 0.04;
+          isFocus || isPathNode || isRecNode
+            ? 0.94
+            : isLit && unlocked
+              ? 0.78
+              : unlocked
+                ? 0.34
+                : 0.04;
 
         const targetScale =
           nv.baseScale *
-          (isFocus ? 1.65 : isPathNode ? 1.48 : isRecNode ? 1.36 : unlocked ? 1.0 : 0.65);
+          (isFocus ? 1.65 : isPathNode ? 1.48 : isRecNode ? 1.36 : isLit && unlocked ? 1.2 : unlocked ? 0.96 : 0.65);
         nv.mesh.scale.setScalar(targetScale);
-        nv.sprite.scale.setScalar(targetScale * (isFocus || isPathNode ? 10 : 7));
+        nv.sprite.scale.setScalar(targetScale * (isFocus || isPathNode ? 10 : isLit ? 8.6 : 6.6));
+      }
+
+      // Refresh intra-ism edge vertex positions while an armillary ring rotates
+      if (anyRingMoving) {
+        const edgePosArr = edgeGeo.attributes.position.array as Float32Array;
+        validEdges.forEach((e, idx) => {
+          const nvA = nodeVisuals.get(e.from);
+          const nvB = nodeVisuals.get(e.to);
+          const p1 = nvA ? nvA.liveWorldPos : null;
+          const p2 = nvB ? nvB.liveWorldPos : null;
+          const h1 = !p1 ? posById.get(e.from) : null;
+          const h2 = !p2 ? posById.get(e.to) : null;
+          if (p1 || h1) {
+            edgePosArr[idx * 6] = p1 ? p1.x : h1![0];
+            edgePosArr[idx * 6 + 1] = p1 ? p1.y : h1![1];
+            edgePosArr[idx * 6 + 2] = p1 ? p1.z : h1![2];
+          }
+          if (p2 || h2) {
+            edgePosArr[idx * 6 + 3] = p2 ? p2.x : h2![0];
+            edgePosArr[idx * 6 + 4] = p2 ? p2.y : h2![1];
+            edgePosArr[idx * 6 + 5] = p2 ? p2.z : h2![2];
+          }
+        });
+        edgeGeo.attributes.position.needsUpdate = true;
+      }
+
+      // Light up recognizable Constellation Skeletons based on visitedNodeIds
+      for (const cv of constellationVisuals) {
+        const cArr = cv.colorAttr.array as Float32Array;
+        cv.segments.forEach((seg, idx) => {
+          const litA = Boolean(curVisited?.[seg.fromId]);
+          const litB = Boolean(curVisited?.[seg.toId]);
+          const litFactor = litA && litB ? 1.0 : litA || litB ? 0.68 : 0.28;
+          const r = 0.95 * litFactor;
+          const g = 0.78 * litFactor;
+          const b = 0.42 * litFactor;
+          const off = idx * 6;
+          cArr[off] = r;
+          cArr[off + 1] = g;
+          cArr[off + 2] = b;
+          cArr[off + 3] = r;
+          cArr[off + 4] = g;
+          cArr[off + 5] = b;
+        });
+        cv.colorAttr.needsUpdate = true;
       }
 
       // Update batched 240 edges vertex colors
@@ -1383,7 +1629,7 @@ export function StarSea3DCanvas({
         for (const item of priorityNodes) {
           const nv = nodeVisuals.get(item.id);
           if (!nv) continue;
-          const proj = projectToScreen(nv.node.position);
+          const proj = projectToScreen([nv.liveWorldPos.x, nv.liveWorldPos.y, nv.liveWorldPos.z]);
           if (!proj) continue;
           const stepNum = pathNodeOrder.get(item.id);
           const text = stepNum ? `${stepNum}. ${nv.node.title}` : nv.node.title;
@@ -1432,7 +1678,7 @@ export function StarSea3DCanvas({
           if (nv.node.type !== 'concept') continue;
           if (nv.node.historicalYear > curYear) continue;
           if (id === selNode || id === hovId || pathSet?.has(id)) continue;
-          const proj = projectToScreen(nv.node.position);
+          const proj = projectToScreen([nv.liveWorldPos.x, nv.liveWorldPos.y, nv.liveWorldPos.z]);
           if (!proj || proj.depth > 115) continue;
           nearbyConcepts.push({ nv, ...proj });
         }

@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import type { WorldId } from '@starlight/schema';
+import { hasWebGLSupport } from '../utils/webglSupport';
 import {
   computeDiveMeta,
   createDiveParticles,
@@ -10,6 +11,8 @@ import {
   type DiveParticle,
 } from './art';
 
+const LazyDiveTransition3D = lazy(() => import('../three/dive/DiveTransition3D'));
+
 interface ActiveDive {
   targetWorld: WorldId;
   reduced: boolean;
@@ -17,7 +20,7 @@ interface ActiveDive {
   toP: number;
 }
 
-const DIVE_DURATION_MS = 1200;
+const DIVE_DURATION_MS = 1450;
 
 /**
  * 路由驱动的双界下潜 / 上浮转场（项目书 §6.1）
@@ -33,6 +36,7 @@ export function WorldTransition() {
   pathnameRef.current = pathname;
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const progressRef = useRef(0);
   const particlesRef = useRef<DiveParticle[]>(createDiveParticles(70));
   const activeRef = useRef(false);
   const rafRef = useRef(0);
@@ -41,6 +45,7 @@ export function WorldTransition() {
   const [dive, setDive] = useState<ActiveDive | null>(null);
   const [meta, setMeta] = useState<DiveFrameMeta>(() => computeDiveMeta(0));
   const [overlayOpacity, setOverlayOpacity] = useState(0);
+  const [use3D, setUse3D] = useState(() => hasWebGLSupport());
 
   const clearScheduled = () => {
     if (rafRef.current) {
@@ -81,6 +86,7 @@ export function WorldTransition() {
       }
 
       setDive({ targetWorld, reduced: false, fromP, toP });
+      progressRef.current = fromP;
       setMeta(computeDiveMeta(fromP));
       setOverlayOpacity(1);
 
@@ -91,6 +97,7 @@ export function WorldTransition() {
         const rawT = Math.min(1, (now - startTime) / DIVE_DURATION_MS);
         const eased = easeInOutCubic(rawT);
         const p = fromP + (toP - fromP) * eased;
+        progressRef.current = p;
 
         const canvas = canvasRef.current;
         if (canvas) {
@@ -189,7 +196,17 @@ export function WorldTransition() {
       }}
     >
       {!dive.reduced && (
-        <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" />
+        use3D ? (
+          <Suspense fallback={null}>
+            <LazyDiveTransition3D
+              progressRef={progressRef}
+              direction={dive.targetWorld === 'sea' ? 'dive' : 'rise'}
+              onWebGLUnavailable={() => setUse3D(false)}
+            />
+          </Suspense>
+        ) : (
+          <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" />
+        )
       )}
       <div
         className="relative z-10 flex h-full w-full flex-col items-center justify-center px-6 text-center"

@@ -342,6 +342,65 @@ export interface UniverseBridge {
   minYear: number;
 }
 
+export interface ArmillaryIsmMeta {
+  ismId: string;
+  shapeName: string;
+  ringRadius: number;
+  ringTiltX: number;
+  ringTiltZ: number;
+}
+
+export const ARMILLARY_META: Record<string, ArmillaryIsmMeta> = {
+  existentialism: {
+    ismId: 'existentialism',
+    shapeName: '一叶孤舟',
+    ringRadius: 27,
+    ringTiltX: 0.28,
+    ringTiltZ: -0.18,
+  },
+  stoicism: {
+    ismId: 'stoicism',
+    shapeName: '石柱与天平',
+    ringRadius: 26,
+    ringTiltX: -0.22,
+    ringTiltZ: 0.24,
+  },
+  nihilism: {
+    ismId: 'nihilism',
+    shapeName: '裂隙四角星',
+    ringRadius: 26,
+    ringTiltX: 0.34,
+    ringTiltZ: 0.22,
+  },
+  psychoanalysis: {
+    ismId: 'psychoanalysis',
+    shapeName: '深海冰山',
+    ringRadius: 27,
+    ringTiltX: -0.24,
+    ringTiltZ: -0.16,
+  },
+  behaviorism: {
+    ismId: 'behaviorism',
+    shapeName: '斯金纳箱阶梯',
+    ringRadius: 26,
+    ringTiltX: 0.24,
+    ringTiltZ: 0.22,
+  },
+  'positive-psychology': {
+    ismId: 'positive-psychology',
+    shapeName: '生长之树',
+    ringRadius: 26,
+    ringTiltX: -0.2,
+    ringTiltZ: -0.24,
+  },
+};
+
+export interface ConstellationSegment {
+  ismId: string;
+  fromId: string;
+  toId: string;
+}
+
 export interface UniverseGraphData {
   ismsById: Map<string, IsmData>;
   hubs: UniverseHub[];
@@ -349,9 +408,102 @@ export interface UniverseGraphData {
   nodes: UniverseNode[];
   nodesById: Map<string, UniverseNode>;
   edges: UniverseEdge[];
+  constellationSegments: ConstellationSegment[];
   bridges: UniverseBridge[];
   bridgesById: Map<string, UniverseBridge>;
 }
+
+const CONSTELLATION_SHAPES: Record<
+  string,
+  { pts: Array<[number, number, number]>; strokes: Array<[number, number]> }
+> = {
+  // 一叶孤舟 (0-7 hull curve, 8-12 mast, 13-19 billowing sail, 20-23 wake stars)
+  existentialism: {
+    pts: [
+      [-18, -3, 2], [-13, -8, 4], [-6, -11, 3], [0, -11, 0], [6, -11, -3], [13, -8, -4], [18, -3, -2], [10, -4, 1],
+      [0, -9, 0], [0, -2, 1], [0, 5, 0], [0, 12, -1], [0, 18, 0],
+      [3, 15, 2], [9, 10, 5], [13, 3, 6], [11, -2, 4], [4, -2, 2], [-6, 4, -5], [-10, 9, -6],
+      [-15, 3, -4], [-21, -7, 5], [-10, -14, 2], [14, -14, -4],
+    ],
+    strokes: [
+      [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0],
+      [8, 9], [9, 10], [10, 11], [11, 12],
+      [12, 13], [13, 14], [14, 15], [15, 16], [16, 17], [17, 9],
+      [12, 19], [19, 18], [18, 10],
+    ],
+  },
+  // 石柱与天平 (0-7 vertical Doric shaft, 8-14 cross-beam, 15-19 left pan, 20-23 right pan)
+  stoicism: {
+    pts: [
+      [-6, -14, 2], [6, -14, -2], [0, -14, 0], [0, -7, 1], [0, 0, 0], [0, 7, -1], [0, 14, 0], [-4, 12, 2],
+      [-16, 10, 3], [-10, 10, 2], [-4, 10, 1], [4, 10, -1], [10, 10, -2], [16, 10, -3], [4, 12, -2],
+      [-19, 2, 5], [-13, 2, 4], [-16, -4, 3], [-12, -4, 2], [-20, -4, 4],
+      [13, 4, -4], [19, 4, -5], [16, -2, -3], [12, -2, -2],
+    ],
+    strokes: [
+      [0, 2], [2, 1], [2, 3], [3, 4], [4, 5], [5, 6],
+      [8, 9], [9, 10], [10, 6], [6, 11], [11, 12], [12, 13],
+      [8, 15], [8, 16], [15, 19], [19, 18], [18, 16],
+      [13, 20], [13, 21], [20, 23], [23, 22], [22, 21],
+    ],
+  },
+  // 裂隙四角星 + 循环环 (0-11 outer/inner 4-pt star tips, 12-23 recurrence loop)
+  nihilism: {
+    pts: [
+      [0, 18, 0], [5, 6, 3], [17, 2, 2], [6, -4, -3], [2, -16, 0], [-4, -5, -4], [-17, 0, 3], [-5, 5, 2],
+      [0, 0, 0], [3, 10, -5], [10, -9, 5], [-10, -9, -5],
+      [-19, 8, 2], [-14, 15, -3], [-6, 19, 4], [7, 18, -4], [15, 13, 5], [20, 6, -3],
+      [19, -7, 4], [14, -15, -3], [6, -19, 3], [-7, -18, -4], [-15, -13, 4], [-20, -5, -3],
+    ],
+    strokes: [
+      [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0],
+      [8, 9], [8, 10], [8, 11],
+      [12, 13], [13, 14], [14, 15], [15, 16], [16, 17], [17, 18], [18, 19], [19, 20], [20, 21], [21, 22], [22, 23], [23, 12],
+    ],
+  },
+  // 深海冰山 (0-7 emergent peak & waterline, 8-23 deep submerged wedge)
+  psychoanalysis: {
+    pts: [
+      [0, 16, 0], [-5, 10, 3], [6, 9, -3], [-10, 4, 4], [11, 4, -4], [-16, 2, 2], [17, 2, -2], [0, 3, 2],
+      [-18, -3, 3], [-8, -4, 5], [2, -4, -4], [13, -3, -3], [19, -5, 2],
+      [-14, -10, 4], [-5, -11, 6], [6, -10, -5], [14, -11, -2],
+      [-10, -16, 3], [0, -18, 0], [9, -16, -3], [-4, -22, 2], [4, -22, -2], [0, -25, 0], [0, -12, 2],
+    ],
+    strokes: [
+      [0, 1], [1, 3], [3, 5], [5, 7], [7, 6], [6, 4], [4, 2], [2, 0],
+      [5, 8], [8, 13], [13, 17], [17, 20], [20, 22], [22, 21], [21, 19], [19, 16], [16, 12], [12, 6],
+      [8, 9], [9, 10], [10, 11], [11, 12], [23, 18],
+    ],
+  },
+  // 斯金纳箱与累积曲线阶梯 (0-11 chamber outline, 12-23 rising cumulative stair)
+  behaviorism: {
+    pts: [
+      [-16, -12, 2], [16, -12, -2], [16, 12, -2], [-16, 12, 2], [-16, 0, 3], [16, 0, -3],
+      [-16, -12, -5], [16, -12, 5], [16, 12, 5], [-16, 12, -5], [0, 13, 0], [0, -13, 0],
+      [-13, -9, 1], [-8, -9, 2], [-8, -4, 2], [-2, -4, 3], [-2, 1, 1], [4, 1, -1],
+      [4, 6, -2], [9, 6, -3], [9, 10, -2], [14, 10, -1], [0, -3, 5], [6, -3, -5],
+    ],
+    strokes: [
+      [0, 1], [1, 2], [2, 3], [3, 0],
+      [12, 13], [13, 14], [14, 15], [15, 16], [16, 17], [17, 18], [18, 19], [19, 20], [20, 21],
+    ],
+  },
+  // PERMA 生长之树 (0-6 roots, 7-11 trunk, 12-23 triple canopy)
+  'positive-psychology': {
+    pts: [
+      [0, -12, 0], [-7, -16, 3], [7, -16, -3], [-13, -18, -2], [13, -18, 2], [-4, -18, 4], [4, -18, -4],
+      [0, -6, 1], [0, 0, 0], [-6, 5, 3], [6, 5, -3], [0, 8, -1],
+      [-14, 8, 4], [-10, 14, 3], [-3, 17, 2], [3, 17, -2], [10, 14, -3], [14, 8, -4],
+      [-9, 3, -5], [9, 3, 5], [-4, 11, -5], [4, 11, 5], [0, 20, 0], [0, 13, 3],
+    ],
+    strokes: [
+      [1, 0], [2, 0], [3, 1], [4, 2], [0, 7], [7, 8],
+      [8, 9], [8, 10], [8, 11],
+      [9, 12], [12, 13], [13, 14], [14, 22], [22, 15], [15, 16], [16, 17], [17, 10],
+      [11, 23], [23, 22],
+    ],
+  },
+};
 
 function inferFallbackYear(node: KnowledgeNode): number {
   for (const src of node.sources) {
@@ -367,24 +519,30 @@ function computeNodePosition(
   node: KnowledgeNode,
   indexInIsm: number,
 ): [number, number, number] {
-  const ringRadius = node.ring === 1 ? 11.5 : node.ring === 2 ? 18.5 : 25.5;
-  const rad = (node.angleDeg * Math.PI) / 180;
-  // Deterministic non-flat 3D shell tilt so stars occupy genuine volume around each hub
-  const tilt =
-    Math.sin(rad * 1.5 + indexInIsm * 0.72) * 0.34 +
-    (node.type === 'figure' ? 0.12 : node.type === 'book' ? -0.1 : 0.03);
-  const cosT = Math.cos(tilt);
-  const sinT = Math.sin(tilt);
+  const tmpl = CONSTELLATION_SHAPES[cluster.id]?.pts;
+  let x: number;
+  let y: number;
+  let z: number;
 
-  let x = cluster.center[0] + Math.cos(rad) * ringRadius * cosT;
-  let y = cluster.center[1] + Math.sin(rad) * ringRadius * 0.62 + sinT * ringRadius * 0.72;
-  const z = cluster.center[2] + Math.sin(rad) * ringRadius * cosT * 0.92;
-
-  // Enforce strict Sky (Y > 10) vs Sea (Y < -10) separation across the Y = 0 water mirror
-  if (cluster.world === 'sky') {
-    y = Math.max(11, y);
+  if (tmpl && tmpl[indexInIsm]) {
+    const [dx, dy, dz] = tmpl[indexInIsm];
+    x = cluster.center[0] + dx;
+    y = cluster.center[1] + dy;
+    z = cluster.center[2] + dz;
   } else {
-    y = Math.min(-11, y);
+    const ringRadius = node.ring === 1 ? 11.5 : node.ring === 2 ? 18.5 : 25.5;
+    const rad = (node.angleDeg * Math.PI) / 180;
+    const tilt = Math.sin(rad * 1.5 + indexInIsm * 0.72) * 0.34;
+    x = cluster.center[0] + Math.cos(rad) * ringRadius * Math.cos(tilt);
+    y = cluster.center[1] + Math.sin(rad) * ringRadius * 0.62;
+    z = cluster.center[2] + Math.sin(rad) * ringRadius * 0.92;
+  }
+
+  // Enforce strict Sky (Y >= 14) vs Sea (Y <= -14) separation across Y = 0 water plane
+  if (cluster.world === 'sky') {
+    y = Math.max(14, y);
+  } else {
+    y = Math.min(-14, y);
   }
 
   return [Number(x.toFixed(2)), Number(y.toFixed(2)), Number(z.toFixed(2))];
@@ -397,6 +555,7 @@ export function buildUniverseGraph(isms: IsmData[]): UniverseGraphData {
   const nodes: UniverseNode[] = [];
   const nodesById = new Map<string, UniverseNode>();
   const edges: UniverseEdge[] = [];
+  const constellationSegments: ConstellationSegment[] = [];
   const bridges: UniverseBridge[] = [];
   const bridgesById = new Map<string, UniverseBridge>();
 
@@ -434,6 +593,15 @@ export function buildUniverseGraph(isms: IsmData[]): UniverseGraphData {
       nodes.push(uNode);
       nodesById.set(uNode.id, uNode);
     });
+
+    const shapeStrokes = CONSTELLATION_SHAPES[ism.id]?.strokes ?? [];
+    for (const [aIdx, bIdx] of shapeStrokes) {
+      const aNode = ismNodes[aIdx];
+      const bNode = ismNodes[bIdx];
+      if (aNode && bNode) {
+        constellationSegments.push({ ismId: ism.id, fromId: aNode.id, toId: bNode.id });
+      }
+    }
 
     const hub: UniverseHub = {
       id: `ism:${ism.id}`,
@@ -590,7 +758,7 @@ export function buildUniverseGraph(isms: IsmData[]): UniverseGraphData {
     bridgesById.set(bridge.id, bridge);
   }
 
-  return { ismsById, hubs, hubById, nodes, nodesById, edges, bridges, bridgesById };
+  return { ismsById, hubs, hubById, nodes, nodesById, edges, constellationSegments, bridges, bridgesById };
 }
 
 export interface PathStep {

@@ -33,6 +33,8 @@ interface NeuralGraphCanvasProps {
   visitedNodeIds: Record<string, string>;
   selectedNodeId?: string | null;
   activeTypes?: Set<NodeType>;
+  cinemaOnly?: boolean;
+  cinemaNodeIds?: Set<string>;
   videoOnly?: boolean;
   highlightPath?: boolean;
   rightInsetPx?: number;
@@ -175,6 +177,8 @@ export function NeuralGraphCanvas({
   visitedNodeIds,
   selectedNodeId = null,
   activeTypes,
+  cinemaOnly = false,
+  cinemaNodeIds,
   videoOnly = false,
   highlightPath = true,
   rightInsetPx = 0,
@@ -392,12 +396,11 @@ export function NeuralGraphCanvas({
 
   const sprites = useMemo(() => {
     if (typeof document === 'undefined') return null;
+    // Art-Pack v1.5.1 Single Gold Accent Family (#D9A441 / #F2DCA8 / #F5F1E6)
     return {
-      amber: createGlowSprite('242, 196, 109', 160),
-      warmWhite: createGlowSprite('243, 234, 216', 120),
-      softBlue: createGlowSprite('176, 194, 224', 110),
-      cyan: createGlowSprite('111, 214, 210', 160),
-      mint: createGlowSprite('111, 214, 210', 125),
+      gold: createGlowSprite('217, 164, 65', 160),
+      goldBright: createGlowSprite('242, 220, 168', 130),
+      ivory: createGlowSprite('245, 241, 230', 116),
     };
   }, []);
 
@@ -478,7 +481,7 @@ export function NeuralGraphCanvas({
       const phase = animPhaseRef.current;
       const isNarrowMobile = w < 768;
 
-      // Ambient star dust (Sky) / gentle rising bubbles (Sea)
+      // Ambient star dust (Sky) / gentle rising bubbles (Sea) — Single Gold Accent Family
       for (let di = 0; di < bgDust.length; di++) {
         const d = bgDust[di];
         if (isSea) {
@@ -487,25 +490,25 @@ export function NeuralGraphCanvas({
           const bx = d.nx * w + Math.sin(phase * 0.9 + di) * 4;
           ctx.beginPath();
           ctx.arc(bx, by, d.r * 1.15, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(111, 214, 210, ${d.a * 0.65})`;
+          ctx.strokeStyle = `rgba(232, 196, 122, ${d.a * 0.55})`;
           ctx.lineWidth = 0.7;
           ctx.stroke();
         } else {
           ctx.beginPath();
           ctx.arc(d.nx * w, d.ny * h, d.r * 0.9, 0, Math.PI * 2);
           ctx.fillStyle = d.warm
-            ? `rgba(242, 196, 109, ${d.a * 0.75})`
-            : `rgba(236, 230, 216, ${d.a * 0.65})`;
+            ? `rgba(217, 164, 65, ${d.a * 0.72})`
+            : `rgba(245, 241, 230, ${d.a * 0.62})`;
           ctx.fill();
         }
       }
 
-      // Faint orbital rings
+      // Faint astrolabe orbital rings (single gold hairline)
       for (const rVal of [158, 274, 392]) {
         ctx.save();
         ctx.beginPath();
         ctx.arc(cx, cy, rVal * effScale * burstEase, 0, Math.PI * 2);
-        ctx.strokeStyle = isSea ? 'rgba(111, 214, 210, 0.06)' : 'rgba(255, 255, 255, 0.045)';
+        ctx.strokeStyle = 'rgba(217, 164, 65, 0.11)';
         ctx.lineWidth = 0.75;
         if (rVal === 392) ctx.setLineDash([2, 6]);
         ctx.stroke();
@@ -533,21 +536,27 @@ export function NeuralGraphCanvas({
 
       const isNodeVisibleByFilter = (ln: LayoutNode) => {
         if (ln.kind !== 'node' || !ln.node) return true;
+        if (cinemaOnly) {
+          if (cinemaNodeIds) return cinemaNodeIds.has(ln.node.id);
+          return Boolean(ln.node.relatedFilms && ln.node.relatedFilms.length > 0);
+        }
         if (activeTypes && !activeTypes.has(ln.node.type)) return false;
         if (videoOnly && ln.node.videos.length === 0) return false;
         return true;
       };
 
+      const activeFocusId = hoveredIdRef.current ?? focusedNodeIdRef.current;
+      const focalNodeId = selectedNodeId ?? activeFocusId;
       const neighbors = new Set<string>();
-      if (selectedNodeId) {
-        neighbors.add(selectedNodeId);
+      if (focalNodeId) {
+        neighbors.add(focalNodeId);
         for (const e of edges) {
-          if (e.from === selectedNodeId) neighbors.add(e.to);
-          if (e.to === selectedNodeId) neighbors.add(e.from);
+          if (e.from === focalNodeId) neighbors.add(e.to);
+          if (e.to === focalNodeId) neighbors.add(e.from);
         }
       }
 
-      // Edges: 0.75px solid / 0.5px dashed, 25% default opacity; flowing light dot on selected edges
+      // Edges (§5.3): default inner-ring edges clear, outer edges at 0.15 opacity; hover/select illuminates 1-hop in gold
       for (let ei = 0; ei < edges.length; ei++) {
         const e = edges[ei];
         const a = layout.byId.get(e.from);
@@ -560,11 +569,11 @@ export function NeuralGraphCanvas({
 
         const pa = posOf(a);
         const pb = posOf(b);
-        const activeFocusId = hoveredIdRef.current ?? focusedNodeIdRef.current;
         const isSelEdge = selectedNodeId && (e.from === selectedNodeId || e.to === selectedNodeId);
         const isHovEdge =
           hoveredEdgeRef.current === e ||
           (activeFocusId !== null && (e.from === activeFocusId || e.to === activeFocusId));
+        const isInnerRingEdge = a.ring <= 1 && b.ring <= 1;
 
         const ctrlX = (pa.x + pb.x) / 2;
         const ctrlY =
@@ -574,7 +583,7 @@ export function NeuralGraphCanvas({
             : 0);
 
         ctx.save();
-        if (dimFilter) ctx.globalAlpha = 0.06;
+        if (dimFilter) ctx.globalAlpha = 0.05;
         ctx.beginPath();
         if (isSea) {
           ctx.moveTo(pa.x, pa.y);
@@ -587,18 +596,22 @@ export function NeuralGraphCanvas({
           ctx.setLineDash([3, 4]);
         }
         if (isSelEdge || isHovEdge) {
-          ctx.strokeStyle = isSea ? 'rgba(111, 214, 210, 0.82)' : 'rgba(242, 196, 109, 0.82)';
-          ctx.lineWidth = 1.25;
+          ctx.strokeStyle = 'rgba(232, 196, 122, 0.88)';
+          ctx.lineWidth = 1.3;
         } else if (selectedNodeId) {
-          ctx.strokeStyle = isSea ? 'rgba(111, 214, 210, 0.08)' : 'rgba(255, 255, 255, 0.07)';
+          ctx.strokeStyle = 'rgba(217, 164, 65, 0.10)';
           ctx.lineWidth = e.kind === 'related' ? 0.5 : 0.75;
+        } else if (isInnerRingEdge) {
+          ctx.strokeStyle = 'rgba(217, 164, 65, 0.36)';
+          ctx.lineWidth = 0.85;
         } else {
-          ctx.strokeStyle = isSea ? 'rgba(111, 214, 210, 0.25)' : 'rgba(255, 255, 255, 0.25)';
-          ctx.lineWidth = e.kind === 'related' ? 0.5 : 0.75;
+          // Outer edges strictly 0.15 default opacity (§5.3)
+          ctx.strokeStyle = 'rgba(217, 164, 65, 0.15)';
+          ctx.lineWidth = e.kind === 'related' ? 0.55 : 0.7;
         }
         ctx.stroke();
 
-        // Flowing light dot traveling along selected edges
+        // Flowing gold light dot traveling along selected edges
         if (isSelEdge && !dimFilter) {
           const t = (phase * 0.42 + ei * 0.19) % 1;
           let lx: number;
@@ -614,13 +627,13 @@ export function NeuralGraphCanvas({
           ctx.setLineDash([]);
           ctx.beginPath();
           ctx.arc(lx, ly, 2.4, 0, Math.PI * 2);
-          ctx.fillStyle = isSea ? '#c8fffc' : '#fff2cf';
+          ctx.fillStyle = '#F2DCA8';
           ctx.fill();
         }
         ctx.restore();
       }
 
-      // Recommended reading path trail (subtle hairline accent)
+      // Recommended reading path trail (subtle hairline gold)
       if (highlightPath && readingPath && !selectedNodeId) {
         const trail = [centerId, ...readingPath.steps]
           .map((id) => layout.byId.get(id))
@@ -633,14 +646,14 @@ export function NeuralGraphCanvas({
             if (idx === 0) ctx.moveTo(p.x, p.y);
             else ctx.lineTo(p.x, p.y);
           });
-          ctx.strokeStyle = isSea ? 'rgba(111, 214, 210, 0.34)' : 'rgba(242, 196, 109, 0.36)';
-          ctx.lineWidth = 1.25;
+          ctx.strokeStyle = 'rgba(217, 164, 65, 0.32)';
+          ctx.lineWidth = 1.15;
           ctx.stroke();
           ctx.restore();
         }
       }
 
-      // N3 · Cross-World Light Pillar (vertical gradient beam toward Sea bottom / Sky top)
+      // Cross-World Star-Bridge Pillar (single gold accent family — §3.1)
       for (const ln of layout.list) {
         if (ln.kind !== 'cross' || !ln.crossLink) continue;
         const src = layout.byId.get(ln.crossLink.fromNodeId);
@@ -654,8 +667,8 @@ export function NeuralGraphCanvas({
         };
         const isHov = hoveredIdRef.current === ln.id;
         const targetIsSea = ln.crossLink.targetWorld === 'sea';
-        const beamRgb = targetIsSea ? '111, 214, 210' : '242, 196, 109';
-        const beamHex = targetIsSea ? '#6fd6d2' : '#f2c46d';
+        const beamRgb = '217, 164, 65';
+        const beamHex = '#E8C47A';
         const beamEndY = targetIsSea ? h : 0;
 
         ctx.save();
@@ -666,17 +679,17 @@ export function NeuralGraphCanvas({
         ctx.moveTo(ps.x, ps.y);
         ctx.lineTo(pt.x, pt.y);
         ctx.setLineDash([2, 4]);
-        ctx.strokeStyle = `rgba(${beamRgb}, ${isHov ? 0.72 : 0.36})`;
+        ctx.strokeStyle = `rgba(${beamRgb}, ${isHov ? 0.78 : 0.38})`;
         ctx.lineWidth = 0.85;
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Vertical luminous gradient pillar
-        const beamW = isHov ? 22 : 14;
+        // Vertical luminous gold pillar
+        const beamW = isHov ? 20 : 12;
         const beamGrad = ctx.createLinearGradient(pt.x, pt.y, pt.x, beamEndY);
-        beamGrad.addColorStop(0, `rgba(${beamRgb}, ${isHov ? 0.65 : 0.48})`);
-        beamGrad.addColorStop(0.55, `rgba(${beamRgb}, ${isHov ? 0.28 : 0.16})`);
-        beamGrad.addColorStop(1, `rgba(${beamRgb}, 0.03)`);
+        beamGrad.addColorStop(0, `rgba(${beamRgb}, ${isHov ? 0.62 : 0.42})`);
+        beamGrad.addColorStop(0.55, `rgba(${beamRgb}, ${isHov ? 0.25 : 0.14})`);
+        beamGrad.addColorStop(1, `rgba(${beamRgb}, 0.02)`);
         ctx.fillStyle = beamGrad;
         ctx.fillRect(
           pt.x - beamW / 2,
@@ -685,41 +698,35 @@ export function NeuralGraphCanvas({
           Math.abs(beamEndY - pt.y),
         );
 
-        // Inner bright filament line
+        // Inner bright gold filament line
         ctx.beginPath();
         ctx.moveTo(pt.x, pt.y);
         ctx.lineTo(pt.x, beamEndY);
-        ctx.strokeStyle = `rgba(${beamRgb}, ${isHov ? 0.9 : 0.58})`;
+        ctx.strokeStyle = `rgba(242, 220, 168, ${isHov ? 0.92 : 0.58})`;
         ctx.lineWidth = isHov ? 1.5 : 1;
         ctx.stroke();
 
         // Anchor focal star
-        ctx.drawImage(
-          targetIsSea ? sprites.cyan : sprites.amber,
-          pt.x - 24,
-          pt.y - 24,
-          48,
-          48,
-        );
+        ctx.drawImage(sprites.gold, pt.x - 24, pt.y - 24, 48, 48);
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, isHov ? 4.5 : 3.5, 0, Math.PI * 2);
-        ctx.fillStyle = beamHex;
+        ctx.fillStyle = '#F2DCA8';
         ctx.fill();
 
-        // Editorial label beside pillar
+        // Editorial label beside pillar (min 14px!)
         const labelY = targetIsSea ? Math.min(pt.y + 42, h - 88) : Math.max(pt.y - 36, 68);
-        const dirText = targetIsSea ? '↓ 深海' : '↑ 星空';
+        const dirText = targetIsSea ? '↓ 深海星桥' : '↑ 星空星桥';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.font = '500 10.5px "JetBrains Mono", monospace';
+        ctx.font = '500 14px "Noto Sans SC", sans-serif';
         ctx.fillStyle = beamHex;
         const w1 = ctx.measureText(dirText).width;
         ctx.fillText(dirText, pt.x + 14, labelY);
 
-        ctx.font = '500 12.5px "Noto Serif SC", serif';
-        ctx.fillStyle = `rgba(${beamRgb}, ${isHov ? 1 : 0.88})`;
+        ctx.font = '500 14px "Source Han Serif SC", "Noto Serif SC", serif';
+        ctx.fillStyle = isHov ? '#F5F1E6' : 'rgba(245, 241, 230, 0.88)';
         const w2 = ctx.measureText(ln.label).width;
-        ctx.fillText(ln.label, pt.x + 14, labelY + 17);
+        ctx.fillText(ln.label, pt.x + 14, labelY + 20);
 
         frameHits.push({
           node: ln,
@@ -730,15 +737,15 @@ export function NeuralGraphCanvas({
             x1: pt.x - 14,
             y1: Math.min(pt.y - 12, labelY - 12),
             x2: pt.x + 18 + Math.max(w1, w2, 24),
-            y2: Math.max(pt.y + 60, labelY + 30),
+            y2: Math.max(pt.y + 60, labelY + 34),
           },
           visible: true,
         });
         ctx.restore();
       }
 
-      // Occupied label bounding boxes for collision avoidance across zoom levels
-      const isDistant = zoomRef.current < 0.75;
+      // Far-zoom threshold (§5.3): zoom < 0.82 hides non-focused node names, keeping center title + legend clean
+      const isDistant = zoomRef.current < 0.82;
       const showArticleByZoom =
         zoomRef.current > 1.2 || (activeTypes?.size === 1 && activeTypes.has('article'));
       const occupiedLabelBoxes: LabelRect[] = [];
@@ -764,7 +771,7 @@ export function NeuralGraphCanvas({
         return rect;
       };
 
-      // Draw center & knowledge nodes using 4-Tier Stellar Magnitude System
+      // Draw center & knowledge nodes using 4-Tier Stellar Magnitude System (Single Gold Accent)
       for (const ln of layout.list) {
         if (ln.kind === 'cross') continue;
         const p = posOf(ln);
@@ -774,7 +781,7 @@ export function NeuralGraphCanvas({
           const pulse = isSea ? 1 + Math.sin(phase * 1.4) * 0.08 : 1;
           const haloSize = 152 * effScale * pulse;
           ctx.drawImage(
-            isSea ? sprites.cyan : sprites.amber,
+            sprites.gold,
             p.x - haloSize / 2,
             p.y - haloSize / 2,
             haloSize,
@@ -782,26 +789,19 @@ export function NeuralGraphCanvas({
           );
           ctx.beginPath();
           ctx.arc(p.x, p.y, 16 * effScale, 0, Math.PI * 2);
-          ctx.fillStyle = isSea ? 'rgba(111, 214, 210, 0.16)' : 'rgba(242, 196, 109, 0.14)';
+          ctx.fillStyle = 'rgba(217, 164, 65, 0.14)';
           ctx.fill();
-          ctx.strokeStyle = isSea ? 'rgba(111, 214, 210, 0.65)' : 'rgba(242, 196, 109, 0.65)';
+          ctx.strokeStyle = 'rgba(217, 164, 65, 0.65)';
           ctx.lineWidth = 1;
           ctx.stroke();
 
-          if (isSea) {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, 7.5 * effScale, 0, Math.PI * 2);
-            ctx.fillStyle = '#d4fbf8';
-            ctx.fill();
-          } else {
-            drawStarBurst(ctx, p.x, p.y, 11 * effScale, 4.2 * effScale, 4);
-            ctx.fillStyle = '#f2c46d';
-            ctx.fill();
-          }
+          drawStarBurst(ctx, p.x, p.y, 11 * effScale, 4.2 * effScale, 4);
+          ctx.fillStyle = '#F2DCA8';
+          ctx.fill();
 
           const centerFontSize = Math.max(16, Math.round(18 * effScale));
-          ctx.font = `700 ${centerFontSize}px "Noto Serif SC", "Songti SC", serif`;
-          ctx.fillStyle = '#f5f0e6';
+          ctx.font = `700 ${centerFontSize}px "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif`;
+          ctx.fillStyle = '#F5F1E6';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
           const ctw = ctx.measureText(ln.label).width;
@@ -815,7 +815,7 @@ export function NeuralGraphCanvas({
         if (!n) continue;
         const visibleByFilter = isNodeVisibleByFilter(ln);
         const isSelected = selectedNodeId === n.id;
-        const isNeighbor = !selectedNodeId || neighbors.has(n.id);
+        const isNeighbor = !focalNodeId || neighbors.has(n.id);
         const isHovered = hoveredIdRef.current === n.id;
         const isFocused = focusedNodeIdRef.current === n.id;
         const isLit = Boolean(visitedNodeIds[n.id]);
@@ -828,8 +828,8 @@ export function NeuralGraphCanvas({
             : n.type === 'figure'
               ? 0.88
               : n.type === 'book'
-                ? 0.62
-                : 0.44;
+                ? 0.66
+                : 0.48;
         const nodeAlpha = !visibleByFilter
           ? 0.10
           : priorityShow
@@ -848,168 +848,123 @@ export function NeuralGraphCanvas({
         const r = Math.max(3, ln.r * Math.max(0.76, effScale));
         const jellyfishPulse = isSea ? 1 + Math.sin(phase * 1.6 + ln.angleDeg) * 0.1 : 1;
 
-        // Glow halos strictly following Stellar Magnitude & single-focal-light principle
+        // Glow halos strictly following single-gold focal light rule (§3.1)
         if (isSelected || isHovered || isFocused) {
           const hs = 96 * Math.max(0.75, effScale) * jellyfishPulse;
-          ctx.drawImage(
-            isSea ? sprites.cyan : sprites.amber,
-            p.x - hs / 2,
-            p.y - hs / 2,
-            hs,
-            hs,
-          );
+          ctx.drawImage(sprites.gold, p.x - hs / 2, p.y - hs / 2, hs, hs);
         } else if (n.type === 'concept' && !selectedNodeId) {
           const hs = (isLit ? 64 : 46) * Math.max(0.75, effScale) * jellyfishPulse;
-          ctx.drawImage(
-            isSea ? sprites.cyan : sprites.amber,
-            p.x - hs / 2,
-            p.y - hs / 2,
-            hs,
-            hs,
-          );
+          ctx.drawImage(sprites.gold, p.x - hs / 2, p.y - hs / 2, hs, hs);
         } else if (n.type === 'figure' && (isLit || !selectedNodeId)) {
           const hs = 36 * Math.max(0.75, effScale);
-          ctx.drawImage(
-            isSea ? sprites.mint : sprites.warmWhite,
-            p.x - hs / 2,
-            p.y - hs / 2,
-            hs,
-            hs,
-          );
+          ctx.drawImage(sprites.ivory, p.x - hs / 2, p.y - hs / 2, hs, hs);
         }
 
         // Crisp focus / selection orbital ring
         if (isSelected || isFocused) {
           ctx.beginPath();
           ctx.arc(p.x, p.y, r + 7 * Math.max(0.8, effScale), 0, Math.PI * 2);
-          ctx.strokeStyle = isFocused && !isSelected
-            ? 'rgba(255, 255, 255, 0.9)'
-            : isSea
-              ? 'rgba(111, 214, 210, 0.85)'
-              : 'rgba(242, 196, 109, 0.85)';
-          ctx.lineWidth = 1.25;
+          ctx.strokeStyle =
+            isFocused && !isSelected ? '#F2DCA8' : 'rgba(217, 164, 65, 0.90)';
+          ctx.lineWidth = 1.4;
           ctx.stroke();
         }
 
-        // Stellar Magnitude body rendering
+        // Stellar Magnitude body rendering (Single Gold Family)
         if (n.type === 'concept') {
-          // Mag 1: bright focal star circle (--star / --accent-sea)
           ctx.beginPath();
           ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-          ctx.fillStyle = isSelected
-            ? '#fff3d4'
-            : isSea
-              ? '#6fd6d2'
-              : '#f2c46d';
+          ctx.fillStyle = isSelected || isFocused ? '#F2DCA8' : '#D9A441';
           ctx.fill();
         } else if (n.type === 'figure') {
-          // Mag 2: warm white circle (#f3ead8)
           ctx.beginPath();
           ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-          ctx.fillStyle = isSelected
-            ? '#ffffff'
-            : isSea
-              ? '#d4f5f4'
-              : '#f3ead8';
+          ctx.fillStyle = isSelected || isFocused ? '#F2DCA8' : '#F5F1E6';
           ctx.fill();
         } else if (n.type === 'book') {
-          // Mag 3: smaller muted diamond
           drawDiamond(ctx, p.x, p.y, r * 1.15);
-          ctx.fillStyle = isSelected
-            ? isSea
-              ? '#6fd6d2'
-              : '#f2c46d'
-            : '#cfc8b8';
+          ctx.fillStyle = isSelected || isFocused ? '#F2DCA8' : '#E8C47A';
           ctx.fill();
         } else {
-          // Mag 4: pinpoint dim star dot (article)
           ctx.beginPath();
           ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-          ctx.fillStyle = priorityShow
-            ? isSea
-              ? '#6fd6d2'
-              : '#f2c46d'
-            : '#cfc8b8';
+          ctx.fillStyle = priorityShow ? '#F2DCA8' : '#9A7432';
           ctx.fill();
         }
 
-        // Tiny bright core dot for visited (lit) stars
+        // Tiny bright highlight core for visited (lit) stars
         if (isLit && n.type !== 'article') {
           ctx.beginPath();
           ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = '#F5F1E6';
           ctx.fill();
         }
 
-        // Label visibility by Stellar Magnitude:
-        // - Mag 4 (article): hidden by default; shown on hover / selected / focused / filter='article' / zoom > 1.2
-        // - Mobile (< 768px): hide Mag 3 & Mag 4 labels unless selected / focused
+        // Label visibility (§5.3):
+        // - Far zoom (zoom < 0.82): hide node labels except active/selected/hovered
+        // - Normal/zoomed-in: show with collision avoidance
         const allowLabelByMagnitude =
           priorityShow ||
-          (n.type === 'article'
-            ? !isNarrowMobile && showArticleByZoom
-            : n.type === 'book'
-              ? !isNarrowMobile && !isDistant
-              : !isDistant);
+          (!isDistant &&
+            (cinemaOnly
+              ? visibleByFilter
+              : n.type === 'article'
+                ? !isNarrowMobile && showArticleByZoom
+                : n.type === 'book'
+                  ? !isNarrowMobile
+                  : true));
 
         let drawnLabelBox: LabelRect | null = null;
         if (allowLabelByMagnitude) {
           const normAng = ((ln.angleDeg % 360) + 360) % 360;
           let align: CanvasTextAlign = 'center';
           let lx = p.x;
-          let ly = p.y + r + 13 * Math.max(0.85, effScale);
+          let ly = p.y + r + 14 * Math.max(0.85, effScale);
           if (normAng > 290 || normAng < 70) {
             align = 'left';
-            lx = p.x + r + 9 * Math.max(0.85, effScale);
+            lx = p.x + r + 10 * Math.max(0.85, effScale);
             ly = p.y;
           } else if (normAng > 110 && normAng < 250) {
             align = 'right';
-            lx = p.x - r - 9 * Math.max(0.85, effScale);
+            lx = p.x - r - 10 * Math.max(0.85, effScale);
             ly = p.y;
           } else if (normAng >= 250 && normAng <= 290) {
             align = 'center';
             lx = p.x;
-            ly = p.y - r - 12 * Math.max(0.85, effScale);
+            ly = p.y - r - 13 * Math.max(0.85, effScale);
           }
 
-          const baseFont =
-            n.type === 'concept'
-              ? 14
-              : n.type === 'figure'
-                ? 13
-                : n.type === 'book'
-                  ? 12
-                  : 11.5;
+          // Minimum 14px Chinese label size on canvas (§2.3)
+          const baseFont = n.type === 'concept' ? 15 : 14;
           const fSize = Math.max(
-            11.5,
-            Math.round((priorityShow ? baseFont + 1 : baseFont) * Math.max(0.88, Math.min(1.06, effScale))),
+            14,
+            Math.round((priorityShow ? baseFont + 1 : baseFont) * Math.max(0.95, Math.min(1.08, effScale))),
           );
-          ctx.font = `${priorityShow ? 700 : n.type === 'concept' ? 600 : 400} ${fSize}px "Noto Serif SC", "Songti SC", serif`;
+          ctx.font = `${priorityShow ? 700 : n.type === 'concept' ? 600 : 400} ${fSize}px "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif`;
           const tw = ctx.measureText(n.title).width;
-          const rect = claimLabelBox(lx, ly, tw, fSize + 2, align, priorityShow);
+          const rect = claimLabelBox(lx, ly, tw, fSize + 3, align, priorityShow);
           if (rect) {
             drawnLabelBox = rect;
-            // 3-tier label brightness: selected 100% / neighbor 85% / others 45%
             const labelAlpha = !visibleByFilter
               ? 0.16
               : priorityShow
                 ? 1.0
                 : selectedNodeId
                   ? isNeighbor
-                    ? 0.85
+                    ? 0.90
                     : 0.45
                   : n.type === 'concept'
-                    ? 0.92
+                    ? 0.94
                     : n.type === 'figure'
-                      ? 0.78
-                      : 0.50;
+                      ? 0.84
+                      : 0.72;
             ctx.globalAlpha = labelAlpha;
             ctx.textAlign = align;
             ctx.textBaseline = 'middle';
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = 'rgba(5, 7, 15, 0.92)';
+            ctx.lineWidth = 3.2;
+            ctx.strokeStyle = isSea ? 'rgba(3, 15, 21, 0.94)' : 'rgba(7, 11, 26, 0.94)';
             ctx.strokeText(n.title, lx, ly);
-            ctx.fillStyle = priorityShow ? '#ffffff' : '#ece6d8';
+            ctx.fillStyle = priorityShow ? '#F2DCA8' : '#F5F1E6';
             ctx.fillText(n.title, lx, ly);
           }
         }
@@ -1056,6 +1011,8 @@ export function NeuralGraphCanvas({
     visitedNodeIds,
     selectedNodeId,
     activeTypes,
+    cinemaOnly,
+    cinemaNodeIds,
     videoOnly,
     highlightPath,
     world,
@@ -1198,6 +1155,10 @@ export function NeuralGraphCanvas({
         onKeyDown={(e) => {
           const visible = layout.list.filter((ln) => {
             if (ln.kind !== 'node' || !ln.node) return false;
+            if (cinemaOnly) {
+              if (cinemaNodeIds) return cinemaNodeIds.has(ln.node.id);
+              return Boolean(ln.node.relatedFilms && ln.node.relatedFilms.length > 0);
+            }
             if (activeTypes && !activeTypes.has(ln.node.type)) return false;
             if (videoOnly && ln.node.videos.length === 0) return false;
             return true;
@@ -1379,7 +1340,7 @@ export function NeuralGraphCanvas({
 
       {hoverInfo.kind === 'edge' && hoverInfo.label && (
         <div
-          className="pointer-events-none absolute z-20 -translate-y-8 rounded-full border border-[#e4b363]/55 bg-[#0b0f1a]/94 px-3 py-1 text-[12px] text-[#fae5b8] shadow-lg"
+          className="pointer-events-none absolute z-20 -translate-y-8 rounded-[var(--radius-tag)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel-solid)]/95 px-3 py-1.5 text-[14px] text-[var(--accent-gold-light)] shadow-lg"
           style={{ left: hoverInfo.x + 12, top: hoverInfo.y }}
         >
           {hoverInfo.label}

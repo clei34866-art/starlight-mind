@@ -9,6 +9,7 @@ import { NodeCardDrawer } from '../components/NodeCardDrawer';
 import { GraphPageSkeleton } from '../components/PageSkeletons';
 import { triggerWorldSwitch } from '../components/TopHudBar';
 import { WallpaperStage } from '../components/WallpaperStage';
+import { CINEMA_ENTRIES } from '../data/cinemaData';
 import { getCachedIsm, loadIsmCached } from '../data/provider';
 import { useUserStore } from '../store/useUserStore';
 
@@ -17,12 +18,15 @@ interface GraphPageProps {
   manifest: Manifest | null;
 }
 
-const FILTER_ITEMS: { id: 'all' | NodeType; label: string }[] = [
+type GraphFilterTab = 'all' | NodeType | 'cinema';
+
+const FILTER_ITEMS: { id: GraphFilterTab; label: string }[] = [
   { id: 'all', label: '全部' },
   { id: 'concept', label: '概念' },
   { id: 'figure', label: '人物' },
   { id: 'book', label: '著作' },
   { id: 'article', label: '文献' },
+  { id: 'cinema', label: '电影' },
 ];
 
 export function GraphPage({ world, manifest }: GraphPageProps) {
@@ -33,6 +37,7 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
   const [activeTypes, setActiveTypes] = useState<Set<NodeType>>(
     () => new Set(['concept', 'figure', 'book', 'article']),
   );
+  const [cinemaOnly, setCinemaOnly] = useState(false);
   const [videoOnly, setVideoOnly] = useState(false);
   const [highlightPath, setHighlightPath] = useState(true);
   const [isMobileViewport, setIsMobileViewport] = useState(() => window.innerWidth < 768);
@@ -77,6 +82,22 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
     if (!ism || !slug) return null;
     return ism.nodes.find((n) => n.slug === slug || n.id === slug) ?? null;
   }, [ism, slug]);
+
+  const cinemaNodeIds = useMemo(() => {
+    const ids = new Set<string>();
+    if (!ism) return ids;
+    for (const n of ism.nodes) {
+      if (n.relatedFilms && n.relatedFilms.length > 0) ids.add(n.id);
+    }
+    for (const entry of CINEMA_ENTRIES) {
+      if (entry.ismId === ism.id) {
+        for (const ln of entry.sceneCard.linkedNodeIds) {
+          ids.add(ln.nodeId);
+        }
+      }
+    }
+    return ids;
+  }, [ism]);
 
   // Opening a node card automatically lights up that star and records "Continue Reading"
   useEffect(() => {
@@ -130,6 +151,7 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
   }
 
   const handleToggleType = (t: NodeType) => {
+    setCinemaOnly(false);
     setActiveTypes((prev) => {
       const next = new Set(prev);
       if (next.has(t)) {
@@ -148,13 +170,21 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
   const isSea = ism.world === 'sea';
   const leftInset = isMobileViewport ? 0 : 58;
   const rightInset = selectedNode && !isMobileViewport ? (compactViewport ? 412 : 472) : 0;
-  const activeFilterTab: 'all' | NodeType =
-    activeTypes.size === 1 ? Array.from(activeTypes)[0] : 'all';
+  const activeFilterTab: GraphFilterTab = cinemaOnly
+    ? 'cinema'
+    : activeTypes.size === 1
+      ? Array.from(activeTypes)[0]
+      : 'all';
 
-  const handleFilterTabChange = (tab: 'all' | NodeType) => {
-    if (tab === 'all') {
+  const handleFilterTabChange = (tab: GraphFilterTab) => {
+    if (tab === 'cinema') {
+      setCinemaOnly(true);
+      setActiveTypes(new Set(['concept', 'figure', 'book', 'article']));
+    } else if (tab === 'all') {
+      setCinemaOnly(false);
       setActiveTypes(new Set(['concept', 'figure', 'book', 'article']));
     } else {
+      setCinemaOnly(false);
       setActiveTypes(new Set([tab]));
     }
   };
@@ -175,6 +205,8 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
           visitedNodeIds={visitedNodeIds}
           selectedNodeId={selectedNode?.id ?? null}
           activeTypes={activeTypes}
+          cinemaOnly={cinemaOnly}
+          cinemaNodeIds={cinemaNodeIds}
           videoOnly={videoOnly}
           highlightPath={highlightPath}
           leftInsetPx={leftInset}

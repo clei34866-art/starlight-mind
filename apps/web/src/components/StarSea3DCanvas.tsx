@@ -36,6 +36,7 @@ interface StarSea3DCanvasProps {
   onSelectHub: (ismId: string) => void;
   onSelectBridge: (bridgeId: string) => void;
   onCameraHorizonChange?: (world: WorldId) => void;
+  onWebGLFallback?: (reason: string) => void;
 }
 
 function createGlowTexture(): THREE.CanvasTexture {
@@ -140,6 +141,7 @@ export function StarSea3DCanvas({
   onSelectHub,
   onSelectBridge,
   onCameraHorizonChange,
+  onWebGLFallback,
 }: StarSea3DCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const labelCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -176,8 +178,15 @@ export function StarSea3DCanvas({
     onSelectHub,
     onSelectBridge,
     onCameraHorizonChange,
+    onWebGLFallback,
   });
-  callbacksRef.current = { onSelectNode, onSelectHub, onSelectBridge, onCameraHorizonChange };
+  callbacksRef.current = {
+    onSelectNode,
+    onSelectHub,
+    onSelectBridge,
+    onCameraHorizonChange,
+    onWebGLFallback,
+  };
 
   const flyTargetRef = useRef<{
     pos: THREE.Vector3;
@@ -211,10 +220,25 @@ export function StarSea3DCanvas({
         alpha: false,
         powerPreference: 'high-performance',
       });
+      const glCtx = renderer.getContext();
+      if (!glCtx || glCtx.isContextLost()) {
+        renderer.dispose();
+        throw new Error('WebGL 上下文不可用');
+      }
     } catch (err) {
-      setWebglError(err instanceof Error ? err.message : 'WebGL 初始化失败');
+      const msg = err instanceof Error ? err.message : 'WebGL 初始化失败';
+      setWebglError(msg);
+      callbacksRef.current.onWebGLFallback?.(msg);
       return;
     }
+
+    const onContextLost = (ev: Event) => {
+      ev.preventDefault();
+      const msg = 'WebGL 渲染上下文已断开';
+      setWebglError(msg);
+      callbacksRef.current.onWebGLFallback?.(msg);
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
 
     const rect = container.getBoundingClientRect();
     const initW = Math.max(1, Math.floor(rect.width || window.innerWidth));
@@ -1459,6 +1483,7 @@ export function StarSea3DCanvas({
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
       controls.dispose();
       clearGroup(pathGroup);
       clearGroup(profileGroup);

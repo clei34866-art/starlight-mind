@@ -24,13 +24,11 @@ const WORLD_ORDER: Record<WorldId, Record<string, number>> = {
   sea: { psychoanalysis: 1, 'positive-psychology': 2, behaviorism: 3 },
 };
 
-const TITLE_LINES: Record<string, [string, string]> = {
-  existentialism: ['存在', '主义'],
-  stoicism: ['斯多葛', '主义'],
-  nihilism: ['虚无', '主义'],
-  psychoanalysis: ['精神', '分析'],
-  'positive-psychology': ['积极', '心理学'],
-  behaviorism: ['行为', '主义'],
+const TYPE_LABEL_CN: Record<KnowledgeNode['type'], string> = {
+  concept: '核心概念',
+  figure: '代表人物',
+  book: '入门著作',
+  article: '学术文献',
 };
 
 const BURST_SPARKS = Array.from({ length: 24 }, (_, i) => {
@@ -54,12 +52,13 @@ export function IsmHeroShell({
 }: IsmHeroShellProps) {
   const navigate = useNavigate();
   const [bursting, setBursting] = useState(false);
-  const [pathLevel, setPathLevel] = useState<'beginner' | 'intermediate' | 'primary'>('beginner');
+  const [pathLevel, setPathLevel] = useState<'primer' | 'beginner' | 'intermediate' | 'primary'>('primer');
   const burstTimerRef = useRef<number | null>(null);
   const visitedNodeIds = useUserStore((s) => s.visitedNodeIds);
 
   useEffect(() => {
     setBursting(false);
+    setPathLevel('primer');
     return () => {
       if (burstTimerRef.current !== null) {
         window.clearTimeout(burstTimerRef.current);
@@ -91,7 +90,6 @@ export function IsmHeroShell({
   }, [ism]);
 
   const isSea = world === 'sea';
-  const accentText = isSea ? 'text-[var(--accent-sea)]' : 'text-[var(--star)]';
 
   if (!ism) {
     return (
@@ -105,7 +103,7 @@ export function IsmHeroShell({
   }
 
   const litCount = ism.nodes.filter((n) => Boolean(visitedNodeIds[n.id])).length;
-  const splitLines = TITLE_LINES[ism.id] ?? [ism.title.slice(0, 2), ism.title.slice(2)];
+  const progressPct = ism.nodes.length > 0 ? Math.round((litCount / ism.nodes.length) * 100) : 0;
 
   const handleEnterGraph = () => {
     if (ism.status !== 'ready' || bursting) return;
@@ -134,72 +132,56 @@ export function IsmHeroShell({
     const reduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const duration = reduced ? 160 : 680;
+    const duration = reduced ? 160 : 600;
     burstTimerRef.current = window.setTimeout(() => {
       navigate(`/${world}/${ism.id}/graph`);
     }, duration);
   };
 
-  const handleQuickScroll = () => {
-    const target = document.getElementById('primer-section');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      navigate(`/quick/${ism.id}`);
-    }
-  };
-
-  // Build unified numbered primer entries (3 concepts + 1 figure + 1 book)
-  const primerEntries: { num: string; kind: string; node: KnowledgeNode }[] = [];
+  // Unified primer + reading paths (Project Book §4.2: merge PRIMER and READING PATH into one cohesive 12-col block)
+  const primerNodes: KnowledgeNode[] = [];
   if (primer) {
-    primer.concepts.forEach((n, idx) => {
-      primerEntries.push({ num: `0${idx + 1}`, kind: 'CONCEPT', node: n });
-    });
-    if (primer.figure) {
-      primerEntries.push({
-        num: `0${primerEntries.length + 1}`,
-        kind: 'FIGURE',
-        node: primer.figure,
-      });
-    }
-    if (primer.book) {
-      primerEntries.push({
-        num: `0${primerEntries.length + 1}`,
-        kind: 'BOOK',
-        node: primer.book,
-      });
-    }
+    primerNodes.push(...primer.concepts);
+    if (primer.figure) primerNodes.push(primer.figure);
+    if (primer.book) primerNodes.push(primer.book);
   }
 
+  const v2Paths = READING_PATHS_V2[ism.id] ?? [];
+  const byId = new Map(ism.nodes.map((n) => [n.id, n]));
+  const activeStepNodes: KnowledgeNode[] =
+    pathLevel === 'primer'
+      ? primerNodes.length > 0
+        ? primerNodes
+        : readingNodes
+      : (v2Paths.find((p) => p.level === pathLevel)?.stepIds ?? [])
+          .map((id) => byId.get(id))
+          .filter((n): n is KnowledgeNode => Boolean(n));
+
+  const activePathSubtitle =
+    pathLevel === 'primer'
+      ? `先读懂 3 个核心概念、1 位代表人物与 1 本入门著作，约 10 分钟建立整体坐标系。`
+      : v2Paths.find((p) => p.level === pathLevel)?.subtitle ?? ism.summary;
+
   return (
-    <div className="min-h-screen w-full bg-[var(--bg-canvas)] pb-20 text-[var(--text-primary)] md:pb-12">
+    <div
+      className="min-h-screen w-full pb-16 text-[var(--text-primary)]"
+      style={{ background: 'var(--bg-canvas-gradient)' }}
+    >
       <TopHudBar mode="hero" activeWorld={world} onOpenSearch={onOpenSearch} />
 
-      {/* 0.68s Radial Star Burst Transition Overlay */}
+      {/* Radial Star Burst Overlay */}
       {bursting && (
         <div
           data-testid="hero-burst-overlay"
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-50 overflow-hidden bg-[#05070f]/92 backdrop-blur-[2px]"
+          className="pointer-events-none fixed inset-0 z-50 overflow-hidden bg-[var(--bg-canvas)]/92 backdrop-blur-[2px]"
         >
-          <div
-            className={`animate-star-burst-ring absolute left-1/2 top-1/2 h-[420px] w-[420px] rounded-full border ${
-              isSea ? 'border-[#6fd6d2]/65' : 'border-[#f2c46d]/65'
-            }`}
-          />
-          <div
-            className={`animate-star-burst-ring absolute left-1/2 top-1/2 h-[220px] w-[220px] rounded-full border-2 ${
-              isSea ? 'border-[#bff6fa]/85' : 'border-[#fae0aa]/85'
-            }`}
-          />
+          <div className="animate-star-burst-ring absolute left-1/2 top-1/2 h-[420px] w-[420px] rounded-full border border-[var(--accent-gold)]/65" />
+          <div className="animate-star-burst-ring absolute left-1/2 top-1/2 h-[220px] w-[220px] rounded-full border-2 border-[var(--gold-bright)]/85" />
           {BURST_SPARKS.map((sp, idx) => (
             <span
               key={idx}
-              className={`animate-star-burst-particle absolute left-1/2 top-1/2 rounded-full ${
-                isSea
-                  ? 'bg-[#6fd6d2] shadow-[0_0_16px_rgba(111,214,210,0.9)]'
-                  : 'bg-[#f2c46d] shadow-[0_0_16px_rgba(242,196,109,0.9)]'
-              }`}
+              className="animate-star-burst-particle absolute left-1/2 top-1/2 rounded-full bg-[var(--accent-gold)] shadow-[0_0_16px_var(--accent-gold-glow)]"
               style={
                 {
                   width: sp.size,
@@ -213,19 +195,20 @@ export function IsmHeroShell({
         </div>
       )}
 
-      {/* Full-Bleed Editorial Atlas Fold */}
-      <section className="relative flex min-h-[88vh] w-full flex-col justify-center overflow-hidden">
+      {/* Hero Fold — Full-Bleed Art-Pack Wallpaper with Left Safe-Zone Dark Area & Right Visual Subject */}
+      <section className="relative flex min-h-[78vh] w-full flex-col justify-center overflow-hidden">
         <WallpaperStage
           visual={ism.visual}
+          ismId={ism.id}
           variant="contained"
           mode="fullbleed"
           className="!absolute inset-0 z-0"
         />
 
-        {/* Scattered Distant Stars for Other Isms (Desktop Right Open Field) */}
+        {/* Scattered Distant Stars for Sibling Isms */}
         {otherIsms.map((other, idx) => {
           const posClass =
-            idx === 0 ? 'lg:right-[10vw] lg:top-[22%]' : 'lg:right-[18vw] lg:bottom-[20%]';
+            idx === 0 ? 'lg:right-[9vw] lg:top-[22%]' : 'lg:right-[15vw] lg:bottom-[22%]';
           return (
             <button
               key={other.id}
@@ -233,84 +216,78 @@ export function IsmHeroShell({
               data-testid={`scattered-ism-${other.id}`}
               onMouseEnter={() => void loadIsmCached(other.id)}
               onClick={() => navigate(`/${world}/${other.id}`)}
-              className={`group hidden cursor-pointer items-center gap-3 text-left opacity-60 transition duration-300 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none lg:absolute lg:z-20 lg:flex ${posClass}`}
+              className={`group hidden cursor-pointer items-center gap-3 rounded-[var(--radius-control)] px-3 py-2 text-left transition duration-200 hover:bg-[var(--gold-veil)] focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)] lg:absolute lg:z-20 lg:flex ${posClass}`}
             >
-              <span
-                className={`block h-1.5 w-1.5 rounded-full transition duration-300 ${
-                  isSea
-                    ? 'bg-[var(--accent-sea)] group-hover:scale-125 group-hover:shadow-[0_0_16px_rgba(111,214,210,0.95)]'
-                    : 'bg-[var(--star)] group-hover:scale-125 group-hover:shadow-[0_0_16px_rgba(242,196,109,0.95)]'
-                }`}
-              />
-              <span className="flex flex-col">
-                <span className="font-serif-display text-[18px] tracking-[0.08em] text-[var(--text-primary)]">
-                  {other.title}
-                </span>
-                <span className="label-mono mt-0.5 text-[var(--text-muted)] group-hover:text-[var(--text-secondary)]">
-                  {other.enTitle}
-                </span>
+              <span className="block h-2 w-2 rounded-full bg-[var(--accent-gold)] transition group-hover:bg-[var(--gold-bright)] glow-star" />
+              <span className="font-serif-display text-[20px] tracking-[0.08em] text-[var(--text-primary)] transition group-hover:text-[var(--gold-bright)]">
+                {other.title}
               </span>
             </button>
           );
         })}
 
-        {/* Main Left-Aligned Editorial Stack (8vw margin, single focal light CTA) */}
+        {/* 12-Column Foreground Grid */}
         <div
-          className={`relative z-10 w-full px-6 pb-16 pt-28 transition-all duration-[680ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:pl-[8vw] md:pr-12 ${
-            bursting ? 'scale-[1.05] opacity-0 blur-[4px]' : 'scale-100 opacity-100'
+          className={`relative z-10 mx-auto grid w-full max-w-[1360px] grid-cols-12 items-center gap-6 px-6 pb-16 pt-28 transition-all duration-600 ease-[var(--ease-standard)] md:px-10 ${
+            bursting ? 'scale-[1.04] opacity-0 blur-[4px]' : 'scale-100 opacity-100'
           }`}
         >
-          <div className="max-w-[600px]">
-            <div className="label-mono text-[var(--text-muted)]">
-              <span className={accentText}>{isSea ? '心理学 · 深海世界' : '哲学 · 星空世界'}</span>
-              <span className="mx-2 opacity-40">/</span>
-              <span>{ism.enTitle}</span>
-            </div>
+          <div className="col-span-12 lg:col-span-6">
+            {/* Breadcrumb (Project Book §5.2) */}
+            <nav aria-label="面包屑导航" className="mb-4 flex items-center gap-2 text-[14px] text-[var(--text-muted)]">
+              <button
+                type="button"
+                onClick={() => navigate('/')}
+                className="cursor-pointer hover:text-[var(--text-primary)]"
+              >
+                {isSea ? '深海' : '星空'}
+              </button>
+              <span aria-hidden="true">›</span>
+              <span className="text-[var(--accent-gold-light)]">{ism.title}</span>
+            </nav>
 
-            <h1 className="font-serif-display mt-5 text-[clamp(56px,7vw,96px)] font-bold leading-[1.03] tracking-[0.04em] text-[var(--text-primary)]">
+            {/* H1 Accessible Name is strictly the Ism Title (Project Book §4.2) */}
+            <h1
+              data-testid="hero-ism-heading"
+              className="font-serif-display text-[clamp(48px,6vw,72px)] font-bold leading-[1.08] tracking-[0.06em] text-[var(--text-ivory)]"
+            >
               <button
                 type="button"
                 data-testid="hero-giant-title-btn"
-                aria-label={`点击巨字「${ism.title}」炸开并进入知识星图`}
                 onMouseEnter={() => {
                   void preloadGraphChunk();
                   void loadIsmCached(ism.id);
                 }}
                 onClick={handleEnterGraph}
-                className={`group inline-flex cursor-pointer flex-col text-left transition duration-300 focus-visible:outline-none ${
-                  isSea
-                    ? 'hover:text-[#e6feff] hover:drop-shadow-[0_0_28px_rgba(111,214,210,0.45)]'
-                    : 'hover:text-[#fff7e2] hover:drop-shadow-[0_0_28px_rgba(242,196,109,0.45)]'
-                }`}
+                className="cursor-pointer text-left transition duration-200 hover:text-[var(--gold-bright)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-gold)]"
               >
-                <span>{splitLines[0]}</span>
-                {splitLines[1] && <span>{splitLines[1]}</span>}
+                {ism.title}
               </button>
             </h1>
 
-            <p className="font-serif-display mt-6 max-w-[28em] text-[17px] leading-[1.78] text-[var(--text-secondary)]">
+            <p className="mt-5 max-w-[34em] text-[17px] leading-[1.7] text-[var(--text-secondary)]">
               {ism.epigraph}
             </p>
 
-            {/* Mono Metrics Row */}
-            <div className="num label-mono mt-6 flex flex-wrap items-center gap-2 text-[var(--text-muted)]">
-              <span>{ism.nodes.length} NODES</span>
+            {/* Clean Metrics Row (NO duplicated litCount/24 here — kept strictly once in the path bar below!) */}
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-[14px] text-[var(--text-muted)]">
+              <span>
+                共 <span className="num text-[var(--text-primary)]">{ism.nodes.length}</span> 个节点
+              </span>
               <span aria-hidden="true">·</span>
-              <span>{ism.estimatedMinutes ?? 25} MIN</span>
-              <span aria-hidden="true">·</span>
-              <span className={accentText}>
-                {litCount}/{ism.nodes.length} LIT
+              <span>
+                预计阅读 <span className="num text-[var(--text-primary)]">{ism.estimatedMinutes ?? 25}</span> 分钟
               </span>
               {ism.visual.depthMeters && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span>{ism.visual.depthMeters}</span>
+                  <span>深度 {ism.visual.depthMeters}</span>
                 </>
               )}
             </div>
 
-            {/* Single Primary CTA + Inline Secondary Text Link */}
-            <div className="mt-9 flex flex-wrap items-center gap-6">
+            {/* Primary CTA («从这里开始») + Secondary Action */}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 data-testid={isSea ? 'burst-sea-graph-btn' : 'enter-sky-graph-btn'}
@@ -319,252 +296,160 @@ export function IsmHeroShell({
                   void loadIsmCached(ism.id);
                 }}
                 onClick={handleEnterGraph}
-                className={`inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-full px-6 text-[14px] font-semibold transition duration-200 hover:brightness-105 active:scale-[0.98] ${
-                  isSea
-                    ? 'bg-[var(--accent-sea)] text-[#020d14] glow-sea-star'
-                    : 'bg-[var(--star)] text-[var(--text-on-accent)] glow-star'
-                }`}
+                className="inline-flex h-11 cursor-pointer items-center gap-2.5 rounded-[var(--radius-control)] bg-[var(--accent-gold)] px-7 text-[15px] font-semibold text-[var(--text-on-accent)] transition duration-200 ease-[var(--ease-standard)] hover:bg-[var(--accent-gold-light)] glow-cta-hover active:scale-[0.98]"
               >
-                <span>进入星图</span>
+                <span>从这里开始</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </button>
 
               <button
                 type="button"
-                onClick={handleQuickScroll}
-                className="cursor-pointer border-b border-[var(--border-subtle)] pb-0.5 text-[14px] text-[var(--text-secondary)] transition hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+                onClick={() => {
+                  document.getElementById('unified-reading-section')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel)] px-5 text-[15px] text-[var(--text-primary)] transition hover:border-[var(--accent-gold)] hover:bg-[var(--gold-veil)]"
               >
-                或先读 10 分钟速览
+                <span>10 分钟读懂</span>
               </button>
             </div>
-
-            {/* Mobile Distant Isms Strip */}
-            {otherIsms.length > 0 && (
-              <div className="mt-8 flex flex-wrap items-center gap-5 lg:hidden">
-                {otherIsms.map((other) => (
-                  <button
-                    key={other.id}
-                    type="button"
-                    onClick={() => navigate(`/${world}/${other.id}`)}
-                    className="inline-flex cursor-pointer items-center gap-2 text-[15px] text-[var(--text-secondary)] opacity-75 transition hover:opacity-100"
-                  >
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full ${
-                        isSea ? 'bg-[var(--accent-sea)]' : 'bg-[var(--star)]'
-                      }`}
-                    />
-                    <span className="font-serif-display">{other.title}</span>
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
-        </div>
-
-        {/* Bottom-right Subtle Wallpaper Caption */}
-        <div className="label-mono pointer-events-none absolute bottom-6 right-6 z-10 hidden text-[var(--text-muted)] md:block md:right-10">
-          {ism.visual.video?.caption ?? `${ism.title} · 全屏动态意象`}
         </div>
       </section>
 
-      {/* Below-the-fold Ledger Content (Hairline Lists, Zero Box Clutter) */}
-      <main className="mx-auto w-full max-w-[1280px] px-6 md:px-[8vw]">
-        {/* 10 分钟读懂 — Numbered Hairline Ledger */}
-        {primerEntries.length > 0 && (
-          <section id="primer-section" className="pt-14 md:pt-20">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <div className="label-mono text-[var(--text-muted)]">PRIMER · 10 分钟读懂</div>
-                <h2 className="font-serif-display mt-2 text-[24px] font-semibold text-[var(--text-primary)]">
-                  进入「{ism.title}」的五个坐标
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={handleEnterGraph}
-                className={`inline-flex cursor-pointer items-center gap-1.5 text-[13px] transition hover:underline ${accentText}`}
-              >
-                <span>查看全部 {ism.nodes.length} 个节点</span>
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-              </button>
+      {/* Unified 12-Column Editorial Section: Merged PRIMER + READING PATH (Zero Empty Gulf — Project Book §4.2) */}
+      <main
+        id="unified-reading-section"
+        className="mx-auto w-full max-w-[1360px] px-6 pt-12 md:px-10 md:pt-16"
+      >
+        <section className="grid grid-cols-12 gap-8 border-t border-[var(--border-subtle)] pt-10">
+          {/* Left 4 Columns: Title, Level Switcher & Single Progress Bar */}
+          <div className="col-span-12 space-y-6 lg:col-span-4">
+            <div>
+              <h2 className="font-serif-display text-[24px] font-bold text-[var(--text-primary)] md:text-[32px]">
+                10 分钟读懂与阅读路径
+              </h2>
+              <p className="mt-2 text-[15px] leading-[1.7] text-[var(--text-secondary)]">
+                {activePathSubtitle}
+              </p>
             </div>
 
-            <div className="border-t border-[var(--border-subtle)]">
-              {primerEntries.map(({ num, kind, node }) => {
+            {/* Unified Path Level Selector */}
+            <div
+              role="tablist"
+              aria-label="阅读路径阶段"
+              className="flex flex-wrap gap-2"
+            >
+              {(
+                [
+                  { id: 'primer', label: '10 分钟速览', count: primerNodes.length || readingNodes.length },
+                  ...v2Paths.map((p) => ({
+                    id: p.level,
+                    label: p.levelLabel,
+                    count: p.stepIds.length,
+                  })),
+                ] as Array<{ id: 'primer' | 'beginner' | 'intermediate' | 'primary'; label: string; count: number }>
+              ).map((tab) => {
+                const active = pathLevel === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setPathLevel(tab.id)}
+                    className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[var(--radius-control)] border px-3.5 text-[14px] transition ${
+                      active
+                        ? 'border-[var(--accent-gold)] bg-[var(--gold-veil)] font-medium text-[var(--text-primary)]'
+                        : 'border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    <span>{tab.label}</span>
+                    <span className="num text-[14px] text-[var(--text-muted)]">{tab.count}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Single Canonical Progress Bar for this Ism (Project Book §4.3 — no duplication!) */}
+            <div
+              data-testid="ism-progress-single"
+              className="rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5"
+            >
+              <div className="flex items-center justify-between text-[14px]">
+                <span className="text-[var(--text-secondary)]">当前主义点亮进度</span>
+                <span className="num font-medium text-[var(--accent-gold-light)]">
+                  {litCount} / {ism.nodes.length}
+                </span>
+              </div>
+              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-[var(--radius-tag)] bg-[var(--border-subtle)]">
+                <div
+                  className="h-full bg-[var(--accent-gold)] transition-[width] duration-300"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+              <div className="mt-4 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={handleEnterGraph}
+                  className="cursor-pointer text-[14px] font-medium text-[var(--accent-gold-light)] hover:underline"
+                >
+                  打开全部 24 节点星图 →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate(`/quick/${ism.id}`)}
+                  className="cursor-pointer text-[14px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                >
+                  长图速览 →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Right 8 Columns: Unified Numbered Step Cards (Zero Wasted Space) */}
+          <div className="col-span-12 lg:col-span-8">
+            <div className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+              {activeStepNodes.map((node, idx) => {
                 const lit = Boolean(visitedNodeIds[node.id]);
                 return (
                   <button
                     key={node.id}
                     type="button"
                     onClick={() => navigate(`/${world}/${ism.id}/node/${node.slug}`)}
-                    className="group grid w-full cursor-pointer grid-cols-1 items-baseline gap-2 border-b border-[var(--border-subtle)] py-5 text-left transition hover:bg-[var(--bg-hover)] md:grid-cols-[52px_220px_1fr_32px] md:items-center md:gap-6 md:px-3"
+                    className="group grid w-full cursor-pointer grid-cols-[44px_1fr_auto] items-center gap-4 py-4 text-left transition hover:bg-[var(--gold-veil)] md:px-4"
                   >
-                    <span className={`num text-[13px] ${accentText}`}>{num}</span>
-
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-serif-display text-[18px] font-semibold text-[var(--text-primary)] transition group-hover:text-[var(--star)]">
-                        {node.title}
-                      </span>
-                      {lit && (
-                        <span
-                          title="已点亮"
-                          className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${
-                            isSea ? 'bg-[var(--accent-sea)]' : 'bg-[var(--star)]'
-                          }`}
-                        />
-                      )}
-                    </div>
-
-                    <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-4">
-                      <span className="label-mono shrink-0 text-[var(--text-muted)]">{kind}</span>
-                      <span className="line-clamp-1 text-[14px] text-[var(--text-secondary)]">
+                    <span className="num text-[14px] text-[var(--accent-gold-light)]">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="font-serif-display text-[17px] font-semibold text-[var(--text-primary)] transition group-hover:text-[var(--gold-bright)]">
+                          {node.title}
+                        </span>
+                        <span className="rounded-[var(--radius-tag)] border border-[var(--border-subtle)] px-2 py-0.5 text-[14px] text-[var(--text-muted)]">
+                          {TYPE_LABEL_CN[node.type]}
+                        </span>
+                        {lit && (
+                          <span
+                            title="已点亮"
+                            className="inline-block h-2 w-2 rounded-full bg-[var(--accent-gold)] glow-star"
+                          />
+                        )}
+                      </div>
+                      <p className="mt-1 line-clamp-2 max-w-[36em] text-[15px] leading-[1.7] text-[var(--text-secondary)]">
                         {node.definition}
-                      </span>
+                      </p>
                     </div>
-
                     <ArrowRight
-                      className="hidden h-4 w-4 justify-self-end text-[var(--text-muted)] transition group-hover:translate-x-1 group-hover:text-[var(--text-primary)] md:block"
+                      className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition group-hover:translate-x-1 group-hover:text-[var(--accent-gold-light)]"
                       strokeWidth={1.5}
                     />
                   </button>
                 );
               })}
             </div>
-          </section>
-        )}
-
-        {/* Reading Path 2.0 — Hairline Ledger List */}
-        {(() => {
-          const v2Paths = READING_PATHS_V2[ism.id] ?? [];
-          const activePathObj = v2Paths.find((p) => p.level === pathLevel) ?? v2Paths[0];
-          const byId = new Map(ism.nodes.map((n) => [n.id, n]));
-          const activeStepNodes = activePathObj
-            ? activePathObj.stepIds
-                .map((id) => byId.get(id))
-                .filter((n): n is KnowledgeNode => Boolean(n))
-            : readingNodes;
-
-          const progressPct = ism.nodes.length > 0 ? Math.round((litCount / ism.nodes.length) * 100) : 0;
-
-          return (
-            <section className="mt-20 pb-12">
-              <div className="flex flex-wrap items-end justify-between gap-6">
-                <div>
-                  <div className="label-mono text-[var(--text-muted)]">
-                    READING PATH · 分阶阅读路径
-                  </div>
-                  <h2 className="font-serif-display mt-2 text-[24px] font-semibold text-[var(--text-primary)]">
-                    {activePathObj ? activePathObj.title : '按顺序点亮你的星图'}
-                  </h2>
-                  {activePathObj && (
-                    <p className="mt-1 text-[14px] text-[var(--text-secondary)]">
-                      {activePathObj.subtitle}
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-6">
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/quick/${ism.id}`)}
-                    className="cursor-pointer border-b border-[var(--border-subtle)] pb-0.5 text-[13px] text-[var(--text-secondary)] transition hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
-                  >
-                    10 分钟长图页 →
-                  </button>
-
-                  <div className="flex items-center gap-3">
-                    <div className="h-[2px] w-32 overflow-hidden bg-[var(--border-subtle)]">
-                      <div
-                        className={`h-full transition-[width] duration-300 ${
-                          isSea ? 'bg-[var(--accent-sea)]' : 'bg-[var(--star)]'
-                        }`}
-                        style={{ width: `${progressPct}%` }}
-                      />
-                    </div>
-                    <span className="num text-[12px] text-[var(--text-muted)]">
-                      {litCount}/{ism.nodes.length}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Minimal Underline Level Switcher */}
-              {v2Paths.length > 0 && (
-                <div
-                  role="tablist"
-                  aria-label="分阶阅读路径级别"
-                  className="mt-7 flex flex-wrap gap-6 border-b border-[var(--border-subtle)]"
-                >
-                  {v2Paths.map((p) => {
-                    const active = p.level === (activePathObj?.level ?? pathLevel);
-                    return (
-                      <button
-                        key={p.level}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setPathLevel(p.level)}
-                        className={`-mb-px inline-flex cursor-pointer items-center gap-2 border-b-2 pb-3 text-[14px] transition ${
-                          active
-                            ? isSea
-                              ? 'border-[var(--accent-sea)] text-[var(--text-primary)]'
-                              : 'border-[var(--star)] text-[var(--text-primary)]'
-                            : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
-                        }`}
-                      >
-                        <span>{p.levelLabel}</span>
-                        <span className="num text-[11px] opacity-70">{p.stepIds.length}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* Numbered Step Rows */}
-              {activeStepNodes.length > 0 && (
-                <div>
-                  {activeStepNodes.map((node, idx) => {
-                    const lit = Boolean(visitedNodeIds[node.id]);
-                    return (
-                      <button
-                        key={node.id}
-                        type="button"
-                        onClick={() => navigate(`/${world}/${ism.id}/node/${node.slug}`)}
-                        className="group grid w-full cursor-pointer grid-cols-[44px_1fr_auto] items-center gap-4 border-b border-[var(--border-subtle)] py-4 text-left transition hover:bg-[var(--bg-hover)] md:px-3"
-                      >
-                        <span className="num text-[12px] text-[var(--text-muted)]">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <div className="flex flex-col gap-0.5 md:flex-row md:items-baseline md:gap-5">
-                          <span className="font-serif-display text-[16px] font-medium text-[var(--text-primary)]">
-                            {node.title}
-                          </span>
-                          <span className="line-clamp-1 text-[13px] text-[var(--text-muted)]">
-                            {node.definition}
-                          </span>
-                        </div>
-                        <span className="inline-flex items-center gap-2">
-                          {lit && (
-                            <span
-                              title="已点亮"
-                              className={`h-1.5 w-1.5 rounded-full ${
-                                isSea ? 'bg-[var(--accent-sea)] glow-sea-star' : 'bg-[var(--star)] glow-star'
-                              }`}
-                            />
-                          )}
-                          <ArrowRight
-                            className="h-3.5 w-3.5 text-[var(--text-muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--text-primary)]"
-                            strokeWidth={1.5}
-                          />
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
-          );
-        })()}
+          </div>
+        </section>
       </main>
     </div>
   );

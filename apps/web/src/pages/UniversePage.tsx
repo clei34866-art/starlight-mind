@@ -23,6 +23,7 @@ import {
 import { TopHudBar } from '../components/TopHudBar';
 import { dataProvider } from '../data/provider';
 import { useUserStore } from '../store/useUserStore';
+import { detectWebGLCapability } from '../utils/webglSupport';
 import {
   CURATED_PATHS,
   buildUniverseGraph,
@@ -62,11 +63,27 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
   const [timelinePlaying, setTimelinePlaying] = useState(false);
   const [timelineOpen, setTimelineOpen] = useState(false);
 
-  // Mobile (< 768px) defaults to 2D explorer list to avoid GPU stutter; desktop defaults to 3D
+  const initialCap = useMemo(() => detectWebGLCapability(), []);
+  const [webglUnsupported, setWebglUnsupported] = useState<boolean>(() => !initialCap.supported);
+  const [fallbackNotice, setFallbackNotice] = useState<string | null>(() =>
+    !initialCap.supported
+      ? initialCap.reducedMotion
+        ? '当前已开启减少动态效果或设备不支持 3D，已切换到列表'
+        : '当前设备不支持 3D，已切换到列表'
+      : null,
+  );
+
+  // Desktop defaults to 3D when WebGL is available; automatically falls back to 2D list otherwise
   const [viewMode, setViewMode] = useState<'3d' | '2d'>(() =>
-    typeof window !== 'undefined' && window.innerWidth < 768 ? '2d' : '3d',
+    !initialCap.supported || (typeof window !== 'undefined' && window.innerWidth < 768) ? '2d' : '3d',
   );
   const [listWorldFilter, setListWorldFilter] = useState<'all' | WorldId>('all');
+
+  const handleWebGLFallback = useCallback(() => {
+    setWebglUnsupported(true);
+    setFallbackNotice('当前设备不支持 3D，已切换到列表');
+    setViewMode('2d');
+  }, []);
 
   // First-visit 3-step onboarding overlay
   const [onboardingOpen, setOnboardingOpen] = useState(() => {
@@ -306,12 +323,12 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
   const rightOverlayActive = Boolean(selectedUniverseNode || selectedHubData || selectedBridgeData);
 
   return (
-    <main className="relative h-screen w-screen overflow-hidden bg-[#040812]">
+    <main className="relative h-screen w-screen overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <TopHudBar mode="universe" activeWorld={horizonWorld} onOpenSearch={onOpenSearch} />
 
-      {/* 3D Star-Sea Canvas OR Mobile/Opt-in 2D Explorer List */}
+      {/* 3D Star-Sea Canvas OR Automatic/Opt-in 2D Explorer List */}
       {graph ? (
-        viewMode === '3d' ? (
+        viewMode === '3d' && !webglUnsupported ? (
           <StarSea3DCanvas
             graph={graph}
             activeYear={activeYear}
@@ -326,20 +343,32 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
             onSelectHub={handleSelectHub}
             onSelectBridge={handleSelectBridge}
             onCameraHorizonChange={setHorizonWorld}
+            onWebGLFallback={handleWebGLFallback}
           />
         ) : (
           <div
             data-testid="universe-2d-fallback"
-            className="thin-scroll h-full w-full overflow-y-auto px-4 pb-24 pt-24 md:px-10 md:pt-28"
+            className="thin-scroll h-full w-full overflow-y-auto px-6 pb-24 pt-24 md:px-10 md:pt-28"
           >
-            <div className="mx-auto max-w-[1040px] space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/12 bg-[#070b15]/88 p-4">
+            <div className="mx-auto max-w-[1160px] space-y-6">
+              {fallbackNotice && (
+                <div
+                  role="status"
+                  data-testid="universe-webgl-fallback-notice"
+                  className="rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-4 py-3 text-[15px] text-[var(--text-primary)]"
+                >
+                  {fallbackNotice}
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6">
                 <div>
-                  <h1 className="font-serif-display text-[22px] font-bold text-[#f6f3ec]">
+                  <h1 className="font-serif-display text-[24px] font-bold text-[var(--text-primary)]">
                     双界星海 · 2D 全景索引
                   </h1>
-                  <p className="mt-0.5 text-[13px] text-[#b9c3d4]">
-                    {graph.nodes.length} 个双界节点 · {graph.bridges.length} 条跨思想星桥（已为移动端默认优化，可随时切换 3D）
+                  <p className="mt-1 text-[15px] text-[var(--text-secondary)]">
+                    <span className="num">{graph.nodes.length}</span> 个双界节点 ·{' '}
+                    <span className="num">{graph.bridges.length}</span> 条跨界星桥
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -354,24 +383,26 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                       key={id}
                       type="button"
                       onClick={() => setListWorldFilter(id)}
-                      className={`cursor-pointer rounded-full border px-3 py-1 text-[13px] transition ${
+                      className={`cursor-pointer rounded-[var(--radius-control)] border px-3.5 py-1.5 text-[14px] transition ${
                         listWorldFilter === id
-                          ? 'border-[#e4b363]/60 bg-[#e4b363]/16 text-[#f6dfb2]'
-                          : 'border-white/12 bg-white/5 text-[#b9c3d4] hover:text-white'
+                          ? 'border-[var(--accent-gold)] bg-[var(--gold-veil)] font-medium text-[var(--text-primary)]'
+                          : 'border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                       }`}
                     >
                       {label}
                     </button>
                   ))}
-                  <button
-                    type="button"
-                    data-testid="toggle-3d-view-btn"
-                    onClick={() => setViewMode('3d')}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#5ce1e6]/50 bg-[#5ce1e6]/16 px-3.5 py-1 text-[13px] font-medium text-[#bff6fa] hover:bg-[#5ce1e6]/25"
-                  >
-                    <Compass className="h-3.5 w-3.5" />
-                    <span>切换 3D 视图</span>
-                  </button>
+                  {!webglUnsupported && (
+                    <button
+                      type="button"
+                      data-testid="toggle-3d-view-btn"
+                      onClick={() => setViewMode('3d')}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-4 py-1.5 text-[14px] font-medium text-[var(--accent-gold-light)] hover:border-[var(--accent-gold)]"
+                    >
+                      <Compass className="h-4 w-4" strokeWidth={1.5} />
+                      <span>切换 3D 视图</span>
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -383,38 +414,35 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                     return (
                       <section
                         key={ism.id}
-                        className="rounded-2xl border border-white/12 bg-[#070b15]/85 p-4"
+                        className="rounded-[var(--radius-card)] border border-[var(--border-subtle)] p-6"
+                        style={{
+                          background: isSeaIsm ? 'var(--bg-sea-deep)' : 'var(--bg-sky-deep)',
+                        }}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div>
-                            <div
-                              className={`text-[13px] ${isSeaIsm ? 'text-[#5ce1e6]' : 'text-[#e4b363]'}`}
-                            >
-                              {isSeaIsm ? '深海心理学' : '星空哲学'}
+                            <div className="text-[14px] text-[var(--accent-gold-light)]">
+                              {isSeaIsm ? '心理学深海' : '哲学星空'}
                             </div>
-                            <h2 className="font-serif-display text-[20px] font-bold text-[#f6f3ec]">
+                            <h2 className="font-serif-display mt-0.5 text-[24px] font-bold text-[var(--text-primary)]">
                               {ism.title}
                             </h2>
                           </div>
                           <button
                             type="button"
                             onClick={() => navigate(`/${ism.world}/${ism.id}/graph`)}
-                            className="cursor-pointer rounded-full border border-white/12 bg-white/5 px-3 py-1 text-[13px] text-[#dce3ef] hover:text-white"
+                            className="cursor-pointer rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-3.5 py-1.5 text-[14px] text-[var(--text-primary)] hover:border-[var(--accent-gold)]"
                           >
                             2D 图谱
                           </button>
                         </div>
-                        <div className="mt-3 flex flex-wrap gap-1.5">
+                        <div className="mt-4 flex flex-wrap gap-2">
                           {ism.nodes.map((node) => (
                             <button
                               key={node.id}
                               type="button"
                               onClick={() => handleSelectNode(node.id)}
-                              className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[13px] transition ${
-                                isSeaIsm
-                                  ? 'border-[#5ce1e6]/25 bg-[#5ce1e6]/8 text-[#dce3ef] hover:border-[#5ce1e6]/60'
-                                  : 'border-[#e4b363]/25 bg-[#e4b363]/8 text-[#dce3ef] hover:border-[#e4b363]/60'
-                              }`}
+                              className="cursor-pointer rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 px-3 py-1 text-[14px] text-[var(--text-secondary)] transition hover:border-[var(--accent-gold-border)] hover:text-[var(--text-primary)]"
                             >
                               {node.title}
                             </button>
@@ -425,11 +453,11 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                   })}
               </div>
 
-              <section className="rounded-2xl border border-white/12 bg-[#070b15]/85 p-4">
-                <h2 className="font-serif-display mb-3 text-[18px] font-bold text-[#f6f3ec]">
-                  跨界星桥导览（{groupedBridges.cross.length}）
+              <section className="rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6">
+                <h2 className="font-serif-display mb-4 text-[20px] font-bold text-[var(--text-primary)]">
+                  跨界星桥导览（<span className="num">{groupedBridges.cross.length}</span>）
                 </h2>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {groupedBridges.cross.map((br) => {
                     const fNode = graph.nodesById.get(br.fromNodeId);
                     const tNode = graph.nodesById.get(br.targetNodeId);
@@ -439,12 +467,12 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
                         key={br.id}
                         type="button"
                         onClick={() => handleSelectBridge(br.id)}
-                        className="cursor-pointer rounded-xl border border-[#e4b363]/30 bg-[#e4b363]/8 p-3 text-left transition hover:border-[#e4b363]/70"
+                        className="cursor-pointer rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] p-4 text-left transition hover:border-[var(--accent-gold)]"
                       >
-                        <div className="text-[14px] font-medium text-[#f5f2eb]">
+                        <div className="text-[15px] font-medium text-[var(--text-primary)]">
                           {fNode.title} {br.bidirectional ? '⇄' : '→'} {tNode.title}
                         </div>
-                        <div className="mt-1 line-clamp-1 text-[13px] text-[#b9c3d4]">
+                        <div className="mt-1 line-clamp-2 text-[14px] text-[var(--text-secondary)]">
                           {br.relation}
                         </div>
                       </button>
@@ -1120,14 +1148,14 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
               </p>
             </div>
 
-            {/* Cross-World Tension Placard */}
-            <div className="rounded-2xl border border-white/14 bg-gradient-to-r from-[#e4b363]/10 via-white/[0.04] to-[#5ce1e6]/10 px-4 py-3 text-center">
-              <div className="text-[10.5px] tracking-[0.16em] text-[#7c89a0]">双界核心张力与回响</div>
-              <div className="font-serif-display mt-1 text-[14.5px] font-semibold leading-relaxed text-[#f6f3ec]">
+            {/* Cross-World Tension Placard (Project Book §3.4 plain wording) */}
+            <div className="rounded-[var(--radius-card)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-4 py-3 text-center">
+              <div className="text-[14px] text-[var(--accent-gold-light)]">两边怎么看同一件事</div>
+              <div className="font-serif-display mt-1 text-[15px] font-semibold leading-relaxed text-[var(--text-primary)]">
                 {selectedBridgeData.bridge.relation}
               </div>
               {selectedBridgeData.bridge.reverseRelation && (
-                <div className="mt-1.5 border-t border-white/8 pt-1.5 text-[12px] text-[#bff6fa]">
+                <div className="mt-1.5 border-t border-[var(--border-subtle)] pt-1.5 text-[14px] text-[var(--text-secondary)]">
                   反向回响：{selectedBridgeData.bridge.reverseRelation}
                 </div>
               )}

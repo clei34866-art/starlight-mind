@@ -42,6 +42,7 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
 
   const visitedNodeIds = useUserStore((s) => s.visitedNodeIds);
   const markVisited = useUserStore((s) => s.markVisited);
+  const setLastRead = useUserStore((s) => s.setLastRead);
   const ambientSoundEnabled = useUserStore((s) => s.ambientSoundEnabled);
   const toggleAmbientSound = useUserStore((s) => s.toggleAmbientSound);
 
@@ -77,12 +78,19 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
     return ism.nodes.find((n) => n.slug === slug || n.id === slug) ?? null;
   }, [ism, slug]);
 
-  // Opening a node card automatically lights up that star in local progress
+  // Opening a node card automatically lights up that star and records "Continue Reading"
   useEffect(() => {
-    if (selectedNode) {
+    if (selectedNode && ism) {
       markVisited(selectedNode.id);
+      setLastRead({
+        path: `/${ism.world}/${ism.id}/node/${selectedNode.slug}`,
+        title: selectedNode.title,
+        ismId: ism.id,
+        ismTitle: ism.title,
+        world: ism.world,
+      });
     }
-  }, [selectedNode, markVisited]);
+  }, [selectedNode, ism, markVisited, setLastRead]);
 
   // Graph keyboard ergonomics: Esc closes drawer, +/- zooms, 0 resets camera
   useEffect(() => {
@@ -153,7 +161,7 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
 
   return (
     <main className="relative h-screen w-screen overflow-hidden bg-[var(--bg-canvas)]">
-      <WallpaperStage visual={ism.visual} dimmed />
+      <WallpaperStage visual={ism.visual} ismId={ism.id} dimmed />
 
       <div className="relative z-10 h-full w-full">
         <NeuralGraphCanvas
@@ -190,6 +198,22 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
         />
       </div>
 
+      {/* Screen-Reader Accessible Hidden Node List (Project Book §4.3) */}
+      <nav aria-label={`${ism.title}全部节点无障碍列表`} className="sr-only">
+        <ul>
+          {ism.nodes.map((n) => (
+            <li key={n.id}>
+              <button
+                type="button"
+                onClick={() => handleSelectNode(n)}
+              >
+                {n.title}（{n.type === 'concept' ? '概念' : n.type === 'figure' ? '人物' : n.type === 'book' ? '著作' : '文献'}）：{n.definition}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       {/* Left Hover Rail (never pinned / never squeezes canvas) */}
       <GraphSidebar
         ism={ism}
@@ -205,46 +229,66 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
         onOpenSearch={() => window.dispatchEvent(new CustomEvent('starlight:open-search'))}
       />
 
-      {/* Minimal Top-Left World / Ism Typography Label */}
-      <div className="pointer-events-none fixed left-14 top-4 z-20 flex items-center gap-2.5 md:left-[76px]">
-        <span
-          className={`h-1.5 w-1.5 rounded-full ${
-            isSea ? 'bg-[var(--accent-sea)] glow-sea-star' : 'bg-[var(--star)] glow-star'
-          }`}
-        />
-        <span className="font-serif-display text-[15px] font-semibold tracking-wider text-[var(--text-primary)]">
+      {/* Minimal Top-Left Breadcrumb & Ism Label (Project Book §5.2) */}
+      <nav
+        aria-label="当前位置"
+        className="fixed left-14 top-4 z-20 flex items-center gap-2 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3.5 py-1.5 text-[14px] backdrop-blur-md md:left-[72px]"
+      >
+        <button
+          type="button"
+          onClick={() => navigate('/')}
+          className="cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+        >
+          {isSea ? '深海' : '星空'}
+        </button>
+        <span aria-hidden="true" className="text-[var(--text-muted)]">›</span>
+        <button
+          type="button"
+          onClick={() => navigate(`/${ism.world}/${ism.id}`)}
+          className="font-serif-display cursor-pointer font-semibold text-[var(--text-primary)] hover:text-[var(--accent-gold-light)]"
+        >
           {ism.title}
-        </span>
-        <span className="label-mono hidden text-[var(--text-muted)] sm:inline">
-          · {isSea ? 'PSYCHOLOGY SEA' : 'PHILOSOPHY SKY'}
-        </span>
-      </div>
+        </button>
+        {selectedNode && (
+          <>
+            <span aria-hidden="true" className="text-[var(--text-muted)]">›</span>
+            <span className="max-w-[180px] truncate text-[var(--accent-gold-light)]">
+              {selectedNode.title}
+            </span>
+          </>
+        )}
+      </nav>
 
-      {/* Minimal Top-Right Stellar Magnitude Key (hides when drawer is open) */}
-      {!selectedNode && (
-        <div className="label-mono pointer-events-none fixed right-6 top-5 z-20 hidden flex-col gap-1.5 text-right text-[10px] text-[var(--text-muted)] lg:flex">
-          <div>
-            <span className={isSea ? 'text-[var(--accent-sea)]' : 'text-[var(--star)]'}>●</span>{' '}
-            一等星 · 概念
-          </div>
-          <div>
-            <span className="text-[#f3ead8]">●</span> 二等星 · 人物
-          </div>
-          <div>
-            <span className="text-[#cfc8b8]/65">◆</span> 三等星 · 著作
-          </div>
-          <div>
-            <span className="text-[#cfc8b8]/45">·</span> 四等星 · 文献（悬停 / 放大显字）
-          </div>
+      {/* Top-Right Stellar Magnitude Legend (ALWAYS visible even when drawer is open — Project Book §4.2) */}
+      <div
+        data-testid="graph-magnitude-legend"
+        className="pointer-events-none fixed top-4 z-20 hidden flex-col gap-1 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3.5 py-2.5 text-left text-[14px] text-[var(--text-secondary)] backdrop-blur-md transition-[right] duration-300 lg:flex"
+        style={{ right: rightInset + 20 }}
+      >
+        <div className="flex items-center gap-2">
+          <span className="text-[var(--accent-gold)]" aria-hidden="true">●</span>
+          <span>一等星 · 概念</span>
         </div>
-      )}
+        <div className="flex items-center gap-2">
+          <span className="text-[var(--gold-bright)]" aria-hidden="true">○</span>
+          <span>二等星 · 人物</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-[var(--accent-gold-light)]" aria-hidden="true">◆</span>
+          <span>三等星 · 著作</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-[var(--text-muted)]" aria-hidden="true">·</span>
+          <span>四等星 · 文献</span>
+        </div>
+      </div>
 
       {/* Mobile top-right Search shortcut */}
       <button
         type="button"
         onClick={() => window.dispatchEvent(new CustomEvent('starlight:open-search'))}
         aria-label="打开全站搜索"
-        className="fixed right-3 top-3.5 z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/82 text-[var(--text-secondary)] backdrop-blur-md md:hidden"
+        className="fixed right-3 top-3.5 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] backdrop-blur-md md:hidden"
       >
         <Search className="h-4 w-4" strokeWidth={1.5} />
       </button>
@@ -259,10 +303,10 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
       >
         <div
           data-testid="graph-instrument-bar"
-          className="pointer-events-auto inline-flex h-9 max-w-full items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/86 px-2 text-[12px] text-[var(--text-secondary)] shadow-2xl backdrop-blur-xl"
+          className="pointer-events-auto inline-flex h-10 max-w-full items-center gap-1 rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel-solid)]/92 px-2 text-[14px] text-[var(--text-secondary)] shadow-2xl backdrop-blur-xl"
         >
           {/* Stellar Magnitude Type Filters */}
-          <div role="tablist" aria-label="星等筛选" className="flex items-center gap-0.5">
+          <div role="tablist" aria-label="节点类型筛选" className="flex items-center gap-0.5">
             {FILTER_ITEMS.map((item) => {
               const active = activeFilterTab === item.id;
               return (
@@ -272,11 +316,9 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleFilterTabChange(item.id)}
-                  className={`h-7 cursor-pointer whitespace-nowrap rounded-full px-2.5 text-[12px] transition ${
+                  className={`h-8 cursor-pointer whitespace-nowrap rounded-[var(--radius-tag)] px-3 text-[14px] transition ${
                     active
-                      ? isSea
-                        ? 'bg-[var(--accent-sea)] font-medium text-[#020d14]'
-                        : 'bg-[var(--star)] font-medium text-[var(--text-on-accent)]'
+                      ? 'bg-[var(--accent-gold)] font-medium text-[var(--text-on-accent)]'
                       : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -286,7 +328,7 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
             })}
           </div>
 
-          <span className="mx-1 hidden h-3.5 w-px bg-[var(--border-subtle)] sm:inline-block" />
+          <span className="mx-1 hidden h-4 w-px bg-[var(--border-subtle)] sm:inline-block" />
 
           {/* Zoom & Reset Controls */}
           <div className="hidden items-center gap-0.5 sm:flex">
@@ -294,13 +336,13 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
               type="button"
               aria-label="缩小画布"
               onClick={() => setZoom((z) => Math.max(0.55, Number((z - 0.15).toFixed(2))))}
-              className="grid h-7 w-7 cursor-pointer place-items-center rounded-full hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+              className="grid h-8 w-8 cursor-pointer place-items-center rounded-[var(--radius-tag)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
             >
-              <Minus className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <Minus className="h-4 w-4" strokeWidth={1.5} />
             </button>
             <span
               data-testid="graph-zoom-pct"
-              className="num min-w-[40px] text-center text-[11px] text-[var(--text-primary)]"
+              className="num min-w-[48px] text-center text-[14px] text-[var(--text-primary)]"
             >
               {Math.round(zoom * 100)}%
             </span>
@@ -308,9 +350,9 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
               type="button"
               aria-label="放大画布"
               onClick={() => setZoom((z) => Math.min(2.2, Number((z + 0.15).toFixed(2))))}
-              className="grid h-7 w-7 cursor-pointer place-items-center rounded-full hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+              className="grid h-8 w-8 cursor-pointer place-items-center rounded-[var(--radius-tag)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
             >
-              <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <Plus className="h-4 w-4" strokeWidth={1.5} />
             </button>
             <button
               type="button"
@@ -320,13 +362,13 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
                 setZoom(1);
                 setResetCounter((c) => c + 1);
               }}
-              className="grid h-7 w-7 cursor-pointer place-items-center rounded-full hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+              className="grid h-8 w-8 cursor-pointer place-items-center rounded-[var(--radius-tag)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
             >
-              <Crosshair className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <Crosshair className="h-4 w-4" strokeWidth={1.5} />
             </button>
           </div>
 
-          <span className="mx-1 hidden h-3.5 w-px bg-[var(--border-subtle)] sm:inline-block" />
+          <span className="mx-1 hidden h-4 w-px bg-[var(--border-subtle)] sm:inline-block" />
 
           {/* Sound Toggle */}
           <button
@@ -339,11 +381,9 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
               toggleAmbientSound();
               ambientAudio.setEnabled(next);
             }}
-            className={`grid h-7 w-7 cursor-pointer place-items-center rounded-full transition hover:bg-[var(--bg-hover)] ${
+            className={`grid h-8 w-8 cursor-pointer place-items-center rounded-[var(--radius-tag)] transition hover:bg-[var(--bg-hover)] ${
               ambientSoundEnabled
-                ? isSea
-                  ? 'text-[var(--accent-sea)]'
-                  : 'text-[var(--star)]'
+                ? 'text-[var(--accent-gold)]'
                 : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
             }`}
           >

@@ -2,11 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
+  BookOpen,
   Compass,
   Moon,
   Search,
   Sparkles,
-  Sun,
   Terminal,
   Volume2,
   VolumeX,
@@ -27,12 +27,13 @@ interface SearchModalProps {
 }
 
 type CommandItem =
+  | { kind: 'continue'; id: string; path: string; title: string; ismTitle: string }
   | { kind: 'node'; id: string; entry: SearchEntry }
   | {
       kind: 'jump';
       id: string;
       label: string;
-      en: string;
+      summary: string;
       keywords: string;
       world?: WorldId;
       to: string;
@@ -41,61 +42,36 @@ type CommandItem =
       kind: 'action';
       id: string;
       label: string;
-      en: string;
+      summary: string;
       keywords: string;
       run: () => void;
     };
 
 const JUMP_ITEMS: Array<Extract<CommandItem, { kind: 'jump' }>> = [
-  { kind: 'jump', id: 'jump:sky', label: '哲学星空 · 存在主义', en: 'SKY', keywords: '星空 哲学 sky existentialism', world: 'sky', to: '/sky/existentialism' },
-  { kind: 'jump', id: 'jump:sea', label: '心理学深海 · 精神分析', en: 'SEA', keywords: '深海 心理学 sea psychoanalysis', world: 'sea', to: '/sea/psychoanalysis' },
-  { kind: 'jump', id: 'jump:universe', label: '全景 3D 星海', en: '3D UNIVERSE', keywords: '全景 3d universe 星海', to: '/universe' },
-  { kind: 'jump', id: 'jump:lab', label: '思想实验', en: 'THOUGHT LAB', keywords: '思想实验 lab 实验', to: '/lab' },
-  { kind: 'jump', id: 'jump:mystars', label: '我的星座', en: 'CONSTELLATION', keywords: '我的星座 档案 导出 my-stars', to: '/my-stars' },
-  { kind: 'jump', id: 'jump:timeline', label: '人物时间轴', en: 'TIMELINE', keywords: '时间轴 谱系 timeline', to: '/timeline' },
-  { kind: 'jump', id: 'jump:cinema', label: '主义影单', en: 'CINEMA', keywords: '影单 电影 cinema', to: '/cinema' },
-  { kind: 'jump', id: 'jump:books', label: '原典书架', en: 'LIBRARY', keywords: '书架 原典 books', to: '/books' },
-  { kind: 'jump', id: 'jump:compare', label: '概念对照', en: 'COMPARE', keywords: '对照 比较 compare', to: '/compare' },
-  { kind: 'jump', id: 'jump:quiz', label: '测验与闪卡', en: 'QUIZ & SRS', keywords: '测验 闪卡 quiz', to: '/quiz' },
-  { kind: 'jump', id: 'jump:quotes', label: '思想名句', en: 'QUOTES', keywords: '名句 quotes', to: '/quotes' },
-  { kind: 'jump', id: 'jump:glossary', label: '术语词典', en: 'GLOSSARY', keywords: '术语 词典 glossary', to: '/glossary' },
+  { kind: 'jump', id: 'jump:ex', label: '存在主义', summary: '哲学星空 · 自由、荒诞与存在先于本质', keywords: '存在主义 星空 哲学 sky existentialism czzy', world: 'sky', to: '/sky/existentialism' },
+  { kind: 'jump', id: 'jump:st', label: '斯多葛主义', summary: '哲学星空 · 控制二分法与内在宁静', keywords: '斯多葛主义 星空 哲学 sky stoicism sdgzy', world: 'sky', to: '/sky/stoicism' },
+  { kind: 'jump', id: 'jump:ni', label: '虚无主义', summary: '哲学星空 · 价值重估与意义危机', keywords: '虚无主义 星空 哲学 sky nihilism xwzy', world: 'sky', to: '/sky/nihilism' },
+  { kind: 'jump', id: 'jump:pa', label: '精神分析', summary: '心理学深海 · 潜意识、梦与防御机制', keywords: '精神分析 深海 心理学 sea psychoanalysis jsfx', world: 'sea', to: '/sea/psychoanalysis' },
+  { kind: 'jump', id: 'jump:pp', label: '积极心理学', summary: '心理学深海 · 心流、韧性与 PERMA 模型', keywords: '积极心理学 深海 心理学 sea positive-psychology jjxlx', world: 'sea', to: '/sea/positive-psychology' },
+  { kind: 'jump', id: 'jump:bh', label: '行为主义', summary: '心理学深海 · 条件反射与强化程序', keywords: '行为主义 深海 心理学 sea behaviorism xwzy', world: 'sea', to: '/sea/behaviorism' },
+  { kind: 'jump', id: 'jump:universe', label: '全景星海', summary: '双界星桥与跨流派全景索引', keywords: '全景 3d universe 星海', to: '/universe' },
+  { kind: 'jump', id: 'jump:lab', label: '思想实验', summary: '六站直觉探索，定位你的双界坐标', keywords: '思想实验 lab 实验', to: '/lab' },
+  { kind: 'jump', id: 'jump:mystars', label: '我的星座', summary: '个人已点亮节点星轨与笔记设置', keywords: '我的星座 档案 导出 my-stars', to: '/my-stars' },
+  { kind: 'jump', id: 'jump:timeline', label: '人物时间轴', summary: '跨越古今的思想家脉络谱系', keywords: '时间轴 谱系 timeline', to: '/timeline' },
+  { kind: 'jump', id: 'jump:cinema', label: '主义影单', summary: '24 部经典影片与场景思想解读', keywords: '影单 电影 cinema', to: '/cinema' },
+  { kind: 'jump', id: 'jump:books', label: '原典书架', summary: '六大主义核心原著与入门书单', keywords: '书架 原典 books', to: '/books' },
+  { kind: 'jump', id: 'jump:compare', label: '概念对照', summary: '并排比较两个思想节点异同', keywords: '对照 比较 compare', to: '/compare' },
+  { kind: 'jump', id: 'jump:quiz', label: '测验与闪卡', summary: '自测题与间隔重复复习卡片', keywords: '测验 闪卡 quiz', to: '/quiz' },
+  { kind: 'jump', id: 'jump:quotes', label: '思想名句', summary: '原话摘录与出处索引', keywords: '名句 quotes', to: '/quotes' },
+  { kind: 'jump', id: 'jump:glossary', label: '术语词典', summary: '核心概念与哲学心理学术语速查', keywords: '术语 词典 glossary', to: '/glossary' },
 ];
 
-function MagnitudeGlyph({ type, world }: { type: NodeType; world: WorldId }) {
-  const isSea = world === 'sea';
-  if (type === 'concept') {
-    return (
-      <span
-        title="一等星 · 概念"
-        className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${
-          isSea ? 'bg-[var(--accent-sea)] glow-sea-star' : 'bg-[var(--star)] glow-star'
-        }`}
-      />
-    );
-  }
-  if (type === 'figure') {
-    return (
-      <span
-        title="二等星 · 人物"
-        className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#f3ead8]"
-      />
-    );
-  }
-  if (type === 'book') {
-    return (
-      <span
-        title="三等星 · 著作"
-        className="inline-block h-2 w-2 shrink-0 rotate-45 bg-[#cfc8b8]/70"
-      />
-    );
-  }
-  return (
-    <span
-      title="四等星 · 文献"
-      className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#cfc8b8]/45"
-    />
-  );
-}
+const NODE_TYPE_GROUP_ORDER: Array<{ type: NodeType; heading: string }> = [
+  { type: 'concept', heading: '概念' },
+  { type: 'figure', heading: '人物' },
+  { type: 'book', heading: '著作' },
+  { type: 'article', heading: '文献' },
+];
 
 export function SearchModal({ open, onClose }: SearchModalProps) {
   const navigate = useNavigate();
@@ -103,6 +79,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const visitedNodeIds = useUserStore((s) => s.visitedNodeIds);
+  const lastRead = useUserStore((s) => s.lastRead);
   const theme = useUserStore((s) => s.theme);
   const setTheme = useUserStore((s) => s.setTheme);
   const ambientSoundEnabled = useUserStore((s) => s.ambientSoundEnabled);
@@ -129,13 +106,18 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
   const actions = useMemo<Array<Extract<CommandItem, { kind: 'action' }>>>(() => {
     const cycleTheme = () => {
-      const order: ThemeMode[] = ['sky', 'sea', 'paper'];
+      const order: ThemeMode[] = ['auto', 'sky', 'sea', 'nihilism'];
       const next = order[(order.indexOf(theme) + 1) % order.length];
       setTheme(next);
-      pushToast(
-        `已切换主题：${next === 'paper' ? '图录纸白' : next === 'sea' ? '深海暗蓝' : '星空墨黑'}`,
-        'info',
-      );
+      const label =
+        next === 'auto'
+          ? '跟随双界底色'
+          : next === 'sea'
+            ? '深海青绿'
+            : next === 'nihilism'
+              ? '虚无深空'
+              : '星空紫蓝';
+      pushToast(`已切换底色主题：${label}`, 'info');
     };
     const toggleSound = () => {
       const next = !ambientSoundEnabled;
@@ -147,42 +129,30 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
       {
         kind: 'action',
         id: 'act:theme-cycle',
-        label: '切换主题皮肤（星空 / 深海 / 纸白）',
-        en: 'CYCLE THEME',
-        keywords: '切换主题 theme 皮肤 夜间 纸质 浅色',
+        label: '切换底色主题（跟随双界 / 星空 / 深海 / 虚无）',
+        summary: '依据当前所在世界或固定深色主题切换页面底色',
+        keywords: '切换主题 theme 皮肤 星空 深海 虚无',
         run: cycleTheme,
       },
       {
         kind: 'action',
         id: 'act:sound',
         label: ambientSoundEnabled ? '关闭氛围声' : '开启氛围声',
-        en: 'TOGGLE AUDIO',
+        summary: '切换观测背景氛围声效',
         keywords: '氛围声 声音 静音 audio sound mute',
         run: toggleSound,
       },
       {
         kind: 'action',
-        id: 'act:theme-paper',
-        label: '切换至图录纸白主题',
-        en: 'PAPER THEME',
-        keywords: '纸白 浅色 paper 白天',
-        run: () => {
-          setTheme('paper');
-          pushToast('已切换至图录纸白主题', 'info');
-        },
-      },
-      {
-        kind: 'action',
         id: 'act:cover',
-        label: '返回水平线封面',
-        en: 'COVER',
+        label: '返回封面',
+        summary: '回到星空心灵双界封面',
         keywords: '封面 首页 home cover',
         run: () => navigate('/'),
       },
     ];
   }, [ambientSoundEnabled, navigate, pushToast, setTheme, theme, toggleAmbientSound]);
 
-  // Recently lit 5 stars for empty state
   const recentLitEntries = useMemo(() => {
     if (allEntries.length === 0) return [];
     const byId = new Map(allEntries.map((e) => [e.id, e]));
@@ -199,68 +169,100 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     const isActionPrefix = raw.startsWith('!') || raw.startsWith('！');
     const clean = (isJumpPrefix || isActionPrefix ? raw.slice(1) : raw).trim().toLowerCase();
 
+    const continueItem: Extract<CommandItem, { kind: 'continue' }> | null =
+      !raw && lastRead
+        ? {
+            kind: 'continue',
+            id: `continue:${lastRead.path}`,
+            path: lastRead.path,
+            title: lastRead.title,
+            ismTitle: lastRead.ismTitle,
+          }
+        : null;
+
     if (!raw) {
+      const recentNodes = (recentLitEntries.length > 0 ? recentLitEntries : allEntries.slice(0, 5)).map<
+        Extract<CommandItem, { kind: 'node' }>
+      >((entry) => ({
+        kind: 'node',
+        id: `recent:${entry.id}`,
+        entry,
+      }));
       return {
-        nodeItems: recentLitEntries.map<CommandItem>((entry) => ({
-          kind: 'node',
-          id: `recent:${entry.id}`,
-          entry,
-        })),
-        nodeHeading: recentLitEntries.length > 0 ? 'RECENTLY LIT · 最近点亮的 5 颗星' : 'FEATURED · 推荐观测坐标',
-        fallbackNodes:
-          recentLitEntries.length === 0
-            ? allEntries.slice(0, 5).map<CommandItem>((entry) => ({
-                kind: 'node',
-                id: `feat:${entry.id}`,
-                entry,
-              }))
-            : [],
-        jumpItems: JUMP_ITEMS.slice(0, 4),
+        continueItem,
+        ismJumps: JUMP_ITEMS.slice(0, 6),
+        nodeGroups: [
+          {
+            heading: recentLitEntries.length > 0 ? '最近点亮的节点' : '推荐节点',
+            items: recentNodes,
+          },
+        ],
+        jumpItems: JUMP_ITEMS.slice(6, 10),
         actionItems: actions.slice(0, 2),
       };
     }
 
-    const matchText = (label: string, en: string, keywords: string) =>
+    const matchText = (label: string, summary: string, keywords: string) =>
       !clean ||
       label.toLowerCase().includes(clean) ||
-      en.toLowerCase().includes(clean) ||
+      summary.toLowerCase().includes(clean) ||
       keywords.toLowerCase().includes(clean);
 
-    const nodeItems: CommandItem[] =
-      isJumpPrefix || isActionPrefix
-        ? []
-        : enhanceSearchFilter(allEntries, raw)
-            .slice(0, 14)
-            .map((entry) => ({ kind: 'node', id: `node:${entry.id}`, entry }));
+    const matchedIsms = isActionPrefix
+      ? []
+      : JUMP_ITEMS.slice(0, 6).filter((j) => matchText(j.label, j.summary, j.keywords));
+
+    const matchedNodes =
+      isJumpPrefix || isActionPrefix ? [] : enhanceSearchFilter(allEntries, raw).slice(0, 16);
+
+    const nodeGroups = NODE_TYPE_GROUP_ORDER.map(({ type, heading }) => ({
+      heading,
+      items: matchedNodes
+        .filter((entry) => entry.type === type)
+        .map<Extract<CommandItem, { kind: 'node' }>>((entry) => ({
+          kind: 'node',
+          id: `node:${entry.id}`,
+          entry,
+        })),
+    })).filter((g) => g.items.length > 0);
 
     const jumpItems = isActionPrefix
       ? []
-      : JUMP_ITEMS.filter((j) => matchText(j.label, j.en, j.keywords)).slice(0, isJumpPrefix ? 12 : 4);
+      : JUMP_ITEMS.slice(6)
+          .filter((j) => matchText(j.label, j.summary, j.keywords))
+          .slice(0, isJumpPrefix ? 12 : 4);
 
     const actionItems = isJumpPrefix
       ? []
-      : actions.filter((a) => matchText(a.label, a.en, a.keywords)).slice(0, isActionPrefix ? 6 : 3);
+      : actions
+          .filter((a) => matchText(a.label, a.summary, a.keywords))
+          .slice(0, isActionPrefix ? 6 : 3);
 
     return {
-      nodeItems,
-      nodeHeading: `NODES · 节点（${nodeItems.length}）`,
-      fallbackNodes: [] as CommandItem[],
+      continueItem: null,
+      ismJumps: matchedIsms,
+      nodeGroups,
       jumpItems,
       actionItems,
     };
-  }, [actions, allEntries, query, recentLitEntries]);
+  }, [actions, allEntries, lastRead, query, recentLitEntries]);
 
   const flatItems = useMemo<CommandItem[]>(() => {
-    const primaryNodes =
-      sections.nodeItems.length > 0 ? sections.nodeItems : sections.fallbackNodes;
-    return [...primaryNodes, ...sections.jumpItems, ...sections.actionItems];
+    const out: CommandItem[] = [];
+    if (sections.continueItem) out.push(sections.continueItem);
+    out.push(...sections.ismJumps);
+    for (const g of sections.nodeGroups) out.push(...g.items);
+    out.push(...sections.jumpItems, ...sections.actionItems);
+    return out;
   }, [sections]);
 
   if (!open) return null;
 
   const executeItem = (item: CommandItem) => {
     onClose();
-    if (item.kind === 'node') {
+    if (item.kind === 'continue') {
+      navigate(item.path);
+    } else if (item.kind === 'node') {
       navigate(`/${item.entry.world}/${item.entry.ismId}/node/${item.entry.slug}`);
     } else if (item.kind === 'jump') {
       if (item.world) {
@@ -273,25 +275,22 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
   };
 
-  const displayNodes =
-    sections.nodeItems.length > 0 ? sections.nodeItems : sections.fallbackNodes;
-
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/78 px-3 pt-14 backdrop-blur-lg sm:px-4 sm:pt-20"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-16 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="观测台命令面板"
+      aria-label="全站搜索与命令面板"
     >
       <div
         data-testid="observatory-command-palette"
-        className="w-full max-w-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/96 text-[var(--text-primary)] shadow-2xl"
+        className="w-full max-w-2xl overflow-hidden rounded-[var(--radius-card)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel-solid)] text-[var(--text-primary)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Command Input */}
-        <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] px-5 py-4">
-          <Search className="h-4 w-4 text-[var(--star)]" strokeWidth={1.5} />
+        {/* Search Input */}
+        <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] px-5 py-3.5">
+          <Search className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" strokeWidth={1.5} />
           <input
             ref={inputRef}
             data-testid="search-modal-input"
@@ -316,21 +315,21 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                 executeItem(flatItems[activeIndex]);
               }
             }}
-            placeholder="搜节点（中文 / 拼音首字母）、输 > 跳转页面、输 ! 执行动作…"
+            placeholder="搜索主义、概念、人物、著作（支持拼音首字母 / 英文），输 > 跳转、输 ! 动作"
             className="flex-1 bg-transparent text-[15px] text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none"
           />
           <button
             type="button"
             aria-label="关闭命令面板"
             onClick={onClose}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control)] text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
           >
             <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </div>
 
-        {/* Prefix Hint Bar */}
-        <div className="label-mono flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-5 py-2 text-[10px] text-[var(--text-muted)]">
+        {/* Quick Mode Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-5 py-2 text-[14px] text-[var(--text-muted)]">
           <div className="flex items-center gap-4">
             <button
               type="button"
@@ -340,7 +339,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
               }}
               className="cursor-pointer hover:text-[var(--text-primary)]"
             >
-              节点 / 拼音
+              全部搜索
             </button>
             <button
               type="button"
@@ -348,9 +347,9 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                 setQuery('> ');
                 inputRef.current?.focus();
               }}
-              className="cursor-pointer hover:text-[var(--star)]"
+              className="cursor-pointer hover:text-[var(--accent-gold-light)]"
             >
-              &gt; 跳转
+              &gt; 跳转页面
             </button>
             <button
               type="button"
@@ -358,30 +357,104 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                 setQuery('! ');
                 inputRef.current?.focus();
               }}
-              className="cursor-pointer hover:text-[var(--accent-sea)]"
+              className="cursor-pointer hover:text-[var(--accent-gold-light)]"
             >
-              ! 动作
+              ! 快捷动作
             </button>
           </div>
-          <span>↑↓ 选择 · ENTER 执行 · ESC 关闭</span>
+          <span>↑↓ 选择 · Enter 打开 · Esc 关闭</span>
         </div>
 
-        {/* 3-Section Unified Results */}
-        <div className="thin-scroll max-h-[60vh] divide-y divide-[var(--border-subtle)] overflow-y-auto">
+        {/* Results — Height adapts dynamically to result count (Project Book §4.2) */}
+        <div
+          data-testid="command-palette-results"
+          className="thin-scroll max-h-[60vh] divide-y divide-[var(--border-subtle)] overflow-y-auto"
+        >
           {flatItems.length === 0 ? (
-            <div className="py-12 text-center text-[14px] text-[var(--text-muted)]">
-              未找到匹配「{query}」的节点或命令，试试输入 `&gt; 深海` 或 `! 切换主题`。
+            <div className="px-5 py-8 text-center text-[15px] text-[var(--text-muted)]">
+              未找到匹配「{query}」的结果，可尝试拼音首字母、英文名，或输入 &gt; 跳转。
             </div>
           ) : (
             <>
-              {/* Section 1: Nodes */}
-              {displayNodes.length > 0 && (
+              {/* Continue Last Reading (Project Book §5.1) */}
+              {sections.continueItem && (
                 <div className="py-2">
-                  <div className="label-mono px-5 py-2 text-[var(--text-muted)]">
-                    {sections.nodeHeading}
+                  <div className="px-5 py-1.5 text-[14px] font-medium text-[var(--accent-gold-light)]">
+                    继续上次阅读
                   </div>
-                  {displayNodes.map((item) => {
-                    if (item.kind !== 'node') return null;
+                  {(() => {
+                    const item = sections.continueItem;
+                    const idx = flatItems.indexOf(item);
+                    const focused = idx === activeIndex;
+                    return (
+                      <button
+                        type="button"
+                        data-testid="palette-continue-reading"
+                        onMouseEnter={() => setActiveIndex(idx)}
+                        onClick={() => executeItem(item)}
+                        className={`flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-2.5 text-left transition ${
+                          focused ? 'bg-[var(--gold-veil)]' : 'hover:bg-[var(--gold-veil)]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <BookOpen className="h-4 w-4 text-[var(--accent-gold)]" strokeWidth={1.5} />
+                          <span className="text-[15px] font-medium text-[var(--text-primary)]">
+                            {item.title}
+                          </span>
+                          <span className="rounded-[var(--radius-tag)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-2 py-0.5 text-[14px] text-[var(--accent-gold-light)]">
+                            {item.ismTitle}
+                          </span>
+                        </div>
+                        <ArrowRight className="h-4 w-4 text-[var(--text-muted)]" />
+                      </button>
+                    );
+                  })()}
+                </div>
+              )}
+
+              {/* Grouped Isms (主义) */}
+              {sections.ismJumps.length > 0 && (
+                <div className="py-2">
+                  <div className="px-5 py-1.5 text-[14px] font-medium text-[var(--text-muted)]">
+                    主义
+                  </div>
+                  {sections.ismJumps.map((item) => {
+                    const idx = flatItems.indexOf(item);
+                    const focused = idx === activeIndex;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onMouseEnter={() => setActiveIndex(idx)}
+                        onClick={() => executeItem(item)}
+                        className={`flex w-full cursor-pointer flex-col gap-0.5 px-5 py-2.5 text-left transition ${
+                          focused ? 'bg-[var(--gold-veil)]' : 'hover:bg-[var(--gold-veil)]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="font-serif-display text-[15px] font-semibold text-[var(--text-primary)]">
+                            {item.label}
+                          </span>
+                          <span className="rounded-[var(--radius-tag)] border border-[var(--border-subtle)] px-2 py-0.5 text-[14px] text-[var(--accent-gold-light)]">
+                            {item.world === 'sea' ? '心理学深海' : '哲学星空'}
+                          </span>
+                        </div>
+                        <p className="line-clamp-1 text-[14px] text-[var(--text-secondary)]">
+                          {item.summary}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Grouped Nodes: 概念 / 人物 / 著作 / 文献 — Strictly 2 lines per result */}
+              {sections.nodeGroups.map((group) => (
+                <div key={group.heading} className="py-2">
+                  <div className="px-5 py-1.5 text-[14px] font-medium text-[var(--text-muted)]">
+                    {group.heading}
+                  </div>
+                  {group.items.map((item) => {
                     const idx = flatItems.indexOf(item);
                     const focused = idx === activeIndex;
                     const e = item.entry;
@@ -392,54 +465,38 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                         data-testid={`search-result-${e.slug}`}
                         onMouseEnter={() => setActiveIndex(idx)}
                         onClick={() => executeItem(item)}
-                        className={`flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-2.5 text-left transition ${
-                          focused ? 'bg-[var(--bg-hover)]' : 'hover:bg-[var(--bg-hover)]/60'
+                        className={`flex w-full cursor-pointer flex-col gap-1 px-5 py-2.5 text-left transition ${
+                          focused ? 'bg-[var(--gold-veil)]' : 'hover:bg-[var(--gold-veil)]'
                         }`}
                       >
-                        <div className="flex min-w-0 flex-1 items-center gap-3.5">
-                          <MagnitudeGlyph type={e.type} world={e.world} />
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-baseline gap-2.5">
-                              <span
-                                className={`font-serif-display text-[15px] font-medium ${
-                                  focused ? 'text-[var(--star)]' : 'text-[var(--text-primary)]'
-                                }`}
-                              >
-                                {e.title}
-                              </span>
-                              {e.enTitle && (
-                                <span className="truncate font-mono text-[11px] text-[var(--text-muted)]">
-                                  {e.enTitle}
-                                </span>
-                              )}
-                            </div>
-                            <p className="mt-0.5 line-clamp-1 text-[12.5px] text-[var(--text-muted)]">
-                              {e.definition}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex shrink-0 items-center gap-2 text-[12px] text-[var(--text-muted)]">
-                          <span>{e.ismTitle}</span>
+                        {/* Line 1: Chinese Title + Ism Tag */}
+                        <div className="flex items-center gap-2.5">
                           <span
-                            className="h-2 w-2 rounded-full"
-                            style={{
-                              backgroundColor:
-                                e.world === 'sea' ? 'var(--accent-sea)' : 'var(--star)',
-                            }}
-                          />
+                            className={`text-[15px] font-medium ${
+                              focused ? 'text-[var(--gold-bright)]' : 'text-[var(--text-primary)]'
+                            }`}
+                          >
+                            {e.title}
+                          </span>
+                          <span className="shrink-0 rounded-[var(--radius-tag)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-2 py-0.5 text-[14px] text-[var(--accent-gold-light)]">
+                            {e.ismTitle}
+                          </span>
                         </div>
+                        {/* Line 2: Summary Definition */}
+                        <p className="line-clamp-1 text-[14px] text-[var(--text-secondary)]">
+                          {e.definition}
+                        </p>
                       </button>
                     );
                   })}
                 </div>
-              )}
+              ))}
 
-              {/* Section 2: Navigation Jumps */}
+              {/* Navigation Jumps */}
               {sections.jumpItems.length > 0 && (
                 <div className="py-2">
-                  <div className="label-mono px-5 py-2 text-[var(--text-muted)]">
-                    NAVIGATE · 跳转（&gt;）
+                  <div className="px-5 py-1.5 text-[14px] font-medium text-[var(--text-muted)]">
+                    页面跳转（&gt;）
                   </div>
                   {sections.jumpItems.map((item) => {
                     const idx = flatItems.indexOf(item);
@@ -450,38 +507,31 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                         type="button"
                         onMouseEnter={() => setActiveIndex(idx)}
                         onClick={() => executeItem(item)}
-                        className={`flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-2.5 text-left transition ${
-                          focused ? 'bg-[var(--bg-hover)]' : 'hover:bg-[var(--bg-hover)]/60'
+                        className={`flex w-full cursor-pointer flex-col gap-0.5 px-5 py-2.5 text-left transition ${
+                          focused ? 'bg-[var(--gold-veil)]' : 'hover:bg-[var(--gold-veil)]'
                         }`}
                       >
-                        <span className="inline-flex items-center gap-3">
-                          <Compass
-                            className={`h-3.5 w-3.5 ${
-                              item.world === 'sea'
-                                ? 'text-[var(--accent-sea)]'
-                                : 'text-[var(--star)]'
-                            }`}
-                            strokeWidth={1.5}
-                          />
-                          <span className="text-[14px] text-[var(--text-primary)]">
-                            {item.label}
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-2 text-[15px] font-medium text-[var(--text-primary)]">
+                            <Compass className="h-4 w-4 text-[var(--accent-gold)]" strokeWidth={1.5} />
+                            <span>{item.label}</span>
                           </span>
-                        </span>
-                        <span className="inline-flex items-center gap-2">
-                          <span className="label-mono text-[var(--text-muted)]">{item.en}</span>
-                          <ArrowRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />
-                        </span>
+                          <ArrowRight className="h-4 w-4 text-[var(--text-muted)]" />
+                        </div>
+                        <p className="line-clamp-1 text-[14px] text-[var(--text-secondary)]">
+                          {item.summary}
+                        </p>
                       </button>
                     );
                   })}
                 </div>
               )}
 
-              {/* Section 3: Observatory Actions */}
+              {/* Actions */}
               {sections.actionItems.length > 0 && (
                 <div className="py-2">
-                  <div className="label-mono px-5 py-2 text-[var(--text-muted)]">
-                    ACTIONS · 动作（!）
+                  <div className="px-5 py-1.5 text-[14px] font-medium text-[var(--text-muted)]">
+                    快捷动作（!）
                   </div>
                   {sections.actionItems.map((item) => {
                     const idx = flatItems.indexOf(item);
@@ -492,31 +542,29 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                         type="button"
                         onMouseEnter={() => setActiveIndex(idx)}
                         onClick={() => executeItem(item)}
-                        className={`flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-2.5 text-left transition ${
-                          focused ? 'bg-[var(--bg-hover)]' : 'hover:bg-[var(--bg-hover)]/60'
+                        className={`flex w-full cursor-pointer flex-col gap-0.5 px-5 py-2.5 text-left transition ${
+                          focused ? 'bg-[var(--gold-veil)]' : 'hover:bg-[var(--gold-veil)]'
                         }`}
                       >
-                        <span className="inline-flex items-center gap-3">
+                        <div className="flex items-center gap-2 text-[15px] font-medium text-[var(--text-primary)]">
                           {item.id.includes('sound') ? (
                             ambientSoundEnabled ? (
-                              <Volume2 className="h-3.5 w-3.5 text-[var(--star)]" strokeWidth={1.5} />
+                              <Volume2 className="h-4 w-4 text-[var(--accent-gold)]" strokeWidth={1.5} />
                             ) : (
-                              <VolumeX className="h-3.5 w-3.5 text-[var(--text-muted)]" strokeWidth={1.5} />
+                              <VolumeX className="h-4 w-4 text-[var(--text-muted)]" strokeWidth={1.5} />
                             )
-                          ) : item.id.includes('paper') ? (
-                            <Sun className="h-3.5 w-3.5 text-[var(--star)]" strokeWidth={1.5} />
                           ) : item.id.includes('theme') ? (
-                            <Moon className="h-3.5 w-3.5 text-[var(--star)]" strokeWidth={1.5} />
+                            <Moon className="h-4 w-4 text-[var(--accent-gold)]" strokeWidth={1.5} />
                           ) : item.id.includes('cover') ? (
-                            <Sparkles className="h-3.5 w-3.5 text-[var(--star)]" strokeWidth={1.5} />
+                            <Sparkles className="h-4 w-4 text-[var(--accent-gold)]" strokeWidth={1.5} />
                           ) : (
-                            <Terminal className="h-3.5 w-3.5 text-[var(--text-muted)]" strokeWidth={1.5} />
+                            <Terminal className="h-4 w-4 text-[var(--text-muted)]" strokeWidth={1.5} />
                           )}
-                          <span className="text-[14px] text-[var(--text-primary)]">
-                            {item.label}
-                          </span>
-                        </span>
-                        <span className="label-mono text-[var(--text-muted)]">{item.en}</span>
+                          <span>{item.label}</span>
+                        </div>
+                        <p className="line-clamp-1 text-[14px] text-[var(--text-secondary)]">
+                          {item.summary}
+                        </p>
                       </button>
                     );
                   })}

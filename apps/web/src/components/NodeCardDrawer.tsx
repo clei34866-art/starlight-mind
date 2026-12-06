@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
   Check,
+  ChevronDown,
   Download,
   ExternalLink,
   GitCompare,
@@ -44,12 +45,58 @@ interface NodeCardDrawerProps {
   onNavigateNode: (node: KnowledgeNode) => void;
 }
 
-const TYPE_EN: Record<KnowledgeNode['type'], string> = {
-  concept: 'CONCEPT',
-  figure: 'FIGURE',
-  book: 'BOOK',
-  article: 'ARTICLE',
+const TYPE_CN: Record<KnowledgeNode['type'], string> = {
+  concept: '核心概念',
+  figure: '代表人物',
+  book: '经典著作',
+  article: '学术文献',
 };
+
+function CollapsibleDrawerSection({
+  title,
+  meta,
+  defaultOpen = false,
+  resetKey,
+  testId,
+  children,
+}: {
+  title: string;
+  meta?: string;
+  defaultOpen?: boolean;
+  resetKey: string;
+  testId?: string;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+
+  useEffect(() => {
+    setOpen(defaultOpen);
+  }, [resetKey, defaultOpen]);
+
+  return (
+    <section className="border-t border-[var(--border-subtle)] pt-3">
+      <button
+        type="button"
+        data-testid={testId}
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-control)] py-1.5 text-left transition hover:text-[var(--text-primary)]"
+      >
+        <span className="flex items-center gap-2 text-[15px] font-medium text-[var(--text-primary)]">
+          <span>{title}</span>
+          {meta && <span className="text-[14px] font-normal text-[var(--text-muted)]">{meta}</span>}
+        </span>
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 text-[var(--accent-gold-light)] transition-transform duration-200 ${
+            open ? 'rotate-180' : ''
+          }`}
+          strokeWidth={1.5}
+        />
+      </button>
+      {open && <div className="mt-3">{children}</div>}
+    </section>
+  );
+}
 
 const CHANNEL_BADGE: Record<'university' | 'public_media' | 'education_nonprofit', string> = {
   university: '高校公开课',
@@ -291,10 +338,10 @@ export function NodeCardDrawer({
 
   const headerTitle = (
     <div>
-      <div className={`label-mono ${accentText}`}>
-        {TYPE_EN[node.type]} · {catalogNum}
+      <div className="text-[14px] text-[var(--accent-gold-light)]">
+        {TYPE_CN[node.type]} · <span className="num">{catalogNum}</span>
       </div>
-      <div className="mt-1.5 flex items-center gap-2.5">
+      <div className="mt-1 flex items-center gap-2.5">
         <h2 className="font-serif-display text-[24px] font-bold leading-snug text-[var(--text-primary)]">
           {node.title}
         </h2>
@@ -302,9 +349,7 @@ export function NodeCardDrawer({
           <span
             title="已点亮"
             aria-label="已点亮"
-            className={`inline-block h-2 w-2 shrink-0 rounded-full ${
-              isSea ? 'bg-[var(--accent-sea)] glow-sea-star' : 'bg-[var(--star)] glow-star'
-            }`}
+            className="inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--accent-gold)] glow-star"
           />
         )}
       </div>
@@ -443,23 +488,23 @@ export function NodeCardDrawer({
         scrollKey={node.id}
         testId="node-card-drawer"
       >
-        <div className="space-y-5 pb-10">
-          {/* 1. 核心定义 */}
+        <div className="space-y-4 pb-10">
+          {/* 1. 核心定义（默认展开） */}
           <section>
-            <div className="label-mono mb-2 text-[var(--text-muted)]">DEFINITION 核心定义</div>
-            <p className="text-[15px] leading-[1.72] text-[var(--text-primary)]">{node.definition}</p>
+            <h3 className="mb-2 text-[14px] font-medium text-[var(--accent-gold-light)]">核心定义</h3>
+            <p className="text-[16px] leading-[1.7] text-[var(--text-primary)]">{node.definition}</p>
           </section>
 
-          {/* 2. 核心观点 */}
-          <section>
-            <div className="label-mono mb-2 text-[var(--text-muted)]">KEY INSIGHTS 核心观点</div>
-            <ol className="space-y-2">
+          {/* 2. 核心观点（默认展开） */}
+          <section className="border-t border-[var(--border-subtle)] pt-4">
+            <h3 className="mb-2.5 text-[14px] font-medium text-[var(--accent-gold-light)]">核心观点</h3>
+            <ol className="space-y-2.5">
               {node.points.map((pt, idx) => (
                 <li
                   key={idx}
-                  className="flex gap-3 text-[14.5px] leading-[1.62] text-[var(--text-secondary)]"
+                  className="flex gap-3 text-[15px] leading-[1.7] text-[var(--text-secondary)]"
                 >
-                  <span className={`num mt-0.5 shrink-0 text-[12px] ${accentText}`}>
+                  <span className="num mt-0.5 shrink-0 text-[14px] text-[var(--accent-gold-light)]">
                     0{idx + 1}
                   </span>
                   <span>{pt}</span>
@@ -468,26 +513,21 @@ export function NodeCardDrawer({
             </ol>
           </section>
 
-          {/* 3. 原话引文（无盒子、左侧 2px 金线 + 20px 宋体） */}
-          <section>
-            <div className="mb-2 flex items-center justify-between">
-              <span className="label-mono text-[var(--text-muted)]">QUOTE 原话引文</span>
-              {quoteExtra.paraphrase && (
-                <span className="label-mono text-[var(--star-dim)]">意译归整</span>
-              )}
-            </div>
-            <blockquote
-              className={`border-l-2 py-0.5 pl-4 ${
-                isSea ? 'border-[var(--accent-sea)]' : 'border-[var(--star)]'
-              }`}
-            >
-              <p className="font-serif-display text-[19px] italic leading-[1.58] text-[var(--text-primary)]">
+          {/* 3. 原话引文（默认折叠 — Project Book §4.2） */}
+          <CollapsibleDrawerSection
+            title="原话引文"
+            meta={quoteExtra.paraphrase ? '意译归整' : undefined}
+            resetKey={node.id}
+            testId="drawer-section-quote"
+          >
+            <blockquote className="border-l-2 border-[var(--accent-gold)] py-1 pl-4">
+              <p className="font-serif-display text-[17px] leading-[1.7] text-[var(--text-primary)]">
                 “{node.quote.text}”
               </p>
-              <footer className="mt-2 space-y-0.5 text-[12.5px] text-[var(--text-muted)]">
+              <footer className="mt-2 space-y-1 text-[14px] text-[var(--text-muted)]">
                 <div>— {node.quote.attribution}</div>
                 {(quoteExtra.translator || quoteExtra.edition || quoteExtra.page) && (
-                  <div className="text-[12px] text-[var(--text-muted)]">
+                  <div>
                     {[
                       quoteExtra.translator ? `译者：${quoteExtra.translator}` : '',
                       quoteExtra.edition ? `版本：${quoteExtra.edition}` : '',
@@ -499,45 +539,47 @@ export function NodeCardDrawer({
                 )}
               </footer>
             </blockquote>
-          </section>
+          </CollapsibleDrawerSection>
 
-          {/* 4. 精选学习视频（保持首屏可见位置） */}
-          <section>
-            <div className="mb-2 flex items-center justify-between">
-              <span className="label-mono text-[var(--text-muted)]">VIDEO 精选视频</span>
-              {node.videos.length > 1 && (
-                <div className="flex gap-2">
-                  {node.videos.map((v, i) => (
-                    <button
-                      key={v.title}
-                      type="button"
-                      onClick={() => {
-                        resolveSeqRef.current += 1;
-                        setActiveVideoIdx(i);
-                        setPlayingVideoIdx(null);
-                        setResolvingVideoIdx(null);
-                        setResolvedVideo(null);
-                        ambientAudio.duckForVideo(false);
-                      }}
-                      className={`num cursor-pointer text-[12px] transition ${
-                        i === activeVideoIdx
-                          ? `${accentText} underline underline-offset-4`
-                          : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                      }`}
-                    >
-                      0{i + 1}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+          {/* 4. 精选学习视频（默认折叠 — 点击展开） */}
+          <CollapsibleDrawerSection
+            title="精选视频"
+            meta={node.videos.length > 0 ? `${node.videos.length} 条` : '暂无'}
+            resetKey={node.id}
+            testId="drawer-section-video"
+          >
+            {node.videos.length > 1 && (
+              <div className="mb-2 flex gap-3">
+                {node.videos.map((v, i) => (
+                  <button
+                    key={v.title}
+                    type="button"
+                    onClick={() => {
+                      resolveSeqRef.current += 1;
+                      setActiveVideoIdx(i);
+                      setPlayingVideoIdx(null);
+                      setResolvingVideoIdx(null);
+                      setResolvedVideo(null);
+                      ambientAudio.duckForVideo(false);
+                    }}
+                    className={`num cursor-pointer text-[14px] transition ${
+                      i === activeVideoIdx
+                        ? 'text-[var(--accent-gold-light)] underline underline-offset-4'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    视频 0{i + 1}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {currentVideo ? (
               <div>
-                <div className="overflow-hidden border border-[var(--border-subtle)] bg-[#060912]">
+                <div className="overflow-hidden rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-nihilism)]">
                   {playingVideoIdx === activeVideoIdx ? (
                     resolvingVideoIdx === activeVideoIdx ? (
-                      <div className="flex aspect-video w-full items-center justify-center text-[13px] text-[var(--text-secondary)]">
+                      <div className="flex aspect-video w-full items-center justify-center text-[14px] text-[var(--text-secondary)]">
                         正在校验并解析官方播放器…
                       </div>
                     ) : resolvedVideo?.status === 'ok' && resolvedVideo.embedUrl ? (
@@ -560,7 +602,7 @@ export function NodeCardDrawer({
                           内嵌播放器暂时不可用，请前往原站观看
                         </p>
                         {resolvedVideo?.reason && (
-                          <p className="line-clamp-2 text-[12px] text-[var(--text-muted)]">
+                          <p className="line-clamp-2 text-[14px] text-[var(--text-muted)]">
                             {resolvedVideo.reason}
                           </p>
                         )}
@@ -573,10 +615,10 @@ export function NodeCardDrawer({
                             }
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`mt-1 inline-flex items-center gap-1 text-[13px] underline underline-offset-4 ${accentText}`}
+                            className="mt-1 inline-flex items-center gap-1 text-[14px] text-[var(--accent-gold-light)] underline underline-offset-4"
                           >
                             <span>{biliWatchUrl ? '前往 B 站观看' : '前往原站播放'}</span>
-                            <ExternalLink className="h-3 w-3" />
+                            <ExternalLink className="h-3.5 w-3.5" />
                           </a>
                         )}
                       </div>
@@ -586,42 +628,35 @@ export function NodeCardDrawer({
                       type="button"
                       data-testid="video-facade-play-btn"
                       onClick={() => void handlePlayVideo(activeVideoIdx, currentVideo)}
-                      className="group relative flex h-[112px] w-full cursor-pointer flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0b1020] via-[#10182b] to-[#05070f] p-3 text-left"
+                      className="group relative flex h-[120px] w-full cursor-pointer flex-col justify-between overflow-hidden bg-[var(--bg-sky-deep)] p-3 text-left"
                     >
                       {ism.visual.video?.poster && (
                         <img
                           src={assetUrl(ism.visual.video.poster)}
                           alt={currentVideo.title}
-                          className="absolute inset-0 h-full w-full object-cover opacity-30 transition duration-500 group-hover:scale-105 group-hover:opacity-42"
+                          className="absolute inset-0 h-full w-full object-cover opacity-30 transition duration-500 group-hover:scale-105 group-hover:opacity-45"
                         />
                       )}
                       <div className="relative z-10 flex w-full items-center justify-end">
                         {currentVideo.duration && (
-                          <span className="num bg-black/70 px-1.5 py-0.5 text-[11px] text-[var(--text-secondary)]">
+                          <span className="num rounded-[var(--radius-tag)] bg-black/75 px-2 py-0.5 text-[14px] text-[var(--text-primary)]">
                             {currentVideo.duration}
                           </span>
                         )}
                       </div>
 
-                      <div
-                        className={`relative z-10 grid h-9 w-9 place-items-center self-center rounded-full border backdrop-blur transition group-hover:scale-105 ${
-                          isSea
-                            ? 'border-[var(--accent-sea)]/70 bg-[var(--accent-sea)]/20 text-white'
-                            : 'border-[var(--star)]/70 bg-[var(--star)]/20 text-white'
-                        }`}
-                      >
-                        <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
+                      <div className="relative z-10 grid h-10 w-10 place-items-center self-center rounded-[var(--radius-control)] border border-[var(--accent-gold)] bg-[var(--bg-canvas)]/70 text-[var(--gold-bright)] backdrop-blur transition group-hover:scale-105">
+                        <Play className="ml-0.5 h-4 w-4 fill-current" />
                       </div>
 
-                      <div className="relative z-10 line-clamp-1 text-[13px] font-medium text-white drop-shadow">
+                      <div className="relative z-10 line-clamp-1 text-[14px] font-medium text-[var(--text-ivory)] drop-shadow">
                         {currentVideo.title}
                       </div>
                     </button>
                   )}
                 </div>
 
-                {/* Single clean muted metadata + direct links line */}
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[var(--text-muted)]">
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[14px] text-[var(--text-muted)]">
                   <span>
                     {CHANNEL_BADGE[currentVideo.channelType]} · {currentVideo.channel}
                   </span>
@@ -632,10 +667,10 @@ export function NodeCardDrawer({
                         target="_blank"
                         rel="noopener noreferrer"
                         data-testid="bili-direct-link"
-                        className={`inline-flex items-center gap-1 font-medium transition hover:underline ${accentText}`}
+                        className="inline-flex items-center gap-1 font-medium text-[var(--accent-gold-light)] transition hover:underline"
                       >
                         <span>B站直达播放</span>
-                        <ExternalLink className="h-3 w-3" />
+                        <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     )}
                     {currentVideo.youtubeId && (
@@ -643,29 +678,33 @@ export function NodeCardDrawer({
                         href={`https://www.youtube.com/watch?v=${currentVideo.youtubeId}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[var(--text-muted)] transition hover:text-[var(--text-primary)]"
+                        className="inline-flex items-center gap-1 text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
                       >
                         <span>YouTube</span>
-                        <ExternalLink className="h-3 w-3" />
+                        <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     )}
                   </div>
                 </div>
               </div>
             ) : (
-              <p className="border-t border-[var(--border-subtle)] pt-2 text-[13px] text-[var(--text-muted)]">
-                该节点暂未收录公开课视频，请参考下方原典书目与学术文献。
+              <p className="text-[14px] text-[var(--text-muted)]">
+                该节点暂未收录公开课视频，请参考权威出处与原典书目。
               </p>
             )}
-          </section>
+          </CollapsibleDrawerSection>
 
-          {/* 5. 权威出处 */}
-          <section>
-            <div className="label-mono mb-2 text-[var(--text-muted)]">SOURCES 权威出处</div>
-            <ul className="space-y-1.5 text-[13px] leading-[1.6] text-[var(--text-secondary)]">
+          {/* 5. 权威出处（默认折叠） */}
+          <CollapsibleDrawerSection
+            title="权威出处"
+            meta={`${node.sources.length} 条`}
+            resetKey={node.id}
+            testId="drawer-section-sources"
+          >
+            <ul className="space-y-2 text-[14px] leading-[1.7] text-[var(--text-secondary)]">
               {node.sources.map((src, i) => (
                 <li key={i} className="flex items-start gap-2.5">
-                  <span className="num text-[11px] text-[var(--text-muted)]">0{i + 1}</span>
+                  <span className="num text-[14px] text-[var(--text-muted)]">0{i + 1}</span>
                   {src.url ? (
                     <a
                       href={src.url}
@@ -674,7 +713,7 @@ export function NodeCardDrawer({
                       className="text-[var(--text-secondary)] underline decoration-[var(--border-subtle)] underline-offset-4 hover:text-[var(--text-primary)]"
                     >
                       <span>{src.citation}</span>
-                      <ExternalLink className="ml-1 inline h-3 w-3 shrink-0 align-text-bottom" />
+                      <ExternalLink className="ml-1 inline h-3.5 w-3.5 shrink-0 align-text-bottom" />
                     </a>
                   ) : (
                     <span>{src.citation}</span>
@@ -682,34 +721,32 @@ export function NodeCardDrawer({
                 </li>
               ))}
             </ul>
-          </section>
+          </CollapsibleDrawerSection>
 
-          {/* 6. 相关节点 */}
+          {/* 6. 相关节点与银幕对照（默认折叠） */}
           {related.length > 0 && (
-            <section className="border-t border-[var(--border-subtle)] pt-4">
-              <div className="mb-2.5 flex items-center justify-between">
-                <span className="label-mono text-[var(--text-muted)]">
-                  RELATED 相关节点 · {related.length}
-                </span>
+            <CollapsibleDrawerSection
+              title="相关节点"
+              meta={`${related.length} 个`}
+              resetKey={node.id}
+              testId="drawer-section-related"
+            >
+              <div className="mb-3 flex justify-end">
                 <button
                   type="button"
                   onClick={() => navigate(`/compare?a=${encodeURIComponent(node.id)}`)}
-                  className="cursor-pointer text-[12.5px] text-[var(--text-muted)] transition hover:text-[var(--text-primary)]"
+                  className="cursor-pointer text-[14px] text-[var(--accent-gold-light)] transition hover:underline"
                 >
                   双栏对照 →
                 </button>
               </div>
-              <div className="flex flex-wrap gap-x-4 gap-y-2">
+              <div className="flex flex-wrap gap-2">
                 {related.map(({ node: rNode }) => (
                   <button
                     key={rNode.id}
                     type="button"
                     onClick={() => onNavigateNode(rNode)}
-                    className={`font-serif-display cursor-pointer border-b border-transparent pb-0.5 text-[14.5px] text-[var(--text-secondary)] transition ${
-                      isSea
-                        ? 'hover:border-[var(--accent-sea)] hover:text-[var(--accent-sea)]'
-                        : 'hover:border-[var(--star)] hover:text-[var(--star)]'
-                    }`}
+                    className="cursor-pointer rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--gold-veil)] px-3 py-1.5 text-[14px] text-[var(--text-primary)] transition hover:border-[var(--accent-gold)]"
                   >
                     {rNode.title}
                   </button>
@@ -722,50 +759,52 @@ export function NodeCardDrawer({
                   <button
                     type="button"
                     onClick={() => navigate('/cinema')}
-                    className={`ml-1.5 cursor-pointer font-medium hover:underline ${accentText}`}
+                    className="ml-1.5 cursor-pointer font-medium text-[var(--accent-gold-light)] hover:underline"
                   >
                     前往影单查看 →
                   </button>
                 </div>
               )}
-            </section>
+            </CollapsibleDrawerSection>
           )}
 
-          {/* 7. 个人笔记与 Obsidian / Anki 导出 */}
-          <section className="border-t border-[var(--border-subtle)] pt-4">
-            <div className="mb-2 flex items-center justify-between">
-              <span className="label-mono text-[var(--text-muted)]">NOTES 个人笔记</span>
-              <div className="flex items-center gap-3 text-[12px]">
-                <button
-                  type="button"
-                  onClick={handleDownloadObsidian}
-                  className="inline-flex cursor-pointer items-center gap-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                >
-                  <Download className="h-3 w-3" />
-                  <span>Obsidian</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleDownloadAnki}
-                  className="inline-flex cursor-pointer items-center gap-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                >
-                  <Download className="h-3 w-3" />
-                  <span>Anki</span>
-                </button>
-              </div>
+          {/* 7. 个人笔记（默认折叠） */}
+          <CollapsibleDrawerSection
+            title="个人笔记"
+            meta={savedNote.trim() ? '已记录' : undefined}
+            resetKey={node.id}
+            testId="drawer-section-notes"
+          >
+            <div className="mb-2 flex items-center justify-end gap-4 text-[14px]">
+              <button
+                type="button"
+                onClick={handleDownloadObsidian}
+                className="inline-flex cursor-pointer items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>导出 Obsidian</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadAnki}
+                className="inline-flex cursor-pointer items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>导出 Anki</span>
+              </button>
             </div>
 
-            <div className="border-y border-[var(--border-subtle)] py-2.5">
+            <div className="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-3">
               <textarea
                 data-testid="node-note-input"
                 value={draftNote}
                 onChange={(e) => handleNoteChange(e.target.value)}
                 rows={3}
                 placeholder="写下你的疑问、生活联想或对原话的批注…"
-                className="w-full resize-none bg-transparent text-[14px] leading-[1.68] text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none"
+                className="w-full resize-none bg-transparent text-[15px] leading-[1.7] text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none"
               />
-              <div className="mt-1.5 flex items-center gap-1.5 text-[12px] text-[var(--text-muted)]">
-                <Check className={`h-3 w-3 ${accentText}`} />
+              <div className="mt-1.5 flex items-center gap-1.5 text-[14px] text-[var(--text-muted)]">
+                <Check className="h-3.5 w-3.5 text-[var(--accent-gold-light)]" />
                 <span>
                   {savedAt
                     ? `已本地保存 · ${new Date(savedAt).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}`
@@ -773,10 +812,10 @@ export function NodeCardDrawer({
                 </span>
               </div>
             </div>
-          </section>
+          </CollapsibleDrawerSection>
 
           {/* 8. 底部纠错栏 */}
-          <footer className="flex items-center justify-between gap-2 pt-1 text-[14px] text-[var(--text-muted)]">
+          <footer className="flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[14px] text-[var(--text-muted)]">
             <span>
               {isReviewed
                 ? `审核状态：已人工审核${gov?.date ?? gov?.reviewedAt ? `（${gov?.date ?? gov?.reviewedAt}）` : ''}`

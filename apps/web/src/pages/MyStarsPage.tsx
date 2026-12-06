@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Download, FileUp, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, ChevronDown, Download, FileUp, Settings, Sparkles, Star } from 'lucide-react';
 import type { IsmData, KnowledgeNode, Manifest, UniverseBundle, WorldId } from '@starlight/schema';
 import type { ThemeMode } from '@starlight/design-tokens';
 import { TopHudBar } from '../components/TopHudBar';
@@ -18,13 +18,13 @@ interface MyStarsPageProps {
   onOpenSearch: () => void;
 }
 
-const CONSTELLATION_NAMES: Record<string, { full: string; en: string }> = {
-  existentialism: { full: '存在主义 · 你的猎户', en: 'ORION OF FREEDOM' },
-  stoicism: { full: '斯多葛主义 · 你的仙后', en: 'CASSIOPEIA OF ORDER' },
-  nihilism: { full: '虚无主义 · 你的天鹅', en: 'CYGNUS OF REVALUATION' },
-  psychoanalysis: { full: '精神分析 · 你的深渊星轨', en: 'ABYSSAL STREAM' },
-  'positive-psychology': { full: '积极心理学 · 你的流光星群', en: 'PELAGIC FLOURISH' },
-  behaviorism: { full: '行为主义 · 你的潮汐星路', en: 'TIDAL CIRCUIT' },
+const CONSTELLATION_NAMES: Record<string, string> = {
+  existentialism: '存在主义 · 你的猎户',
+  stoicism: '斯多葛主义 · 你的仙后',
+  nihilism: '虚无主义 · 你的天鹅',
+  psychoanalysis: '精神分析 · 你的深渊星轨',
+  'positive-psychology': '积极心理学 · 你的流光星群',
+  behaviorism: '行为主义 · 你的潮汐星路',
 };
 
 const THEME_OPTIONS: Array<{
@@ -33,9 +33,10 @@ const THEME_OPTIONS: Array<{
   desc: string;
   swatch: string;
 }> = [
-  { id: 'sky', name: '星空墨黑', desc: '墨黑夜幕 × 星光金', swatch: '#05070F' },
-  { id: 'sea', name: '深海暗蓝', desc: '深渊暗蓝 × 生物荧光青', swatch: '#020D14' },
-  { id: 'paper', name: '图录纸白', desc: '暖宣纸底 × 高对比墨字', swatch: '#F6F3EC' },
+  { id: 'auto', name: '跟随双界底色（推荐）', desc: '哲学自动切换紫蓝星空，心理学自动切换青绿深海', swatch: '#0A0F24' },
+  { id: 'sky', name: '星空紫蓝', desc: '深靛星空渐变配统一古铜金', swatch: '#1B2350' },
+  { id: 'sea', name: '深海青绿', desc: '深渊青绿渐变配统一古铜金', swatch: '#0B3D44' },
+  { id: 'nihilism', name: '虚无深空', desc: '近黑哑光底配静谧金线', swatch: '#05070F' },
 ];
 
 function computeNodePos(n: KnowledgeNode, idx: number, cx: number, cy: number, scale: number) {
@@ -59,16 +60,26 @@ function drawConstellationCanvas(
 ) {
   const activeIsm = activeIsmId === 'all' ? null : isms.find((i) => i.id === activeIsmId) ?? null;
   const isSea = activeIsm?.world === 'sea';
-  const accent = isSea ? '#6fd6d2' : '#f2c46d';
+  const isNihilism = activeIsm?.id === 'nihilism';
+  const accent = '#D9A441';
+  const brightGold = '#F2DCA8';
 
   const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-  bgGrad.addColorStop(0, isSea ? '#031520' : '#080b18');
-  bgGrad.addColorStop(1, isSea ? '#020d14' : '#05070f');
+  if (isNihilism) {
+    bgGrad.addColorStop(0, '#05070F');
+    bgGrad.addColorStop(1, '#070B1A');
+  } else if (isSea) {
+    bgGrad.addColorStop(0, '#030F15');
+    bgGrad.addColorStop(1, '#0B3D44');
+  } else {
+    bgGrad.addColorStop(0, '#070B1A');
+    bgGrad.addColorStop(1, '#1B2350');
+  }
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
   if (forPoster) {
-    ctx.strokeStyle = isSea ? 'rgba(111,214,210,0.24)' : 'rgba(242,196,109,0.24)';
+    ctx.strokeStyle = 'rgba(217, 164, 65, 0.28)';
     ctx.lineWidth = 2;
     ctx.strokeRect(36, 36, W - 72, H - 72);
   }
@@ -78,7 +89,6 @@ function drawConstellationCanvas(
     const cy = forPoster ? H * 0.45 : H * 0.48;
     const scale = Math.min(W / 720, H / 400);
 
-    // Collect positions + chronological lit trail
     const positioned = activeIsm.nodes.map((node, idx) => ({
       node,
       ...computeNodePos(node, idx, cx, cy, scale),
@@ -89,33 +99,30 @@ function drawConstellationCanvas(
       .filter((p) => p.litAt !== null)
       .sort((a, b) => (a.litAt ?? '').localeCompare(b.litAt ?? ''));
 
-    // Faint reference unlit stars
     for (const p of positioned) {
       if (p.litAt) continue;
       ctx.beginPath();
       ctx.arc(p.x, p.y, 1.8 * scale, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(207, 200, 184, 0.18)';
+      ctx.fillStyle = 'rgba(245, 241, 230, 0.22)';
       ctx.fill();
     }
 
-    // Chronological constellation polyline
     if (litTrail.length > 1) {
       ctx.beginPath();
       litTrail.forEach((p, idx) => {
         if (idx === 0) ctx.moveTo(p.x, p.y);
         else ctx.lineTo(p.x, p.y);
       });
-      ctx.strokeStyle = isSea ? 'rgba(111, 214, 210, 0.62)' : 'rgba(242, 196, 109, 0.62)';
+      ctx.strokeStyle = 'rgba(217, 164, 65, 0.65)';
       ctx.lineWidth = 1.15 * scale;
       ctx.stroke();
     }
 
-    // Lit stars along user's trail
     litTrail.forEach((p, orderIdx) => {
       const isFav = favorites.includes(p.node.id);
       const r = (p.node.type === 'concept' ? 4.2 : 3.0) * scale;
       const halo = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 4.5);
-      halo.addColorStop(0, isSea ? 'rgba(111,214,210,0.45)' : 'rgba(242,196,109,0.45)');
+      halo.addColorStop(0, 'rgba(217, 164, 65, 0.42)');
       halo.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = halo;
       ctx.beginPath();
@@ -124,51 +131,47 @@ function drawConstellationCanvas(
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = accent;
+      ctx.fillStyle = orderIdx === litTrail.length - 1 ? brightGold : accent;
       ctx.fill();
       if (isFav) {
-        ctx.strokeStyle = '#ffffff';
+        ctx.strokeStyle = '#F5F1E6';
         ctx.lineWidth = 1.2 * scale;
         ctx.stroke();
       }
 
       if (forPoster || orderIdx === 0 || orderIdx === litTrail.length - 1 || p.node.type === 'concept') {
-        ctx.font = `${Math.round(11 * scale)}px "Noto Serif SC", serif`;
-        ctx.fillStyle = 'rgba(236, 230, 216, 0.78)';
+        ctx.font = `${Math.round(13 * scale)}px "Source Han Sans SC", "Noto Sans SC", sans-serif`;
+        ctx.fillStyle = 'rgba(245, 241, 230, 0.88)';
         ctx.textAlign = 'center';
         ctx.fillText(p.node.title, p.x, p.y - r - 6 * scale);
       }
     });
 
-    // Caption overlay
-    const meta = CONSTELLATION_NAMES[activeIsm.id] ?? {
-      full: `${activeIsm.title} · 你的星轨`,
-      en: activeIsm.enTitle.toUpperCase(),
-    };
+    const fullTitle = CONSTELLATION_NAMES[activeIsm.id] ?? `${activeIsm.title} · 你的星轨`;
     const isComplete = litTrail.length >= activeIsm.nodes.length;
 
     ctx.textAlign = 'left';
-    ctx.font = `500 ${Math.round(11 * scale)}px "JetBrains Mono", monospace`;
-    ctx.fillStyle = 'rgba(220, 214, 200, 0.52)';
+    ctx.font = `500 ${Math.round(13 * scale)}px "JetBrains Mono", monospace`;
+    ctx.fillStyle = 'rgba(245, 241, 230, 0.72)';
     ctx.fillText(
-      `MY CONSTELLATION · ${litTrail.length} / ${activeIsm.nodes.length} LIT${isComplete ? ` · ${meta.en}` : ''}`,
+      `已点亮 ${litTrail.length} / ${activeIsm.nodes.length}`,
       forPoster ? 72 : 28,
       forPoster ? 88 : 34,
     );
 
-    ctx.font = `700 ${Math.round((forPoster ? 28 : 19) * scale)}px "Noto Serif SC", serif`;
-    ctx.fillStyle = '#f5f0e6';
+    ctx.font = `700 ${Math.round((forPoster ? 28 : 20) * scale)}px "Source Han Serif SC", "Noto Serif SC", serif`;
+    ctx.fillStyle = '#F5F1E6';
     ctx.fillText(
-      isComplete ? meta.full : `${activeIsm.title} · 你的第一段星轨`,
+      isComplete ? fullTitle : `${activeIsm.title} · 你的阅读星轨`,
       forPoster ? 72 : 28,
-      H - (forPoster ? 92 : 42),
+      H - (forPoster ? 92 : 44),
     );
 
-    ctx.font = `400 ${Math.round(11 * scale)}px "Noto Sans SC", sans-serif`;
-    ctx.fillStyle = 'rgba(220, 214, 200, 0.52)';
+    ctx.font = `400 ${Math.round(13 * scale)}px "Source Han Sans SC", "Noto Sans SC", sans-serif`;
+    ctx.fillStyle = 'rgba(245, 241, 230, 0.72)';
     ctx.fillText(
       isComplete
-        ? '已集满 24 颗星 · 专属星座命名已解锁 · 星空心灵'
+        ? '已集满 24 颗星 · 专属星座命名已解锁'
         : '按点亮时间先后连线 · 集满 24 颗解锁专属星座命名',
       forPoster ? 72 : 28,
       H - (forPoster ? 62 : 20),
@@ -176,9 +179,8 @@ function drawConstellationCanvas(
     return;
   }
 
-  // Dual-World Full Atlas Overview (All 6 isms with chronological trails inside each cluster)
   const scale = Math.min(W / 760, H / 400);
-  ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+  ctx.strokeStyle = 'rgba(217, 164, 65, 0.24)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(40 * scale, H / 2);
@@ -196,7 +198,6 @@ function drawConstellationCanvas(
 
   for (const ism of isms) {
     const [cx, cy] = clusterCenters[ism.id] ?? [W / 2, H / 2];
-    const clusterAccent = ism.world === 'sea' ? '#6fd6d2' : '#f2c46d';
     const positioned = ism.nodes.map((n, idx) => {
       const a = (n.angleDeg * Math.PI) / 180;
       const dist = (22 + n.ring * 15 + (idx % 2) * 3) * scale;
@@ -218,8 +219,7 @@ function drawConstellationCanvas(
         if (idx === 0) ctx.moveTo(p.x, p.y);
         else ctx.lineTo(p.x, p.y);
       });
-      ctx.strokeStyle =
-        ism.world === 'sea' ? 'rgba(111,214,210,0.52)' : 'rgba(242,196,109,0.52)';
+      ctx.strokeStyle = 'rgba(217, 164, 65, 0.55)';
       ctx.lineWidth = 0.95 * scale;
       ctx.stroke();
     }
@@ -228,13 +228,13 @@ function drawConstellationCanvas(
       const isLit = Boolean(p.litAt);
       const isFav = favorites.includes(p.node.id);
       ctx.beginPath();
-      ctx.arc(p.x, p.y, (isFav ? 3.8 : isLit ? 2.8 : 1.5) * scale, 0, Math.PI * 2);
-      ctx.fillStyle = isLit ? clusterAccent : 'rgba(207,200,184,0.18)';
+      ctx.arc(p.x, p.y, (isFav ? 3.8 : isLit ? 2.8 : 1.6) * scale, 0, Math.PI * 2);
+      ctx.fillStyle = isLit ? accent : 'rgba(245, 241, 230, 0.22)';
       ctx.fill();
     }
 
-    ctx.font = `600 ${Math.round(12 * scale)}px "Noto Serif SC", serif`;
-    ctx.fillStyle = 'rgba(245, 240, 230, 0.8)';
+    ctx.font = `600 ${Math.round(13 * scale)}px "Source Han Serif SC", "Noto Serif SC", serif`;
+    ctx.fillStyle = 'rgba(245, 241, 230, 0.88)';
     ctx.textAlign = 'center';
     ctx.fillText(ism.title, cx, cy + 4 * scale);
   }
@@ -256,6 +256,7 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
 
   const [bundle, setBundle] = useState<UniverseBundle | null>(null);
   const [selectedIsmId, setSelectedIsmId] = useState<string | 'all'>('existentialism');
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -317,16 +318,7 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
     off.height = 1080;
     const ctx = off.getContext('2d');
     if (!ctx) return;
-    drawConstellationCanvas(
-      ctx,
-      1440,
-      1080,
-      bundle.isms,
-      selectedIsmId,
-      visitedNodeIds,
-      favorites,
-      true,
-    );
+    drawConstellationCanvas(ctx, 1440, 1080, bundle.isms, selectedIsmId, visitedNodeIds, favorites, true);
     const a = document.createElement('a');
     a.href = off.toDataURL('image/png');
     a.download = `starlight-constellation-${selectedIsmId}.png`;
@@ -338,7 +330,7 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
     const noteList = Object.values(notes);
     const md = buildObsidianMarkdownBundle(noteList, nodesMap);
     triggerFileDownload('starlight-mind-obsidian.md', md, 'text/markdown;charset=utf-8');
-    pushToast('已导出 Obsidian Markdown 双链笔记', 'success');
+    pushToast('已导出 Obsidian Markdown 笔记', 'success');
   };
 
   const handleExportAnki = () => {
@@ -348,7 +340,7 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
     const list = selectedNodes.length > 0 ? selectedNodes : flatNodes;
     const csv = buildAnkiCsv(list, notes);
     triggerFileDownload('starlight-personal-anki.csv', csv, 'text/csv;charset=utf-8');
-    pushToast(`已导出 ${list.length} 张个人 Anki CSV 记忆卡`, 'success');
+    pushToast(`已导出 ${list.length} 张 Anki CSV 记忆卡`, 'success');
   };
 
   const totalLit = Object.keys(visitedNodeIds).length;
@@ -359,38 +351,67 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
   const activeUnlocked = activeIsmObj ? activeLitCount >= activeIsmObj.nodes.length : totalLit >= 144;
 
   return (
-    <div className="min-h-screen w-full bg-[var(--bg-canvas)] pb-24 text-[var(--text-primary)]">
+    <div
+      className="min-h-screen w-full pb-24 text-[var(--text-primary)]"
+      style={{ background: 'var(--bg-canvas-gradient)' }}
+    >
       <TopHudBar mode="subpage" onOpenSearch={onOpenSearch} />
 
-      <main className="mx-auto w-full max-w-[1160px] space-y-14 px-6 pt-24 md:px-10 md:pt-28">
-        {/* Atlas Editorial Header */}
+      <main className="mx-auto w-full max-w-[1200px] space-y-12 px-6 pt-24 md:px-10 md:pt-28">
+        {/* Header */}
         <header className="border-b border-[var(--border-subtle)] pb-7">
-          <div className="label-mono flex items-center gap-2 text-[var(--star)]">
-            <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
-            <span>MY CONSTELLATION · 个人星座档案</span>
+          <div className="flex items-center gap-2 text-[14px] text-[var(--accent-gold-light)]">
+            <Sparkles className="h-4 w-4" strokeWidth={1.5} />
+            <span>个人阅读星轨与笔记档案</span>
           </div>
-          <h1 className="font-serif-display mt-3 text-[36px] font-bold leading-tight text-[var(--text-primary)] md:text-[48px]">
+          <h1 className="font-serif-display mt-2 text-[32px] font-bold leading-tight text-[var(--text-primary)] md:text-[48px]">
             我的星座
           </h1>
-          <p className="mt-2 max-w-[38em] text-[15px] text-[var(--text-secondary)]">
-            你点亮的每一颗思想节点按访问顺序彼此连线，绘成只属于你的个人星座。任一主义集满 24 颗星，即刻解锁专属星座命名与高清星图海报。
+          <p className="mt-2 max-w-[36em] text-[15px] leading-[1.7] text-[var(--text-secondary)]">
+            你点亮的每一个节点会按阅读顺序彼此连线，绘成属于你的星座；任一主义集满 24 颗星，解锁专属命名与高清星图海报。
           </p>
+
+          {/* First-Screen Empty State CTA (Project Book §4.2) */}
+          {totalLit === 0 && (
+            <div
+              data-testid="mystars-empty-cta-box"
+              className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-card)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel)] p-6"
+            >
+              <div>
+                <h2 className="font-serif-display text-[20px] font-semibold text-[var(--text-primary)]">
+                  你的星图还没有亮起第一颗星
+                </h2>
+                <p className="mt-1 text-[15px] text-[var(--text-secondary)]">
+                  从存在主义出发，打开任意一个节点，你的个人星座便会立刻开始绘制。
+                </p>
+              </div>
+              <button
+                type="button"
+                data-testid="mystars-light-first-star-btn"
+                onClick={() => navigate('/sky/existentialism/graph')}
+                className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] bg-[var(--accent-gold)] px-6 text-[15px] font-semibold text-[var(--text-on-accent)] transition hover:bg-[var(--accent-gold-light)] glow-cta-hover"
+              >
+                <span>去点亮第一颗星</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+            </div>
+          )}
         </header>
 
-        {/* N1 · Personal Constellation Canvas */}
+        {/* Constellation Canvas */}
         <section>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-4 border-b border-[var(--border-subtle)] pb-2">
               <button
                 type="button"
                 onClick={() => setSelectedIsmId('all')}
-                className={`-mb-[9px] cursor-pointer border-b-2 pb-2 text-[13px] transition ${
+                className={`-mb-[9px] cursor-pointer border-b-2 pb-2 text-[14px] transition ${
                   selectedIsmId === 'all'
-                    ? 'border-[var(--star)] text-[var(--text-primary)]'
+                    ? 'border-[var(--accent-gold)] font-medium text-[var(--text-primary)]'
                     : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
                 }`}
               >
-                全部双界（{totalLit}/144）
+                全部双界（<span className="num">{totalLit}/144</span>）
               </button>
               {(bundle?.isms ?? []).map((ism) => {
                 const count = ism.nodes.filter((n) => Boolean(visitedNodeIds[n.id])).length;
@@ -401,16 +422,14 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
                     type="button"
                     data-testid={`constellation-tab-${ism.id}`}
                     onClick={() => setSelectedIsmId(ism.id)}
-                    className={`-mb-[9px] inline-flex cursor-pointer items-center gap-1.5 border-b-2 pb-2 text-[13px] transition ${
+                    className={`-mb-[9px] inline-flex cursor-pointer items-center gap-1.5 border-b-2 pb-2 text-[14px] transition ${
                       active
-                        ? ism.world === 'sea'
-                          ? 'border-[var(--accent-sea)] text-[var(--text-primary)]'
-                          : 'border-[var(--star)] text-[var(--text-primary)]'
+                        ? 'border-[var(--accent-gold)] font-medium text-[var(--text-primary)]'
                         : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
                     }`}
                   >
                     <span>{ism.title}</span>
-                    <span className="num text-[11px] opacity-70">{count}/24</span>
+                    <span className="num text-[14px] text-[var(--text-muted)]">{count}/24</span>
                   </button>
                 );
               })}
@@ -420,13 +439,13 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
               type="button"
               data-testid="download-constellation-poster-btn"
               onClick={handleDownloadPoster}
-              className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-full px-4 text-[13px] font-medium transition ${
+              className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] px-4 text-[14px] font-medium transition ${
                 activeUnlocked
-                  ? 'bg-[var(--star)] text-[var(--text-on-accent)] glow-star'
-                  : 'border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+                  ? 'bg-[var(--accent-gold)] text-[var(--text-on-accent)] glow-cta-hover'
+                  : 'border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]'
               }`}
             >
-              <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <Download className="h-4 w-4" strokeWidth={1.5} />
               <span>{activeUnlocked ? '下载已命名星图海报' : '导出当前星轨海报'}</span>
             </button>
           </div>
@@ -434,156 +453,54 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
           <canvas
             ref={canvasRef}
             data-testid="my-constellation-canvas"
-            className="aspect-[2/1] w-full border border-[var(--border-subtle)] bg-[#05070f]"
+            className="aspect-[2/1] w-full rounded-[var(--radius-card)] border border-[var(--accent-gold-border)] bg-[var(--bg-sky-obsidian)]"
           />
         </section>
 
-        {/* Daily Star + Theme Skins (Ledger Split) */}
-        <section className="grid grid-cols-1 gap-10 border-t border-[var(--border-subtle)] pt-10 lg:grid-cols-12">
-          {dailyStar && (
-            <div className="flex flex-col justify-between lg:col-span-7">
-              <div>
-                <div className="label-mono text-[var(--star)]">
-                  DAILY STAR · 今日一星 · {new Date().toISOString().slice(0, 10)}
-                </div>
-                <h2 className="font-serif-display mt-2.5 text-[28px] font-bold text-[var(--text-primary)]">
-                  {dailyStar.node.title}
-                </h2>
-                <p className="mt-2 text-[15px] leading-[1.72] text-[var(--text-secondary)]">
-                  {dailyStar.node.definition}
-                </p>
-                <blockquote className="mt-5 border-l-2 border-[var(--star)] py-0.5 pl-4">
-                  <p className="font-serif-display text-[18px] italic text-[var(--text-primary)]">
-                    “{dailyStar.node.quote.text}”
-                  </p>
-                  <footer className="mt-1.5 text-[12.5px] text-[var(--text-muted)]">
-                    — {dailyStar.node.quote.attribution}
-                  </footer>
-                </blockquote>
-              </div>
-              <div className="mt-6">
-                <button
-                  type="button"
-                  onClick={() =>
-                    navigate(`/${dailyStar.world}/${dailyStar.ismId}/node/${dailyStar.node.slug}`)
-                  }
-                  className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full bg-[var(--star)] px-5 text-[13px] font-semibold text-[var(--text-on-accent)] transition hover:brightness-105"
-                >
-                  <span>前往星图点亮</span>
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                </button>
-              </div>
+        {/* Daily Star */}
+        {dailyStar && (
+          <section className="folio-card p-6 md:p-8">
+            <div className="text-[14px] text-[var(--accent-gold-light)]">
+              今日一星 · <span className="num">{new Date().toISOString().slice(0, 10)}</span>
             </div>
-          )}
-
-          {/* Theme Skins + Export Ledger */}
-          <div className="space-y-8 border-t border-[var(--border-subtle)] pt-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            <div>
-              <div className="label-mono mb-3 text-[var(--text-muted)]">THEME · 阅读主题</div>
-              <div className="divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)]">
-                {THEME_OPTIONS.map((t) => {
-                  const active = theme === t.id;
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => {
-                        setTheme(t.id);
-                        pushToast(`已切换至「${t.name}」`, 'info');
-                      }}
-                      className="flex w-full cursor-pointer items-center justify-between py-3 text-left transition hover:bg-[var(--bg-hover)]"
-                    >
-                      <span className="inline-flex items-center gap-3">
-                        <span
-                          className="h-4 w-4 rounded-full border border-[var(--border-subtle)]"
-                          style={{ backgroundColor: t.swatch }}
-                        />
-                        <span>
-                          <span className="block text-[14px] font-medium text-[var(--text-primary)]">
-                            {t.name}
-                          </span>
-                          <span className="block text-[12px] text-[var(--text-muted)]">{t.desc}</span>
-                        </span>
-                      </span>
-                      {active && <span className="h-2 w-2 rounded-full bg-[var(--star)] glow-star" />}
-                    </button>
-                  );
-                })}
-              </div>
+            <h2 className="font-serif-display mt-2 text-[24px] font-bold text-[var(--text-primary)] md:text-[32px]">
+              {dailyStar.node.title}
+            </h2>
+            <p className="mt-2 max-w-[36em] text-[15px] leading-[1.7] text-[var(--text-secondary)]">
+              {dailyStar.node.definition}
+            </p>
+            <blockquote className="mt-5 max-w-[36em] border-l-2 border-[var(--accent-gold)] py-1 pl-4">
+              <p className="font-serif-display text-[17px] leading-[1.7] text-[var(--text-primary)]">
+                “{dailyStar.node.quote.text}”
+              </p>
+              <footer className="mt-1.5 text-[14px] text-[var(--text-muted)]">
+                — {dailyStar.node.quote.attribution}
+              </footer>
+            </blockquote>
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={() =>
+                  navigate(`/${dailyStar.world}/${dailyStar.ismId}/node/${dailyStar.node.slug}`)
+                }
+                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] bg-[var(--accent-gold)] px-5 text-[14px] font-semibold text-[var(--text-on-accent)] transition hover:bg-[var(--accent-gold-light)] glow-cta-hover"
+              >
+                <span>前往星图点亮</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+              </button>
             </div>
+          </section>
+        )}
 
-            <div>
-              <div className="label-mono mb-3 text-[var(--text-muted)]">EXPORT · 个人知识带走</div>
-              <div className="flex flex-wrap gap-x-5 gap-y-2.5 text-[13px]">
-                <button
-                  type="button"
-                  onClick={handleExportObsidian}
-                  className="inline-flex cursor-pointer items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Obsidian (.md)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleExportAnki}
-                  className="inline-flex cursor-pointer items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Anki (.csv)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    triggerFileDownload(
-                      'starlight-mind-backup.json',
-                      exportBackupJson(),
-                      'application/json;charset=utf-8',
-                    );
-                    pushToast('全量 JSON 备份已下载', 'success');
-                  }}
-                  className="inline-flex cursor-pointer items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>JSON 备份</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => fileRef.current?.click()}
-                  className="inline-flex cursor-pointer items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                >
-                  <FileUp className="h-3.5 w-3.5" />
-                  <span>恢复备份</span>
-                </button>
-                <input
-                  ref={fileRef}
-                  type="file"
-                  accept="application/json"
-                  className="hidden"
-                  onChange={async (e) => {
-                    const file = e.target.files?.[0];
-                    if (!file) return;
-                    const res = importBackupJson(await file.text());
-                    pushToast(
-                      res.ok ? '已成功恢复本地记录' : res.error ?? '恢复失败',
-                      res.ok ? 'success' : 'warning',
-                    );
-                    e.target.value = '';
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Favorites & Notes Ledger */}
+        {/* Favorites & Notes */}
         <section className="grid grid-cols-1 gap-10 border-t border-[var(--border-subtle)] pt-10 md:grid-cols-2">
           <div>
-            <div className="label-mono mb-3 flex items-center gap-2 text-[var(--text-muted)]">
-              <Star className="h-3.5 w-3.5 text-[var(--star)]" />
-              <span>FAVORITES 收藏星标 · {favorites.length}</span>
+            <div className="mb-3 flex items-center gap-2 text-[15px] font-medium text-[var(--accent-gold-light)]">
+              <Star className="h-4 w-4" strokeWidth={1.5} />
+              <span>收藏星标（<span className="num">{favorites.length}</span>）</span>
             </div>
             {favorites.length === 0 ? (
-              <p className="text-[14px] text-[var(--text-muted)]">
+              <p className="text-[15px] leading-[1.7] text-[var(--text-secondary)]">
                 暂无收藏节点，打开节点卡片按 F 或在「···」菜单即可收藏。
               </p>
             ) : (
@@ -600,10 +517,10 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
                       }
                       className="flex w-full cursor-pointer items-center justify-between py-3 text-left transition hover:bg-[var(--bg-hover)]"
                     >
-                      <span className="font-serif-display text-[15px] text-[var(--text-primary)]">
+                      <span className="font-serif-display text-[17px] text-[var(--text-primary)]">
                         {found.node.title}
                       </span>
-                      <span className="text-[12px] text-[var(--text-muted)]">{found.ismTitle}</span>
+                      <span className="text-[14px] text-[var(--text-muted)]">{found.ismTitle}</span>
                     </button>
                   );
                 })}
@@ -612,12 +529,12 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
           </div>
 
           <div>
-            <div className="label-mono mb-3 text-[var(--text-muted)]">
-              NOTES 个人笔记归档 · {Object.keys(notes).length}
+            <div className="mb-3 text-[15px] font-medium text-[var(--accent-gold-light)]">
+              个人笔记归档（<span className="num">{Object.keys(notes).length}</span>）
             </div>
             {Object.keys(notes).length === 0 ? (
-              <p className="text-[14px] text-[var(--text-muted)]">
-                暂无随想笔记，在任何节点卡片底部写下思考都会自动整理在这里。
+              <p className="text-[15px] leading-[1.7] text-[var(--text-secondary)]">
+                暂无随想笔记，在任何节点卡片里写下思考都会自动整理在这里。
               </p>
             ) : (
               <div className="divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)]">
@@ -628,18 +545,18 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
                     onClick={() => navigate(`/${note.world}/${note.ismId}/node/${note.slug}`)}
                     className="block w-full cursor-pointer py-3.5 text-left transition hover:bg-[var(--bg-hover)]"
                   >
-                    <div className="flex items-center justify-between text-[13px]">
-                      <span className="font-serif-display text-[15px] text-[var(--text-primary)]">
+                    <div className="flex items-center justify-between text-[14px]">
+                      <span className="font-serif-display text-[17px] text-[var(--text-primary)]">
                         {note.nodeTitle}
-                        <span className="ml-2 font-sans text-[12px] text-[var(--text-muted)]">
+                        <span className="ml-2 font-sans text-[14px] text-[var(--text-muted)]">
                           {note.ismTitle}
                         </span>
                       </span>
-                      <span className="num text-[11px] text-[var(--text-muted)]">
+                      <span className="num text-[14px] text-[var(--text-muted)]">
                         {note.updatedAt.slice(0, 10)}
                       </span>
                     </div>
-                    <p className="mt-1 line-clamp-2 text-[13.5px] text-[var(--text-secondary)]">
+                    <p className="mt-1 line-clamp-2 text-[14px] text-[var(--text-secondary)]">
                       {note.text}
                     </p>
                   </button>
@@ -647,6 +564,141 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
               </div>
             )}
           </div>
+        </section>
+
+        {/* Collapsible Settings Section: Theme, Export, Backup (Project Book §4.2) */}
+        <section className="rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-panel)]">
+          <button
+            type="button"
+            data-testid="mystars-settings-toggle"
+            aria-expanded={settingsOpen}
+            onClick={() => setSettingsOpen((v) => !v)}
+            className="flex w-full cursor-pointer items-center justify-between px-6 py-4 text-left transition hover:bg-[var(--gold-veil)]"
+          >
+            <span className="inline-flex items-center gap-2.5 text-[17px] font-medium text-[var(--text-primary)]">
+              <Settings className="h-4 w-4 text-[var(--accent-gold-light)]" strokeWidth={1.5} />
+              <span>设置（底色主题、笔记导出与本地备份）</span>
+            </span>
+            <ChevronDown
+              className={`h-4 w-4 text-[var(--accent-gold-light)] transition-transform duration-200 ${
+                settingsOpen ? 'rotate-180' : ''
+              }`}
+              strokeWidth={1.5}
+            />
+          </button>
+
+          {settingsOpen && (
+            <div
+              data-testid="mystars-settings-panel"
+              className="grid grid-cols-1 gap-8 border-t border-[var(--border-subtle)] p-6 lg:grid-cols-12"
+            >
+              <div className="lg:col-span-7">
+                <h3 className="mb-3 text-[15px] font-medium text-[var(--accent-gold-light)]">
+                  底色主题
+                </h3>
+                <div className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+                  {THEME_OPTIONS.map((t) => {
+                    const active = theme === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => {
+                          setTheme(t.id);
+                          pushToast(`已切换至「${t.name}」`, 'info');
+                        }}
+                        className="flex w-full cursor-pointer items-center justify-between py-3 text-left transition hover:bg-[var(--bg-hover)]"
+                      >
+                        <span className="inline-flex items-center gap-3">
+                          <span
+                            className="h-5 w-5 rounded-[var(--radius-tag)] border border-[var(--accent-gold-border)]"
+                            style={{ backgroundColor: t.swatch }}
+                          />
+                          <span>
+                            <span className="block text-[15px] font-medium text-[var(--text-primary)]">
+                              {t.name}
+                            </span>
+                            <span className="block text-[14px] text-[var(--text-muted)]">{t.desc}</span>
+                          </span>
+                        </span>
+                        {active && (
+                          <span className="rounded-[var(--radius-tag)] bg-[var(--accent-gold)] px-2 py-0.5 text-[14px] font-medium text-[var(--text-on-accent)]">
+                            当前
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <h3 className="mb-3 text-[15px] font-medium text-[var(--accent-gold-light)]">
+                  导出与备份
+                </h3>
+                <p className="mb-4 text-[14px] leading-[1.7] text-[var(--text-secondary)]">
+                  你的学习记录与笔记全部保存在本地浏览器中，可随时导出带走或恢复备份。
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={handleExportObsidian}
+                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-[var(--border-subtle)] px-4 text-[14px] text-[var(--text-primary)] hover:border-[var(--accent-gold-border)] hover:bg-[var(--gold-veil)]"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>Obsidian (.md)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportAnki}
+                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-[var(--border-subtle)] px-4 text-[14px] text-[var(--text-primary)] hover:border-[var(--accent-gold-border)] hover:bg-[var(--gold-veil)]"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>Anki (.csv)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      triggerFileDownload(
+                        'starlight-mind-backup.json',
+                        exportBackupJson(),
+                        'application/json;charset=utf-8',
+                      );
+                      pushToast('全量 JSON 备份已下载', 'success');
+                    }}
+                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-[var(--border-subtle)] px-4 text-[14px] text-[var(--text-primary)] hover:border-[var(--accent-gold-border)] hover:bg-[var(--gold-veil)]"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>JSON 备份</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => fileRef.current?.click()}
+                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-[var(--border-subtle)] px-4 text-[14px] text-[var(--text-secondary)] hover:border-[var(--accent-gold-border)] hover:text-[var(--text-primary)]"
+                  >
+                    <FileUp className="h-4 w-4" />
+                    <span>恢复备份</span>
+                  </button>
+                  <input
+                    ref={fileRef}
+                    type="file"
+                    accept="application/json"
+                    className="hidden"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const res = importBackupJson(await file.text());
+                      pushToast(
+                        res.ok ? '已成功恢复本地记录' : res.error ?? '恢复失败',
+                        res.ok ? 'success' : 'warning',
+                      );
+                      e.target.value = '';
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
         </section>
       </main>
     </div>

@@ -1,44 +1,42 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowDown, ArrowUp } from 'lucide-react';
+import { ArrowRight, BookOpen } from 'lucide-react';
 import type { Manifest } from '@starlight/schema';
 import { TopHudBar, triggerWorldSwitch } from '../components/TopHudBar';
-import { assetUrl } from '../utils/assetUrl';
+import { useUserStore } from '../store/useUserStore';
+import { getIsmArt, getLogoAssets, getUiDecorAssets } from '../utils/artPack';
+import { detectWebGLCapability } from '../utils/webglSupport';
 
 interface CoverPageProps {
   manifest: Manifest | null;
   onOpenSearch: () => void;
 }
 
-interface ConstellationDef {
+interface SkyConstellationDef {
   id: string;
   title: string;
   summary: string;
   estimatedMinutes: number;
-  // Coordinates in 1200x400 upper-sky SVG canvas
-  stars: Array<[number, number, number]>; // [x, y, radius]
+  // Coordinates in 1200x400 upper-sky SVG canvas (aligned symmetrically to 22% / 50% / 78%)
+  stars: Array<[number, number, number]>;
   edges: Array<[number, number]>;
-  anchorPct: { left: string; top: string };
+  leftPct: number;
 }
 
-// Three authentic constellation geometries:
-// Existentialism ↔ Orion's Belt & Shoulders (solitary 3-star belt)
-// Stoicism       ↔ Cassiopeia W (order & symmetry)
-// Nihilism       ↔ Cygnus / Northern Cross (expanse into deep space)
-const SKY_CONSTELLATIONS: ConstellationDef[] = [
+const SKY_CONSTELLATIONS: SkyConstellationDef[] = [
   {
     id: 'existentialism',
     title: '存在主义',
     summary: '存在先于本质：人在无预设剧本的世界亲手定义自己。',
     estimatedMinutes: 25,
     stars: [
-      [212, 132, 2.2], // Betelgeuse
-      [304, 146, 1.8], // Bellatrix
-      [246, 212, 2.5], // Alnitak (belt 1)
-      [266, 206, 2.7], // Alnilam (belt 2, main anchor)
-      [286, 198, 2.4], // Mintaka (belt 3)
-      [230, 290, 1.7], // Saiph
-      [318, 282, 2.1], // Rigel
+      [212, 168, 2.2],
+      [304, 180, 1.9],
+      [246, 232, 2.6],
+      [266, 226, 2.9],
+      [286, 218, 2.4],
+      [230, 300, 1.8],
+      [316, 294, 2.1],
     ],
     edges: [
       [0, 1],
@@ -49,7 +47,7 @@ const SKY_CONSTELLATIONS: ConstellationDef[] = [
       [2, 5],
       [4, 6],
     ],
-    anchorPct: { left: '22.5%', top: '27%' },
+    leftPct: 22,
   },
   {
     id: 'stoicism',
@@ -57,11 +55,11 @@ const SKY_CONSTELLATIONS: ConstellationDef[] = [
     summary: '在风暴之中守住内在判断主权，区分可控与不可控。',
     estimatedMinutes: 25,
     stars: [
-      [518, 128, 1.8],
-      [558, 168, 2.3],
-      [600, 144, 2.6], // Gamma Cas (main anchor)
-      [642, 178, 2.1],
-      [682, 134, 1.9],
+      [520, 178, 1.9],
+      [560, 218, 2.4],
+      [600, 194, 2.8],
+      [640, 226, 2.2],
+      [680, 184, 2.0],
     ],
     edges: [
       [0, 1],
@@ -69,7 +67,7 @@ const SKY_CONSTELLATIONS: ConstellationDef[] = [
       [2, 3],
       [3, 4],
     ],
-    anchorPct: { left: '50%', top: '20%' },
+    leftPct: 50,
   },
   {
     id: 'nihilism',
@@ -77,11 +75,11 @@ const SKY_CONSTELLATIONS: ConstellationDef[] = [
     summary: '凝视旧意义退场之后的虚空，重估一切价值的起点。',
     estimatedMinutes: 25,
     stars: [
-      [940, 118, 2.4], // Deneb
-      [924, 190, 2.6], // Sadr (main anchor)
-      [848, 178, 1.9], // Gienah
-      [996, 210, 1.8], // Delta Cyg
-      [902, 276, 2.0], // Albireo
+      [936, 162, 2.5],
+      [936, 224, 2.8],
+      [866, 212, 1.9],
+      [1006, 236, 1.9],
+      [924, 304, 2.1],
     ],
     edges: [
       [0, 1],
@@ -89,46 +87,77 @@ const SKY_CONSTELLATIONS: ConstellationDef[] = [
       [2, 1],
       [1, 3],
     ],
-    anchorPct: { left: '77.5%', top: '25%' },
+    leftPct: 78,
   },
 ];
 
 const SEA_ANCHORS = [
   {
-    id: 'psychoanalysis',
-    title: '精神分析',
-    depthLabel: '1000m+ 深海',
-    summary: '潜入意识水面之下，辨认潜意识冲突、梦与防御机制。',
-    estimatedMinutes: 30,
-    posPct: { left: '24%', top: '70%' },
+    id: 'behaviorism',
+    title: '行为主义',
+    depthLabel: '浅海 0–50m',
+    summary: '从刺激、反应与强化程序拆解可观测的习惯回路。',
+    estimatedMinutes: 20,
+    leftPct: 22,
   },
   {
     id: 'positive-psychology',
     title: '积极心理学',
-    depthLabel: '50–200m 阳光层',
+    depthLabel: '阳光层 50–200m',
     summary: '研究心流、品格优势与让人蓬勃生长的实证条件。',
     estimatedMinutes: 25,
-    posPct: { left: '50%', top: '76%' },
+    leftPct: 50,
   },
   {
-    id: 'behaviorism',
-    title: '行为主义',
-    depthLabel: '0–50m 浅滩',
-    summary: '从刺激、反应与强化程序拆解可观测的习惯回路。',
-    estimatedMinutes: 20,
-    posPct: { left: '76%', top: '70%' },
+    id: 'psychoanalysis',
+    title: '精神分析',
+    depthLabel: '深渊 1000m+',
+    summary: '潜入意识水面之下，辨认潜意识冲突、梦与防御机制。',
+    estimatedMinutes: 30,
+    leftPct: 78,
   },
 ];
 
 export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
   const navigate = useNavigate();
+  const lastRead = useUserStore((s) => s.lastRead);
   const scrollLockRef = useRef(false);
-  const touchStartYRef = useRef<number | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [idleEnhanced, setIdleEnhanced] = useState(false);
+  const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 });
+  const [staticFallbackNotice, setStaticFallbackNotice] = useState<string | null>(null);
+
+  const logo = getLogoAssets();
+  const uiDecor = getUiDecorAssets();
+  const seaWallpaper = getIsmArt('psychoanalysis')?.desktopWallpaperUrl ?? '';
+
+  // Static poster first; load parallax/particles only when browser is idle and GPU/motion allowed
+  useEffect(() => {
+    const cap = detectWebGLCapability();
+    if (!cap.supported) {
+      setStaticFallbackNotice(
+        cap.reducedMotion
+          ? '已遵循「减少动态效果」设置，封面以静态底图展示。'
+          : '当前设备已启用静态底图模式，不影响正常阅读。',
+      );
+      return;
+    }
+
+    const win = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(() => setIdleEnhanced(true), { timeout: 1000 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => setIdleEnhanced(true), 450);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
-      if (scrollLockRef.current || Math.abs(e.deltaY) < 32) return;
+      if (scrollLockRef.current || Math.abs(e.deltaY) < 42) return;
       scrollLockRef.current = true;
       if (e.deltaY < 0) {
         triggerWorldSwitch('sky', navigate, '/sky/existentialism');
@@ -137,54 +166,52 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
       }
       window.setTimeout(() => {
         scrollLockRef.current = false;
-      }, 950);
+      }, 1250);
     };
-
-    const onTouchStart = (e: TouchEvent) => {
-      touchStartYRef.current = e.touches[0]?.clientY ?? null;
-    };
-
-    const onTouchEnd = (e: TouchEvent) => {
-      if (touchStartYRef.current === null || scrollLockRef.current) return;
-      const endY = e.changedTouches[0]?.clientY ?? touchStartYRef.current;
-      const delta = endY - touchStartYRef.current;
-      touchStartYRef.current = null;
-      if (Math.abs(delta) < 60) return;
-      scrollLockRef.current = true;
-      if (delta > 0) {
-        triggerWorldSwitch('sky', navigate, '/sky/existentialism');
-      } else {
-        triggerWorldSwitch('sea', navigate, '/sea/psychoanalysis');
-      }
-    };
-
     window.addEventListener('wheel', onWheel, { passive: true });
-    window.addEventListener('touchstart', onTouchStart, { passive: true });
-    window.addEventListener('touchend', onTouchEnd, { passive: true });
-    return () => {
-      window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('touchstart', onTouchStart);
-      window.removeEventListener('touchend', onTouchEnd);
-    };
+    return () => window.removeEventListener('wheel', onWheel);
   }, [navigate]);
 
   const manifestById = new Map((manifest?.isms ?? []).map((m) => [m.id, m]));
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (!idleEnhanced) return;
+    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+    setPointerOffset({ x: nx * 8, y: ny * 6 });
+  };
+
   return (
-    <main className="relative h-screen min-h-[680px] w-full overflow-hidden bg-[#05070f] text-[var(--text-primary)]">
-      {/* Upper 50% Sky Hemisphere */}
+    <main
+      onMouseMove={handleMouseMove}
+      className="relative h-screen min-h-[700px] w-full overflow-hidden bg-[var(--bg-sky-obsidian)] text-[var(--text-primary)]"
+    >
+      {/* Upper 50% Sky Hemisphere (Art-pack Sky Gradient) */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-1/2"
-        style={{
-          background:
-            'radial-gradient(ellipse 68% 82% at 50% 24%, rgba(242, 196, 109, 0.08), transparent 72%), linear-gradient(180deg, #05070f 0%, #090c1b 100%)',
-        }}
+        style={{ background: 'var(--bg-sky-gradient)' }}
       >
+        {/* Subtle Ambient Astrolabe Ring (right upper corner) */}
+        <img
+          src={uiDecor.astrolabeRing}
+          alt=""
+          aria-hidden="true"
+          className={`pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] opacity-20 ${
+            idleEnhanced ? 'astrolabe-ambient' : ''
+          }`}
+        />
+
+        {/* Sky Constellations SVG (visual lines & stars, synchronized with interactive hotspot buttons below) */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1200 400"
           preserveAspectRatio="xMidYMid slice"
-          className="h-full w-full"
+          className="h-full w-full transition-transform duration-300 ease-[var(--ease-standard)]"
+          style={{
+            transform: idleEnhanced
+              ? `translate3d(${pointerOffset.x * 0.6}px, ${pointerOffset.y * 0.5}px, 0)`
+              : undefined,
+          }}
         >
           {SKY_CONSTELLATIONS.map((c) => {
             const active = hoveredId === c.id;
@@ -197,9 +224,9 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
                     y1={c.stars[a][1]}
                     x2={c.stars[b][0]}
                     y2={c.stars[b][1]}
-                    stroke="#f2c46d"
-                    strokeOpacity={active ? 0.65 : 0.30}
-                    strokeWidth="0.6"
+                    stroke="#D9A441"
+                    strokeOpacity={active ? 0.78 : 0.34}
+                    strokeWidth={active ? 1.1 : 0.7}
                   />
                 ))}
                 {c.stars.map(([x, y, r], idx) => (
@@ -207,11 +234,11 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
                     key={idx}
                     cx={x}
                     cy={y}
-                    r={active ? r * 1.15 : r}
-                    fill="#f2c46d"
-                    opacity={active ? 1 : 0.82}
-                    className="animate-twinkle"
-                    style={{ animationDelay: `${(idx * 0.55) % 3.2}s` }}
+                    r={active ? r * 1.25 : r}
+                    fill={active ? '#F2DCA8' : '#E8C47A'}
+                    opacity={active ? 1 : 0.86}
+                    className={idleEnhanced ? 'animate-twinkle' : ''}
+                    style={idleEnhanced ? { animationDelay: `${(idx * 0.55) % 3.2}s` } : undefined}
                   />
                 ))}
               </g>
@@ -220,90 +247,97 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
         </svg>
       </div>
 
-      {/* Lower 50% Sea Hemisphere */}
+      {/* Lower 50% Sea Hemisphere (Art-pack Sea Gradient + Static Poster Iceberg Layers) */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 overflow-hidden"
-        style={{
-          background: 'linear-gradient(180deg, #031520 0%, #020d14 68%, #01080d 100%)',
-        }}
+        style={{ background: 'var(--bg-sea-gradient)' }}
       >
-        {/* 40px Blurred Starlight Reflection beneath the Horizon */}
+        {/* Static Poster First — Sea Iceberg Backdrop */}
+        {seaWallpaper && (
+          <img
+            src={seaWallpaper}
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover object-center opacity-30 transition-transform duration-300 ease-[var(--ease-standard)]"
+            style={{
+              transform: idleEnhanced
+                ? `scale(1.03) translate3d(${-pointerOffset.x * 0.7}px, ${-pointerOffset.y * 0.5}px, 0)`
+                : undefined,
+              maskImage:
+                'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.75) 28%, rgba(0,0,0,0.55) 100%)',
+              WebkitMaskImage:
+                'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.75) 28%, rgba(0,0,0,0.55) 100%)',
+            }}
+          />
+        )}
+
+        {/* Three Subtle Bathymetric Depth Contours */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-14 overflow-hidden opacity-35 blur-[4px]"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(111,214,210,0.06) 45%, transparent 100%)',
-          }}
-        >
-          <svg
-            viewBox="0 0 1200 80"
-            preserveAspectRatio="xMidYMid slice"
-            className="h-full w-full"
-          >
-            {[266, 600, 924].map((x, idx) => (
-              <ellipse
-                key={idx}
-                cx={x}
-                cy={18 + idx * 4}
-                rx={16}
-                ry={3.5}
-                fill="#f2c46d"
-                opacity="0.5"
-              />
-            ))}
-          </svg>
-        </div>
-
-        <img
-          src={assetUrl('/media/wallpapers/psychoanalysis-poster.webp')}
-          alt="深海冰山静态底图"
-          className="h-full w-full object-cover object-bottom opacity-26 mix-blend-screen"
-          style={{
-            maskImage:
-              'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.82) 38%, rgba(0,0,0,0.58) 100%)',
-            WebkitMaskImage:
-              'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.82) 38%, rgba(0,0,0,0.58) 100%)',
-          }}
+          className="absolute inset-x-0 top-[26%] border-t border-dashed border-[var(--gold-hairline)] opacity-50"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-[56%] border-t border-dashed border-[var(--gold-hairline)] opacity-40"
         />
       </div>
 
-      {/* 1px Luminous Water Horizon Line */}
+      {/* Unified Engraving + Film Grain Overlay (DESIGN.md 4.2) */}
+      <div className="wallpaper-engraving-overlay z-[5]" aria-hidden="true" />
+      <div className="wallpaper-grain-overlay z-[5]" aria-hidden="true" />
+
+      {/* 1px Luminous Horizon Waterline at Exact 50% */}
       <div
+        data-testid="cover-horizon-line"
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-1/2 z-10 h-px -translate-y-1/2"
         style={{
           background:
-            'linear-gradient(90deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.68) 32%, rgba(255,255,255,0.85) 50%, rgba(111,214,210,0.65) 68%, rgba(111,214,210,0.08) 100%)',
-          boxShadow: '0 0 18px rgba(255, 255, 255, 0.28)',
+            'linear-gradient(90deg, transparent 0%, rgba(217,164,65,0.35) 22%, rgba(242,220,168,0.85) 50%, rgba(217,164,65,0.35) 78%, transparent 100%)',
+          boxShadow: '0 0 18px rgba(217, 164, 65, 0.28)',
         }}
       />
 
       <TopHudBar mode="cover" onOpenSearch={onOpenSearch} />
 
-      {/* Top Subtle Sky Scroll Cue */}
-      <button
-        type="button"
-        data-testid="enter-sky-btn"
-        onClick={() => triggerWorldSwitch('sky', navigate, '/sky/existentialism')}
-        className="label-mono absolute left-1/2 top-16 z-20 inline-flex -translate-x-1/2 cursor-pointer items-center gap-2 text-[var(--text-muted)] transition hover:text-[var(--star)]"
+      {/* Brand Title Strictly ABOVE the Horizon Line (>= 56px clear gap from 50% waterline!) */}
+      <section
+        data-testid="cover-hero-header"
+        className="pointer-events-none absolute inset-x-0 top-[11%] z-20 flex flex-col items-center px-6 text-center"
       >
-        <ArrowUp className="h-3.5 w-3.5 text-[var(--star)]" strokeWidth={1.5} />
-        <span>向上 · 哲学星空</span>
-      </button>
+        <img
+          src={logo.markHero}
+          alt=""
+          aria-hidden="true"
+          className="mb-2 h-9 w-9 opacity-90"
+        />
+        {/* The ONE and ONLY English Eyebrow permitted across the entire site (Project Book §3.4) */}
+        <div className="font-mono text-[14px] uppercase tracking-[0.26em] text-[var(--accent-gold-light)]">
+          STARLIGHT MIND · AN ATLAS OF THOUGHT
+        </div>
+        <h1
+          data-testid="cover-title"
+          className="font-serif-display mt-3 pl-[0.24em] text-[clamp(48px,5.2vw,72px)] font-bold leading-none tracking-[0.24em] text-[var(--text-ivory)]"
+        >
+          星空心灵
+        </h1>
+        <p className="mt-3 text-[15px] text-[var(--text-secondary)]">
+          哲学在星空，心理学在深海 · 用 10 分钟读懂一个主义
+        </p>
+      </section>
 
-      {/* Sky Constellation Ism Labels (Desktop positioned beside anchor stars; mobile flex row) */}
-      <div className="absolute inset-x-0 top-[21%] z-20 flex flex-wrap justify-center gap-6 px-4 md:inset-0 md:block md:p-0">
+      {/* Upper Sky 3-Column Equal-Spaced Interactive Constellation Hotspots (22% / 50% / 78%) */}
+      <nav
+        aria-label="哲学星空三个主义"
+        className="absolute inset-x-0 bottom-[53%] z-20 mx-auto grid max-w-[1200px] grid-cols-3 items-end gap-4 px-8"
+      >
         {SKY_CONSTELLATIONS.map((c) => {
           const summary = manifestById.get(c.id)?.summary ?? c.summary;
           const mins = manifestById.get(c.id)?.estimatedMinutes ?? c.estimatedMinutes;
+          const art = getIsmArt(c.id);
           const active = hoveredId === c.id;
           return (
-            <div
-              key={c.id}
-              className="flex flex-col items-center md:absolute md:-translate-x-1/2"
-              style={{ left: c.anchorPct.left, top: c.anchorPct.top }}
-            >
+            <div key={c.id} className="flex flex-col items-center text-center">
               <button
                 type="button"
                 data-testid={`cover-sky-${c.id}`}
@@ -312,50 +346,45 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
                 onFocus={() => setHoveredId(c.id)}
                 onBlur={() => setHoveredId((prev) => (prev === c.id ? null : prev))}
                 onClick={() => navigate(`/sky/${c.id}`)}
-                className="group inline-flex cursor-pointer items-center gap-2 py-1 text-[var(--text-primary)] transition focus-visible:outline-none"
+                className="group inline-flex cursor-pointer flex-col items-center gap-1.5 rounded-[var(--radius-control)] px-4 py-2 transition duration-200 hover:bg-[var(--gold-veil)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--star)] transition group-hover:shadow-[0_0_12px_rgba(242,196,109,0.95)]" />
-                <span className="font-serif-display text-[18px] font-semibold tracking-[0.08em] transition group-hover:text-[var(--star)] md:text-[20px]">
+                {art && (
+                  <img
+                    src={art.emblemUrl}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-6 w-6 opacity-85 transition group-hover:opacity-100"
+                  />
+                )}
+                <span className="font-serif-display text-[20px] font-semibold tracking-[0.12em] text-[var(--text-primary)] transition group-hover:text-[var(--gold-bright)]">
                   {c.title}
                 </span>
+                <span className="text-[14px] text-[var(--text-muted)]">哲学星空</span>
               </button>
-              {/* Unboxed fade-in single line caption */}
               <div
-                className={`pointer-events-none mt-1 hidden max-w-[230px] text-center text-[12.5px] leading-snug text-[var(--text-muted)] transition-opacity duration-200 md:block ${
+                className={`pointer-events-none mt-1 min-h-[42px] max-w-[280px] text-[14px] leading-[1.55] text-[var(--text-secondary)] transition-opacity duration-200 ${
                   active ? 'opacity-100' : 'opacity-0'
                 }`}
               >
-                约 {mins} 分钟 · {summary}
+                约 <span className="num">{mins}</span> 分钟 · {summary}
               </div>
             </div>
           );
         })}
-      </div>
+      </nav>
 
-      {/* Center Brand Title Straddling the Horizon Line */}
-      <div className="pointer-events-none absolute inset-x-0 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center px-4 text-center">
-        <div className="label-mono mb-3 text-[var(--text-muted)]">PHILOSOPHY · SKY</div>
-        <h1
-          className="font-serif-display pl-[0.2em] text-[clamp(44px,6vw,74px)] font-bold leading-none tracking-[0.2em] text-[var(--text-primary)]"
-          style={{ textShadow: '0 0 36px rgba(5, 7, 15, 0.95)' }}
-        >
-          星空心灵
-        </h1>
-        <div className="label-mono mt-3 text-[var(--accent-sea)]/80">PSYCHOLOGY · SEA</div>
-      </div>
-
-      {/* Sea Ism Anchors */}
-      <div className="absolute inset-x-0 bottom-[26%] z-20 flex flex-wrap justify-center gap-6 px-4 md:inset-0 md:block md:p-0">
+      {/* Lower Sea 3-Column Equal-Spaced Interactive Depth Anchors (22% / 50% / 78%) */}
+      <nav
+        aria-label="心理学深海三个主义"
+        className="absolute inset-x-0 top-[55%] z-20 mx-auto grid max-w-[1200px] grid-cols-3 items-start gap-4 px-8"
+      >
         {SEA_ANCHORS.map((s) => {
           const summary = manifestById.get(s.id)?.summary ?? s.summary;
           const mins = manifestById.get(s.id)?.estimatedMinutes ?? s.estimatedMinutes;
+          const art = getIsmArt(s.id);
           const active = hoveredId === s.id;
           return (
-            <div
-              key={s.id}
-              className="flex flex-col items-center md:absolute md:-translate-x-1/2"
-              style={{ left: s.posPct.left, top: s.posPct.top }}
-            >
+            <div key={s.id} className="flex flex-col items-center text-center">
               <button
                 type="button"
                 data-testid={`cover-sea-${s.id}`}
@@ -364,45 +393,68 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
                 onFocus={() => setHoveredId(s.id)}
                 onBlur={() => setHoveredId((prev) => (prev === s.id ? null : prev))}
                 onClick={() => navigate(`/sea/${s.id}`)}
-                className="group inline-flex cursor-pointer items-center gap-2 py-1 text-[var(--text-primary)] transition focus-visible:outline-none"
+                className="group inline-flex cursor-pointer flex-col items-center gap-1.5 rounded-[var(--radius-control)] px-4 py-2 transition duration-200 hover:bg-[var(--gold-veil)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-sea)] transition group-hover:shadow-[0_0_12px_rgba(111,214,210,0.95)]" />
-                <span className="font-serif-display text-[18px] font-semibold tracking-[0.08em] text-[#cdebe9] transition group-hover:text-[var(--accent-sea)] md:text-[20px]">
+                {art && (
+                  <img
+                    src={art.emblemUrl}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-6 w-6 opacity-85 transition group-hover:opacity-100"
+                  />
+                )}
+                <span className="font-serif-display text-[20px] font-semibold tracking-[0.12em] text-[var(--text-primary)] transition group-hover:text-[var(--gold-bright)]">
                   {s.title}
                 </span>
+                <span className="text-[14px] text-[var(--text-muted)]">{s.depthLabel}</span>
               </button>
               <div
-                className={`pointer-events-none mt-1 hidden max-w-[230px] text-center text-[12.5px] leading-snug text-[var(--text-muted)] transition-opacity duration-200 md:block ${
+                className={`pointer-events-none mt-1 min-h-[42px] max-w-[280px] text-[14px] leading-[1.55] text-[var(--text-secondary)] transition-opacity duration-200 ${
                   active ? 'opacity-100' : 'opacity-0'
                 }`}
               >
-                {s.depthLabel} · 约 {mins} 分钟 · {summary}
+                约 <span className="num">{mins}</span> 分钟 · {summary}
               </div>
             </div>
           );
         })}
-      </div>
+      </nav>
 
-      {/* Single Focal CTA + Subtle Sea Cue */}
-      <div className="absolute inset-x-0 bottom-16 z-20 flex flex-col items-center gap-4 px-4 md:bottom-8">
-        <button
-          type="button"
-          data-testid="cover-primary-cta"
-          onClick={() => navigate('/sky/existentialism')}
-          className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[var(--star)] px-7 text-[14px] font-semibold text-[var(--text-on-accent)] glow-star transition duration-200 hover:brightness-105 active:scale-[0.98]"
-        >
-          <span>进入星海</span>
-        </button>
+      {/* Bottom Single Primary CTA («开始阅读») + Optional Resume Last Read Link + Static Fallback Notice */}
+      <div className="absolute inset-x-0 bottom-8 z-20 flex flex-col items-center gap-3 px-6">
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <button
+            type="button"
+            data-testid="cover-primary-cta"
+            onClick={() => navigate('/sky/existentialism')}
+            className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] bg-[var(--accent-gold)] px-8 text-[15px] font-semibold text-[var(--text-on-accent)] transition duration-200 ease-[var(--ease-standard)] hover:bg-[var(--accent-gold-light)] glow-cta-hover active:scale-[0.98]"
+          >
+            <span>开始阅读</span>
+            <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+          </button>
 
-        <button
-          type="button"
-          data-testid="enter-sea-btn"
-          onClick={() => triggerWorldSwitch('sea', navigate, '/sea/psychoanalysis')}
-          className="label-mono inline-flex cursor-pointer items-center gap-2 text-[var(--text-muted)] transition hover:text-[var(--accent-sea)]"
-        >
-          <ArrowDown className="h-3.5 w-3.5 text-[var(--accent-sea)]" strokeWidth={1.5} />
-          <span>向下 · 心理学深海</span>
-        </button>
+          {lastRead && (
+            <button
+              type="button"
+              data-testid="cover-continue-reading-btn"
+              onClick={() => navigate(lastRead.path)}
+              className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel)] px-5 text-[14px] text-[var(--text-primary)] backdrop-blur-md transition hover:border-[var(--accent-gold)] hover:bg-[var(--gold-veil)]"
+            >
+              <BookOpen className="h-4 w-4 text-[var(--accent-gold-light)]" strokeWidth={1.5} />
+              <span>继续上次阅读：{lastRead.title}</span>
+            </button>
+          )}
+        </div>
+
+        {staticFallbackNotice && (
+          <p
+            data-testid="cover-static-fallback-notice"
+            role="status"
+            className="rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-1 text-[14px] text-[var(--text-secondary)]"
+          >
+            {staticFallbackNotice}
+          </p>
+        )}
       </div>
     </main>
   );

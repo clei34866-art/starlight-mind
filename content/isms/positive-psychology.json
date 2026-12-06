@@ -96,7 +96,11 @@
         "繁荣",
         "幸福测量",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:concept:flow",
@@ -151,7 +155,11 @@
         "专注",
         "最优体验",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:concept:learned-optimism",
@@ -201,7 +209,11 @@
         "归因风格",
         "反驳练习",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:concept:resilience",
@@ -248,7 +260,11 @@
         "创伤后成长",
         "跨世界桥",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:concept:growth-mindset",
@@ -293,7 +309,11 @@
         "成长型思维",
         "能力可塑",
         "教育反馈"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:concept:character-strengths",
@@ -338,7 +358,11 @@
         "品格优势",
         "VIA分类",
         "跨世界桥"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:concept:self-determination",
@@ -389,7 +413,11 @@
         "内在动机",
         "跨世界桥",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:concept:broaden-and-build",
@@ -432,7 +460,11 @@
         "拓展与建构",
         "积极情绪",
         "心理资源"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:figure:martin-seligman",
@@ -477,7 +509,11 @@
         "塞利格曼",
         "积极心理学之父",
         "PERMA"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:figure:mihaly-csikszentmihalyi",
@@ -531,7 +567,11 @@
         "契克森米哈赖",
         "心流",
         "经验取样"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:figure:barbara-fredrickson",
@@ -574,7 +614,11 @@
         "弗雷德里克森",
         "拓展建构",
         "情绪科学"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:figure:carol-dweck",
@@ -619,7 +663,11 @@
         "德韦克",
         "成长型思维",
         "斯坦福"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:figure:christopher-peterson",
@@ -654,7 +702,11 @@
         "彼得森",
         "VIA分类",
         "关系即幸福"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:figure:ed-diener",
@@ -699,7 +751,11 @@
         "埃德迪纳",
         "主观幸福感",
         "跨文化幸福"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:book:flow-book",
@@ -744,7 +800,11 @@
         "经典原著",
         "心流",
         "心理熵"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:book:learned-optimism-book",
@@ -779,7 +839,11 @@
         "经典原著",
         "乐观训练",
         "塞利格曼"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:book:flourish",
@@ -824,7 +888,11 @@
         "经典原著",
         "PERMA",
         "繁荣心理学"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:book:character-strengths-virtues",
@@ -859,7 +927,11 @@
         "经典原著",
         "美德词典",
         "VIA手册"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:book:mindset",
@@ -904,7 +976,11 @@
         "经典原著",
         "成长思维",
         "德韦克"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:book:positivity",
@@ -940,7 +1016,11 @@
         "经典原著",
         "积极情绪",
         "弗雷德里克森"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:article:seligman-csikszentmihalyi-2000",
@@ -986,7 +1066,11 @@
         "原始论文",
         "新千年纲领",
         "学科奠基"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:article:fredrickson-2001-broaden-build",
@@ -1028,7 +1112,11 @@
         "原始论文",
         "拓展假设",
         "消解效应"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:article:sep-well-being",
@@ -1070,7 +1158,11 @@
         "SEP",
         "好生活",
         "福祉哲学"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "positive-psychology:article:apa-positive-psychology",
@@ -1119,7 +1211,11 @@
         "APA词典",
         "标准术语",
         "循证幸福"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     }
   ],
   "edges": [

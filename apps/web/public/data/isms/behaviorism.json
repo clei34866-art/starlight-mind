@@ -56,6 +56,10 @@
         "text": "A type of learning in which an initially neutral stimulus—the conditioned stimulus (CS)—when paired with a stimulus that elicits a reflex response—the unconditioned stimulus (US)—results in a learned, or conditioned, response (CR) when the CS is presented.",
         "attribution": "APA Dictionary of Psychology: classical conditioning"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "The difference between classical and operant conditioning - Peggy Andover",
@@ -110,6 +114,10 @@
       "quote": {
         "text": "The process in which behavioral change (i.e., learning) occurs as a function of the consequences of behavior.",
         "attribution": "APA Dictionary of Psychology: operant conditioning"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -167,6 +175,10 @@
         "text": "When every occurrence of an instrumental response is reinforced, the schedule is one of continuous reinforcement; when only some responses are reinforced, the schedule is intermittent.",
         "attribution": "据费斯特与斯金纳《强化程序》(1957) 与 APA 词典核心框架综述"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "Operant conditioning: Schedules of reinforcement | Behavior | MCAT | Khan Academy",
@@ -212,6 +224,10 @@
       "quote": {
         "text": "Operant shaping reinforces successive approximations toward a desired target behavior, while extinction weakens conditioned responding by withholding reinforcement.",
         "attribution": "据 APA Dictionary of Psychology: shaping & extinction 词条机制综述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -268,6 +284,10 @@
         "text": "Consequences of behavior act to modify the future probability of occurrence of that behavior.",
         "attribution": "APA Dictionary of Psychology: law of effect 现代综述定义"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "Lec 9 | MIT 9.00SC Introduction to Psychology, Spring 2011",
@@ -314,6 +334,10 @@
         "text": "Stimulus generalization enables organisms to respond adaptively across similar cues, whereas discrimination restricts responding to the specific reinforced cue.",
         "attribution": "据 APA Dictionary of Psychology: stimulus generalization & discrimination 核心对比"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "Classical conditioning: Extinction, spontaneous recovery, generalization, discrimination",
@@ -359,6 +383,10 @@
       "quote": {
         "text": "Learning would be exceedingly laborious, not to mention hazardous, if people had to rely solely on the effects of their own actions to inform them what to do.",
         "attribution": "阿尔伯特·班杜拉，《社会学习理论》(1977) 核心论点"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -415,6 +443,10 @@
       "quote": {
         "text": "Radical behaviorism regards private events such as thoughts and feelings as behaviors subject to the same environmental principles as overt action, rather than autonomous internal causes.",
         "attribution": "据 George Graham, SEP: Behaviorism (2023) 与 APA 词典综述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -474,6 +506,10 @@
         "text": "It is precisely these conditioned reflexes which constitute the essential mechanism of the organism's highest adaptation to surrounding reality.",
         "attribution": "伊万·巴甫洛夫，《条件反射》(1927) 大脑皮层适应功能核心论断"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "How to Train a Brain: Crash Course Psychology #11",
@@ -530,6 +566,10 @@
         "text": "The main conclusion of Thorndike's puzzle-box experiments is that animal learning is typically gradual rather than sudden, shaped incrementally by satisfying consequences.",
         "attribution": "据《动物智慧》(1911) 实验结论与 APA 词典历史评述"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -564,6 +604,10 @@
       "quote": {
         "text": "Give me a dozen healthy infants, well-formed, and my own specified world to bring them up in...",
         "attribution": "约翰·华生，《行为主义》(1924/1930 修订版)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -611,6 +655,10 @@
       "quote": {
         "text": "A failure is not always a mistake, it may simply be the best one can do under the circumstances. The real mistake is to stop trying.",
         "attribution": "B. F. 斯金纳关于实验观察与环境条件之实证态度述评"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -668,6 +716,10 @@
         "text": "Something like a field map of the environment gets established in the rat's brain.",
         "attribution": "爱德华·托尔曼，〈大鼠与人的认知地图〉(Psychological Review, 1948) 核心发现"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -703,6 +755,10 @@
       "quote": {
         "text": "Self-efficacy beliefs determine how people feel, think, motivate themselves and behave.",
         "attribution": "阿尔伯特·班杜拉社会认知理论与自我效能感核心命题"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -759,6 +815,10 @@
         "text": "The temporary nervous connection is a universal physiological phenomenon both in the animal world and in ourselves.",
         "attribution": "伊万·巴甫洛夫，《条件反射》(Anrep 1927 牛津译本核心主旨)"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "Classical conditioning: Neutral, conditioned, and unconditioned stimuli and responses | Khan Academy",
@@ -804,6 +864,10 @@
         "text": "Of several responses made to the same situation, those which are accompanied or closely followed by satisfaction to the animal will be more firmly connected with the situation.",
         "attribution": "爱德华·桑代克，《动物智慧》(1911) 效果律经典表述"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -838,6 +902,10 @@
       "quote": {
         "text": "Psychology as a science is concerned with the prediction and control of human action, not with an analysis of consciousness.",
         "attribution": "约翰·华生，《行为主义》(1924/1930) 核心纲领"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [],
       "sources": [
@@ -874,6 +942,10 @@
       "quote": {
         "text": "Behavior is shaped and maintained by its consequences.",
         "attribution": "B. F. 斯金纳操作行为分析总纲（参考《有机体的行为》1938）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -919,6 +991,10 @@
       "quote": {
         "text": "What is being abolished is autonomous man—the inner man, the homunculus, the possessing demon, the man defended by the literatures of freedom and dignity.",
         "attribution": "B. F. 斯金纳，《超越自由与尊严》(1971)｜被废除的是那个内在操纵小人式的“自主人”"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -967,6 +1043,10 @@
         "text": "In social learning theory, behavior, personal factors, and environmental events operate as interlocking determinants of each other.",
         "attribution": "阿尔伯特·班杜拉，《社会学习理论》(1977) 交互决定论核心表述"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "Observational learning: Bobo doll experiment and social cognitive theory | MCAT | Khan Academy",
@@ -1012,6 +1092,10 @@
         "text": "It has sometimes been said that 'behave is what organisms do.' Behaviorism is built on this assumption, and its goal is to promote the scientific study of behavior.",
         "attribution": "George Graham, SEP (Revised Jan 13, 2023)｜行为是有机体之所作所为，行为主义以此推动客观行为研究"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "4. Foundations: Skinner",
@@ -1055,6 +1139,10 @@
         "text": "Psychology as the behaviorist views it is a purely objective experimental branch of natural science. Its theoretical goal is the prediction and control of behavior.",
         "attribution": "John B. Watson, Psychological Review, 20, 158–177 (1913)｜理论目标是预测并控制行为"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "How to Train a Brain: Crash Course Psychology #11",
@@ -1097,6 +1185,10 @@
       "quote": {
         "text": "An approach to psychology, founded by John B. Watson, that focuses on the study of objective, observable environmental stimuli and the behavioral responses they elicit.",
         "attribution": "APA Dictionary of Psychology: behaviorism"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -1147,6 +1239,10 @@
       "quote": {
         "text": "into a tentative, cognitive-like map of the environment. And it is this tentative map, indicating routes and paths and environmental relationships, which finally determines what responses, if any, the animal will finally release.",
         "attribution": "Edward C. Tolman, Psychological Review, 55(4), p. 193 (1948)｜标注路线关系的心智地图决定最终反应释放"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [],
       "sources": [

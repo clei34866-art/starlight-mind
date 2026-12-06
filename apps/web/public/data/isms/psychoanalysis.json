@@ -56,6 +56,10 @@
         "text": "自我甚至不再是自己居所中的主人。",
         "attribution": "西格蒙德·弗洛伊德，〈精神分析的一个困难〉（1917）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "3. Foundations: Freud",
@@ -116,6 +120,10 @@
       "quote": {
         "text": "本我所在之处，自我必将生成。",
         "attribution": "西格蒙德·弗洛伊德，《精神分析新论》（1933）第 31 讲"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -178,6 +186,10 @@
         "text": "自我采取一切手段保卫自身以抵御来自内部的威胁。",
         "attribution": "安娜·弗洛伊德，《自我与防御机制》（1936）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "3. Foundations: Freud",
@@ -239,6 +251,10 @@
         "text": "释梦是通往心灵中潜意识活动的康庄大道。",
         "attribution": "西格蒙德·弗洛伊德，《梦的解析》（1899/1900）第七章"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "To Sleep, Perchance to Dream: Crash Course Psychology #9",
@@ -295,6 +311,10 @@
       "quote": {
         "text": "焦虑是处于危险境地中的自我做出的反应。",
         "attribution": "西格蒙德·弗洛伊德，《抑制、症状与焦虑》（1926）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -357,6 +377,10 @@
         "text": "没有人能在缺席中或肖像中被消灭。",
         "attribution": "西格蒙德·弗洛伊德，〈移情的动力学〉（1912）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "Getting Help - Psychotherapy: Crash Course Psychology #35",
@@ -408,6 +432,10 @@
         "text": "在一切之上更深之处，躺着并非源于个人经验的集体无意识。",
         "attribution": "卡尔·古斯塔夫·荣格，《原型与集体无意识》（1959）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -448,6 +476,10 @@
         "text": "根本不存在所谓仅仅一个婴儿——凡有婴儿之处，必有母婴照料关系。",
         "attribution": "唐纳德·温尼科特（1940/1960）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -487,6 +519,10 @@
       "quote": {
         "text": "未被表达的情绪永远不会消亡；它们只是被活埋，并在日后以更丑陋的方式涌现。",
         "attribution": "参见弗洛伊德与布洛伊尔《歇斯底里研究》早期临床观察（1895）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -543,6 +579,10 @@
       "quote": {
         "text": "直到你将潜意识意识化，否则它将指引你的人生，而你称之为命运。",
         "attribution": "荣格分析心理学核心格言（见《集体全集》相关论述）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -601,6 +641,10 @@
         "text": "自我正是我们用来观察本我与超我的唯一窗格。",
         "attribution": "安娜·弗洛伊德，《自我与防御机制》（1936）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -641,6 +685,10 @@
         "text": "婴儿从生命之初便与一个外在及内在客体建立着关系。",
         "attribution": "梅兰妮·克莱因，《儿童精神分析》（1932）后续客体关系阐述"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -676,6 +724,10 @@
       "quote": {
         "text": "唯有在游戏之时，无论孩子还是成人才真正能够发挥创造力。",
         "attribution": "唐纳德·温尼科特，《游戏与现实》（1971）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [],
       "sources": [
@@ -713,6 +765,10 @@
         "text": "无意识正如一种语言那样被结构起来。",
         "attribution": "雅克·拉康，《第十一期研讨班：精神分析的四个基本概念》（1964）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -749,6 +805,10 @@
       "quote": {
         "text": "梦是被压抑愿望的伪装满足。",
         "attribution": "西格蒙德·弗洛伊德，《梦的解析》（1899/1900）第三/四章核心命题"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -806,6 +866,10 @@
         "text": "自我起初首先是一个身体性的自我。",
         "attribution": "西格蒙德·弗洛伊德，《自我与本我》（1923）第二章"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "Psychoanalytic theory | Behavior | MCAT | Khan Academy",
@@ -852,6 +916,10 @@
         "text": "文明人为了一丁点安全感，出让了一部分获得幸福的可能。",
         "attribution": "西格蒙德·弗洛伊德，《文明及其不满》（1930）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -883,6 +951,10 @@
       "quote": {
         "text": "自我是所有防御操作实际发生的舞台。",
         "attribution": "安娜·弗洛伊德，《自我与防御机制》（1936）第一章主旨论述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [],
       "sources": [
@@ -918,6 +990,10 @@
       "quote": {
         "text": "一个人若不通过观照自身阴影，是无法真正被照亮的。",
         "attribution": "卡尔·古斯塔夫·荣格，〈炼金术与心理学中的哲学树〉（《荣格全集》第 13 卷）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [],
       "sources": [
@@ -955,6 +1031,10 @@
         "text": "心理治疗发生于患者与治疗师两个游戏区域的重叠之处。",
         "attribution": "唐纳德·温尼科特，《游戏与现实》（1971）第三章"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -990,6 +1070,10 @@
       "quote": {
         "text": "An approach to the mind, personality, psychological disorders, and psychological treatment originally developed by Sigmund Freud at the beginning of the 20th century.",
         "attribution": "APA Dictionary of Psychology: psychoanalysis"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -1043,6 +1127,10 @@
         "text": "Jacques Marie Émile Lacan (April 13, 1901 to September 9, 1981) was a celebrity thinker in Parisian intellectual life for much of the twentieth century. Sometimes referred to as 'the French Freud,' he is a towering figure in the history of psychoanalysis.",
         "attribution": "Adrian Johnston, Stanford Encyclopedia of Philosophy (2013/2026)"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -1075,6 +1163,10 @@
       "quote": {
         "text": "Dreams, dreaming, and sleep have been discussed in diverse areas of philosophy ranging from epistemology to ethics, ontology, and more recently philosophy of mind and philosophy of cognitive science.",
         "attribution": "Jennifer M. Windt, Stanford Encyclopedia of Philosophy (2015/2026)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -1118,6 +1210,10 @@
       "quote": {
         "text": "Virtually every aspect of self-deception, including its definition and paradigmatic cases, is a matter of controversy among philosophers.",
         "attribution": "Ian Deweese-Boyd, Stanford Encyclopedia of Philosophy (2006/2023)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {

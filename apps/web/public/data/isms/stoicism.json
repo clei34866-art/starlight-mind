@@ -59,6 +59,10 @@
         "text": "有些事物在我们的掌控之中，有些则不在。",
         "attribution": "爱比克泰德，《手册》（Enchiridion, 第 1 章）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "The philosophy of Stoicism - Massimo Pigliucci",
@@ -115,6 +119,10 @@
       "quote": {
         "text": "幸福在于顺应自然而生活，也就是顺应美德而生活。",
         "attribution": "第欧根尼·拉尔修《名哲言行录》第七卷述季蒂昂的芝诺伦理学命题"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -175,6 +183,10 @@
         "text": "外在事物只是供理性选择与德行施展的材料。",
         "attribution": "据爱比克泰德《谈话录》与早期斯多葛派价值论综述（SEP: Stoicism）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "What Is a Good Life?: Crash Course Philosophy #46",
@@ -231,6 +243,10 @@
         "text": "扰乱人的不是事物本身，而是人对事物的看法与判断。",
         "attribution": "爱比克泰德，《手册》（Enchiridion, 第 5 章）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "8. Flourishing and Detachment",
@@ -286,6 +302,10 @@
         "text": "切莫奢望事态如你所愿发生，而要愿事态按其本然发生，如此你将平静幸福。",
         "attribution": "爱比克泰德，《手册》（Enchiridion, 第 8 章）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "Determinism vs Free Will: Crash Course Philosophy #24",
@@ -333,6 +353,10 @@
         "text": "清晨便当对自己说：今日我将遇见好管闲事之人、忘恩负义之人、傲慢狂妄之人……",
         "attribution": "马可·奥勒留，《沉思录》（第二卷第 1 节）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "A stoic’s guide to happiness - BBC REEL",
@@ -378,6 +402,10 @@
         "text": "我的城邦与祖国，就我作为安东尼而言是罗马；就我作为人而言则是整个世界。",
         "attribution": "马可·奥勒留，《沉思录》（第六卷第 44 节）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -412,6 +440,10 @@
       "quote": {
         "text": "你可以即刻离开生命。让这一念头决定你此刻的言行与思考。",
         "attribution": "马可·奥勒留，《沉思录》（第二卷第 11 节）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -460,6 +492,10 @@
         "text": "人之所以生有一张嘴却有两只耳朵，是为了多听少说。",
         "attribution": "第欧根尼·拉尔修《名哲言行录》第七卷第 23 节载季蒂昂的芝诺名言"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "The philosophy of Stoicism - Massimo Pigliucci",
@@ -505,6 +541,10 @@
       "quote": {
         "text": "若命运赋予我滚动的推力，圆柱形之所以滚动仍取决于它自身的天性。",
         "attribution": "西塞罗《论命运》等古典文献转述克律西波斯“圆柱体喻”相容论论证"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -552,6 +592,10 @@
         "text": "我们并非拥有太短的时间，而是浪费了太多的时间。",
         "attribution": "塞涅卡，《论生命之短暂》（De Brevitate Vitae, 第 1 节）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "The philosophy of Stoicism - Massimo Pigliucci",
@@ -598,6 +642,10 @@
         "text": "哲学无非就是去实践什么才是高尚与合宜的行为。",
         "attribution": "穆索尼乌斯·鲁福斯《讲演集》（斯托拜乌斯辑录残篇）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -632,6 +680,10 @@
       "quote": {
         "text": "不要先求别人敬重你，先做自己心灵自由的主人。",
         "attribution": "爱比克泰德《谈话录》核心自由命题"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -678,6 +730,10 @@
       "quote": {
         "text": "你拥有掌控自己心智而非外界事件的权力；认清这一点，你便会发现力量。",
         "attribution": "马可·奥勒留《沉思录》核心自省精神（参见第八卷等论述）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -733,6 +789,10 @@
         "text": "首先对一切来袭的印象说：你只是表象，绝非你表面所显现的那件事物本身。",
         "attribution": "爱比克泰德，《手册》（第 1 章）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "8. Flourishing and Detachment",
@@ -779,6 +839,10 @@
         "text": "教育的目的，正是学会区分哪些事取决于我们，哪些事不取决于我们。",
         "attribution": "爱比克泰德，《谈话录》（第一卷第 22 章主旨）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -813,6 +877,10 @@
       "quote": {
         "text": "你的心灵终将染上你惯常所思念事物的色彩。",
         "attribution": "马可·奥勒留，《沉思录》（第五卷第 16 节）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [],
       "sources": [
@@ -849,6 +917,10 @@
         "text": "我们在想象中受的苦，远比在现实中经历的更多。",
         "attribution": "塞涅卡，《致卢基里乌斯书简》（第 13 封）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -883,6 +955,10 @@
       "quote": {
         "text": "生命如能善加运用，其实足够漫长。",
         "attribution": "塞涅卡，《论生命之短暂》（第 1–2 节主旨）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -930,6 +1006,10 @@
         "text": "延迟正是抵御愤怒最有效的解药。",
         "attribution": "塞涅卡，《论愤怒》（De Ira, 第二卷第 29 节）"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -964,6 +1044,10 @@
       "quote": {
         "text": "Stoicism was one of the dominant philosophical systems of the Hellenistic period. The name derives from the porch (stoa poikilē) in the Agora at Athens decorated with mural paintings...",
         "attribution": "Durand, Shogry & Baltzly, SEP (2023)｜斯多葛主义得名于雅典广场绘有壁画的柱廊"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -1018,6 +1102,10 @@
         "text": "Epictetus's chief concerns are with integrity, self-management, and personal freedom, which he advocates by demanding of his students a thorough examination of what they believe to be good...",
         "attribution": "Margaret Graver, SEP (2008/2025)｜核心关注诚正品格、自我管理与个人自由"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "8. Flourishing and Detachment",
@@ -1061,6 +1149,10 @@
         "text": "As a Stoic philosopher writing in Latin, Seneca makes a lasting contribution to Stoicism. He occupies a central place in the literature on Stoicism at the time...",
         "attribution": "Katja Vogt, SEP (2007/2024)｜作为以拉丁文写作的斯多葛哲人，塞涅卡贡献深远"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -1092,6 +1184,10 @@
       "quote": {
         "text": "The second century CE Roman emperor Marcus Aurelius was also a Stoic philosopher, and his Meditations, written to and for himself, offers readers a unique opportunity to see how an ancient person might try to live a Stoic life...",
         "attribution": "Rachana Kamtekar, SEP (2010/2025)｜为自己写下的《沉思录》展现古代哲人如何实践斯多葛生活"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {

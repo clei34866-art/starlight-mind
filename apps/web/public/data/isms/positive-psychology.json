@@ -56,6 +56,10 @@
         "text": "Well-being cannot exist just in your own head: well-being is a combination of feeling good as well as actually having meaning, good relationships and accomplishment.",
         "attribution": "马丁·塞利格曼，《持续的幸福》(2011) 核心纲领"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "The new era of positive psychology | Martin Seligman",
@@ -116,6 +120,10 @@
         "text": "The best moments usually occur when a person's body or mind is stretched to its limits in a voluntary effort to accomplish something difficult and worthwhile.",
         "attribution": "米哈里·契克森米哈赖，《心流》(1990)"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "Mihaly Csikszentmihalyi: Flow, the secret to happiness",
@@ -171,6 +179,10 @@
         "text": "The basis of optimism does not lie in positive phrases or images of victory, but in the way you think about causes.",
         "attribution": "马丁·塞利格曼，《习得性乐观》(1991) 归因风格主旨"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "How to increase your happiness",
@@ -221,6 +233,10 @@
         "text": "Resilience is the process and outcome of successfully adapting to difficult or challenging life experiences, especially through mental, emotional, and behavioral flexibility.",
         "attribution": "APA Dictionary of Psychology: resilience"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "7. Flourishing and Attachment",
@@ -268,6 +284,10 @@
         "text": "In a growth mindset, people believe that their most basic abilities can be developed through dedication and hard work—brains and talent are just the starting point.",
         "attribution": "卡罗尔·德韦克，《终身成长》(2006) 核心定义"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "The power of believing that you can improve | Carol Dweck | TED",
@@ -313,6 +333,10 @@
         "text": "Strengths of character are the psychological ingredients—processes or mechanisms—that define the virtues.",
         "attribution": "彼得森与塞利格曼，《品格优势与美德》(2004) 框架总论"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "What Makes a Good Life? Lessons from the Longest Study on Happiness | Robert Waldinger | TED",
@@ -357,6 +381,10 @@
       "quote": {
         "text": "Self-determination theory proposes that human motivation, development, and wellness depend on satisfying three basic psychological needs: autonomy, competence, and relatedness.",
         "attribution": "据 Deci & Ryan (1985/2000) 及 APA 词典核心定义综述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -409,6 +437,10 @@
         "text": "Positive emotions broaden people's momentary thought-action repertoires and build their enduring personal resources, ranging from physical and intellectual resources to social and psychological resources.",
         "attribution": "Barbara L. Fredrickson, American Psychologist, 56(3), 218–226 (2001)"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "Feeling All the Feels: Crash Course Psychology #25",
@@ -451,6 +483,10 @@
       "quote": {
         "text": "Psychology is not just the study of weakness and damage; it is also the study of strength and virtue. Treatment is not just fixing what is broken; it is nurturing what is best within ourselves.",
         "attribution": "Martin Seligman & Mihaly Csikszentmihalyi (2000) 主旨纲领"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -496,6 +532,10 @@
       "quote": {
         "text": "Happiness is not something that happens. It is not the result of good fortune or random chance... It depends on how we interpret external events.",
         "attribution": "米哈里·契克森米哈赖，《心流》(1990) 对主观体验掌控权之述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -551,6 +591,10 @@
         "text": "Positive emotions are worth cultivating, not just as end states in themselves, but also as a means to achieving psychological growth and improved well-being over time.",
         "attribution": "Barbara L. Fredrickson, American Psychologist (2001)"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "Feeling All the Feels: Crash Course Psychology #25",
@@ -593,6 +637,10 @@
       "quote": {
         "text": "Becoming is better than being.",
         "attribution": "卡罗尔·德韦克，《终身成长》(2006) 成长观凝练宣言"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -639,6 +687,10 @@
         "text": "Other people matter.",
         "attribution": "克里斯托弗·彼得森对积极心理学全领域发现的三词终极概括"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -673,6 +725,10 @@
       "quote": {
         "text": "Subjective well-being (SWB) refers to how people experience and evaluate their lives and specific domains and activities in their lives.",
         "attribution": "Ed Diener, Psychological Bulletin (1984) 及后续 SWB 标准定义"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -719,6 +775,10 @@
         "text": "Contrary to what we usually believe, moments like these, the best moments in our lives, are not the passive, receptive, relaxing times.",
         "attribution": "米哈里·契克森米哈赖，《心流》(1990)"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "Mihaly Csikszentmihalyi: Flow, the secret to happiness",
@@ -764,6 +824,10 @@
         "text": "The defining characteristic of pessimists is that they tend to believe bad events will last a long time, will undermine everything they do, and are their own fault.",
         "attribution": "马丁·塞利格曼，《习得性乐观》(1991)"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -798,6 +862,10 @@
       "quote": {
         "text": "The gold standard for measuring well-being is flourishing, and the goal of positive psychology is to increase flourishing.",
         "attribution": "马丁·塞利格曼，《持续的幸福》(2011)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -844,6 +912,10 @@
         "text": "We can describe our classification of strengths and virtues as the 'manual of the sanities,' intended to complement the Diagnostic and Statistical Manual of Mental Disorders.",
         "attribution": "Peterson & Seligman, Character Strengths and Virtues (2004)"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -878,6 +950,10 @@
       "quote": {
         "text": "Why waste time proving over and over how great you are, when you could be getting better?",
         "attribution": "卡罗尔·德韦克，《终身成长》(2006)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -924,6 +1000,10 @@
         "text": "Positivity opens our hearts and minds, making us more receptive and more creative.",
         "attribution": "芭芭拉·弗雷德里克森，《积极情绪的力量》(2009) 核心主旨"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [],
       "sources": [
         {
@@ -959,6 +1039,10 @@
       "quote": {
         "text": "The aim of positive psychology is to begin to catalyze a change in the focus of psychology from preoccupation only with repairing the worst things in life to also building positive qualities.",
         "attribution": "Seligman & Csikszentmihalyi, American Psychologist, 55(1), 5–14 (2000)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {
@@ -1006,6 +1090,10 @@
         "text": "The broaden-and-build theory describes the form and function of a subset of positive emotions, including joy, interest, contentment and love.",
         "attribution": "Barbara L. Fredrickson, American Psychologist, 56(3), 218–226 (2001)"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "How to increase your happiness",
@@ -1048,6 +1136,10 @@
         "text": "The concept of well-being is most commonly used in philosophy to describe what is non-instrumentally or ultimately good for a person – what it is in their life, such as pleasure or friendship, that makes that life go well.",
         "attribution": "Roger Crisp, SEP (Revised Jan 13, 2026)｜福祉探讨何物对个体本身具有终极善"
       },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      },
       "videos": [
         {
           "title": "What Makes a Good Life? Lessons from the Longest Study on Happiness | Robert Waldinger | TED",
@@ -1089,6 +1181,10 @@
       "quote": {
         "text": "Positive psychology is a field of psychological theory and research that focuses on the psychological states (e.g., contentment, joy), individual traits or character strengths, and social institutions that enhance subjective well-being...",
         "attribution": "APA Dictionary of Psychology: positive psychology"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
       },
       "videos": [
         {

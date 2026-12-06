@@ -91,7 +91,11 @@
         "信号学习",
         "跨世界桥",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:concept:operant-conditioning",
@@ -147,7 +151,11 @@
         "正负强化",
         "跨世界桥",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:concept:reinforcement-schedules",
@@ -193,7 +201,11 @@
         "变比率强化",
         "习惯维持",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:concept:extinction-and-shaping",
@@ -248,7 +260,11 @@
         "行为塑造",
         "消退",
         "自发恢复"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:concept:law-of-effect",
@@ -294,7 +310,11 @@
         "效果律",
         "试误学习",
         "迷箱实验"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:concept:stimulus-generalization",
@@ -340,7 +360,11 @@
         "泛化",
         "分化",
         "线索辨别"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:concept:observational-learning",
@@ -396,7 +420,11 @@
         "替代强化",
         "社会认知",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:concept:radical-behaviorism",
@@ -454,7 +482,11 @@
         "私人事件",
         "跨世界桥",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:figure:ivan-pavlov",
@@ -510,7 +542,11 @@
         "巴甫洛夫",
         "生理学",
         "经典条件反射"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:figure:edward-thorndike",
@@ -545,7 +581,11 @@
         "桑代克",
         "迷箱实验",
         "比较心理学"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:figure:john-watson",
@@ -592,7 +632,11 @@
         "华生",
         "行为主义宣言",
         "方法论行为主义"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:figure:bf-skinner",
@@ -648,7 +692,11 @@
         "斯金纳",
         "斯金纳箱",
         "操作行为分析"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:figure:edward-tolman",
@@ -684,7 +732,11 @@
         "托尔曼",
         "潜伏学习",
         "认知地图"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:figure:albert-bandura",
@@ -739,7 +791,11 @@
         "班杜拉",
         "自我效能感",
         "社会认知论"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:book:conditioned-reflexes",
@@ -784,7 +840,11 @@
         "经典原著",
         "巴甫洛夫",
         "条件反射"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:book:animal-intelligence",
@@ -819,7 +879,11 @@
         "经典原著",
         "桑代克",
         "效果律"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:book:behaviorism-watson",
@@ -855,7 +919,11 @@
         "经典原著",
         "华生",
         "环境塑形"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:book:behavior-of-organisms",
@@ -900,7 +968,11 @@
         "经典原著",
         "斯金纳",
         "应用行为分析"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:book:beyond-freedom-and-dignity",
@@ -947,7 +1019,11 @@
         "经典原著",
         "斯金纳",
         "自由与决定"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:book:social-learning-theory",
@@ -992,7 +1068,11 @@
         "经典原著",
         "班杜拉",
         "社会学习"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:article:sep-behaviorism",
@@ -1035,7 +1115,11 @@
         "SEP",
         "斯坦福百科",
         "行为主义哲学"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:article:watson-1913-manifesto",
@@ -1078,7 +1162,11 @@
         "原始论文",
         "华生1913",
         "心理学史"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:article:apa-behaviorism",
@@ -1128,7 +1216,11 @@
         "APA词典",
         "标准术语",
         "循证治疗"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "behaviorism:article:tolman-cognitive-maps",
@@ -1164,7 +1256,11 @@
         "原始论文",
         "托尔曼1948",
         "认知革命桥梁"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     }
   ],
   "edges": [

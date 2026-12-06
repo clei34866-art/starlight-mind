@@ -94,11 +94,45 @@ export const NodeSchema = z
     }),
     review: z
       .object({
-        status: z.enum(['ai_draft', 'verified']),
+        status: z.enum(['ai_draft', 'human_reviewed']),
         reviewer: z.string().optional(),
+        date: z.string().optional(),
         reviewedAt: z.string().optional(),
         notes: z.string().optional(),
       })
+      .optional(),
+    body: z
+      .object({
+        explain: z.array(z.string()).optional(),
+        context: z.string().optional(),
+        example: z.string().optional(),
+        misconceptions: z
+          .array(
+            z.object({
+              wrong: z.string(),
+              right: z.string(),
+            }),
+          )
+          .optional(),
+        counterpart: z
+          .object({
+            text: z.string(),
+            nodeIds: z.array(z.string()).default([]),
+          })
+          .optional(),
+      })
+      .optional(),
+    reading: z
+      .array(
+        z.object({
+          title: z.string(),
+          author: z.string(),
+          translator: z.string().optional(),
+          publisher: z.string().optional(),
+          year: z.union([z.number().int(), z.string()]).optional(),
+          level: z.enum(['入门', '进阶', '专业']),
+        }),
+      )
       .optional(),
     relatedFilms: z.array(z.string().min(1)).optional(),
     videos: z.array(VideoAttachmentSchema).max(2).default([]),

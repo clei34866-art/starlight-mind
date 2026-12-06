@@ -96,7 +96,11 @@
         "主权",
         "爱比克泰德",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:concept:virtue-as-sole-good",
@@ -155,7 +159,11 @@
         "至善",
         "幸福",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:concept:preferred-indifferents",
@@ -211,7 +219,11 @@
         "价值论",
         "无差别物",
         "射箭手之喻"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:concept:apatheia",
@@ -266,7 +278,11 @@
         "理性判断",
         "跨世界桥",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:concept:logos-and-nature",
@@ -313,7 +329,11 @@
         "顺应自然",
         "相容论",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:concept:premeditatio-malorum",
@@ -358,7 +378,11 @@
         "逆境",
         "心理韧性",
         "跨世界桥"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:concept:oikeiosis-cosmopolitanism",
@@ -393,7 +417,11 @@
         "世界主义",
         "同心圆",
         "公共责任"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:concept:memento-mori",
@@ -440,7 +468,11 @@
         "死亡",
         "当下",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:figure:zeno-of-citium",
@@ -486,7 +518,11 @@
         "创派宗师",
         "彩绘柱廊",
         "古希腊"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:figure:chrysippus",
@@ -532,7 +568,11 @@
         "命题逻辑",
         "圆柱体喻",
         "认知情绪论"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:figure:seneca",
@@ -578,7 +618,11 @@
         "罗马斯多葛",
         "时间观",
         "书简文学"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:figure:musonius-rufus",
@@ -613,7 +657,11 @@
         "罗马的苏格拉底",
         "性别平等",
         "生活笃行"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:figure:epictetus",
@@ -659,7 +707,11 @@
         "控制二分法",
         "精神自由",
         "CBT先驱"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:figure:marcus-aurelius",
@@ -713,7 +765,11 @@
         "哲学家皇帝",
         "内在城堡",
         "自省"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:book:enchiridion",
@@ -759,7 +815,11 @@
         "经典原著",
         "爱比克泰德",
         "手册"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:book:discourses",
@@ -794,7 +854,11 @@
         "经典原著",
         "课堂问答",
         "三重操练"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:book:meditations",
@@ -829,7 +893,11 @@
         "经典原著",
         "马可·奥勒留",
         "私人日志"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:book:letters-from-a-stoic",
@@ -864,7 +932,11 @@
         "经典原著",
         "道德书简",
         "塞涅卡"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:book:on-the-shortness-of-life",
@@ -910,7 +982,11 @@
         "经典原著",
         "时间焦虑",
         "哲学生活"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:book:on-anger",
@@ -945,7 +1021,11 @@
         "经典原著",
         "愤怒疗法",
         "情绪控制"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:article:sep-stoicism",
@@ -998,7 +1078,11 @@
         "SEP",
         "斯坦福百科",
         "斯多葛总论"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:article:sep-epictetus",
@@ -1041,7 +1125,11 @@
         "SEP",
         "爱比克泰德",
         "Prohairesis"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:article:sep-seneca",
@@ -1073,7 +1161,11 @@
         "SEP",
         "塞涅卡",
         "拉丁哲学"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "stoicism:article:sep-marcus-aurelius",
@@ -1114,7 +1206,11 @@
         "SEP",
         "马可·奥勒留",
         "灵性修习"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     }
   ],
   "edges": [

@@ -22,7 +22,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     world: 'sky',
     nodeId: 'existentialism:concept:existence-precedes-essence',
     slug: 'existence-precedes-essence',
-    question: '萨特提出「存在先于本质」，用剪纸刀作对比意在说明什么？',
+    question: '萨特提出「存在先于本质」，用裁纸刀作对比意在说明什么？',
     options: [
       '人类诞生前已有上帝或自然写好的灵魂说明书',
       '人先投入世界之中存在，之后再通过自由选择塑造自己成为什么样的人',

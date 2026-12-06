@@ -94,7 +94,11 @@
         "存在虚无",
         "无预设脚本",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:concept:death-of-god",
@@ -151,7 +155,11 @@
         "价值重估",
         "跨世界桥",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:concept:active-vs-passive-nihilism",
@@ -202,7 +210,11 @@
         "消极虚无",
         "自我超越",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:concept:moral-nihilism",
@@ -250,7 +262,11 @@
         "错误理论",
         "元伦理学",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:concept:epistemological-nihilism",
@@ -307,7 +323,11 @@
         "认识论虚无",
         "怀疑论",
         "知识边界"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:concept:eternal-recurrence",
@@ -355,7 +375,11 @@
         "命运之爱",
         "跨世界桥",
         "入门路径"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:concept:cosmic-indifference",
@@ -402,7 +426,11 @@
         "宇宙漠然",
         "悲观主义",
         "欲望钟摆"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:concept:meaning-crisis",
@@ -459,7 +487,11 @@
         "意义危机",
         "世界祛魅",
         "跨世界桥"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:figure:gorgias",
@@ -493,7 +525,11 @@
         "高尔吉亚",
         "智者派",
         "古典怀疑"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:figure:friedrich-jacobi",
@@ -529,7 +565,11 @@
         "雅可比",
         "词源先驱",
         "反理性自噬"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:figure:ivan-turgenev",
@@ -564,7 +604,11 @@
         "屠格涅夫",
         "俄国文学",
         "父与子"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:figure:arthur-schopenhauer",
@@ -600,7 +644,11 @@
         "叔本华",
         "生命意志",
         "哲学悲观"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:figure:friedrich-nietzsche",
@@ -656,7 +704,11 @@
         "尼采",
         "价值重估",
         "克服虚无"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:figure:emil-cioran",
@@ -691,7 +743,11 @@
         "齐奥朗",
         "法语箴言",
         "失眠透视"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:book:fathers-and-sons",
@@ -726,7 +782,11 @@
         "经典原著",
         "父与子",
         "巴扎罗夫"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:book:world-as-will-and-representation",
@@ -762,7 +822,11 @@
         "经典原著",
         "意志与表象",
         "叔本华"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:book:gay-science",
@@ -808,7 +872,11 @@
         "经典原著",
         "快乐的科学",
         "永恒轮回"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:book:on-the-genealogy-of-morality",
@@ -855,7 +923,11 @@
         "经典原著",
         "道德谱系",
         "尼采"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:book:ethics-inventing-right-and-wrong",
@@ -902,7 +974,11 @@
         "经典原著",
         "麦基",
         "错误理论"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:book:on-the-heights-of-despair",
@@ -938,7 +1014,11 @@
         "经典原著",
         "齐奥朗",
         "绝望随笔"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:article:iep-nihilism",
@@ -980,7 +1060,11 @@
         "IEP",
         "百科专篇",
         "虚无谱系"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:article:sep-moral-anti-realism",
@@ -1023,7 +1107,11 @@
         "SEP",
         "道德反实在论",
         "元伦理学"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:article:sep-life-meaning",
@@ -1066,7 +1154,11 @@
         "SEP",
         "生命意义",
         "分析哲学"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     },
     {
       "id": "nihilism:article:sep-schopenhauer",
@@ -1098,7 +1190,11 @@
         "SEP",
         "叔本华",
         "非理性主义"
-      ]
+      ],
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P0 初建审校标记，待人工核对"
+      }
     }
   ],
   "edges": [

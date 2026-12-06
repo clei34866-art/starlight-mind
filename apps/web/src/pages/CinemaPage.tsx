@@ -102,15 +102,15 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
         <header className="mb-8 border-b border-[var(--border-subtle)] pb-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-[13px] text-[var(--text-muted)]">
-                <Film className="h-4 w-4 text-[var(--accent-sky)]" />
-                <span>银幕意象 × 哲学心理学对照导览（纯文本场景解析，不含侵权片段与截图）</span>
+              <div className="flex items-center gap-2 text-[14px] text-[var(--text-muted)]">
+                <Film className="h-4 w-4 text-[var(--accent-gold)]" />
+                <span>银幕对照导览（纯文本场景解析，不含侵权片段与截图）</span>
               </div>
-              <h1 className="font-serif-display mt-2 text-[32px] font-bold md:text-[40px]">
+              <h1 className="font-serif-display mt-2 text-[32px] font-bold md:text-[48px]">
                 主义影单与银幕场景解读
               </h1>
-              <p className="mt-2 max-w-[44em] text-[15px] leading-[1.7] text-[var(--text-secondary)]">
-                挑选 24 部跨越六大流派的高分经典影片，附可点选的场景哲学解析卡、观影顺读三节点与私人观后感笔记。
+              <p className="mt-2 max-w-[36em] text-[15px] leading-[1.7] text-[var(--text-secondary)]">
+                挑选 24 部跨越六大流派的经典影片，区分已核实的原片台词与场景概述，附对应节点与观后感笔记。
               </p>
             </div>
 
@@ -135,7 +135,7 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
               items={[
                 { id: 'films', label: '主义影单', count: CINEMA_ENTRIES.length },
                 { id: 'paths', label: '看电影读三节点', count: VIEWING_PATHS.length },
-                { id: 'shorts', label: '片头字幕短片', count: ISM_TITLE_SHORTS.length },
+                { id: 'shorts', label: '主义导语短幕', count: ISM_TITLE_SHORTS.length },
               ]}
             />
           </div>
@@ -160,9 +160,9 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
                   key={id}
                   type="button"
                   onClick={() => setIsmFilter(id)}
-                  className={`cursor-pointer rounded-full border px-3.5 py-1 text-[13px] transition ${
+                  className={`cursor-pointer rounded-[var(--radius-control)] border px-4 py-1.5 text-[14px] transition ${
                     ismFilter === id
-                      ? 'border-[var(--accent-sky-border)] bg-[var(--accent-sky-soft)] font-medium text-[var(--text-primary)]'
+                      ? 'border-[var(--accent-gold-border)] bg-[var(--gold-veil)] font-medium text-[var(--text-primary)]'
                       : 'border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -174,40 +174,53 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {filteredFilms.map((film) => {
                 const hasNote = Boolean(filmNotes[film.id]?.text?.trim());
+                const isDialogue = film.sceneCard.quoteType === 'dialogue';
                 return (
                   <Card
                     key={film.id}
                     interactive
                     world={film.world}
                     onClick={() => handleSelectFilm(film)}
-                    className={`flex flex-col justify-between p-5 ${
-                      cinemaMode ? 'border-white/12 bg-[#070b14]' : ''
+                    className={`flex flex-col justify-between p-6 ${
+                      cinemaMode ? 'border-[var(--accent-gold-border)] bg-[var(--bg-nihilism)]' : ''
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <Tag tone={film.world}>{film.ismTitle}</Tag>
-                        <span className="font-mono text-[12px] text-[var(--text-muted)]">
-                          {film.year} · {film.director}
+                        <span className="text-[14px] text-[var(--text-muted)]">
+                          <span className="num">{film.year}</span> · {film.director}
                         </span>
                       </div>
-                      <h2 className="font-serif-display mt-3 text-[21px] font-bold text-[var(--text-primary)]">
+                      <h2 className="font-serif-display mt-3 text-[24px] font-bold text-[var(--text-primary)]">
                         {film.title}
                       </h2>
-                      <div className="font-mono text-[12px] text-[var(--text-muted)]">
+                      <div className="mt-0.5 text-[14px] text-[var(--text-muted)]">
                         {film.enTitle}
                       </div>
-                      <p className="mt-2.5 text-[14px] leading-[1.65] text-[var(--text-secondary)]">
+                      <p className="mt-3 text-[15px] leading-[1.7] text-[var(--text-secondary)]">
                         {film.tagline}
                       </p>
 
-                      <blockquote className="mt-3 rounded-[10px] border border-[var(--border-subtle)] bg-black/20 px-3 py-2 text-[13px] italic text-[var(--text-secondary)]">
-                        {film.sceneCard.quoteLine}
-                      </blockquote>
+                      {isDialogue ? (
+                        <blockquote className="mt-4 rounded-[var(--radius-control)] border-l-2 border-[var(--accent-gold)] bg-[var(--gold-veil)] px-4 py-3 text-[14px] leading-[1.7] text-[var(--text-primary)]">
+                          <p>{film.sceneCard.quoteLine}</p>
+                          {film.sceneCard.speaker && (
+                            <footer className="mt-1 text-[14px] text-[var(--text-muted)]">
+                              — {film.sceneCard.speaker}
+                            </footer>
+                          )}
+                        </blockquote>
+                      ) : (
+                        <div className="mt-4 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 px-4 py-3 text-[14px] leading-[1.7] text-[var(--text-secondary)]">
+                          <span className="mr-1.5 font-medium text-[var(--accent-gold-light)]">场景概述：</span>
+                          {film.sceneCard.quoteLine}
+                        </div>
+                      )}
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-[13px]">
-                      <span className="text-[var(--accent-sky)]">打开场景解读卡 →</span>
+                    <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-[14px]">
+                      <span className="text-[var(--accent-gold-light)]">打开场景解读卡 →</span>
                       {hasNote && (
                         <span className="inline-flex items-center gap-1 text-[var(--status-success)]">
                           <NotebookPen className="h-3.5 w-3.5" />
@@ -229,7 +242,7 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
               <Card key={vp.id} world={vp.world} className="space-y-4 p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Tag tone={vp.world}>{vp.ismTitle}</Tag>
-                  <span className="text-[13px] font-medium text-[var(--accent-sky)]">
+                  <span className="text-[14px] font-medium text-[var(--accent-gold-light)]">
                     代表影片 · {vp.filmTitle}
                   </span>
                 </div>
@@ -241,13 +254,14 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
                       key={n.nodeId}
                       type="button"
                       onClick={() => navigate(`/${vp.world}/${vp.ismId}/node/${n.slug}`)}
-                      className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-left transition hover:border-[var(--accent-sky-border)]"
+                      className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-left transition hover:border-[var(--accent-gold-border)]"
                     >
                       <div>
-                        <div className="text-[14px] font-semibold text-[var(--text-primary)]">
-                          0{idx + 1}. {n.title}
+                        <div className="text-[15px] font-semibold text-[var(--text-primary)]">
+                          <span className="num mr-1.5 text-[var(--accent-gold-light)]">0{idx + 1}.</span>
+                          {n.title}
                         </div>
-                        <div className="mt-0.5 text-[13px] text-[var(--text-secondary)]">
+                        <div className="mt-0.5 text-[14px] text-[var(--text-secondary)]">
                           {n.angle}
                         </div>
                       </div>
@@ -269,30 +283,23 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
                   key={s.ismId}
                   type="button"
                   onClick={() => playTitleShort(idx)}
-                  className={`cursor-pointer rounded-full border px-4 py-1.5 text-[13px] transition ${
+                  className={`cursor-pointer rounded-[var(--radius-control)] border px-4 py-1.5 text-[14px] transition ${
                     activeShortIdx === idx
-                      ? 'border-[var(--accent-sky-border)] bg-[var(--accent-sky-soft)] font-medium text-[var(--text-primary)]'
+                      ? 'border-[var(--accent-gold-border)] bg-[var(--gold-veil)] font-medium text-[var(--text-primary)]'
                       : 'border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-secondary)]'
                   }`}
                 >
-                  {s.title}片头短片
+                  {s.title}导语短幕
                 </button>
               ))}
             </div>
 
-            <div className="relative overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-[#03050a] px-6 py-16 text-center shadow-2xl md:px-14 md:py-24">
-              {/* Letterbox 2.39:1 framing bars */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-black" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-black" />
-
+            <div className="folio-card relative overflow-hidden px-6 py-16 text-center md:px-14 md:py-24">
               <div className="relative z-10 mx-auto max-w-2xl space-y-6">
-                <div className="font-mono text-[12px] tracking-[0.26em] text-[#e4b363]">
-                  {activeShort.enTitle}
-                </div>
-                <h2 className="font-serif-display text-[38px] font-bold tracking-[0.14em] text-[#f6f3ec] md:text-[52px]">
+                <h2 className="font-serif-display text-[32px] font-bold tracking-[0.14em] text-[var(--text-primary)] md:text-[48px]">
                   {activeShort.title}
                 </h2>
-                <p className="text-[18px] leading-[1.8] text-[#dce3ef] transition-opacity duration-500">
+                <p className="text-[17px] leading-[1.8] text-[var(--text-secondary)] transition-opacity duration-500">
                   {shortBeat === 1
                     ? activeShort.openingLine
                     : shortBeat === 2
@@ -307,14 +314,14 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
                     onClick={() => playTitleShort(activeShortIdx)}
                     leftIcon={playingShort ? <RotateCcw className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                   >
-                    {playingShort ? '重播三幕片头字幕' : '播放三幕片头字幕'}
+                    {playingShort ? '重播三幕导语' : '播放三幕导语'}
                   </Button>
                   <Button
                     variant="secondary"
                     onClick={() => navigate(`/${activeShort.world}/${activeShort.ismId}`)}
                     leftIcon={<Sparkles className="h-4 w-4" />}
                   >
-                    进入「{activeShort.title}」主视界
+                    进入「{activeShort.title}」
                   </Button>
                 </div>
               </div>
@@ -347,19 +354,32 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
         {selectedFilm && (
           <div className="space-y-6 pb-4">
             <section>
-              <div className="mb-1.5 text-[13px] font-medium text-[var(--text-muted)]">
-                银幕经典场景解读卡 · {selectedFilm.sceneCard.sceneTitle}
+              <div className="mb-2 text-[14px] font-medium text-[var(--text-muted)]">
+                {selectedFilm.sceneCard.quoteType === 'dialogue' ? '原片台词与场景解读' : '场景概述与思想解读'} ·{' '}
+                {selectedFilm.sceneCard.sceneTitle}
               </div>
-              <blockquote className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 font-serif-display text-[15px] italic text-[var(--text-primary)]">
-                {selectedFilm.sceneCard.quoteLine}
-              </blockquote>
+              {selectedFilm.sceneCard.quoteType === 'dialogue' ? (
+                <blockquote className="rounded-[var(--radius-control)] border-l-2 border-[var(--accent-gold)] bg-[var(--gold-veil)] px-4 py-3 font-serif-display text-[17px] leading-[1.7] text-[var(--text-primary)]">
+                  <p>{selectedFilm.sceneCard.quoteLine}</p>
+                  {selectedFilm.sceneCard.speaker && (
+                    <footer className="mt-1.5 font-sans text-[14px] text-[var(--text-muted)]">
+                      — {selectedFilm.sceneCard.speaker}
+                    </footer>
+                  )}
+                </blockquote>
+              ) : (
+                <div className="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-[15px] leading-[1.7] text-[var(--text-primary)]">
+                  <span className="mr-1.5 font-medium text-[var(--accent-gold-light)]">场景概述：</span>
+                  {selectedFilm.sceneCard.quoteLine}
+                </div>
+              )}
               <p className="mt-3 text-[15px] leading-[1.7] text-[var(--text-secondary)]">
                 {selectedFilm.sceneCard.analysis}
               </p>
             </section>
 
             <section>
-              <div className="mb-2 text-[13px] font-medium text-[var(--text-muted)]">
+              <div className="mb-2 text-[14px] font-medium text-[var(--text-muted)]">
                 对应图谱核心概念节点
               </div>
               <div className="flex flex-wrap gap-2">
@@ -368,7 +388,7 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
                     key={ln.nodeId}
                     type="button"
                     onClick={() => navigate(`/${ln.world}/${ln.ismId}/node/${ln.slug}`)}
-                    className="cursor-pointer rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-1.5 text-[13px] text-[var(--text-primary)] hover:border-[var(--accent-sky-border)]"
+                    className="cursor-pointer rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-1.5 text-[14px] text-[var(--text-primary)] hover:border-[var(--accent-gold-border)]"
                   >
                     {ln.title} →
                   </button>
@@ -377,7 +397,7 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
             </section>
 
             <section>
-              <div className="mb-1.5 text-[13px] font-medium text-[var(--text-muted)]">
+              <div className="mb-1.5 text-[14px] font-medium text-[var(--text-muted)]">
                 我的观后感与思考笔记（本地自动保存）
               </div>
               <textarea
@@ -385,9 +405,9 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
                 onChange={(e) => handleSaveFilmNote(e.target.value)}
                 rows={4}
                 placeholder="看完这部电影的这一幕，你联想到了哪条概念或个人经历？"
-                className="w-full resize-none rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-[14px] leading-[1.65] text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none focus:border-[var(--ring)]"
+                className="w-full resize-none rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-[15px] leading-[1.7] text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none focus:border-[var(--accent-gold)]"
               />
-              <div className="mt-1.5 flex items-center gap-1.5 text-[13px] text-[var(--text-muted)]">
+              <div className="mt-1.5 flex items-center gap-1.5 text-[14px] text-[var(--text-muted)]">
                 <Check className="h-3.5 w-3.5 text-[var(--status-success)]" />
                 <span>影评与关联节点已自动持久化到本地档案</span>
               </div>
@@ -400,7 +420,7 @@ export function CinemaPage({ onOpenSearch }: CinemaPageProps) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
+                className="inline-flex items-center gap-1.5 text-[14px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
               >
                 <span>在豆瓣查看完整电影条目</span>
                 <ExternalLink className="h-3.5 w-3.5" />

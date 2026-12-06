@@ -22,6 +22,7 @@ import type {
   VideoAttachment,
 } from '@starlight/schema';
 import { ambientAudio } from '../audio/ambientAudio';
+import { CINEMA_ENTRIES } from '../data/cinemaData';
 import { dataProvider } from '../data/provider';
 import { useUserStore } from '../store/useUserStore';
 import { Drawer, useToastStore } from '../ui';
@@ -240,7 +241,12 @@ export function NodeCardDrawer({
     : null;
   const quoteExtra = node.quote;
   const gov = node.review;
-  const isVerified = gov?.status === 'verified';
+  const isReviewed = gov?.status === 'human_reviewed';
+  const linkedCinemaEntries = CINEMA_ENTRIES.filter(
+    (film) =>
+      node.relatedFilms?.includes(film.id) ||
+      film.sceneCard.linkedNodeIds.some((ln) => ln.nodeId === node.id),
+  );
 
   const handleNoteChange = (val: string) => {
     setDraftNote(val);
@@ -303,10 +309,24 @@ export function NodeCardDrawer({
         )}
       </div>
       {node.enTitle && (
-        <p className="mt-0.5 font-mono text-[11px] tracking-[0.06em] text-[var(--text-muted)]">
+        <p className="mt-0.5 text-[14px] text-[var(--text-muted)]">
           {node.enTitle}
         </p>
       )}
+      <div className="mt-2 flex items-center gap-2">
+        <span
+          data-testid="node-review-badge"
+          className={`inline-flex items-center rounded-[var(--radius-tag)] border px-2 py-0.5 text-[14px] ${
+            isReviewed
+              ? 'border-[var(--status-success)]/40 bg-[var(--status-success)]/10 text-[var(--status-success)]'
+              : 'border-[var(--border-subtle)] bg-[var(--gold-veil)] text-[var(--text-secondary)]'
+          }`}
+        >
+          {isReviewed
+            ? `已人工审核${gov?.date ?? gov?.reviewedAt ? ` · ${gov?.date ?? gov?.reviewedAt}` : ''}`
+            : 'AI 初稿 · 待人工校订'}
+        </span>
+      </div>
     </div>
   );
 
@@ -695,15 +715,16 @@ export function NodeCardDrawer({
                   </button>
                 ))}
               </div>
-              {node.relatedFilms && node.relatedFilms.length > 0 && (
-                <div className="mt-3 text-[12.5px] text-[var(--text-muted)]">
-                  银幕意象：
+              {linkedCinemaEntries.length > 0 && (
+                <div className="mt-3 text-[14px] leading-[1.7] text-[var(--text-secondary)]">
+                  想结合电影理解这一概念？可以在主义影单中对照观看
+                  {linkedCinemaEntries.map((f) => f.title).join('、')}的场景解析。
                   <button
                     type="button"
                     onClick={() => navigate('/cinema')}
-                    className={`ml-1 cursor-pointer hover:underline ${accentText}`}
+                    className={`ml-1.5 cursor-pointer font-medium hover:underline ${accentText}`}
                   >
-                    在主义影单查看对照场景 →
+                    前往影单查看 →
                   </button>
                 </div>
               )}
@@ -754,18 +775,20 @@ export function NodeCardDrawer({
             </div>
           </section>
 
-          {/* 8. 底部治理栏 */}
-          <footer className="flex items-center justify-between gap-2 pt-1 text-[12px] text-[var(--text-muted)]">
-            <span className="label-mono">
-              {isVerified ? `VERIFIED · ${gov?.reviewedAt ?? '已校订'}` : 'AI DRAFT · 待校订'}
+          {/* 8. 底部纠错栏 */}
+          <footer className="flex items-center justify-between gap-2 pt-1 text-[14px] text-[var(--text-muted)]">
+            <span>
+              {isReviewed
+                ? `审核状态：已人工审核${gov?.date ?? gov?.reviewedAt ? `（${gov?.date ?? gov?.reviewedAt}）` : ''}`
+                : '审核状态：AI 初稿，欢迎指正'}
             </span>
             <a
               href={issueReportUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
             >
-              <AlertCircle className="h-3 w-3" />
+              <AlertCircle className="h-4 w-4" />
               <span>报告错误</span>
             </a>
           </footer>

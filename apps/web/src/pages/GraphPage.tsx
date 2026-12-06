@@ -6,6 +6,7 @@ import { ambientAudio } from '../audio/ambientAudio';
 import { GraphSidebar } from '../components/GraphSidebar';
 import { NeuralGraphCanvas } from '../components/NeuralGraphCanvas';
 import { NodeCardDrawer } from '../components/NodeCardDrawer';
+import { NodeTypeIcon } from '../components/art';
 import { GraphPageSkeleton } from '../components/PageSkeletons';
 import { triggerWorldSwitch } from '../components/TopHudBar';
 import { WallpaperStage } from '../components/WallpaperStage';
@@ -294,23 +295,23 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
       {/* Top-Right Stellar Magnitude Legend (ALWAYS visible even when drawer is open — Project Book §4.2) */}
       <div
         data-testid="graph-magnitude-legend"
-        className="pointer-events-none fixed top-4 z-20 hidden flex-col gap-1 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3.5 py-2.5 text-left text-[14px] text-[var(--text-secondary)] backdrop-blur-md transition-[right] duration-300 lg:flex"
+        className="pointer-events-none fixed top-4 z-20 hidden flex-col gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3.5 py-2.5 text-left text-[14px] text-[var(--text-secondary)] backdrop-blur-md transition-[right] duration-300 lg:flex"
         style={{ right: rightInset + 20 }}
       >
         <div className="flex items-center gap-2">
-          <span className="text-[var(--accent-gold)]" aria-hidden="true">●</span>
+          <NodeTypeIcon type="concept" className="h-4 w-4 text-[var(--accent-gold)]" />
           <span>一等星 · 概念</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[var(--gold-bright)]" aria-hidden="true">○</span>
+          <NodeTypeIcon type="figure" className="h-4 w-4 text-[var(--gold-bright)]" />
           <span>二等星 · 人物</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[var(--accent-gold-light)]" aria-hidden="true">◆</span>
+          <NodeTypeIcon type="book" className="h-4 w-4 text-[var(--accent-gold-light)]" />
           <span>三等星 · 著作</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[var(--text-muted)]" aria-hidden="true">·</span>
+          <NodeTypeIcon type="article" className="h-4 w-4 text-[var(--text-muted)]" />
           <span>四等星 · 文献</span>
         </div>
       </div>
@@ -348,13 +349,16 @@ export function GraphPage({ world, manifest }: GraphPageProps) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleFilterTabChange(item.id)}
-                  className={`h-8 cursor-pointer whitespace-nowrap rounded-[var(--radius-tag)] px-3 text-[14px] transition ${
+                  className={`inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-tag)] px-3 text-[14px] transition ${
                     active
                       ? 'bg-[var(--accent-gold)] font-medium text-[var(--text-on-accent)]'
                       : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  {item.label}
+                  {item.id !== 'all' && item.id !== 'cinema' && (
+                    <NodeTypeIcon type={item.id} className="h-3.5 w-3.5 shrink-0" />
+                  )}
+                  <span>{item.label}</span>
                 </button>
               );
             })}

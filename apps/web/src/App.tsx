@@ -57,9 +57,34 @@ const CinemaPage = lazy(() =>
 const ShaderLabPage = lazy(() =>
   import('./pages/ShaderLabPage').then((m) => ({ default: m.ShaderLabPage })),
 );
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
+);
 const SearchModal = lazy(() =>
   import('./components/SearchModal').then((m) => ({ default: m.SearchModal })),
 );
+
+const ROUTE_TITLES: Array<{ test: (p: string) => boolean; key: string; title: string }> = [
+  { test: (p) => p === '/', key: 'cover', title: '星空心灵 · 心理学与哲学知识星海' },
+  { test: (p) => p.includes('/existentialism'), key: 'existentialism', title: '存在主义 · 星空心灵' },
+  { test: (p) => p.includes('/stoicism'), key: 'stoicism', title: '斯多葛主义 · 星空心灵' },
+  { test: (p) => p.includes('/nihilism'), key: 'nihilism', title: '虚无主义 · 星空心灵' },
+  { test: (p) => p.includes('/psychoanalysis'), key: 'psychoanalysis', title: '精神分析 · 星空心灵' },
+  { test: (p) => p.includes('/positive-psychology'), key: 'positive-psychology', title: '积极心理学 · 星空心灵' },
+  { test: (p) => p.includes('/behaviorism'), key: 'behaviorism', title: '行为主义 · 星空心灵' },
+  { test: (p) => p.startsWith('/universe'), key: 'universe', title: '全景星海 · 星空心灵' },
+  { test: (p) => p.startsWith('/lab'), key: 'lab', title: '思想实验 · 星空心灵' },
+  { test: (p) => p.startsWith('/cinema'), key: 'cinema', title: '主义影单 · 星空心灵' },
+  { test: (p) => p.startsWith('/books'), key: 'books', title: '原典书架 · 星空心灵' },
+  { test: (p) => p.startsWith('/my-stars'), key: 'my-stars', title: '我的星座 · 星空心灵' },
+  { test: (p) => p.startsWith('/timeline'), key: 'timeline', title: '人物时间轴 · 星空心灵' },
+  { test: (p) => p.startsWith('/compare'), key: 'compare', title: '概念对照 · 星空心灵' },
+  { test: (p) => p.startsWith('/quiz'), key: 'quiz', title: '测验与闪卡 · 星空心灵' },
+  { test: (p) => p.startsWith('/quotes'), key: 'quotes', title: '思想名句 · 星空心灵' },
+  { test: (p) => p.startsWith('/glossary'), key: 'glossary', title: '术语词典 · 星空心灵' },
+];
+
+let cachedOgExt: 'png' | 'svg' | null = null;
 
 function RouteThemeSync() {
   const { pathname } = useLocation();
@@ -77,6 +102,47 @@ function RouteThemeSync() {
     document.documentElement.setAttribute('data-theme', resolved);
     document.documentElement.classList.add('dark');
   }, [theme, pathname]);
+
+  useEffect(() => {
+    const matched = ROUTE_TITLES.find((r) => r.test(pathname));
+    if (matched) {
+      document.title = matched.title;
+    } else if (pathname.startsWith('/dev/shader-lab')) {
+      document.title = '金线铜版画着色器实验室 · 星空心灵';
+    } else {
+      document.title = '未入图海域 · 星空心灵';
+    }
+
+    const base = import.meta.env.BASE_URL || '/';
+    const applyOg = (ext: 'png' | 'svg') => {
+      const ogUrl = matched
+        ? new URL(`${base}og/${matched.key}.${ext}`, window.location.origin).href
+        : new URL(`${base}og/cover.${ext}`, window.location.origin).href;
+      const ogMeta = document.querySelector('meta[property="og:image"]');
+      const twMeta = document.querySelector('meta[name="twitter:image"]');
+      if (ogMeta) ogMeta.setAttribute('content', ogUrl);
+      if (twMeta) twMeta.setAttribute('content', ogUrl);
+    };
+
+    if (cachedOgExt) {
+      applyOg(cachedOgExt);
+      return;
+    }
+    let cancelled = false;
+    void fetch(`${base}og/og-ext.txt`)
+      .then((res) => (res.ok ? res.text() : 'png'))
+      .then((txt) => {
+        if (cancelled) return;
+        cachedOgExt = txt.trim() === 'svg' ? 'svg' : 'png';
+        applyOg(cachedOgExt);
+      })
+      .catch(() => {
+        if (!cancelled) applyOg('png');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname]);
 
   return null;
 }
@@ -207,7 +273,7 @@ export function App() {
             }
           />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage onOpenSearch={openSearch} />} />
         </Routes>
       </Suspense>
 

@@ -7,7 +7,7 @@ import { READING_PATHS_V2 } from '../data/readingPathsV2';
 import { useUserStore } from '../store/useUserStore';
 import { recordHeroBurst } from '../utils/burstBridge';
 import { pickTenMinutePrimer } from '../utils/ismHelpers';
-import { AstrolabeRing, CornerFrame, Divider, EmblemDraw, PortraitFrame } from './art';
+import { AstrolabeRing, CornerFrame, Divider, EmblemDraw, NodeTypeIcon, PortraitFrame } from './art';
 import { HeroPageSkeleton } from './PageSkeletons';
 import { TopHudBar } from './TopHudBar';
 import { WallpaperStage } from './WallpaperStage';
@@ -537,8 +537,9 @@ export function IsmHeroShell({
                           <span className="font-serif-display text-[17px] font-semibold text-[var(--text-primary)] transition group-hover:text-[var(--gold-bright)]">
                             {node.title}
                           </span>
-                          <span className="rounded-[var(--radius-tag)] border border-[var(--border-subtle)] px-2 py-0.5 text-[14px] text-[var(--text-muted)]">
-                            {TYPE_LABEL_CN[node.type]}
+                          <span className="inline-flex items-center gap-1 rounded-[var(--radius-tag)] border border-[var(--border-subtle)] px-2 py-0.5 text-[14px] text-[var(--text-muted)]">
+                            <NodeTypeIcon type={node.type} className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
+                            <span>{TYPE_LABEL_CN[node.type]}</span>
                           </span>
                           {lit && (
                             <span className="text-[14px] text-[var(--accent-gold-light)]">

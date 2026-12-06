@@ -19,6 +19,7 @@ import { dataProvider } from '../data/provider';
 import { useUserStore } from '../store/useUserStore';
 import { useToastStore } from '../ui';
 import { enhanceSearchFilter } from '../utils/pinyinSearch';
+import { DriftBottleIllustration } from './art';
 import { triggerWorldSwitch } from './TopHudBar';
 
 interface SearchModalProps {
@@ -371,8 +372,9 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           className="thin-scroll max-h-[60vh] divide-y divide-[var(--border-subtle)] overflow-y-auto"
         >
           {flatItems.length === 0 ? (
-            <div className="px-5 py-8 text-center text-[15px] text-[var(--text-muted)]">
-              未找到匹配「{query}」的结果，可尝试拼音首字母、英文名，或输入 &gt; 跳转。
+            <div className="flex flex-col items-center px-5 py-8 text-center text-[15px] text-[var(--text-muted)]">
+              <DriftBottleIllustration className="mb-2 h-24 w-32" />
+              <p>未找到匹配「{query}」的结果，可尝试拼音首字母、英文名，或输入 &gt; 跳转。</p>
             </div>
           ) : (
             <>

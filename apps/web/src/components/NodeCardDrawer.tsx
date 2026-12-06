@@ -37,7 +37,7 @@ import {
   buildObsidianMarkdownBundle,
   triggerFileDownload,
 } from '../utils/exportNotes';
-import { Divider, PortraitFrame, Quote } from './art';
+import { Divider, NodeTypeIcon, PortraitFrame, Quote } from './art';
 import { RichNodeText } from './RichNodeText';
 import { StarCardModal } from './StarCardModal';
 
@@ -619,8 +619,11 @@ export function NodeCardDrawer({
 
   const headerTitle = (
     <div>
-      <div className="text-[14px] text-[var(--accent-gold-light)]">
-        {TYPE_CN[node.type]} · <span className="num">{catalogNum}</span>
+      <div className="inline-flex items-center gap-1.5 text-[14px] text-[var(--accent-gold-light)]">
+        <NodeTypeIcon type={node.type} className="h-4 w-4 text-[var(--accent-gold)]" />
+        <span>
+          {TYPE_CN[node.type]} · <span className="num">{catalogNum}</span>
+        </span>
       </div>
       <div className="mt-1 flex items-center gap-2.5">
         <h2 className="font-serif-display text-[24px] font-bold leading-snug text-[var(--text-primary)]">

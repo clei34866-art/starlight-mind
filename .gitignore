@@ -9,3 +9,4 @@ Thumbs.db
 !.env.example
 media-sources/
 apps/web/public/art-pack/
+apps/web/public/og/

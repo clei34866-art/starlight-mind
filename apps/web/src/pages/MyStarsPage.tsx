@@ -4,6 +4,7 @@ import { ArrowRight, ChevronDown, Download, FileUp, Settings, Sparkles, Star } f
 import type { IsmData, KnowledgeNode, Manifest, UniverseBundle, WorldId } from '@starlight/schema';
 import type { ThemeMode } from '@starlight/design-tokens';
 import { TopHudBar } from '../components/TopHudBar';
+import { FallenStarIllustration } from '../components/art';
 import { dataProvider } from '../data/provider';
 import { useUserStore } from '../store/useUserStore';
 import { useToastStore } from '../ui';
@@ -371,19 +372,22 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
             你点亮的每一个节点会按阅读顺序彼此连线，绘成属于你的星座；任一主义集满 24 颗星，解锁专属命名与高清星图海报。
           </p>
 
-          {/* First-Screen Empty State CTA (Project Book §4.2) */}
+          {/* First-Screen Empty State CTA (Project Book §4.2 + §7 G 组掉落的星插画) */}
           {totalLit === 0 && (
             <div
               data-testid="mystars-empty-cta-box"
-              className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-card)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel)] p-6"
+              className="mt-6 flex flex-wrap items-center justify-between gap-5 rounded-[var(--radius-card)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel)] p-6"
             >
-              <div>
-                <h2 className="font-serif-display text-[20px] font-semibold text-[var(--text-primary)]">
-                  你的星图还没有亮起第一颗星
-                </h2>
-                <p className="mt-1 text-[15px] text-[var(--text-secondary)]">
-                  从存在主义出发，打开任意一个节点，你的个人星座便会立刻开始绘制。
-                </p>
+              <div className="flex items-center gap-5">
+                <FallenStarIllustration className="hidden h-20 w-24 shrink-0 sm:block" />
+                <div>
+                  <h2 className="font-serif-display text-[20px] font-semibold text-[var(--text-primary)]">
+                    你的星图还没有亮起第一颗星
+                  </h2>
+                  <p className="mt-1 text-[15px] text-[var(--text-secondary)]">
+                    从存在主义出发，打开任意一个节点，你的个人星座便会立刻开始绘制。
+                  </p>
+                </div>
               </div>
               <button
                 type="button"

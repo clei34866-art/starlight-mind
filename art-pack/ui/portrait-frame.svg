@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" fill="none" stroke="#D9A441" stroke-linecap="round" stroke-linejoin="round">
+  <!-- v1.5 2:3 思想家肖像铜版画外框：直接绝对定位叠于 800x1200 肖像与首字卡上方 -->
+  <rect x="6" y="6" width="188" height="288" stroke-width="0.85" opacity="0.55"/>
+  <path d="M14 10.5 H186 Q189.5 10.5 189.5 14 V286 Q189.5 289.5 186 289.5 H14 Q10.5 289.5 10.5 286 V14 Q10.5 10.5 14 10.5 Z" stroke-width="0.45" opacity="0.32"/>
+  <path d="M12 12 L15 12 M12 12 L12 15" stroke-width="1" opacity="0.85"/>
+  <path d="M188 12 L185 12 M188 12 L188 15" stroke-width="1" opacity="0.85"/>
+  <path d="M12 288 L15 288 M12 288 L12 285" stroke-width="1" opacity="0.85"/>
+  <path d="M188 288 L185 288 M188 288 L188 285" stroke-width="1" opacity="0.85"/>
+  <path d="M100 3.2 L101.6 6 L100 8.8 L98.4 6 Z" fill="#E8C47A" stroke="none" opacity="0.85"/>
+  <path d="M100 291.2 L101.6 294 L100 296.8 L98.4 294 Z" fill="#D9A441" stroke="none" opacity="0.65"/>
+</svg>

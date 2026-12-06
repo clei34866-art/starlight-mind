@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="#D9A441" stroke-linecap="round" stroke-linejoin="round">
+  <!-- v1.5.1 静谧星象仪古籍角花（主线 0.75，与 hero 细线一致）：左上角单件，四角旋转 0/90/180/270° 复用 -->
+  <path d="M2 30 V8.5 Q2 2 8.5 2 H30" stroke-width="0.75" opacity="0.92"/>
+  <path d="M5.5 26 V10.5 Q5.5 5.5 10.5 5.5 H26" stroke-width="0.4" opacity="0.48"/>
+  <path d="M2 16 H4.2 M16 2 V4.2" stroke-width="0.6" opacity="0.55"/>
+  <path d="M10.5 7.4 L11.2 9.8 L13.6 10.5 L11.2 11.2 L10.5 13.6 L9.8 11.2 L7.4 10.5 L9.8 9.8 Z" fill="#E8C47A" stroke="none"/>
+</svg>

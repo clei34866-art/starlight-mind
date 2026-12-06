@@ -54,6 +54,15 @@ export interface LabResult {
   recommendedNodeIds: string[];
 }
 
+export interface LastReadRecord {
+  path: string;
+  title: string;
+  ismId: string;
+  ismTitle: string;
+  world: WorldId;
+  updatedAt: string;
+}
+
 interface PersistedUserState {
   schemaVersion: 1;
   theme: ThemeMode;
@@ -64,12 +73,14 @@ interface PersistedUserState {
   reviewQueue: Record<string, QuizReviewItem>;
   studyDates: string[];
   labResult: LabResult | null;
+  lastRead: LastReadRecord | null;
 }
 
 interface UserStore extends PersistedUserState {
   ambientSoundEnabled: boolean;
   setTheme: (theme: ThemeMode) => void;
   markVisited: (nodeId: string) => void;
+  setLastRead: (record: Omit<LastReadRecord, 'updatedAt'>) => void;
   toggleFavorite: (nodeId: string) => void;
   saveNote: (payload: Omit<NodeNote, 'updatedAt'>) => void;
   deleteNote: (nodeId: string) => void;
@@ -92,7 +103,7 @@ export const useUserStore = create<UserStore>()(
   persist(
     (set, get) => ({
       schemaVersion: 1,
-      theme: 'sky',
+      theme: 'auto',
       visitedNodeIds: {},
       favorites: [],
       notes: {},
@@ -100,9 +111,18 @@ export const useUserStore = create<UserStore>()(
       reviewQueue: {},
       studyDates: [],
       labResult: null,
+      lastRead: null,
       ambientSoundEnabled: false,
 
       setTheme: (theme) => set({ theme }),
+
+      setLastRead: (record) =>
+        set({
+          lastRead: {
+            ...record,
+            updatedAt: new Date().toISOString(),
+          },
+        }),
 
       markVisited: (nodeId) => {
         const existing = get().visitedNodeIds[nodeId];
@@ -280,8 +300,12 @@ export const useUserStore = create<UserStore>()(
           if (parsed.schemaVersion !== 1 || typeof parsed.visitedNodeIds !== 'object') {
             return { ok: false, error: '备份格式或版本号不匹配 (需要 schemaVersion: 1)' };
           }
+          const validThemes: ThemeMode[] = ['auto', 'sky', 'sea', 'nihilism'];
+          const importedTheme: ThemeMode = validThemes.includes(parsed.theme as ThemeMode)
+            ? (parsed.theme as ThemeMode)
+            : 'auto';
           set({
-            theme: parsed.theme === 'sea' || parsed.theme === 'paper' ? parsed.theme : 'sky',
+            theme: importedTheme,
             visitedNodeIds: parsed.visitedNodeIds ?? {},
             favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
             notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
@@ -289,6 +313,7 @@ export const useUserStore = create<UserStore>()(
             reviewQueue: parsed.reviewQueue && typeof parsed.reviewQueue === 'object' ? parsed.reviewQueue : {},
             studyDates: Array.isArray(parsed.studyDates) ? parsed.studyDates : [],
             labResult: parsed.labResult && typeof parsed.labResult === 'object' ? parsed.labResult : null,
+            lastRead: parsed.lastRead && typeof parsed.lastRead === 'object' ? parsed.lastRead : null,
           });
           return { ok: true };
         } catch (err) {
@@ -308,10 +333,14 @@ export const useUserStore = create<UserStore>()(
         reviewQueue: state.reviewQueue,
         studyDates: state.studyDates,
         labResult: state.labResult,
+        lastRead: state.lastRead,
       }),
       merge: (persistedState, currentState) => {
         const clean = { ...(persistedState as Record<string, unknown> | undefined) };
         delete clean.sidebarPinned;
+        if (clean.theme !== 'auto' && clean.theme !== 'sky' && clean.theme !== 'sea' && clean.theme !== 'nihilism') {
+          clean.theme = 'auto';
+        }
         return { ...currentState, ...clean };
       },
     },

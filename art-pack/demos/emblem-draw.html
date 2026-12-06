@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>徽章描线动画 · 星空心灵美术包 v1.5</title>
+<link rel="stylesheet" href="emblem-draw.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(180deg, #0A0F24 0%, #1B2350 100%);
+    color: #F5F1E6;
+    font-family: Georgia, "Noto Serif CJK SC", "Songti SC", serif;
+    min-height: 100vh;
+    padding: 48px 32px;
+  }
+  h1 { font-size: 26px; letter-spacing: .35em; font-weight: 400; text-align: center; }
+  h1 .gold { color: #D9A441; }
+  .sub { text-align: center; color: rgba(245,241,230,.55); font-size: 14px; margin-top: 10px; letter-spacing: .12em; }
+  .row {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 28px;
+    margin: 56px auto 40px; max-width: 1100px;
+  }
+  .badge { text-align: center; width: 128px; }
+  .badge svg { width: 96px; height: 96px; display: block; margin: 0 auto; }
+  .badge .name { margin-top: 14px; font-size: 15px; letter-spacing: .2em; white-space: nowrap; }
+  .badge .en { margin-top: 4px; font-size: 11px; color: rgba(245,241,230,.45); letter-spacing: .08em; white-space: nowrap; }
+  .badge.hero svg { width: 120px; height: 120px; }
+  .controls { text-align: center; margin-top: 12px; }
+  .controls button {
+    background: transparent; border: 1px solid #D9A441; color: #D9A441;
+    font-family: inherit; font-size: 14px; letter-spacing: .15em;
+    padding: 10px 22px; margin: 0 8px; cursor: pointer; border-radius: 2px;
+  }
+  .controls button:hover { background: rgba(217,164,65,.12); }
+  .note { text-align: center; color: rgba(245,241,230,.45); font-size: 13px; margin-top: 28px; line-height: 1.9; }
+  .note code { color: #D9A441; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1>金线<span class="gold">一笔一笔</span>画出来</h1>
+  <p class="sub">徽章描线动画 · stroke-dashoffset · 打开即依次描画</p>
+
+  <div class="row" id="badges">
+    <div class="badge">
+      <svg class="emblem-draw" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-emblem>
+        <path d="M12 3 L12.8 4.9 L14.8 5.7 L12.8 6.5 L12 8.5 L11.2 6.5 L9.2 5.7 L11.2 4.9 Z"/>
+        <path d="M7 9.5 H17 V21 H7 Z"/>
+        <path d="M9.5 11 L14.5 12.3 V21 H9.5 Z"/>
+        <circle cx="13.3" cy="16.8" r="0.45" fill="#D9A441" stroke="none"/>
+      </svg>
+      <div class="name">存在主义</div><div class="en">EXISTENTIALISM</div>
+    </div>
+    <div class="badge">
+      <svg class="emblem-draw" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-emblem>
+        <path d="M7.5 4.5 H16.5"/>
+        <path d="M8.5 4.5 L9.8 7 H14.2 L15.5 4.5"/>
+        <path d="M9.8 7 V18 H14.2 V7"/>
+        <path d="M12 7 V18"/>
+        <path d="M8.5 18 H15.5"/>
+        <path d="M8 20.5 H16"/>
+        <path d="M9.5 18 V20.5"/>
+        <path d="M14.5 18 V20.5"/>
+      </svg>
+      <div class="name">斯多葛主义</div><div class="en">STOICISM</div>
+    </div>
+    <div class="badge">
+      <svg class="emblem-draw" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-emblem>
+        <path d="M12 4 C13.5 8.5 15.5 10.5 20 12 C15.5 13.5 13.5 15.5 12 20 C10.5 15.5 8.5 13.5 4 12 C8.5 10.5 10.5 8.5 12 4 Z"/>
+        <path d="M12 4.5 L11 8 L13.2 9.5" stroke-width="1"/>
+        <path d="M16 8.5 L13.5 10.5" stroke-width="1"/>
+        <path d="M9 14.5 L11.5 12.8" stroke-width="1"/>
+      </svg>
+      <div class="name">虚无主义</div><div class="en">NIHILISM</div>
+    </div>
+    <div class="badge">
+      <svg class="emblem-draw" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-emblem>
+        <path d="M3 11.5 H21"/>
+        <path d="M9.5 11.5 L12 6.5 L14 11.5"/>
+        <path d="M8 11.5 L9.5 15.5 L12 19.5 L14.5 15.5 L16 11.5"/>
+        <path d="M10 14 L12 17.5 L14 14"/>
+      </svg>
+      <div class="name">精神分析</div><div class="en">PSYCHOANALYSIS</div>
+    </div>
+    <div class="badge">
+      <svg class="emblem-draw" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-emblem>
+        <path d="M12 5.5 V4"/>
+        <circle cx="12" cy="3.4" r="0.6" fill="#D9A441" stroke="none"/>
+        <path d="M12 5.5 C9 5.5 7.5 8.5 7.5 12 V14.5 H16.5 V12 C16.5 8.5 15 5.5 12 5.5 Z"/>
+        <path d="M5.5 14.5 H18.5"/>
+        <path d="M12 14.5 V16.5"/>
+        <circle cx="12" cy="17.8" r="0.9" fill="#D9A441" stroke="none"/>
+      </svg>
+      <div class="name">行为主义</div><div class="en">BEHAVIORISM</div>
+    </div>
+    <div class="badge">
+      <svg class="emblem-draw" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-emblem>
+        <path d="M12 21 C12 17.5 12 15.5 12 13"/>
+        <path d="M12 15.5 C10 15.5 8.5 14 8.5 11.8 C10.5 11.8 12 13.3 12 15.5 Z"/>
+        <path d="M12 13.5 C14 13.5 15.5 12 15.5 9.8 C13.5 9.8 12 11.3 12 13.5 Z"/>
+        <circle cx="17.5" cy="5.5" r="1.7"/>
+        <path d="M17.5 2.4 V1.6 M20.6 5.5 H21.4 M19.7 3.3 L20.3 2.7 M15.3 3.3 L14.7 2.7"/>
+      </svg>
+      <div class="name">积极心理学</div><div class="en">POSITIVE PSYCHOLOGY</div>
+    </div>
+    <div class="badge hero">
+      <svg class="emblem-draw" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-emblem id="achievement-emblem">
+        <path d="M12 16 C10.8 12 9.5 10.5 5.5 9.5 C9.5 8.5 10.8 7 12 3 C13.2 7 14.5 8.5 18.5 9.5 C14.5 10.5 13.2 12 12 16 C11 17.5 7 18.5 3.5 19 C6 17.5 8.5 20.5 12 19 C15.5 17.5 18 20.5 20.5 19"/>
+      </svg>
+      <div class="name">站标 · 星浪</div><div class="en">STAR &amp; WAVE</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="btn-replay">重播全部</button>
+    <button id="btn-ism">进入主义页（只画存在主义）</button>
+    <button id="btn-achieve">解锁成就（只画站标）</button>
+  </div>
+
+  <p class="note">
+    三种触发：① 页面加载自动播放　② 进入主义页 <code>EmblemDraw.playOnIsmEnter(svg)</code><br>
+    ③ 解锁成就 <code>EmblemDraw.playOnAchievement(svg)</code>　·　截图冻结：地址后加 <code>?p=0.5</code>
+  </p>
+
+  <script src="emblem-draw.js"></script>
+  <script>
+    document.getElementById('btn-replay').addEventListener('click', function () {
+      EmblemDraw.playAll(document.getElementById('badges'), { delay: 0 });
+    });
+    document.getElementById('btn-ism').addEventListener('click', function () {
+      EmblemDraw.playOnIsmEnter(document.querySelector('#badges .badge svg'));
+    });
+    document.getElementById('btn-achieve').addEventListener('click', function () {
+      EmblemDraw.playOnAchievement(document.getElementById('achievement-emblem'));
+    });
+  </script>
+</body>
+</html>

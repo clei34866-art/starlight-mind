@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 斯多葛：一根完整石柱，柱头、柱身、基座 -->
+  <path d="M7.5 4.5 H16.5"/>
+  <path d="M8.5 4.5 L9.8 7 H14.2 L15.5 4.5"/>
+  <path d="M9.8 7 V18 H14.2 V7"/>
+  <path d="M12 7 V18"/>
+  <path d="M8.5 18 H15.5"/>
+  <path d="M8 20.5 H16"/>
+  <path d="M9.5 18 V20.5"/>
+  <path d="M14.5 18 V20.5"/>
+</svg>

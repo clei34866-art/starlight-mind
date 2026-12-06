@@ -14,13 +14,13 @@ export function IconButton({
   children,
   ...props
 }: IconButtonProps) {
-  const dim = size === 'sm' ? 'h-9 w-9 min-h-[36px] min-w-[36px]' : 'h-11 w-11 min-h-[44px] min-w-[44px]';
+  const dim = size === 'sm' ? 'h-9 w-9 min-h-[36px] min-w-[36px]' : 'h-10 w-10 min-h-[40px] min-w-[40px]';
   return (
     <button
       type="button"
-      className={`inline-flex cursor-pointer items-center justify-center rounded-full border transition duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--star)] disabled:cursor-not-allowed disabled:opacity-45 ${
+      className={`inline-flex cursor-pointer items-center justify-center rounded-[var(--radius-control)] border transition duration-200 ease-[var(--ease-standard)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)] disabled:cursor-not-allowed disabled:opacity-45 ${
         active
-          ? 'border-[var(--accent-sky-border)] bg-[var(--accent-sky-soft)] text-[var(--text-primary)]'
+          ? 'border-[var(--accent-gold-border)] bg-[var(--gold-veil)] text-[var(--text-primary)]'
           : 'border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
       } ${dim} ${className}`}
       {...props}

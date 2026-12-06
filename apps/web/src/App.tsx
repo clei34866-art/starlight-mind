@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import type { Manifest } from '@starlight/schema';
 import { GraphPageSkeleton, HeroPageSkeleton, SubPageSkeleton } from './components/PageSkeletons';
 import { WorldTransition } from './components/WorldTransition';
@@ -57,16 +57,30 @@ const SearchModal = lazy(() =>
   import('./components/SearchModal').then((m) => ({ default: m.SearchModal })),
 );
 
+function RouteThemeSync() {
+  const { pathname } = useLocation();
+  const theme = useUserStore((s) => s.theme);
+
+  useEffect(() => {
+    const resolved =
+      theme === 'auto'
+        ? pathname.startsWith('/sea')
+          ? 'sea'
+          : pathname.includes('/nihilism')
+            ? 'nihilism'
+            : 'sky'
+        : theme;
+    document.documentElement.setAttribute('data-theme', resolved);
+    document.documentElement.classList.add('dark');
+  }, [theme, pathname]);
+
+  return null;
+}
+
 export function App() {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchMounted, setSearchMounted] = useState(false);
-  const theme = useUserStore((s) => s.theme);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    document.documentElement.classList.toggle('dark', theme !== 'paper');
-  }, [theme]);
 
   useEffect(() => {
     void dataProvider.getManifest().then(setManifest);
@@ -99,6 +113,7 @@ export function App() {
 
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <RouteThemeSync />
       <Suspense fallback={<SubPageSkeleton />}>
         <Routes>
           <Route path="/" element={<CoverPage manifest={manifest} onOpenSearch={openSearch} />} />

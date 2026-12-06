@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI 装饰件 · 星空心灵美术包 v1.5</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(180deg, #0A0F24 0%, #1B2350 100%);
+    color: #F5F1E6;
+    font-family: Georgia, "Noto Serif CJK SC", "Songti SC", serif;
+    min-height: 100vh; padding: 48px 24px;
+  }
+  h1 { font-size: 26px; letter-spacing: .35em; font-weight: 400; text-align: center; }
+  h1 .gold { color: #D9A441; }
+  .sub { text-align: center; color: rgba(245,241,230,.55); font-size: 14px; margin-top: 10px; letter-spacing: .12em; }
+
+  /* --- 示例卡片 --- */
+  .card {
+    position: relative;
+    max-width: 620px; margin: 48px auto 0;
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(217,164,65,.28);
+    padding: 44px 48px 40px;
+  }
+  /* 四角角花：同一张 corner-flourish.svg，旋转复用 */
+  .corner { position: absolute; width: 34px; height: 34px; pointer-events: none; }
+  .corner.tl { top: 10px; left: 10px; }
+  .corner.tr { top: 10px; right: 10px; transform: rotate(90deg); }
+  .corner.br { bottom: 10px; right: 10px; transform: rotate(180deg); }
+  .corner.bl { bottom: 10px; left: 10px; transform: rotate(270deg); }
+
+  .card h2 { font-size: 22px; font-weight: 400; letter-spacing: .3em; text-align: center; }
+  .card .meta { text-align: center; color: rgba(245,241,230,.5); font-size: 13px; margin-top: 8px; letter-spacing: .15em; }
+  .divider { display: block; width: 100%; height: 12px; margin: 26px 0; }
+
+  /* 引文区：大引号 + 正文 */
+  .quote { display: flex; gap: 18px; align-items: flex-start; }
+  .quote-mark { width: 44px; height: 44px; flex: none; margin-top: 2px; opacity: .9; }
+  .quote p { font-size: 17px; line-height: 2; color: rgba(245,241,230,.92); }
+  .quote .from { display: block; margin-top: 14px; font-size: 13px; color: rgba(245,241,230,.55); letter-spacing: .15em; }
+  .body { font-size: 15px; line-height: 2.1; color: rgba(245,241,230,.8); margin-top: 6px; }
+
+  /* --- 三件套单件展示 --- */
+  .specs { max-width: 620px; margin: 40px auto 0; font-size: 13px; line-height: 2.1; color: rgba(245,241,230,.6); }
+  .specs code { color: #D9A441; font-size: 12px; }
+  .specs b { color: rgba(245,241,230,.85); font-weight: 400; }
+</style>
+</head>
+<body>
+  <h1>UI <span class="gold">装饰件</span>三件套</h1>
+  <p class="sub">金线分隔符 · 卡片角花 · 引文大引号 —— 金色 #D9A441 · 透明底</p>
+
+  <article class="card">
+    <img class="corner tl" src="../ui/corner-flourish.svg" alt="">
+    <img class="corner tr" src="../ui/corner-flourish.svg" alt="">
+    <img class="corner br" src="../ui/corner-flourish.svg" alt="">
+    <img class="corner bl" src="../ui/corner-flourish.svg" alt="">
+
+    <h2>存在主义</h2>
+    <p class="meta">EXISTENTIALISM · 哲学 · 星空世界</p>
+
+    <img class="divider" src="../ui/divider-star.svg" alt="">
+
+    <div class="quote">
+      <img class="quote-mark" src="../ui/quote-mark.svg" alt="引号">
+      <p>存在先于本质。人首先存在，遭遇自身，涌现于世界，然后才定义自身。
+        <span class="from">—— 萨特《存在主义是一种人道主义》</span>
+      </p>
+    </div>
+
+    <img class="divider" src="../ui/divider-star.svg" alt="">
+
+    <p class="body">存在主义不先给人一张说明书：没有预设的本质，没有写好的剧本。
+      自由不是礼物，是处境——每一次选择都在回答“我是谁”，而回答本身没有标准答案。</p>
+  </article>
+
+  <div class="specs">
+    <b>1 · divider-star.svg</b> —— 金线分隔符，中间一颗小四角星。横向拉伸用（<code>preserveAspectRatio="none"</code>，线条保粗细），直接 <code>&lt;img&gt;</code> 或 CSS 背景引用。<br>
+    <b>2 · corner-flourish.svg</b> —— 单个左上角花。卡片四角共用一张，右上 / 右下 / 左下分别旋转 <code>90° / 180° / 270°</code>。<br>
+    <b>3 · quote-mark.svg</b> —— 引文大引号，金线弯钩一对。放在引文段落左上方，宽 40–48px 为宜。
+  </div>
+</body>
+</html>

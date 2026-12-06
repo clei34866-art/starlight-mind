@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 行为主义：实验铃 -->
+  <path d="M12 5.5 V4"/>
+  <circle cx="12" cy="3.4" r="0.6" fill="#D9A441" stroke="none"/>
+  <path d="M12 5.5 C9 5.5 7.5 8.5 7.5 12 V14.5 H16.5 V12 C16.5 8.5 15 5.5 12 5.5 Z"/>
+  <path d="M5.5 14.5 H18.5"/>
+  <path d="M12 14.5 V16.5"/>
+  <circle cx="12" cy="17.8" r="0.9" fill="#D9A441" stroke="none"/>
+</svg>

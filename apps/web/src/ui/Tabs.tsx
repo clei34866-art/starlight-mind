@@ -19,7 +19,7 @@ export function Tabs<T extends string>({
   items,
   value,
   onChange,
-  world = 'sky',
+  world: _world = 'sky',
   ariaLabel = '分类选项卡',
   className = '',
 }: TabsProps<T>) {
@@ -40,15 +40,10 @@ export function Tabs<T extends string>({
       role="tablist"
       aria-label={ariaLabel}
       onKeyDown={handleKeyDown}
-      className={`inline-flex flex-wrap items-center gap-1 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-1 ${className}`}
+      className={`inline-flex flex-wrap items-center gap-1 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-1 ${className}`}
     >
       {items.map((item) => {
         const active = item.id === value;
-        const activeClass =
-          world === 'sea'
-            ? 'bg-[var(--accent-sea-soft)] text-[var(--text-primary)] border-[var(--accent-sea-border)]'
-            : 'bg-[var(--accent-sky-soft)] text-[var(--text-primary)] border-[var(--accent-sky-border)]';
-
         return (
           <button
             key={item.id}
@@ -56,15 +51,15 @@ export function Tabs<T extends string>({
             type="button"
             aria-selected={active}
             onClick={() => onChange(item.id)}
-            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] border px-3 text-[13px] transition duration-150 focus-visible:outline-2 focus-visible:outline-[var(--accent-sky)] ${
+            className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[var(--radius-control)] border px-3.5 text-[14px] transition duration-150 focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)] ${
               active
-                ? activeClass
+                ? 'border-[var(--accent-gold-border)] bg-[var(--gold-veil)] font-medium text-[var(--text-primary)]'
                 : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
             }`}
           >
             <span>{item.label}</span>
             {item.count !== undefined && (
-              <span className="font-mono text-[12px] text-[var(--text-muted)]">{item.count}</span>
+              <span className="num text-[14px] text-[var(--text-muted)]">{item.count}</span>
             )}
           </button>
         );

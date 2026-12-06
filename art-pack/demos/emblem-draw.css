@@ -1,0 +1,52 @@
+/* ============================================================
+   星空心灵 · 徽章描线动画 emblem-draw.css  (v1.5)
+   用法：给要描画的 <svg> 加 class="emblem-draw"，
+   再引入 emblem-draw.js，用 EmblemDraw.play(svg) 触发。
+   动画原理：JS 用 getTotalLength() 量每条 path 的长度，
+   设 stroke-dasharray / stroke-dashoffset 后过渡到 0，
+   金线就像一笔一笔画出来。
+   ------------------------------------------------------------
+   可调变量（在 svg 或父元素上覆盖）：
+     --draw-duration : 单条 path 的描画时长，默认 900ms
+     --draw-stagger  : 同一枚徽章内各 path 的起笔间隔，默认 160ms
+     --draw-easing   : 缓动，默认 cubic-bezier(.4, 0, .2, 1)
+   ============================================================ */
+
+.emblem-draw {
+  --draw-duration: 900ms;
+  --draw-stagger: 160ms;
+  --draw-easing: cubic-bezier(.4, 0, .2, 1);
+  overflow: visible; /* 描边端点不被裁掉 */
+}
+
+/* 待描画的线：dash 由 JS 写入行内样式，这里只管过渡 */
+.emblem-draw .draw-path {
+  transition: stroke-dashoffset var(--draw-duration) var(--draw-easing);
+  transition-delay: var(--path-delay, 0ms);
+}
+
+/* 实心圆点（门把手、铃铛坠等）不描线，描完淡入 */
+.emblem-draw .draw-dot {
+  opacity: 0;
+  transition: opacity 350ms ease;
+  transition-delay: var(--dot-delay, 0ms);
+}
+
+/* 描完态：圆点显现 */
+.emblem-draw.is-drawn .draw-dot {
+  opacity: 1;
+}
+
+/* 冻结帧（?p= 截图用）：关掉一切过渡，JS 直接写最终值 */
+.emblem-draw.no-transition .draw-path,
+.emblem-draw.no-transition .draw-dot {
+  transition: none !important;
+}
+
+/* 尊重系统的减弱动效设置：直接出完成态 */
+@media (prefers-reduced-motion: reduce) {
+  .emblem-draw .draw-path,
+  .emblem-draw .draw-dot {
+    transition: none !important;
+  }
+}

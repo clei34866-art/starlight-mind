@@ -46,15 +46,15 @@ export function DesignSystemPage() {
               返回封面
             </Button>
             <h1 className="font-serif-display mt-2 text-[32px] font-bold">
-              星空心灵 v2.0 设计系统
+              星空心灵 v3.0 设计系统
             </h1>
             <p className="mt-1 text-[15px] text-[var(--text-secondary)]">
-              统一色彩、字号阶梯、圆角规格、动效节拍与 14 个可复用 UI 组件验收台
+              统一美术包 v1.5.1 色板、字号阶梯、圆角规格、动效节拍与可复用 UI 组件验收台
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            {(['sky', 'sea', 'paper'] as ThemeMode[]).map((t) => (
+            {(['sky', 'sea', 'nihilism'] as ThemeMode[]).map((t) => (
               <Button
                 key={t}
                 variant={theme === t ? 'primary' : 'secondary'}
@@ -62,7 +62,7 @@ export function DesignSystemPage() {
                 size="sm"
                 onClick={() => setTheme(t)}
               >
-                {t === 'sky' ? '星空暗色' : t === 'sea' ? '深海暗色' : '纸质阅读'}
+                {t === 'sky' ? '星空紫蓝' : t === 'sea' ? '深海青绿' : '虚无深空'}
               </Button>
             ))}
           </div>
@@ -73,10 +73,10 @@ export function DesignSystemPage() {
           <h2 className="font-serif-display text-[24px] font-semibold">色彩令牌与双界色阶</h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {[
-              { label: '星空底色 Sky Bg', hex: DESIGN_TOKENS.colors.sky.bg },
-              { label: '星空金 Sky Accent', hex: DESIGN_TOKENS.colors.sky.accent },
-              { label: '深海底色 Sea Bg', hex: DESIGN_TOKENS.colors.sea.bg },
-              { label: '深海青 Sea Accent', hex: DESIGN_TOKENS.colors.sea.accent },
+              { label: '星空深底 Sky Obsidian', hex: DESIGN_TOKENS.colors.sky.obsidian },
+              { label: '统一古铜金 Gold', hex: DESIGN_TOKENS.colors.gold.primary },
+              { label: '深海深底 Sea Abyss', hex: DESIGN_TOKENS.colors.sea.abyss },
+              { label: '亮金高光 Gold Bright', hex: DESIGN_TOKENS.colors.gold.bright },
             ].map((sw) => (
               <Card key={sw.label} className="p-4">
                 <div

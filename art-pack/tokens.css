@@ -1,0 +1,144 @@
+/* ============================================================
+   星空心灵 · 设计令牌 tokens.css  (v1.5.1 · 静谧星象仪古籍版画体系)
+   100% 向后兼容 v1.4 全部变量，并升级三阶古铜金、典藏纸面层级、
+   真颗粒铜版排线覆盖层与文字暗区安全护栏工具类。
+   原 v2.0 星空金 #E4B363、深海青 #5CE1E6 已彻底作废。
+   ============================================================ */
+
+:root {
+  /* === 1. 双世界底色（兼容 v1.4 原令牌） === */
+  --bg-sky-deep: #0A0F24;
+  --bg-sky-light: #1B2350;
+  --bg-sky-obsidian: #070B1A;
+  --bg-sky-gradient: linear-gradient(180deg, #070B1A 0%, #0A0F24 42%, #1B2350 100%);
+
+  --bg-sea-deep: #04141C;
+  --bg-sea-light: #0B3D44;
+  --bg-sea-abyss: #030F15;
+  --bg-sea-gradient: linear-gradient(180deg, #030F15 0%, #04141C 45%, #0B3D44 100%);
+
+  --bg-nihilism: #05070F;
+
+  /* === 2. 三阶古铜金（唯一强调色家族） === */
+  --accent-gold: #D9A441;
+  --accent-gold-light: #E8C47A;
+  --gold-bright: #F2DCA8;                         /* 极细高光、四角星尖、活跃态 */
+  --gold-antique: #9A7432;                        /* 星象仪刻度、次级细线、静谧元信息 */
+  --accent-gold-border: rgba(217, 164, 65, 0.28); /* 标准卡片外框 */
+  --gold-hairline: rgba(217, 164, 65, 0.18);      /* 典籍内框与弱分隔线 */
+  --accent-gold-glow: rgba(217, 164, 65, 0.32);   /* 克制边缘微光 */
+  --gold-veil: rgba(217, 164, 65, 0.07);          /* 悬停/选中浅金浸润 */
+
+  /* === 3. 宣纸米白字阶 === */
+  --text-ivory: #F5F1E6;
+  --text-ivory-body: rgba(245, 241, 230, 0.86);
+  --text-ivory-muted: rgba(245, 241, 230, 0.60);
+  --text-ivory-subtle: rgba(245, 241, 230, 0.42);
+
+  /* === 4. 古籍暗面容器层级 === */
+  --surface-folio: rgba(8, 12, 28, 0.62);
+  --surface-folio-hover: rgba(12, 18, 40, 0.76);
+  --surface-folio-sea: rgba(4, 18, 25, 0.64);
+  --surface-shadow: 0 24px 64px rgba(2, 4, 12, 0.58);
+
+  /* === 5. 排版与字距 === */
+  --font-display: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+  --font-body: "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", "Hiragino Sans GB", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --tracking-display: 0.32em;
+  --tracking-caption: 0.18em;
+
+  /* === 6. 两种画法统一参数（DESIGN.md 四之二：6%–10%） === */
+  --engraving-overlay-opacity: 0.08;
+  --grain-overlay-opacity: 0.055;
+  --radius-folio: 2px;
+}
+
+/* ------------------------------------------------------------
+   工具类 1：壁纸铜版排线 + 细胶片颗粒统一覆盖层
+   直接叠在全屏壁纸或视差容器最上层，把厚涂插画拉向古籍版画质感
+   ------------------------------------------------------------ */
+.wallpaper-engraving-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--engraving-overlay-opacity);
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(217, 164, 65, 0.52) 0px,
+      rgba(217, 164, 65, 0.52) 0.75px,
+      transparent 0.75px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(245, 241, 230, 0.22) 0px,
+      rgba(245, 241, 230, 0.22) 0.5px,
+      transparent 0.5px,
+      transparent 13px
+    );
+  mix-blend-mode: screen;
+}
+
+.wallpaper-grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-overlay-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ------------------------------------------------------------
+   工具类 2：构图暗区文字护栏（配合 DESIGN.md 第五条使用）
+   ------------------------------------------------------------ */
+.safe-zone-desktop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(6, 10, 24, 0.62) 0%, rgba(6, 10, 24, 0.26) 36%, rgba(6, 10, 24, 0) 62%);
+}
+
+.safe-zone-mobile {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 12, 22, 0.66) 0%, rgba(4, 12, 22, 0.22) 38%, rgba(4, 12, 22, 0) 58%);
+}
+
+/* ------------------------------------------------------------
+   工具类 3：典籍卡片容器（双细线边框 + 微磨砂静谧暗底）
+   ------------------------------------------------------------ */
+.folio-card {
+  position: relative;
+  background: var(--surface-folio);
+  border: 1px solid var(--accent-gold-border);
+  border-radius: var(--radius-folio);
+  box-shadow: var(--surface-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.folio-card::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--gold-hairline);
+  pointer-events: none;
+}
+
+@keyframes astrolabe-slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.astrolabe-ambient {
+  animation: astrolabe-slow-spin 180s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astrolabe-ambient {
+    animation: none;
+  }
+}

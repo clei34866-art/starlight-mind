@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="#D9A441" stroke-linecap="round">
+  <!-- v1.5 星象仪背景刻度环：用于专题页底纹、载入态或慢速 CSS 旋转装饰 -->
+  <circle cx="120" cy="120" r="108" stroke-width="0.65" opacity="0.45"/>
+  <circle cx="120" cy="120" r="98" stroke-width="0.45" stroke-dasharray="2 5" opacity="0.35"/>
+  <circle cx="120" cy="120" r="76" stroke-width="0.5" opacity="0.28"/>
+  <ellipse cx="120" cy="120" rx="108" ry="42" transform="rotate(-24 120 120)" stroke-width="0.45" opacity="0.24"/>
+  <ellipse cx="120" cy="120" rx="108" ry="42" transform="rotate(24 120 120)" stroke-width="0.45" opacity="0.18"/>
+  <line x1="220.00" y1="120.00" x2="228.00" y2="120.00" stroke-width="0.9" opacity="0.75"/>
+  <line x1="221.91" y1="147.31" x2="224.32" y2="147.95" stroke-width="0.5" opacity="0.42"/>
+  <line x1="211.37" y1="172.75" x2="213.53" y2="174.00" stroke-width="0.5" opacity="0.42"/>
+  <line x1="192.83" y1="192.83" x2="196.37" y2="196.37" stroke-width="0.5" opacity="0.42"/>
+  <line x1="172.75" y1="211.37" x2="174.00" y2="213.53" stroke-width="0.5" opacity="0.42"/>
+  <line x1="147.31" y1="221.91" x2="147.95" y2="224.32" stroke-width="0.5" opacity="0.42"/>
+  <line x1="120.00" y1="220.00" x2="120.00" y2="228.00" stroke-width="0.9" opacity="0.75"/>
+  <line x1="92.69" y1="221.91" x2="92.05" y2="224.32" stroke-width="0.5" opacity="0.42"/>
+  <line x1="67.25" y1="211.37" x2="66.00" y2="213.53" stroke-width="0.5" opacity="0.42"/>
+  <line x1="47.17" y1="192.83" x2="43.63" y2="196.37" stroke-width="0.5" opacity="0.42"/>
+  <line x1="28.63" y1="172.75" x2="26.47" y2="174.00" stroke-width="0.5" opacity="0.42"/>
+  <line x1="18.09" y1="147.31" x2="15.68" y2="147.95" stroke-width="0.5" opacity="0.42"/>
+  <line x1="20.00" y1="120.00" x2="12.00" y2="120.00" stroke-width="0.9" opacity="0.75"/>
+  <line x1="18.09" y1="92.69" x2="15.68" y2="92.05" stroke-width="0.5" opacity="0.42"/>
+  <line x1="28.63" y1="67.25" x2="26.47" y2="66.00" stroke-width="0.5" opacity="0.42"/>
+  <line x1="47.17" y1="47.17" x2="43.63" y2="43.63" stroke-width="0.5" opacity="0.42"/>
+  <line x1="67.25" y1="28.63" x2="66.00" y2="26.47" stroke-width="0.5" opacity="0.42"/>
+  <line x1="92.69" y1="18.09" x2="92.05" y2="15.68" stroke-width="0.5" opacity="0.42"/>
+  <line x1="120.00" y1="20.00" x2="120.00" y2="12.00" stroke-width="0.9" opacity="0.75"/>
+  <line x1="147.31" y1="18.09" x2="147.95" y2="15.68" stroke-width="0.5" opacity="0.42"/>
+  <line x1="172.75" y1="28.63" x2="174.00" y2="26.47" stroke-width="0.5" opacity="0.42"/>
+  <line x1="192.83" y1="47.17" x2="196.37" y2="43.63" stroke-width="0.5" opacity="0.42"/>
+  <line x1="211.37" y1="67.25" x2="213.53" y2="66.00" stroke-width="0.5" opacity="0.42"/>
+  <line x1="221.91" y1="92.69" x2="224.32" y2="92.05" stroke-width="0.5" opacity="0.42"/>
+  <path d="M120 8 L121.3 11.7 L125 13 L121.3 14.3 L120 18 L118.7 14.3 L115 13 L118.7 11.7 Z" fill="#E8C47A" stroke="none" opacity="0.85"/>
+  <circle cx="120" cy="227" r="1.4" fill="#D9A441" stroke="none" opacity="0.7"/>
+  <circle cx="13" cy="120" r="1.4" fill="#D9A441" stroke="none" opacity="0.7"/>
+  <circle cx="227" cy="120" r="1.4" fill="#D9A441" stroke="none" opacity="0.7"/>
+</svg>

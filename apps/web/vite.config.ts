@@ -12,7 +12,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,webp}'],
+        globPatterns: ['**/*.{js,css,html}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
@@ -28,12 +28,12 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: /\/media\/wallpapers\/.*\.webp$/,
+            urlPattern: /\/art-pack\/.*\.(webp|svg|png)$/,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'starlight-wallpaper-webp',
+              cacheName: 'starlight-art-pack-v151',
               expiration: {
-                maxEntries: 24,
+                maxEntries: 120,
                 maxAgeSeconds: 60 * 60 * 24 * 30,
               },
             },
@@ -43,15 +43,15 @@ export default defineConfig({
       manifest: {
         name: '星空心灵 · 心理学与哲学知识星海',
         short_name: '星空心灵',
-        description: '哲学在星空，心理学在深海 · 用 10 分钟理解一个主义，用一个学期读完一条路径。',
+        description: '哲学在星空，心理学在深海 · 用 10 分钟读懂一个主义。',
         theme_color: '#070B1A',
         background_color: '#070B1A',
         display: 'standalone',
         icons: [
           {
-            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23070b1a'/%3E%3Cpath d='M96 24l14.4 57.6L168 96l-57.6 14.4L96 168l-14.4-57.6L24 96l57.6-14.4z' fill='%23e4b363'/%3E%3C/svg%3E",
-            sizes: '192x192',
-            type: 'image/svg+xml',
+            src: './art-pack/brand/icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
           },
         ],
       },

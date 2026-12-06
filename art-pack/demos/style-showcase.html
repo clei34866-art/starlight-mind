@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>视觉体系总览 · 星空心灵美术包 v1.5</title>
+<link rel="icon" type="image/svg+xml" href="../brand/favicon.svg">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg-sky-gradient);
+    color: var(--text-ivory);
+    font-family: var(--font-body);
+    position: relative;
+    overflow-x: hidden;
+    transition: background 0.7s ease;
+  }
+  body[data-world="sea"] { background: var(--bg-sea-gradient); }
+  body[data-world="nihilism"] { background: radial-gradient(circle at 50% 25%, #0D1120 0%, var(--bg-nihilism) 70%); }
+
+  .bg-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .astrolabe-bg {
+    position: fixed; right: -120px; top: -100px; width: 520px; height: 520px;
+    opacity: 0.28; pointer-events: none; z-index: 0;
+  }
+
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 1060px; margin: 0 auto; padding: 52px 24px 80px;
+  }
+  header { text-align: center; margin-bottom: 44px; }
+  .logo-img { width: 144px; height: auto; display: block; margin: 0 auto 14px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.28em;
+    color: var(--accent-gold-light); text-transform: uppercase; opacity: 0.85;
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 400; font-size: 30px;
+    letter-spacing: var(--tracking-display); text-indent: var(--tracking-display);
+    margin: 14px 0 12px;
+  }
+  .lead { font-size: 14px; color: var(--text-ivory-muted); letter-spacing: 0.14em; }
+
+  .switcher {
+    display: inline-flex; gap: 10px; margin-top: 26px; padding: 6px;
+    border: 1px solid var(--gold-hairline); background: rgba(6, 10, 24, 0.55);
+  }
+  .switcher button {
+    background: transparent; border: 1px solid transparent; color: var(--text-ivory-muted);
+    font-family: var(--font-display); font-size: 13px; letter-spacing: 0.18em;
+    padding: 8px 18px; cursor: pointer; transition: all 0.25s ease;
+  }
+  .switcher button.active, .switcher button:hover {
+    border-color: var(--accent-gold-border); color: var(--gold-bright);
+    background: var(--gold-veil);
+  }
+
+  .section-title {
+    display: flex; align-items: center; gap: 16px;
+    margin: 46px 0 22px; font-family: var(--font-display); font-size: 16px;
+    font-weight: 400; letter-spacing: 0.26em; color: var(--accent-gold-light);
+  }
+  .section-title img { flex: 1; height: 14px; opacity: 0.78; }
+
+  /* 1. 典籍引文卡片 */
+  .quote-card { padding: 48px 54px 44px; max-width: 760px; margin: 0 auto; }
+  .corner { position: absolute; width: 34px; height: 34px; pointer-events: none; z-index: 2; }
+  .corner.tl { top: 10px; left: 10px; }
+  .corner.tr { top: 10px; right: 10px; transform: rotate(90deg); }
+  .corner.br { bottom: 10px; right: 10px; transform: rotate(180deg); }
+  .corner.bl { bottom: 10px; left: 10px; transform: rotate(270deg); }
+
+  .card-head { text-align: center; }
+  .card-head img.emblem { width: 42px; height: 42px; margin-bottom: 10px; }
+  .card-head h2 { font-family: var(--font-display); font-weight: 400; font-size: 24px; letter-spacing: 0.34em; text-indent: 0.34em; }
+  .card-head .meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; color: var(--text-ivory-subtle); margin-top: 6px; }
+  .divider { display: block; width: 100%; height: 14px; margin: 24px 0; }
+  .quote-row { display: flex; gap: 18px; align-items: flex-start; }
+  .quote-row img { width: 40px; height: auto; flex: none; margin-top: 4px; opacity: 0.9; }
+  .quote-row p { font-size: 17px; line-height: 2.05; color: var(--text-ivory-body); }
+  .quote-row .from { display: block; margin-top: 12px; font-size: 13px; color: var(--accent-gold-light); letter-spacing: 0.16em; opacity: 0.85; }
+
+  /* 2. 肖像校准版 vs 典藏首字占位卡 */
+  .gallery {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 26px; align-items: start;
+  }
+  .portrait-card {
+    position: relative; aspect-ratio: 2 / 3; overflow: hidden;
+    background: #080D22; box-shadow: var(--surface-shadow);
+  }
+  .portrait-card img.photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .portrait-card img.frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+  .portrait-caption {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    padding: 36px 16px 18px; text-align: center;
+    background: linear-gradient(180deg, rgba(7,11,26,0) 0%, rgba(7,11,26,0.88) 72%, rgba(7,11,26,0.96) 100%);
+  }
+  .portrait-caption .cn { font-family: var(--font-display); font-size: 16px; letter-spacing: 0.22em; }
+  .portrait-caption .tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--accent-gold-light); margin-top: 4px; opacity: 0.85; }
+
+  /* 典藏首字占位卡（5位在世/待补学者） */
+  .fallback-overlay {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding-bottom: 42px;
+  }
+  .fallback-initial {
+    font-family: Georgia, "Noto Serif", serif; font-size: 56px; font-weight: 400;
+    color: var(--gold-bright); line-height: 1; text-shadow: 0 0 24px rgba(217,164,65,0.28);
+  }
+  .fallback-emblem { width: 28px; height: 28px; margin-top: 12px; opacity: 0.9; }
+
+  /* 3. 令牌色卡 */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 14px; }
+  .swatch { padding: 14px; border: 1px solid var(--gold-hairline); background: rgba(6,10,24,0.48); }
+  .swatch .chip { height: 42px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.1); }
+  .swatch .name { font-size: 12px; letter-spacing: 0.1em; }
+  .swatch .hex { font-family: var(--font-mono); font-size: 11px; color: var(--text-ivory-subtle); margin-top: 3px; }
+
+  /* 4. OG 与 Favicon 门面预览 */
+  .brand-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: stretch; }
+  .brand-box { padding: 20px; }
+  .brand-box img.og { width: 100%; height: auto; display: block; border: 1px solid var(--gold-hairline); }
+  .icon-row { display: flex; align-items: center; justify-content: center; gap: 20px; height: 100%; flex-wrap: wrap; }
+  .icon-item { text-align: center; }
+  .icon-item img { display: block; margin: 0 auto 8px; border-radius: 16%; border: 1px solid var(--gold-hairline); }
+  .icon-item span { font-family: var(--font-mono); font-size: 11px; color: var(--text-ivory-subtle); }
+
+  @media (max-width: 720px) {
+    .quote-card { padding: 36px 24px 32px; }
+    .brand-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-world="sky">
+  <div class="bg-layer">
+    <div class="wallpaper-engraving-overlay"></div>
+    <div class="wallpaper-grain-overlay"></div>
+  </div>
+  <img class="astrolabe-bg astrolabe-ambient" src="../ui/astrolabe-ring.svg" alt="">
+
+  <main class="wrap">
+    <header>
+      <img class="logo-img" src="../logo/logo.svg" alt="星空心灵">
+      <div class="eyebrow">ART PACK v1.5 · NOCTURNAL ASTROLABE FOLIO</div>
+      <h1>静谧星象仪 · 古籍铜版画体系</h1>
+      <p class="lead">三阶古铜金 × 典籍双线框 × 肖像统一校色 × 完整门面资产</p>
+      <div class="switcher" role="tablist" aria-label="切换世界底色">
+        <button class="active" data-set-world="sky">仰望星空 · 哲学</button>
+        <button data-set-world="sea">潜入大海 · 心理学</button>
+        <button data-set-world="nihilism">虚无深空</button>
+      </div>
+    </header>
+
+    <div class="section-title">
+      <span>01 · 典籍引文卡片</span>
+      <img src="../ui/divider-star.svg" alt="">
+    </div>
+    <article class="folio-card quote-card">
+      <img class="corner tl" src="../ui/corner-flourish.svg" alt="">
+      <img class="corner tr" src="../ui/corner-flourish.svg" alt="">
+      <img class="corner br" src="../ui/corner-flourish.svg" alt="">
+      <img class="corner bl" src="../ui/corner-flourish.svg" alt="">
+      <div class="card-head">
+        <img class="emblem" src="../emblems/emblem-existentialism-hero.svg" alt="">
+        <h2>存在主义</h2>
+        <div class="meta">EXISTENTIALISM · SKY WORLD · FOLIO SPECIMEN</div>
+      </div>
+      <img class="divider" src="../ui/divider-star.svg" alt="">
+      <div class="quote-row">
+        <img src="../ui/quote-mark.svg" alt="">
+        <p>存在先于本质。人首先存在，遭遇自身，涌现于世界，然后才定义自身。
+          <span class="from">—— 让-保罗·萨特《存在主义是一种人道主义》</span>
+        </p>
+      </div>
+    </article>
+
+    <div class="section-title">
+      <span>02 · 肖像校色与典藏首字卡（统一 2:3 铜版画框）</span>
+      <img src="../ui/divider-star.svg" alt="">
+    </div>
+    <section class="gallery">
+      <div class="portrait-card">
+        <img class="photo" src="../portraits/camus-portrait.webp" alt="加缪">
+        <img class="frame" src="../ui/portrait-frame.svg" alt="">
+        <div class="portrait-caption">
+          <div class="cn">阿尔贝·加缪</div>
+          <div class="tag">v1.5 提亮校准 · EXISTENTIALISM</div>
+        </div>
+      </div>
+      <div class="portrait-card">
+        <img class="photo" src="../portraits/albert-bandura-portrait.webp" alt="班杜拉">
+        <img class="frame" src="../ui/portrait-frame.svg" alt="">
+        <div class="portrait-caption">
+          <div class="cn">阿尔伯特·班杜拉</div>
+          <div class="tag">v1.5 暖偏/暗角校准 · BEHAVIORISM</div>
+        </div>
+      </div>
+      <div class="portrait-card">
+        <img class="photo" src="../portraits/zeno-portrait.webp" alt="芝诺">
+        <img class="frame" src="../ui/portrait-frame.svg" alt="">
+        <div class="portrait-caption">
+          <div class="cn">季蒂昂的芝诺</div>
+          <div class="tag">v1.5 边缘黑场压实 · STOICISM</div>
+        </div>
+      </div>
+      <div class="portrait-card">
+        <img class="photo" src="../ui/card-fallback-bg.svg" alt="塞利格曼典藏首字卡">
+        <div class="fallback-overlay">
+          <div class="fallback-initial">S</div>
+          <img class="fallback-emblem" src="../emblems/emblem-positive-psychology-hero.svg" alt="">
+        </div>
+        <img class="frame" src="../ui/portrait-frame.svg" alt="">
+        <div class="portrait-caption">
+          <div class="cn">马丁·塞利格曼</div>
+          <div class="tag">在世学者 · 典藏首字卡</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-title">
+      <span>03 · 三阶古铜金与双世界色板</span>
+      <img src="../ui/divider-star.svg" alt="">
+    </div>
+    <section class="swatches">
+      <div class="swatch"><div class="chip" style="background:linear-gradient(135deg,#070B1A,#1B2350)"></div><div class="name">星空深靛</div><div class="hex">#0A0F24 → #1B2350</div></div>
+      <div class="swatch"><div class="chip" style="background:linear-gradient(135deg,#030F15,#0B3D44)"></div><div class="name">深海青渊</div><div class="hex">#04141C → #0B3D44</div></div>
+      <div class="swatch"><div class="chip" style="background:#05070F"></div><div class="name">虚无近黑</div><div class="hex">#05070F</div></div>
+      <div class="swatch"><div class="chip" style="background:#F2DCA8"></div><div class="name">亮金高光</div><div class="hex">#F2DCA8</div></div>
+      <div class="swatch"><div class="chip" style="background:#D9A441"></div><div class="name">统一古铜金</div><div class="hex">#D9A441</div></div>
+      <div class="swatch"><div class="chip" style="background:#9A7432"></div><div class="name">静谧暗金</div><div class="hex">#9A7432</div></div>
+    </section>
+
+    <div class="section-title">
+      <span>04 · 站点门面资产（OG 分享图 &amp; 图标）</span>
+      <img src="../ui/divider-star.svg" alt="">
+    </div>
+    <section class="brand-grid">
+      <div class="folio-card brand-box">
+        <img class="og" src="../brand/og-cover.webp" alt="星空心灵 OG 分享图">
+      </div>
+      <div class="folio-card brand-box">
+        <div class="icon-row">
+          <div class="icon-item">
+            <img src="../brand/apple-touch-icon.png" width="90" height="90" alt="Apple Touch Icon">
+            <span>180×180</span>
+          </div>
+          <div class="icon-item">
+            <img src="../brand/favicon.svg" width="48" height="48" alt="Favicon">
+            <span>favicon.svg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('[data-set-world]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.body.setAttribute('data-world', btn.getAttribute('data-set-world'));
+        document.querySelectorAll('[data-set-world]').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

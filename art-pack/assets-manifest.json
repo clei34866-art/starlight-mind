@@ -1,0 +1,269 @@
+{
+  "version": "1.5.1",
+  "spec": "DESIGN.md",
+  "tokens": "tokens.css",
+  "logo": {
+    "full": "logo/logo.svg",
+    "mark": "emblems/mark-star-wave.svg",
+    "markHero": "emblems/mark-star-wave-hero.svg"
+  },
+  "ui": {
+    "cornerFlourish": "ui/corner-flourish.svg",
+    "dividerStar": "ui/divider-star.svg",
+    "quoteMark": "ui/quote-mark.svg",
+    "astrolabeRing": "ui/astrolabe-ring.svg",
+    "portraitFrame": "ui/portrait-frame.svg",
+    "cardFallbackBg": "ui/card-fallback-bg.svg"
+  },
+  "isms": [
+    {
+      "id": "existentialism",
+      "name": "存在主义",
+      "world": "sky",
+      "emblem": "emblems/emblem-existentialism.svg",
+      "emblemHero": "emblems/emblem-existentialism-hero.svg",
+      "wallpapers": {
+        "desktop": "wallpapers/desktop/existentialism-desktop.webp",
+        "mobile": "wallpapers/mobile/existentialism-mobile.webp"
+      },
+      "parallax": {
+        "layers": [
+          "far",
+          "mid",
+          "near"
+        ],
+        "desktop": {
+          "far": "parallax/desktop/existentialism-far.webp",
+          "mid": "parallax/desktop/existentialism-mid.webp",
+          "near": "parallax/desktop/existentialism-near.webp"
+        },
+        "mobile": {
+          "far": "parallax/mobile/existentialism-far.webp",
+          "mid": "parallax/mobile/existentialism-mid.webp",
+          "near": "parallax/mobile/existentialism-near.webp"
+        }
+      }
+    },
+    {
+      "id": "stoicism",
+      "name": "斯多葛主义",
+      "world": "sky",
+      "emblem": "emblems/emblem-stoicism.svg",
+      "emblemHero": "emblems/emblem-stoicism-hero.svg",
+      "wallpapers": {
+        "desktop": "wallpapers/desktop/stoicism-desktop.webp",
+        "mobile": "wallpapers/mobile/stoicism-mobile.webp"
+      },
+      "parallax": {
+        "layers": [
+          "far",
+          "mid",
+          "near"
+        ],
+        "desktop": {
+          "far": "parallax/desktop/stoicism-far.webp",
+          "mid": "parallax/desktop/stoicism-mid.webp",
+          "near": "parallax/desktop/stoicism-near.webp"
+        },
+        "mobile": {
+          "far": "parallax/mobile/stoicism-far.webp",
+          "mid": "parallax/mobile/stoicism-mid.webp",
+          "near": "parallax/mobile/stoicism-near.webp"
+        }
+      }
+    },
+    {
+      "id": "nihilism",
+      "name": "虚无主义",
+      "world": "sky",
+      "emblem": "emblems/emblem-nihilism.svg",
+      "emblemHero": "emblems/emblem-nihilism-hero.svg",
+      "wallpapers": {
+        "desktop": "wallpapers/desktop/nihilism-desktop.webp",
+        "mobile": "wallpapers/mobile/nihilism-mobile.webp"
+      },
+      "parallax": {
+        "layers": [
+          "far",
+          "near"
+        ],
+        "note": "虚无主义刻意采用两层视差（无 mid 中景层），前端请读取 layers 数组渲染，避免请求 mid 报 404",
+        "desktop": {
+          "far": "parallax/desktop/nihilism-far.webp",
+          "near": "parallax/desktop/nihilism-near.webp"
+        },
+        "mobile": {
+          "far": "parallax/mobile/nihilism-far.webp",
+          "near": "parallax/mobile/nihilism-near.webp"
+        }
+      }
+    },
+    {
+      "id": "psychoanalysis",
+      "name": "精神分析",
+      "world": "sea",
+      "emblem": "emblems/emblem-psychoanalysis.svg",
+      "emblemHero": "emblems/emblem-psychoanalysis-hero.svg",
+      "wallpapers": {
+        "desktop": "wallpapers/desktop/psychoanalysis-desktop.webp",
+        "mobile": "wallpapers/mobile/psychoanalysis-mobile.webp"
+      },
+      "parallax": {
+        "layers": [
+          "far",
+          "mid",
+          "near"
+        ],
+        "desktop": {
+          "far": "parallax/desktop/psychoanalysis-far.webp",
+          "mid": "parallax/desktop/psychoanalysis-mid.webp",
+          "near": "parallax/desktop/psychoanalysis-near.webp"
+        },
+        "mobile": {
+          "far": "parallax/mobile/psychoanalysis-far.webp",
+          "mid": "parallax/mobile/psychoanalysis-mid.webp",
+          "near": "parallax/mobile/psychoanalysis-near.webp"
+        }
+      }
+    },
+    {
+      "id": "behaviorism",
+      "name": "行为主义",
+      "world": "sea",
+      "emblem": "emblems/emblem-behaviorism.svg",
+      "emblemHero": "emblems/emblem-behaviorism-hero.svg",
+      "wallpapers": {
+        "desktop": "wallpapers/desktop/behaviorism-desktop.webp",
+        "mobile": "wallpapers/mobile/behaviorism-mobile.webp"
+      },
+      "parallax": {
+        "layers": [
+          "far",
+          "mid",
+          "near"
+        ],
+        "desktop": {
+          "far": "parallax/desktop/behaviorism-far.webp",
+          "mid": "parallax/desktop/behaviorism-mid.webp",
+          "near": "parallax/desktop/behaviorism-near.webp"
+        },
+        "mobile": {
+          "far": "parallax/mobile/behaviorism-far.webp",
+          "mid": "parallax/mobile/behaviorism-mid.webp",
+          "near": "parallax/mobile/behaviorism-near.webp"
+        }
+      }
+    },
+    {
+      "id": "positive-psychology",
+      "name": "积极心理学",
+      "world": "sea",
+      "emblem": "emblems/emblem-positive-psychology.svg",
+      "emblemHero": "emblems/emblem-positive-psychology-hero.svg",
+      "wallpapers": {
+        "desktop": "wallpapers/desktop/positive-psychology-desktop.webp",
+        "mobile": "wallpapers/mobile/positive-psychology-mobile.webp"
+      },
+      "parallax": {
+        "layers": [
+          "far",
+          "mid",
+          "near"
+        ],
+        "desktop": {
+          "far": "parallax/desktop/positive-psychology-far.webp",
+          "mid": "parallax/desktop/positive-psychology-mid.webp",
+          "near": "parallax/desktop/positive-psychology-near.webp"
+        },
+        "mobile": {
+          "far": "parallax/mobile/positive-psychology-far.webp",
+          "mid": "parallax/mobile/positive-psychology-mid.webp",
+          "near": "parallax/mobile/positive-psychology-near.webp"
+        }
+      }
+    }
+  ],
+  "portraits": {
+    "albert-bandura": "portraits/albert-bandura-portrait.webp",
+    "anna-freud": "portraits/anna-freud-portrait.webp",
+    "arthur-schopenhauer": "portraits/arthur-schopenhauer-portrait.webp",
+    "beauvoir": "portraits/beauvoir-portrait.webp",
+    "camus": "portraits/camus-portrait.webp",
+    "carl-jung": "portraits/carl-jung-portrait.webp",
+    "chrysippus": "portraits/chrysippus-portrait.webp",
+    "donald-winnicott": "portraits/donald-winnicott-portrait.webp",
+    "edward-thorndike": "portraits/edward-thorndike-portrait.webp",
+    "edward-tolman": "portraits/edward-tolman-portrait.webp",
+    "emil-cioran": "portraits/emil-cioran-portrait.webp",
+    "epictetus": "portraits/epictetus-portrait.webp",
+    "freud": "portraits/freud-portrait.webp",
+    "friedrich-jacobi": "portraits/friedrich-jacobi-portrait.webp",
+    "gorgias": "portraits/gorgias-portrait.webp",
+    "heidegger": "portraits/heidegger-portrait.webp",
+    "ivan-pavlov": "portraits/ivan-pavlov-portrait.webp",
+    "ivan-turgenev": "portraits/ivan-turgenev-portrait.webp",
+    "jacques-lacan": "portraits/jacques-lacan-portrait.webp",
+    "john-watson": "portraits/john-watson-portrait.webp",
+    "kierkegaard": "portraits/kierkegaard-portrait.webp",
+    "marcus-aurelius": "portraits/marcus-aurelius-portrait.webp",
+    "maslow": "portraits/maslow-portrait.webp",
+    "melanie-klein": "portraits/melanie-klein-portrait.webp",
+    "mihaly-csikszentmihalyi": "portraits/mihaly-csikszentmihalyi-portrait.webp",
+    "musonius-rufus": "portraits/musonius-rufus-portrait.webp",
+    "nietzsche": "portraits/nietzsche-portrait.webp",
+    "sartre": "portraits/sartre-portrait.webp",
+    "seneca": "portraits/seneca-portrait.webp",
+    "skinner": "portraits/skinner-portrait.webp",
+    "zeno": "portraits/zeno-portrait.webp"
+  },
+  "portraitFallbacks": [
+    {
+      "slug": "martin-seligman",
+      "name": "马丁·塞利格曼",
+      "ism": "positive-psychology",
+      "reason": "living",
+      "mode": "emblem-initial",
+      "initial": "S"
+    },
+    {
+      "slug": "barbara-fredrickson",
+      "name": "芭芭拉·弗雷德里克森",
+      "ism": "positive-psychology",
+      "reason": "living",
+      "mode": "emblem-initial",
+      "initial": "F"
+    },
+    {
+      "slug": "carol-dweck",
+      "name": "卡罗尔·德韦克",
+      "ism": "positive-psychology",
+      "reason": "living",
+      "mode": "emblem-initial",
+      "initial": "D"
+    },
+    {
+      "slug": "christopher-peterson",
+      "name": "克里斯托弗·彼得森",
+      "ism": "positive-psychology",
+      "reason": "pending-deceased",
+      "mode": "emblem-initial",
+      "initial": "P"
+    },
+    {
+      "slug": "ed-diener",
+      "name": "爱德·迪纳",
+      "ism": "positive-psychology",
+      "reason": "pending-deceased",
+      "mode": "emblem-initial",
+      "initial": "D"
+    }
+  ],
+  "style": "静谧星象仪 × 古籍铜版画（Nocturnal Astrolabe Folio）",
+  "brand": {
+    "favicon": "brand/favicon.svg",
+    "appleTouchIcon": "brand/apple-touch-icon.png",
+    "icon512": "brand/icon-512.png",
+    "ogCoverWebp": "brand/og-cover.webp",
+    "ogCoverPng": "brand/og-cover.png"
+  }
+}

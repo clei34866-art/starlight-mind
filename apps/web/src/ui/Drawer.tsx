@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, ChevronDown, ChevronUp, X } from 'lucide-react';
+import { ArrowDown, X } from 'lucide-react';
 import { IconButton } from './IconButton';
 
 export interface DrawerProps {
@@ -16,14 +16,6 @@ export interface DrawerProps {
   children: ReactNode;
 }
 
-type SheetTier = 'peek' | 'mid' | 'full';
-
-const SHEET_HEIGHT_CLASS: Record<SheetTier, string> = {
-  peek: 'h-[35vh]',
-  mid: 'h-[70vh]',
-  full: 'h-[96vh]',
-};
-
 export function Drawer({
   open,
   onClose,
@@ -36,8 +28,6 @@ export function Drawer({
   scrollKey,
   children,
 }: DrawerProps) {
-  const [sheetTier, setSheetTier] = useState<SheetTier>('mid');
-  const [dragStartY, setDragStartY] = useState<number | null>(null);
   const [canScrollDown, setCanScrollDown] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
@@ -49,7 +39,6 @@ export function Drawer({
 
   useEffect(() => {
     if (!open) return;
-    setSheetTier('mid');
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -74,68 +63,29 @@ export function Drawer({
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, [open, scrollKey, sheetTier, checkScroll]);
+  }, [open, scrollKey, checkScroll]);
 
   if (!open) return null;
 
-  const isSea = world === 'sea';
-  const mobileTopAccent = isSea
-    ? 'border-t-2 border-t-[var(--accent-sea)] md:border-t-0'
-    : 'border-t-2 border-t-[var(--star)] md:border-t-0';
-
-  const cycleTier = () => {
-    setSheetTier((cur) => (cur === 'peek' ? 'mid' : cur === 'mid' ? 'full' : 'peek'));
-  };
+  const drawerBg = world === 'sea' ? 'var(--bg-sea-abyss)' : 'var(--bg-sky-obsidian)';
 
   return (
     <aside
       data-testid={testId}
       role="dialog"
       aria-modal="false"
-      className={`fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden rounded-t-[20px] border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/94 shadow-2xl backdrop-blur-xl transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] md:inset-x-auto md:bottom-0 md:right-0 md:top-0 md:h-auto md:rounded-none md:border-l md:border-l-[var(--border-subtle)] ${mobileTopAccent} ${SHEET_HEIGHT_CLASS[sheetTier]}`}
+      aria-label="节点详情抽屉"
+      className="fixed inset-x-0 bottom-0 z-40 flex h-[78vh] flex-col overflow-hidden rounded-t-[var(--radius-drawer)] border border-[var(--accent-gold-border)] shadow-2xl backdrop-blur-xl transition-[width,transform] duration-300 ease-[var(--ease-standard)] md:inset-x-auto md:bottom-0 md:right-0 md:top-0 md:h-auto md:rounded-none md:rounded-l-[var(--radius-drawer)] md:border-y-0 md:border-r-0"
       style={{
+        backgroundColor: `color-mix(in srgb, ${drawerBg} 94%, transparent)`,
         width: typeof window !== 'undefined' && window.innerWidth >= 768 ? desktopWidthPx : undefined,
       }}
     >
-      {/* Mobile 3-tier draggable bottom sheet handle (35% / 70% / 96%) */}
-      <div
-        className="flex shrink-0 touch-none items-center justify-between border-b border-[var(--border-subtle)] px-4 py-2 md:hidden"
-        onTouchStart={(e) => setDragStartY(e.touches[0]?.clientY ?? null)}
-        onTouchEnd={(e) => {
-          if (dragStartY === null) return;
-          const endY = e.changedTouches[0]?.clientY ?? dragStartY;
-          const delta = endY - dragStartY;
-          setDragStartY(null);
-          if (delta < -38) {
-            setSheetTier((cur) => (cur === 'peek' ? 'mid' : 'full'));
-          } else if (delta > 38) {
-            if (sheetTier === 'full') setSheetTier('mid');
-            else if (sheetTier === 'mid') setSheetTier('peek');
-            else onClose();
-          }
-        }}
-      >
-        <button
-          type="button"
-          onClick={cycleTier}
-          aria-label={sheetTier === 'full' ? '收起抽屉高度' : '展开抽屉高度'}
-          className="mx-auto flex items-center gap-2 rounded-full px-3 py-1 text-[12px] text-[var(--text-muted)]"
-        >
-          <span className="h-1 w-9 rounded-full bg-[var(--text-muted)]/60" />
-          {sheetTier === 'full' ? (
-            <ChevronDown className="h-3.5 w-3.5" strokeWidth={1.5} />
-          ) : (
-            <ChevronUp className="h-3.5 w-3.5" strokeWidth={1.5} />
-          )}
-        </button>
-      </div>
-
-      {/* Editorial Flush Header */}
       {(title || headerExtra || headerActions) && (
         <div className="shrink-0 border-b border-[var(--border-subtle)] px-6 pb-4 pt-5">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">{title}</div>
-            <div className="flex shrink-0 items-center gap-1">
+            <div className="flex shrink-0 items-center gap-1.5">
               {headerActions}
               <IconButton
                 aria-label="关闭抽屉"
@@ -152,7 +102,6 @@ export function Drawer({
         </div>
       )}
 
-      {/* Scrollable Body */}
       <div className="relative flex min-h-0 flex-1 flex-col">
         <div
           ref={scrollRef}
@@ -164,16 +113,21 @@ export function Drawer({
         </div>
 
         {canScrollDown && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center bg-gradient-to-t from-[var(--bg-canvas)] via-[var(--bg-canvas)]/92 to-transparent pb-3 pt-6">
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center pb-3 pt-6"
+            style={{
+              background: `linear-gradient(180deg, transparent 0%, ${drawerBg} 75%)`,
+            }}
+          >
             <button
               type="button"
               data-testid="drawer-scroll-more-btn"
               onClick={() => {
                 scrollRef.current?.scrollBy({ top: 260, behavior: 'smooth' });
               }}
-              className="pointer-events-auto inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 px-3.5 text-[12px] text-[var(--text-secondary)] shadow-md transition hover:text-[var(--text-primary)]"
+              className="pointer-events-auto inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel-solid)] px-4 text-[14px] text-[var(--text-secondary)] shadow-md transition hover:text-[var(--text-primary)]"
             >
-              <ArrowDown className="h-3 w-3" />
+              <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.5} />
               <span>向下滚动查看更多</span>
             </button>
           </div>

@@ -83,9 +83,10 @@ export function AtlasMenu({ open, onClose }: AtlasMenuProps) {
   };
 
   const themes: { id: ThemeMode; label: string }[] = [
-    { id: 'sky', label: '星空墨黑' },
-    { id: 'sea', label: '深海暗蓝' },
-    { id: 'paper', label: '图录纸白' },
+    { id: 'auto', label: '跟随双界' },
+    { id: 'sky', label: '星空紫蓝' },
+    { id: 'sea', label: '深海青绿' },
+    { id: 'nihilism', label: '虚无深空' },
   ];
 
   return (
@@ -250,20 +251,20 @@ export function AtlasMenu({ open, onClose }: AtlasMenuProps) {
       <div className="border-t border-[var(--border-subtle)]">
         <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-4 px-6 py-5 md:px-10">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="label-mono mr-2 text-[var(--text-muted)]">THEME</span>
+            <span className="mr-2 text-[14px] text-[var(--text-muted)]">底色主题</span>
             {themes.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 data-testid={`menu-theme-${t.id}`}
                 onClick={() => setTheme(t.id)}
-                className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[13px] transition ${
+                className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[var(--radius-control)] px-3.5 text-[14px] transition ${
                   theme === t.id
-                    ? 'bg-[var(--star)] font-medium text-[var(--text-on-accent)]'
+                    ? 'bg-[var(--accent-gold)] font-medium text-[var(--text-on-accent)]'
                     : 'border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                {t.id === 'paper' ? (
+                {t.id === 'auto' ? (
                   <Sun className="h-3.5 w-3.5" strokeWidth={1.5} />
                 ) : (
                   <Moon className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -278,9 +279,9 @@ export function AtlasMenu({ open, onClose }: AtlasMenuProps) {
               type="button"
               data-testid="sound-toggle-btn"
               onClick={handleSoundToggle}
-              className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border px-4 text-[13px] transition ${
+              className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border px-4 text-[14px] transition ${
                 ambientSoundEnabled
-                  ? 'border-[var(--accent-sky-border)] bg-[var(--star-ghost)] text-[var(--star)]'
+                  ? 'border-[var(--accent-gold-border)] bg-[var(--gold-veil)] text-[var(--accent-gold-light)]'
                   : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -295,9 +296,9 @@ export function AtlasMenu({ open, onClose }: AtlasMenuProps) {
             <button
               type="button"
               onClick={() => go('/')}
-              className="label-mono cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              className="cursor-pointer text-[14px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             >
-              返回封面 /
+              返回封面
             </button>
           </div>
         </div>

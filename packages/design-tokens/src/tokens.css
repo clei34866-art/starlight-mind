@@ -1,67 +1,80 @@
+@import "../../../art-pack/tokens.css";
+
+/* ============================================================
+   星空心灵 v3.0 · 语义设计令牌层（基于美术包 v1.5.1 tokens.css）
+   规范来源：项目书 v3.0 §3.1 + DESIGN.md v1.5.1
+   - 唯一强调色：古铜金 #D9A441（亮部 #E8C47A / 高光 #F2DCA8 / 暗金 #9A7432）
+   - 双世界仅靠底色区分：星空紫蓝 / 深海青绿 / 虚无近黑
+   - 最小中文字号 14px，所有三级文字在最浅底色上对比度均 ≥ 4.5:1
+   - 圆角阶梯：4px（标签）/ 8px（按钮）/ 16px（卡片）/ 24px（抽屉），弃用全圆胶囊
+   ============================================================ */
+
 :root,
 [data-theme='sky'] {
-  /* Core Dual-World Backgrounds (Atlas Observatory v2) */
-  --bg-sky: #05070f;
-  --surface-sky: rgba(14, 18, 34, 0.72);
-  --hover-sky: rgba(255, 255, 255, 0.04);
-  --border-sky: rgba(255, 255, 255, 0.07);
+  /* Active Canvas & Surface Aliases (Sky Default) */
+  --bg-sky: var(--bg-sky-obsidian);
+  --bg-sea: var(--bg-sea-abyss);
+  --bg-canvas: var(--bg-sky-obsidian);
+  --bg-canvas-gradient: var(--bg-sky-gradient);
+  --bg-panel: var(--surface-folio);
+  --bg-panel-solid: #0A0F24;
+  --bg-hover: var(--gold-veil);
+  --border-subtle: var(--gold-hairline);
+  --border-strong: var(--accent-gold-border);
 
-  --bg-sea: #020d14;
-  --surface-sea: rgba(6, 23, 34, 0.72);
-  --hover-sea: rgba(111, 214, 210, 0.05);
-  --border-sea: rgba(255, 255, 255, 0.07);
+  /* Single Gold Accent Family (old #E4B363 / #5CE1E6 / #F2C46D / #6FD6D2 deprecated) */
+  --star: var(--accent-gold);
+  --star-light: var(--accent-gold-light);
+  --star-bright: var(--gold-bright);
+  --star-dim: var(--gold-antique);
+  --star-ghost: var(--gold-veil);
 
-  /* Active Semantic Surface Aliases (Sky Default) */
-  --bg-canvas: var(--bg-sky);
-  --bg-panel: var(--surface-sky);
-  --bg-hover: var(--hover-sky);
-  --border-subtle: var(--border-sky);
+  /* Legacy dual-accent aliases unified to gold family so no stray cyan leaks */
+  --accent-sky: var(--accent-gold);
+  --accent-sky-soft: var(--gold-veil);
+  --accent-sky-border: var(--accent-gold-border);
 
-  /* Three-tier Starlight Gold (only --star may glow) */
-  --star: #f2c46d;
-  --star-dim: #b8955a;
-  --star-ghost: rgba(242, 196, 109, 0.10);
+  --accent-sea: var(--accent-gold);
+  --accent-sea-soft: var(--gold-veil);
+  --accent-sea-border: var(--accent-gold-border);
 
-  /* Dual Accents */
-  --accent-sky: var(--star);
-  --accent-sky-soft: var(--star-ghost);
-  --accent-sky-border: rgba(242, 196, 109, 0.28);
+  --ring: var(--accent-gold);
 
-  --accent-sea: #6fd6d2;
-  --accent-sea-soft: rgba(111, 214, 210, 0.10);
-  --accent-sea-border: rgba(111, 214, 210, 0.28);
+  /* 3-Tier Ivory Text Contrast (WCAG AA ≥ 4.9:1 verified on #1B2350 & #0B3D44) */
+  --text-primary: rgba(245, 241, 230, 0.92);
+  --text-secondary: rgba(245, 241, 230, 0.78);
+  --text-muted: rgba(245, 241, 230, 0.68);
+  --text-ivory-body: rgba(245, 241, 230, 0.88);
+  --text-ivory-muted: rgba(245, 241, 230, 0.72);
+  --text-ivory-subtle: rgba(245, 241, 230, 0.68);
+  --text-on-accent: #070B1A;
 
-  /* 3-Tier Typography Contrast (WCAG AA checked) */
-  --text-primary: rgba(245, 240, 230, 0.94);
-  --text-secondary: rgba(236, 230, 216, 0.68);
-  --text-muted: rgba(220, 214, 200, 0.48);
-  --text-on-accent: #05070f;
+  /* Status Colors (strictly for forms, alerts, and review status) */
+  --status-success: #4ADE80;
+  --status-warning: #E8C47A;
+  --status-error: #F87171;
 
-  /* Status Colors (strictly 1 each) */
-  --status-success: #34d399;
-  --status-warning: #f2c46d;
-  --status-error: #f87171;
+  /* Typography Families (Project Book §3.1: Serif display, Sans body + Inter, Mono digits) */
+  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+  --font-display: var(--font-serif);
+  --font-sans: "Source Han Sans SC", "Noto Sans SC", "Inter", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-body: var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Typography Families */
-  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
-  --font-sans: 'Noto Sans SC', 'HarmonyOS Sans SC', 'Inter', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
-  --font-mono: 'JetBrains Mono', 'Cascadia Mono', ui-monospace, monospace;
-
-  /* Converged Atlas Type Scale: 11 (en mono) / 13 / 15 / 17 / 20 (quote) / 24 / 48 / 96 */
-  --text-en: 11px;
-  --text-xs: 13px;
+  /* Type Scale (§3.1: 14 / 15 / 17 / 20 / 24 / 32 / 48 / 72 / 120) */
+  --text-xs: 14px;
   --text-sm: 15px;
   --text-base: 17px;
   --text-lg: 20px;
   --text-xl: 24px;
-  --text-2xl: 24px;
+  --text-2xl: 32px;
   --text-3xl: 48px;
-  --text-4xl: 48px;
-  --text-display: 96px;
-  --leading-body: 1.72;
+  --text-4xl: 72px;
+  --text-display: 120px;
+  --leading-body: 1.7;
   --measure-reading: 36em;
 
-  /* Spacing Scale: 4 / 8 / 16 / 24 / 32 / 48 / 80 / 128 */
+  /* 8pt Spacing Scale */
   --space-1: 4px;
   --space-2: 8px;
   --space-4: 16px;
@@ -71,70 +84,36 @@
   --space-20: 80px;
   --space-32: 128px;
 
-  /* Uniform Control Height & Atlas Radii */
-  --control-h: 36px;
-  --radius-tag: 9999px;
-  --radius-control: 9999px;
-  --radius-card: 0px;
-  --radius-drawer: 0px;
+  /* Controls & Radii (§3.1: 4 / 8 / 16 / 24, zero full-pill capsules) */
+  --control-h: 40px;
+  --radius-tag: 4px;
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-drawer: 24px;
 
-  /* Motion: 120 / 200 / 320 / 600 */
+  /* Motion: 120 / 200 / 320 / 600ms, unified cubic-bezier(0.2, 0.8, 0.2, 1) */
   --duration-fast: 120ms;
   --duration-normal: 200ms;
   --duration-slow: 320ms;
   --duration-cinematic: 600ms;
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  /* Controlled Glow Tokens (single focal light per viewport) */
-  --glow-sky: 0 0 24px rgba(242, 196, 109, 0.28);
-  --glow-sea: 0 0 24px rgba(111, 214, 210, 0.28);
+  /* Gold-only Controlled Glow (strictly for selected node, primary CTA hover, lit bridge, 3D highlight) */
+  --glow-gold: 0 0 24px var(--accent-gold-glow);
+  --glow-sky: var(--glow-gold);
+  --glow-sea: var(--glow-gold);
 }
 
 [data-theme='sea'] {
-  --bg-canvas: var(--bg-sea);
-  --bg-panel: var(--surface-sea);
-  --bg-hover: var(--hover-sea);
-  --border-subtle: var(--border-sea);
+  --bg-canvas: var(--bg-sea-abyss);
+  --bg-canvas-gradient: var(--bg-sea-gradient);
+  --bg-panel: var(--surface-folio-sea);
+  --bg-panel-solid: #04141C;
 }
 
-[data-theme='paper'] {
-  --bg-sky: #f6f3ec;
-  --surface-sky: rgba(255, 255, 255, 0.88);
-  --hover-sky: rgba(18, 24, 38, 0.05);
-  --border-sky: rgba(18, 24, 38, 0.12);
-
-  --bg-sea: #eff5f6;
-  --surface-sea: rgba(255, 255, 255, 0.88);
-  --hover-sea: rgba(14, 116, 144, 0.06);
-  --border-sea: rgba(14, 116, 144, 0.14);
-
-  --bg-canvas: #f6f3ec;
-  --bg-panel: rgba(255, 255, 255, 0.88);
-  --bg-hover: rgba(18, 24, 38, 0.05);
-  --border-subtle: rgba(18, 24, 38, 0.12);
-
-  /* Darkened high-contrast accents for >= 4.5:1 AA legibility on paper */
-  --star: #8a5a08;
-  --star-dim: #734c0a;
-  --star-ghost: rgba(138, 90, 8, 0.09);
-
-  --accent-sky: #8a5a08;
-  --accent-sky-soft: rgba(138, 90, 8, 0.09);
-  --accent-sky-border: rgba(138, 90, 8, 0.30);
-
-  --accent-sea: #0b667f;
-  --accent-sea-soft: rgba(11, 102, 127, 0.09);
-  --accent-sea-border: rgba(11, 102, 127, 0.30);
-
-  --text-primary: rgba(18, 24, 38, 0.92);
-  --text-secondary: rgba(18, 24, 38, 0.68);
-  --text-muted: rgba(18, 24, 38, 0.56);
-  --text-on-accent: #ffffff;
-
-  --status-success: #047857;
-  --status-warning: #9a5b08;
-  --status-error: #b91c1c;
-
-  --glow-sky: 0 4px 16px rgba(138, 90, 8, 0.14);
-  --glow-sea: 0 4px 16px rgba(11, 102, 127, 0.14);
+[data-theme='nihilism'] {
+  --bg-canvas: var(--bg-nihilism);
+  --bg-canvas-gradient: radial-gradient(circle at 50% 22%, #0A0F24 0%, #05070F 72%);
+  --bg-panel: rgba(5, 7, 15, 0.78);
+  --bg-panel-solid: #05070F;
 }

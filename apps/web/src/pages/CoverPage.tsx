@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import type { Manifest } from '@starlight/schema';
 import { TopHudBar, triggerWorldSwitch } from '../components/TopHudBar';
+import { AstrolabeRing, EmblemDraw } from '../components/art';
 import { useUserStore } from '../store/useUserStore';
-import { getIsmArt, getLogoAssets, getUiDecorAssets } from '../utils/artPack';
+import { getIsmArt } from '../utils/artPack';
 import { detectWebGLCapability } from '../utils/webglSupport';
 
 interface CoverPageProps {
@@ -55,11 +56,11 @@ const SKY_CONSTELLATIONS: SkyConstellationDef[] = [
     summary: '在风暴之中守住内在判断主权，区分可控与不可控。',
     estimatedMinutes: 25,
     stars: [
-      [520, 178, 1.9],
-      [560, 218, 2.4],
-      [600, 194, 2.8],
-      [640, 226, 2.2],
-      [680, 184, 2.0],
+      [518, 286, 1.9],
+      [558, 258, 2.3],
+      [600, 274, 2.8],
+      [642, 258, 2.3],
+      [682, 286, 1.9],
     ],
     edges: [
       [0, 1],
@@ -127,8 +128,6 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
   const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 });
   const [staticFallbackNotice, setStaticFallbackNotice] = useState<string | null>(null);
 
-  const logo = getLogoAssets();
-  const uiDecor = getUiDecorAssets();
   const seaWallpaper = getIsmArt('psychoanalysis')?.desktopWallpaperUrl ?? '';
 
   // Static poster first; load parallax/particles only when browser is idle and GPU/motion allowed
@@ -182,24 +181,23 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
   };
 
   return (
-    <main
-      onMouseMove={handleMouseMove}
-      className="relative h-screen min-h-[700px] w-full overflow-hidden bg-[var(--bg-sky-obsidian)] text-[var(--text-primary)]"
-    >
-      {/* Upper 50% Sky Hemisphere (Art-pack Sky Gradient) */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-1/2"
-        style={{ background: 'var(--bg-sky-gradient)' }}
+    <>
+      <TopHudBar mode="cover" onOpenSearch={onOpenSearch} />
+      <main
+        onMouseMove={handleMouseMove}
+        className="relative h-screen min-h-[700px] w-full overflow-hidden bg-[var(--bg-sky-obsidian)] text-[var(--text-primary)]"
       >
-        {/* Subtle Ambient Astrolabe Ring (right upper corner) */}
-        <img
-          src={uiDecor.astrolabeRing}
-          alt=""
-          aria-hidden="true"
-          className={`pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] opacity-20 ${
-            idleEnhanced ? 'astrolabe-ambient' : ''
-          }`}
-        />
+        {/* Upper 50% Sky Hemisphere (Art-pack Sky Gradient) */}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-1/2"
+          style={{ background: 'var(--bg-sky-gradient)' }}
+        >
+          {/* Subtle Ambient Astrolabe Ring (right upper corner) */}
+          <AstrolabeRing
+            size={420}
+            opacity={0.2}
+            className={`absolute -right-24 -top-24 ${idleEnhanced ? '' : '!animate-none'}`}
+          />
 
         {/* Sky Constellations SVG (visual lines & stars, synchronized with interactive hotspot buttons below) */}
         <svg
@@ -298,19 +296,12 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
         }}
       />
 
-      <TopHudBar mode="cover" onOpenSearch={onOpenSearch} />
-
       {/* Brand Title Strictly ABOVE the Horizon Line (>= 56px clear gap from 50% waterline!) */}
       <section
         data-testid="cover-hero-header"
-        className="pointer-events-none absolute inset-x-0 top-[11%] z-20 flex flex-col items-center px-6 text-center"
+        className="pointer-events-none absolute inset-x-0 top-[9%] z-20 flex flex-col items-center px-6 text-center"
       >
-        <img
-          src={logo.markHero}
-          alt=""
-          aria-hidden="true"
-          className="mb-2 h-9 w-9 opacity-90"
-        />
+        <EmblemDraw ismId="mark" size={44} duration={900} stagger={140} className="mb-2 opacity-90" />
         {/* The ONE and ONLY English Eyebrow permitted across the entire site (Project Book §3.4) */}
         <div className="font-mono text-[14px] uppercase tracking-[0.26em] text-[var(--accent-gold-light)]">
           STARLIGHT MIND · AN ATLAS OF THOUGHT
@@ -456,6 +447,7 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
           </p>
         )}
       </div>
-    </main>
+      </main>
+    </>
   );
 }

@@ -54,6 +54,9 @@ const MyStarsPage = lazy(() =>
 const CinemaPage = lazy(() =>
   import('./pages/CinemaPage').then((m) => ({ default: m.CinemaPage })),
 );
+const ShaderLabPage = lazy(() =>
+  import('./pages/ShaderLabPage').then((m) => ({ default: m.ShaderLabPage })),
+);
 const SearchModal = lazy(() =>
   import('./components/SearchModal').then((m) => ({ default: m.SearchModal })),
 );
@@ -150,6 +153,7 @@ export function App() {
           <Route path="/quiz" element={<QuizPage manifest={manifest} onOpenSearch={openSearch} />} />
           <Route path="/my-stars" element={<MyStarsPage manifest={manifest} onOpenSearch={openSearch} />} />
           <Route path="/cinema" element={<CinemaPage manifest={manifest} onOpenSearch={openSearch} />} />
+          <Route path="/dev/shader-lab" element={<ShaderLabPage onOpenSearch={openSearch} />} />
 
           <Route path="/sky" element={<Navigate to="/sky/existentialism" replace />} />
           <Route

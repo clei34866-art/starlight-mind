@@ -94,3 +94,22 @@
 - 不许写实照片风混进插画；不许三种画风并存。
 - 不许在壁纸上加文字、水印、logo。
 - 不许为了填满画面往暗区加东西；暗区就是留白。
+
+## 十一、3D 金线铜版画着色器与后期统一参数（v3.0 P3 B 组）
+
+全站所有 3D 思想装置、经典实验与天球仪统一使用同一套「金线铜版画」GLSL 着色器与 `UnrealBloomPass` 后期预设，严禁各场景自行硬编码泛光与排线参数（可通过 `/dev/shader-lab` 实时预览调试）：
+
+| 参数名 | 默认值 | 说明 |
+|---|---|---|
+| `hatchDensity` | `56` | 屏幕空间排线基准密度 |
+| `lineWidth` | `0.95` | 排线与轮廓线宽倍率 |
+| `goldBrightness` | `1.0` | 统一古铜金亮部增益（`#D9A441` / `#E8C47A` / `#F2DCA8`） |
+| `outlineStrength` | `1.05` | 视角 Fresnel + 法线导数边缘轮廓强度 |
+| `grainOpacity` | `0.055` | 胶片细颗粒强度，与 `tokens.css` `--grain-overlay-opacity` 共用 |
+| `bloomThreshold` | `0.72` | 金色泛光阈值，只让亮部交互部件与星点辉光溢散 |
+| `bloomStrength` | `0.42` | 克制的金色 bloom 强度 |
+| `bloomRadius` | `0.55` | 泛光扩散半径 |
+| `vignetteStrength` | `0.32` | 四角静谧暗角压暗强度 |
+| `causticsIntensity` | `0.38` | 深海变体专属自上而下焦散光纹强度（星空与虚无变体固定为 `0`） |
+
+剪影约束：3D 场景中需要出现人或实验动物时，严禁建立写实或卡通模型，一律使用 `createSilhouetteMaterial(world)` 呈现暗底金边铜版剪影；人物真实面貌一律使用本规范第八章的思想家铜版画肖像。

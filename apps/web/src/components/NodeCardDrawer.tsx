@@ -348,6 +348,7 @@ export function NodeCardDrawer({
         {visited && (
           <span
             title="已点亮"
+            role="img"
             aria-label="已点亮"
             className="inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--accent-gold)] glow-star"
           />

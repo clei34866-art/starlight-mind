@@ -70,7 +70,7 @@ export function Drawer({
   const drawerBg = world === 'sea' ? 'var(--bg-sea-abyss)' : 'var(--bg-sky-obsidian)';
 
   return (
-    <aside
+    <div
       data-testid={testId}
       role="dialog"
       aria-modal="false"
@@ -133,6 +133,6 @@ export function Drawer({
           </div>
         )}
       </div>
-    </aside>
+    </div>
   );
 }

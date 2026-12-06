@@ -45,7 +45,11 @@ export function PortraitFrame({
           className="h-full w-full object-cover object-top"
         />
       ) : (
-        <div className="relative flex h-full w-full flex-col items-center justify-between px-3 py-5 text-center">
+        <div
+          className={`relative flex h-full w-full flex-col items-center justify-between text-center ${
+            compact ? 'px-2.5 py-3.5' : 'px-3 py-5'
+          }`}
+        >
           <img
             src={resolved.kind === 'fallback' ? resolved.fallbackBgUrl : resolved.frameUrl}
             alt=""
@@ -58,18 +62,20 @@ export function PortraitFrame({
               src={resolved.emblemUrl}
               alt=""
               aria-hidden="true"
-              className="relative z-10 h-9 w-9 opacity-85"
+              className={`relative z-10 opacity-85 ${compact ? 'h-7 w-7' : 'h-9 w-9'}`}
               draggable={false}
             />
           )}
           <div className="relative z-10 flex flex-1 flex-col items-center justify-center">
             <span
-              className="font-serif-display text-[48px] font-normal leading-none text-[var(--accent-gold-light)]"
+              className={`font-serif-display font-normal leading-none text-[var(--accent-gold-light)] ${
+                compact ? 'text-[36px]' : 'text-[48px]'
+              }`}
               aria-hidden="true"
             >
               {resolved.kind === 'fallback' ? resolved.initial : name.trim().slice(0, 1)}
             </span>
-            <span className="mt-2 line-clamp-2 text-[14px] font-medium text-[var(--text-primary)]">
+            <span className="mt-1.5 line-clamp-2 text-[14px] font-medium leading-tight text-[var(--text-primary)]">
               {name}
             </span>
             {enName && !compact && (
@@ -80,8 +86,12 @@ export function PortraitFrame({
           </div>
           <span className="relative z-10 text-[14px] text-[var(--text-muted)]">
             {resolved.kind === 'fallback' && resolved.reason === 'living'
-              ? '在世学者 · 徽章卡'
-              : '徽章首字卡'}
+              ? compact
+                ? '在世学者'
+                : '在世学者 · 徽章卡'
+              : compact
+                ? '待补肖像'
+                : '徽章首字卡'}
           </span>
         </div>
       )}

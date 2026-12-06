@@ -130,28 +130,40 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
 
   const seaWallpaper = getIsmArt('psychoanalysis')?.desktopWallpaperUrl ?? '';
 
-  // Static poster first; load parallax/particles only when browser is idle and GPU/motion allowed
+  // Static poster first; defer WebGL probe, parallax, and idle particles so initial load stays TBT=0 (§5.1)
   useEffect(() => {
-    const cap = detectWebGLCapability();
-    if (!cap.supported) {
-      setStaticFallbackNotice(
-        cap.reducedMotion
-          ? '已遵循「减少动态效果」设置，封面以静态底图展示。'
-          : '当前设备已启用静态底图模式，不影响正常阅读。',
-      );
+    const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+    if (reduced) {
+      setStaticFallbackNotice('已遵循「减少动态效果」设置，封面以静态底图展示。');
       return;
     }
 
-    const win = window as unknown as {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
+    let cancelled = false;
+    const probeAndEnhance = () => {
+      if (cancelled) return;
+      const cap = detectWebGLCapability();
+      if (!cap.supported) {
+        setStaticFallbackNotice('当前设备已启用静态底图模式，不影响正常阅读。');
+        return;
+      }
+      setIdleEnhanced(true);
     };
-    if (typeof win.requestIdleCallback === 'function') {
-      const id = win.requestIdleCallback(() => setIdleEnhanced(true), { timeout: 1000 });
-      return () => win.cancelIdleCallback?.(id);
-    }
-    const timer = window.setTimeout(() => setIdleEnhanced(true), 450);
-    return () => window.clearTimeout(timer);
+
+    const timer = window.setTimeout(() => {
+      const win = window as unknown as {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      };
+      if (typeof win.requestIdleCallback === 'function') {
+        win.requestIdleCallback(probeAndEnhance, { timeout: 1000 });
+      } else {
+        probeAndEnhance();
+      }
+    }, 600);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, []);
 
   useEffect(() => {
@@ -296,23 +308,23 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
         }}
       />
 
-      {/* Brand Title Strictly ABOVE the Horizon Line (>= 56px clear gap from 50% waterline!) */}
+      {/* Brand Title Strictly ABOVE the Horizon Line (>= 48px clear gap even on 1366x768) */}
       <section
         data-testid="cover-hero-header"
-        className="pointer-events-none absolute inset-x-0 top-[9%] z-20 flex flex-col items-center px-6 text-center"
+        className="pointer-events-none absolute inset-x-0 top-[8.5%] z-20 flex flex-col items-center px-6 text-center"
       >
-        <EmblemDraw ismId="mark" size={44} duration={900} stagger={140} className="mb-2 opacity-90" />
+        <EmblemDraw ismId="mark" size={40} duration={900} stagger={140} className="mb-1.5 opacity-90" />
         {/* The ONE and ONLY English Eyebrow permitted across the entire site (Project Book §3.4) */}
         <div className="font-mono text-[14px] uppercase tracking-[0.26em] text-[var(--accent-gold-light)]">
           STARLIGHT MIND · AN ATLAS OF THOUGHT
         </div>
         <h1
           data-testid="cover-title"
-          className="font-serif-display mt-3 pl-[0.24em] text-[clamp(48px,5.2vw,72px)] font-bold leading-none tracking-[0.24em] text-[var(--text-ivory)]"
+          className="font-serif-display mt-2 pl-[0.24em] text-[clamp(44px,4.8vw,72px)] font-bold leading-none tracking-[0.24em] text-[var(--text-ivory)]"
         >
           星空心灵
         </h1>
-        <p className="mt-3 text-[15px] text-[var(--text-secondary)]">
+        <p className="mt-2.5 text-[15px] text-[var(--text-secondary)]">
           哲学在星空，心理学在深海 · 用 10 分钟读懂一个主义
         </p>
       </section>
@@ -320,13 +332,10 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
       {/* Upper Sky 3-Column Equal-Spaced Interactive Constellation Hotspots (22% / 50% / 78%) */}
       <nav
         aria-label="哲学星空三个主义"
-        className="absolute inset-x-0 bottom-[53%] z-20 mx-auto grid max-w-[1200px] grid-cols-3 items-end gap-4 px-8"
+        className="absolute inset-x-0 bottom-[52.5%] z-20 mx-auto grid max-w-[1200px] grid-cols-3 items-end gap-4 px-8"
       >
         {SKY_CONSTELLATIONS.map((c) => {
-          const summary = manifestById.get(c.id)?.summary ?? c.summary;
-          const mins = manifestById.get(c.id)?.estimatedMinutes ?? c.estimatedMinutes;
           const art = getIsmArt(c.id);
-          const active = hoveredId === c.id;
           return (
             <div key={c.id} className="flex flex-col items-center text-center">
               <button
@@ -337,7 +346,7 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
                 onFocus={() => setHoveredId(c.id)}
                 onBlur={() => setHoveredId((prev) => (prev === c.id ? null : prev))}
                 onClick={() => navigate(`/sky/${c.id}`)}
-                className="group inline-flex cursor-pointer flex-col items-center gap-1.5 rounded-[var(--radius-control)] px-4 py-2 transition duration-200 hover:bg-[var(--gold-veil)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
+                className="group inline-flex cursor-pointer flex-col items-center gap-1 rounded-[var(--radius-control)] px-4 py-2 transition duration-200 hover:bg-[var(--gold-veil)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
               >
                 {art && (
                   <img
@@ -352,13 +361,6 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
                 </span>
                 <span className="text-[14px] text-[var(--text-muted)]">哲学星空</span>
               </button>
-              <div
-                className={`pointer-events-none mt-1 min-h-[42px] max-w-[280px] text-[14px] leading-[1.55] text-[var(--text-secondary)] transition-opacity duration-200 ${
-                  active ? 'opacity-100' : 'opacity-0'
-                }`}
-              >
-                约 <span className="num">{mins}</span> 分钟 · {summary}
-              </div>
             </div>
           );
         })}
@@ -367,13 +369,10 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
       {/* Lower Sea 3-Column Equal-Spaced Interactive Depth Anchors (22% / 50% / 78%) */}
       <nav
         aria-label="心理学深海三个主义"
-        className="absolute inset-x-0 top-[55%] z-20 mx-auto grid max-w-[1200px] grid-cols-3 items-start gap-4 px-8"
+        className="absolute inset-x-0 top-[53.5%] z-20 mx-auto grid max-w-[1200px] grid-cols-3 items-start gap-4 px-8"
       >
         {SEA_ANCHORS.map((s) => {
-          const summary = manifestById.get(s.id)?.summary ?? s.summary;
-          const mins = manifestById.get(s.id)?.estimatedMinutes ?? s.estimatedMinutes;
           const art = getIsmArt(s.id);
-          const active = hoveredId === s.id;
           return (
             <div key={s.id} className="flex flex-col items-center text-center">
               <button
@@ -384,7 +383,7 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
                 onFocus={() => setHoveredId(s.id)}
                 onBlur={() => setHoveredId((prev) => (prev === s.id ? null : prev))}
                 onClick={() => navigate(`/sea/${s.id}`)}
-                className="group inline-flex cursor-pointer flex-col items-center gap-1.5 rounded-[var(--radius-control)] px-4 py-2 transition duration-200 hover:bg-[var(--gold-veil)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
+                className="group inline-flex cursor-pointer flex-col items-center gap-1 rounded-[var(--radius-control)] px-4 py-2 transition duration-200 hover:bg-[var(--gold-veil)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
               >
                 {art && (
                   <img
@@ -399,17 +398,40 @@ export function CoverPage({ manifest, onOpenSearch }: CoverPageProps) {
                 </span>
                 <span className="text-[14px] text-[var(--text-muted)]">{s.depthLabel}</span>
               </button>
-              <div
-                className={`pointer-events-none mt-1 min-h-[42px] max-w-[280px] text-[14px] leading-[1.55] text-[var(--text-secondary)] transition-opacity duration-200 ${
-                  active ? 'opacity-100' : 'opacity-0'
-                }`}
-              >
-                约 <span className="num">{mins}</span> 分钟 · {summary}
-              </div>
             </div>
           );
         })}
       </nav>
+
+      {/* Calm Floating Hover Preview Strip (Summary + Estimated Reading Time, zero vertical collision) */}
+      {(() => {
+        if (!hoveredId) return null;
+        const item =
+          SKY_CONSTELLATIONS.find((c) => c.id === hoveredId) ??
+          SEA_ANCHORS.find((s) => s.id === hoveredId);
+        if (!item) return null;
+        const summary = manifestById.get(item.id)?.summary ?? item.summary;
+        const mins = manifestById.get(item.id)?.estimatedMinutes ?? item.estimatedMinutes;
+        return (
+          <div
+            data-testid="cover-hover-preview"
+            aria-live="polite"
+            className="pointer-events-none absolute inset-x-0 bottom-24 z-20 flex justify-center px-6"
+          >
+            <div className="folio-card max-w-[640px] rounded-[var(--radius-control)] px-5 py-2.5 text-center text-[14px] text-[var(--text-primary)]">
+              <span className="font-serif-display font-semibold text-[var(--accent-gold-light)]">
+                {item.title}
+              </span>
+              <span className="mx-2 text-[var(--text-muted)]">·</span>
+              <span>
+                预计阅读 <span className="num text-[var(--accent-gold-light)]">{mins}</span> 分钟
+              </span>
+              <span className="mx-2 text-[var(--text-muted)]">·</span>
+              <span className="text-[var(--text-secondary)]">{summary}</span>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Bottom Single Primary CTA («开始阅读») + Optional Resume Last Read Link + Static Fallback Notice */}
       <div className="absolute inset-x-0 bottom-8 z-20 flex flex-col items-center gap-3 px-6">

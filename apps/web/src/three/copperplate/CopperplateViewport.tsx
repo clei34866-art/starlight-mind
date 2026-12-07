@@ -19,6 +19,7 @@ export interface CopperplateSceneSetupContext {
   camera: THREE.PerspectiveCamera;
   controls: OrbitControls;
   flyTo: (pos: [number, number, number], target: [number, number, number]) => void;
+  requestRender: () => void;
 }
 
 export interface CopperplateSceneHooks {
@@ -183,7 +184,14 @@ export function CopperplateViewport({
     composer.addPass(bloomPass);
     composer.addPass(outputPass);
 
-    const hooks = setupScene({ scene, camera, controls, flyTo });
+    const requestRender = () => {
+      if (!disposed) {
+        updateCopperplateUniforms(scene, paramsRef.current, undefined, worldRef.current);
+        composer.render();
+      }
+    };
+
+    const hooks = setupScene({ scene, camera, controls, flyTo, requestRender });
     updateCopperplateUniforms(scene, mergedParams, 0, world);
 
     // Raycasting for clickable / hoverable 3D parts

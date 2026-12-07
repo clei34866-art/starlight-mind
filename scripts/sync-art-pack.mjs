@@ -16,6 +16,9 @@ const RUNTIME_SUBDIRS = [
 ];
 
 const RUNTIME_FILES = ['assets-manifest.json'];
+const DRACO_SRC_DIR = path.join(ROOT, 'node_modules', 'three', 'examples', 'jsm', 'libs', 'draco', 'gltf');
+const DRACO_DEST_DIR = path.join(ROOT, 'apps', 'web', 'public', 'draco');
+const DRACO_FILES = ['draco_decoder.js', 'draco_decoder.wasm', 'draco_wasm_wrapper.js'];
 
 async function main() {
   await fs.access(path.join(SRC_DIR, 'assets-manifest.json'));
@@ -32,7 +35,12 @@ async function main() {
     await fs.copyFile(path.join(SRC_DIR, file), path.join(DEST_DIR, file));
   }
 
-  console.log('[sync-art-pack] Synced art-pack runtime assets -> apps/web/public/art-pack');
+  await fs.mkdir(DRACO_DEST_DIR, { recursive: true });
+  for (const file of DRACO_FILES) {
+    await fs.copyFile(path.join(DRACO_SRC_DIR, file), path.join(DRACO_DEST_DIR, file));
+  }
+
+  console.log('[sync-art-pack] Synced art-pack & Draco decoder runtime assets -> apps/web/public');
 }
 
 main().catch((err) => {

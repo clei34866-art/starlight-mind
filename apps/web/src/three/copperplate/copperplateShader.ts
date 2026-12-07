@@ -45,7 +45,7 @@ export const COPPERPLATE_DEFAULTS: CopperplateParams = {
   lineWidth: 0.95,
   goldBrightness: 1.0,
   outlineStrength: 1.05,
-  grainOpacity: 0.055,
+  grainOpacity: 0.022,
   bloomThreshold: 0.72,
   bloomStrength: 0.42,
   bloomRadius: 0.55,
@@ -113,6 +113,8 @@ uniform float uCausticsIntensity;
 uniform float uToneBias;
 uniform float uEmissiveBoost;
 uniform float uHighlight;
+uniform float uDimFactor;
+uniform vec3 uSignalTint;
 uniform float uTime;
 uniform float uRole;
 uniform float uOpacity;
@@ -182,10 +184,10 @@ void main() {
 
   if (role == 6) {
     // Silhouette: sleek pitch-dark matte figure with crisp etched antique-gold contour
-    col = uBgDeep * 0.65;
-    float edgeGlow = pow(1.0 - ndotv, 2.2) + normalEdge * 0.35;
+    col = uBgDeep * 0.52;
+    float edgeGlow = pow(1.0 - ndotv, 4.6) + normalEdge * 0.35;
     col = mix(col, uGoldLight * uGoldBrightness, clamp(edgeGlow * 0.92, 0.0, 1.0));
-    col += uGoldBright * uHighlight * (0.14 + 0.45 * clamp(edgeGlow, 0.0, 1.0));
+    col += uGoldBright * uHighlight * (0.12 + 0.42 * clamp(edgeGlow, 0.0, 1.0));
   } else if (role == 3) {
     // Glass: translucent dark crystal body + luminous Fresnel rim & specular glint
     float rim = clamp(pow(1.0 - ndotv, 1.9) * 1.25 + normalEdge * 0.4, 0.0, 1.0);
@@ -194,11 +196,14 @@ void main() {
     col += uGoldBright * sheen * 0.72;
     alpha = clamp(0.14 + rim * 0.62 + sheen * 0.35 + uHighlight * 0.25, 0.0, 0.88);
   } else if (role == 5) {
-    // Emissive: controlled golden light source for drops, filaments, signals
+    // Emissive: controlled scientific light source (default gold, or custom uSignalTint)
     float core = clamp(0.32 + lum * 0.38, 0.0, 1.0);
-    col = mix(uGoldAntique, uGoldLight, core) * uGoldBrightness;
     float boost = clamp(0.35 + uEmissiveBoost + uHighlight * 0.5, 0.0, 1.35);
+    col = mix(uGoldAntique, uGoldLight, core) * uGoldBrightness;
     col = mix(col, uGoldBright, clamp(boost * 0.55, 0.0, 1.0)) * (0.75 + boost * 0.55);
+    float customTint = clamp(length(uSignalTint - vec3(1.0)) * 3.0, 0.0, 1.0);
+    vec3 tinted = uSignalTint * (0.45 + 0.42 * core + boost * 0.52);
+    col = mix(col, tinted, customTint);
   } else if (role == 2) {
     // Brass: sculpted burnished antique brass hardware & bevel speculars
     vec3 brassDark = mix(uBgDeep, uGoldAntique, 0.22);
@@ -211,13 +216,13 @@ void main() {
     col = mix(col, edgeCol, contour * 0.82);
   } else if (role == 1) {
     // Wood: dark smoked walnut / mahogany lab furniture with fine woodcut lines
-    vec3 woodDark = mix(uBgDeep, uGoldAntique, 0.07);
-    vec3 woodLit = mix(uShadowTint, uGoldAntique * 0.24, lum * 0.78);
-    float hatch = hWood * (0.28 + (1.0 - lum) * 0.34);
+    vec3 woodDark = mix(uBgDeep, uGoldAntique, 0.06);
+    vec3 woodLit = mix(uShadowTint, uGoldAntique * 0.20, lum * 0.72);
+    float hatch = hWood * (0.22 + (1.0 - lum) * 0.28);
     col = mix(woodDark, woodLit, lum);
-    col = mix(col, uGoldAntique * 0.34 * uGoldBrightness, hatch);
-    col += uGoldLight * spec * 0.16;
-    col = mix(col, uGoldLight * 0.82 * uGoldBrightness, contour * 0.68);
+    col = mix(col, uGoldAntique * 0.24 * uGoldBrightness, hatch * 0.55);
+    col += uGoldLight * spec * 0.14;
+    col = mix(col, uGoldLight * 0.78 * uGoldBrightness, contour * 0.50);
   } else if (role == 4) {
     // Ceramic / Etched Plate: kymograph drum, meter face, stele, tally board
     vec3 slateBase = mix(uShadowTint * 1.15, uGoldBase * 0.24, lum * 0.85);
@@ -236,22 +241,22 @@ void main() {
     col = mix(col, uGoldAntique * 0.38 * uGoldBrightness, hatch * 0.52);
     col = mix(col, uGoldLight * 0.78 * uGoldBrightness, contour * 0.72);
   } else {
-    // Obsidian (default 0): deep nocturnal chassis/walls, sharp gold hatching in midtones & crisp rims
-    vec3 bodyBase = mix(uBgDeep, uShadowTint * 1.18, lum * 0.7);
+    // Obsidian (default 0): deep nocturnal chassis/walls, quiet midtones & crisp rims
+    vec3 bodyBase = mix(uBgDeep, uShadowTint * 1.08, lum * 0.62);
     float midBand = smoothstep(0.14, 0.42, lum) * (1.0 - smoothstep(0.62, 0.92, lum));
     float shadowBand = 1.0 - smoothstep(0.15, 0.45, lum);
     float lineMask = max(hNeg45 * (0.45 * midBand + 0.65 * shadowBand), hPos45 * shadowBand * 0.58);
-    col = mix(bodyBase, uGoldAntique * 0.36 * uGoldBrightness, lineMask * 0.74);
-    col += uGoldLight * spec * 0.14;
+    col = mix(bodyBase, uGoldAntique * 0.22 * uGoldBrightness, lineMask * 0.46);
+    col += uGoldLight * spec * 0.12;
     vec3 edgeCol = mix(uGoldBase, uGoldLight, clamp(uHighlight, 0.0, 1.0)) * uGoldBrightness;
-    col = mix(col, edgeCol, contour * 0.76);
+    col = mix(col, edgeCol, contour * 0.52);
   }
 
   // Sea-world top-down caustic veins (subtle golden-teal shimmer on stone/metal surfaces)
   if (uCausticsIntensity > 0.001 && role != 6 && role != 5) {
     float topMask = smoothstep(-0.15, 0.85, N.y);
     float cVal = causticWaves(vWorldPos.xz * 0.78 + vec2(vWorldPos.y * 0.18), uTime);
-    col += mix(uGoldBase, vec3(0.28, 0.56, 0.55), 0.35) * cVal * uCausticsIntensity * topMask * 0.38;
+    col += mix(uGoldBase, vec3(0.28, 0.56, 0.55), 0.35) * cVal * uCausticsIntensity * topMask * 0.28;
   }
 
   // Controlled gold focus highlight when hovered/active
@@ -264,7 +269,10 @@ void main() {
 
   // Subtle film grain matching art-pack tokens.css
   float noise = (hash12(gl_FragCoord.xy + fract(uTime * 13.7)) - 0.5) * 2.0;
-  col += noise * uGrainOpacity * 0.32;
+  col += noise * uGrainOpacity * 0.20;
+
+  // Stage spotlight / background dimming control
+  col *= clamp(uDimFactor, 0.18, 1.45);
 
   gl_FragColor = vec4(max(col, vec3(0.0)), alpha);
 }
@@ -317,6 +325,8 @@ export function createCopperplateMaterial(
       uToneBias: { value: opts.toneBias ?? 0 },
       uEmissiveBoost: { value: opts.emissiveBoost ?? (role === 'emissive' ? 0.35 : 0) },
       uHighlight: { value: 0 },
+      uDimFactor: { value: 1.0 },
+      uSignalTint: { value: new THREE.Color('#FFFFFF') },
       uTime: { value: 0 },
       uRole: { value: ROLE_CODE[role] },
       uOpacity: { value: opts.opacity ?? 1.0 },
@@ -377,6 +387,39 @@ export function setCopperplateEmissive(obj: THREE.Object3D, boost: number): void
     for (const m of mats) {
       if (m instanceof THREE.ShaderMaterial && m.userData.isCopperplateShader && m.uniforms.uEmissiveBoost) {
         m.uniforms.uEmissiveBoost.value = boost;
+      }
+    }
+  });
+}
+
+export function setCopperplateDim(obj: THREE.Object3D, factor: number): void {
+  const clamped = Math.max(0.18, Math.min(1.45, factor));
+  obj.traverse((child) => {
+    const mat = (child as THREE.Mesh).material;
+    if (!mat) return;
+    const mats = Array.isArray(mat) ? mat : [mat];
+    for (const m of mats) {
+      if (m instanceof THREE.ShaderMaterial && m.userData.isCopperplateShader && m.uniforms.uDimFactor) {
+        m.uniforms.uDimFactor.value = clamped;
+      } else if (m instanceof THREE.LineBasicMaterial) {
+        if (m.userData.baseOpacity === undefined) {
+          m.userData.baseOpacity = m.opacity;
+        }
+        m.transparent = true;
+        m.opacity = Math.max(0.05, (m.userData.baseOpacity as number) * Math.min(1.15, clamped));
+      }
+    }
+  });
+}
+
+export function setCopperplateSignalColor(obj: THREE.Object3D, hex: string): void {
+  obj.traverse((child) => {
+    const mat = (child as THREE.Mesh).material;
+    if (!mat) return;
+    const mats = Array.isArray(mat) ? mat : [mat];
+    for (const m of mats) {
+      if (m instanceof THREE.ShaderMaterial && m.userData.isCopperplateShader && m.uniforms.uSignalTint) {
+        (m.uniforms.uSignalTint.value as THREE.Color).set(hex);
       }
     }
   });

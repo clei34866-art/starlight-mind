@@ -85,26 +85,44 @@ def build():
     for fz in (1.84, 1.96):
         c.make_box(f"part_room__truss_flange_{fz}", size=(3.80, 0.14, 0.022), center=(-0.05, -0.14, fz), role="brass", bevel=0.003)
 
-    # 4. Central Masonry Pier Piece-Rate Feedback Tally Board & Sunday->Monday Confound Marker
-    board_x, board_y, board_z = 0.0, wall_y - 0.085, 1.26
-    c.make_box("part_feedback__frame", size=(0.64, 0.036, 0.78), center=(board_x, board_y, board_z), role="brass", bevel=0.006)
-    c.make_box("part_feedback__slate", size=(0.56, 0.042, 0.70), center=(board_x, board_y - 0.004, board_z), role="ceramic", bevel=0.004)
+    # 4. Central Masonry Pier: Lower Piece-Rate Tally Board & Upper Mon-Sun 7-Day Production Calendar Strip
+    board_x, board_y, board_z = 0.0, wall_y - 0.085, 1.06
+    c.make_box("part_feedback__frame", size=(0.64, 0.036, 0.56), center=(board_x, board_y, board_z), role="brass", bevel=0.006)
+    c.make_box("part_feedback__slate", size=(0.56, 0.042, 0.48), center=(board_x, board_y - 0.004, board_z), role="ceramic", bevel=0.004)
     # 5 Piece-Rate Output Gauge Bars on board (reflecting Parsons 1974 immediate feedback!)
     for idx in range(5):
         bar_w = 0.24 + idx * 0.048
-        bz = board_z + 0.18 - idx * 0.105
+        bz = board_z + 0.15 - idx * 0.075
         c.make_box(
             f"anim_tally_bar_{idx}",
-            size=(bar_w, 0.02, 0.036),
+            size=(bar_w, 0.02, 0.034),
             center=(board_x - 0.22 + bar_w * 0.5, board_y - 0.028, bz),
             role="emissive",
             bevel=0.003,
         )
-    # Sunday -> Monday Swap Marker Plaque on Board Header
-    c.make_box(
-        "part_feedback__sunday_badge",
-        size=(0.44, 0.022, 0.075),
-        center=(board_x, board_y - 0.028, board_z + 0.29),
+
+    # Mon-Sun 7-Day Production Cycle Strip + Sunday Lamp-Swap Beacon (Levitt & List 2011)
+    cal_y, cal_z = wall_y - 0.085, 1.56
+    c.make_box("part_calendar__frame", size=(0.68, 0.036, 0.24), center=(board_x, cal_y, cal_z), role="brass", bevel=0.006)
+    c.make_box("part_calendar__plate", size=(0.61, 0.040, 0.18), center=(board_x, cal_y - 0.004, cal_z), role="obsidian", bevel=0.004)
+    for d in range(7):
+        dx = -0.228 + d * 0.076
+        c.make_box(
+            f"anim_cal_day_{d}_noedge",
+            size=(0.058, 0.022, 0.088),
+            center=(dx, cal_y - 0.022, cal_z - 0.025),
+            role="emissive",
+            bevel=0.003,
+        )
+    # Prominent Sunday lamp-swap marker disc above day 6 (Sunday)
+    c.make_cylinder(
+        "anim_sunday_swap_noedge",
+        radius_bottom=0.042,
+        radius_top=0.042,
+        height=0.024,
+        center=(0.228, cal_y - 0.024, cal_z + 0.056),
+        rotation=(math.pi / 2, 0.0, 0.0),
+        segs=20,
         role="emissive",
         bevel=0.004,
     )
@@ -134,29 +152,32 @@ def build():
         bevel=0.002,
     )
 
-    # 6. 5 Brass Relay Jigs + Parts Cups + Inclined Mechanical Counting Chutes + Animated Count Ticks
+    # 6. 5 Brass Relay Jigs + Parts Cups + Inclined Mechanical Counting Chutes + Mouth Counters + Animated Tokens
     worker_xs = [-1.14, -0.69, -0.24, 0.21, 0.66]
-    # Seated assembler silhouette points in X-Z plane (rotated +90 around Z so profile faces bench & camera clearly)
-    # Seated assembler silhouette points in X-Z plane (clear upright bust above Z=0.66 tabletop!)
+    # Clear 3/4 front-facing seated assembler bust & shoulders (faces -Y toward bench & camera!)
     worker_pts = [
-        (-0.14, 0.0),
-        (-0.07, 0.0),
-        (-0.06, 0.44),
-        (0.08, 0.44),
-        (0.08, 0.0),
-        (0.15, 0.0),
-        (0.14, 0.54),
-        (0.22, 0.72),   # Leaning arm reaching forward toward relay jig
-        (0.26, 0.78),
-        (0.13, 0.94),   # Chest / upper torso clearly visible above bench
-        (0.08, 1.09),   # Chin
-        (0.12, 1.15),   # Nose profile
-        (0.07, 1.24),   # Forehead
-        (-0.02, 1.28),  # Crown
-        (-0.10, 1.18),  # Back hair bun
-        (-0.07, 1.06),
-        (-0.15, 0.94),  # Shoulder blade
-        (-0.16, 0.54),
+        (-0.11, 0.02),   # Left shoe
+        (-0.04, 0.02),
+        (-0.03, 0.42),
+        (0.03, 0.42),
+        (0.04, 0.02),
+        (0.11, 0.02),    # Right shoe
+        (0.13, 0.44),    # Right hip
+        (0.18, 0.68),    # Right forearm above tabletop
+        (0.20, 0.88),    # Right shoulder
+        (0.13, 0.98),
+        (0.06, 1.03),    # Right neck base
+        (0.09, 1.13),    # Jaw
+        (0.08, 1.22),    # Temple
+        (0.01, 1.27),    # Crown
+        (-0.07, 1.23),
+        (-0.12, 1.18),   # 1920s hair bun
+        (-0.08, 1.10),
+        (-0.06, 1.03),   # Left neck base
+        (-0.14, 0.98),
+        (-0.20, 0.88),   # Left shoulder
+        (-0.18, 0.68),   # Left forearm above tabletop
+        (-0.13, 0.44),   # Left hip
     ]
 
     for idx, wx in enumerate(worker_xs):
@@ -184,6 +205,21 @@ def build():
             rotation=(math.radians(24), 0.0, 0.0),
             role="brass",
             bevel=0.003,
+        )
+        # Chute mouth brass counter housing & emissive flash badge
+        c.make_box(
+            f"part_chutes__counter_bezel_{idx}",
+            size=(0.092, 0.028, 0.044),
+            center=(wx - 0.08, bench_cy - 0.405, bench_h - 0.022),
+            role="brass",
+            bevel=0.004,
+        )
+        c.make_box(
+            f"anim_chute_flash_{idx}_noedge",
+            size=(0.064, 0.032, 0.030),
+            center=(wx - 0.08, bench_cy - 0.408, bench_h - 0.020),
+            role="emissive",
+            bevel=0.002,
         )
         c.make_box(
             f"part_chutes__bin_{idx}",
@@ -225,8 +261,8 @@ def build():
             role="obsidian",
             bevel=0.002,
         )
-        # Rotate 3/4 forward-left so profiles rise clearly behind bench without disappearing edge-on
-        yaw = math.radians(-52 + (idx % 3 - 1) * 10)
+        # Gently angled 3/4 forward facing toward workbench & viewer (never edge-on!)
+        yaw = math.radians(-10 + (idx - 2) * 5)
         c.make_silhouette_plate(
             f"part_workers__sil_{idx}_noedge",
             control_pts_xz=worker_pts,

@@ -24,6 +24,7 @@ import type {
   KnowledgeNode,
   RelatedNodeSummary,
   ResolvedVideoResult,
+  SearchEntry,
   VideoAttachment,
 } from '@starlight/schema';
 import { ambientAudio } from '../audio/ambientAudio';
@@ -110,6 +111,31 @@ const CHANNEL_BADGE: Record<'university' | 'public_media' | 'education_nonprofit
   education_nonprofit: '教育公益',
 };
 
+let cachedNodeIndexPromise: Promise<Map<string, SearchEntry>> | null = null;
+
+function loadCrossNodeMap(): Promise<Map<string, SearchEntry>> {
+  if (!cachedNodeIndexPromise) {
+    cachedNodeIndexPromise = fetch(assetUrl('/data/search-index.json'))
+      .then((res) => (res.ok ? (res.json() as Promise<SearchEntry[]>) : []))
+      .then((entries) => {
+        const map = new Map<string, SearchEntry>();
+        for (const item of entries) {
+          map.set(item.id, item);
+        }
+        return map;
+      })
+      .catch(() => new Map<string, SearchEntry>());
+  }
+  return cachedNodeIndexPromise;
+}
+
+function formatReadingTitle(title: string): string {
+  if (/[\u4e00-\u9fa5]/.test(title) && !title.startsWith('《')) {
+    return `《${title}》`;
+  }
+  return title;
+}
+
 export function NodeCardDrawer({
   ism,
   node,
@@ -123,6 +149,7 @@ export function NodeCardDrawer({
   const pushToast = useToastStore((s) => s.push);
 
   const [related, setRelated] = useState<RelatedNodeSummary[]>([]);
+  const [crossNodeMap, setCrossNodeMap] = useState<Map<string, SearchEntry>>(() => new Map());
   const [activeVideoIdx, setActiveVideoIdx] = useState(0);
   const [playingVideoIdx, setPlayingVideoIdx] = useState<number | null>(null);
   const [resolvingVideoIdx, setResolvingVideoIdx] = useState<number | null>(null);
@@ -177,6 +204,11 @@ export function NodeCardDrawer({
     void dataProvider.getRelatedNodes(ism.id, node.id).then((list) => {
       if (!cancelled) setRelated(list);
     });
+    if (node.body?.counterpart?.nodeIds?.length) {
+      void loadCrossNodeMap().then((map) => {
+        if (!cancelled) setCrossNodeMap(map);
+      });
+    }
     return () => {
       cancelled = true;
       ambientAudio.duckForVideo(false);
@@ -954,7 +986,14 @@ export function NodeCardDrawer({
                     <h2 className="font-serif-display mb-3 text-[20px] font-bold text-[var(--accent-gold-light)]">
                       具体例子
                     </h2>
-                    <p className="text-[var(--text-secondary)]">{node.body.example}</p>
+                    <p className="text-[var(--text-secondary)]">
+                      <RichNodeText
+                        text={node.body.example}
+                        currentNodeId={node.id}
+                        siblingNodes={ism.nodes}
+                        onNavigateNode={onNavigateNode}
+                      />
+                    </p>
                   </section>
                 )}
 
@@ -969,8 +1008,24 @@ export function NodeCardDrawer({
                           key={idx}
                           className="rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 text-[15px]"
                         >
-                          <p className="text-[var(--text-muted)]">常见说法：{m.wrong}</p>
-                          <p className="mt-1.5 text-[var(--text-primary)]">辨析：{m.right}</p>
+                          <p className="text-[var(--text-muted)]">
+                            常见说法：
+                            <RichNodeText
+                              text={m.wrong}
+                              currentNodeId={node.id}
+                              siblingNodes={ism.nodes}
+                              onNavigateNode={onNavigateNode}
+                            />
+                          </p>
+                          <p className="mt-1.5 text-[var(--text-primary)]">
+                            辨析：
+                            <RichNodeText
+                              text={m.right}
+                              currentNodeId={node.id}
+                              siblingNodes={ism.nodes}
+                              onNavigateNode={onNavigateNode}
+                            />
+                          </p>
                         </div>
                       ))}
                     </div>
@@ -982,7 +1037,42 @@ export function NodeCardDrawer({
                     <h2 className="font-serif-display mb-3 text-[20px] font-bold text-[var(--accent-gold-light)]">
                       对岸视角
                     </h2>
-                    <p className="text-[var(--text-secondary)]">{node.body.counterpart.text}</p>
+                    <p className="text-[var(--text-secondary)]">
+                      <RichNodeText
+                        text={node.body.counterpart.text}
+                        currentNodeId={node.id}
+                        siblingNodes={ism.nodes}
+                        onNavigateNode={onNavigateNode}
+                      />
+                    </p>
+                    {node.body.counterpart.nodeIds && node.body.counterpart.nodeIds.length > 0 && (
+                      <div
+                        data-testid="longread-counterpart-links"
+                        className="mt-3 flex flex-wrap gap-2"
+                      >
+                        {node.body.counterpart.nodeIds.map((cid) => {
+                          const entry = crossNodeMap.get(cid);
+                          const label = entry ? `${entry.ismTitle} · ${entry.title}` : cid;
+                          const targetPath = entry
+                            ? `/${entry.world}/${entry.ismId}/node/${entry.slug}`
+                            : null;
+                          return targetPath ? (
+                            <button
+                              key={cid}
+                              type="button"
+                              onClick={() => {
+                                setLongReadMode(false);
+                                navigate(targetPath);
+                              }}
+                              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-3 py-1 text-[14px] text-[var(--accent-gold-light)] transition hover:border-[var(--accent-gold)]"
+                            >
+                              <span>{entry?.world === 'sea' ? '↓ 对岸深海：' : '↑ 对岸星空：'}{label}</span>
+                              <ExternalLink className="h-3 w-3" />
+                            </button>
+                          ) : null;
+                        })}
+                      </div>
+                    )}
                   </section>
                 )}
 
@@ -1014,7 +1104,7 @@ export function NodeCardDrawer({
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-medium text-[var(--text-primary)]">
-                              《{item.title}》
+                              {formatReadingTitle(item.title)}
                             </span>
                             <span className="rounded-[var(--radius-tag)] border border-[var(--accent-gold-border)] px-2 py-0.5 text-[14px] text-[var(--accent-gold-light)]">
                               {item.level}
@@ -1205,7 +1295,130 @@ export function NodeCardDrawer({
               </ol>
             </section>
 
-            {/* 3. 原话引文（默认折叠 — Project Book §4.2，使用 Art-Pack Quote 组件） */}
+            {/* 3. P4 深度/标准版可折叠学术板块（默认折叠，严格按项目书 §8.2 & §8.5 顺序排列） */}
+            {node.body?.explain && node.body.explain.length > 0 && (
+              <CollapsibleDrawerSection
+                title="展开讲解"
+                meta="3 段"
+                resetKey={node.id}
+                testId="drawer-section-explain"
+              >
+                <ol className="space-y-3">
+                  {node.body.explain.map((para, idx) => (
+                    <li
+                      key={idx}
+                      className="flex gap-2.5 text-[15px] leading-[1.7] text-[var(--text-secondary)]"
+                    >
+                      <span className="num mt-0.5 shrink-0 text-[14px] text-[var(--accent-gold)]">
+                        0{idx + 1}
+                      </span>
+                      <span>
+                        <RichNodeText
+                          text={para}
+                          currentNodeId={node.id}
+                          siblingNodes={ism.nodes}
+                          onNavigateNode={onNavigateNode}
+                        />
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </CollapsibleDrawerSection>
+            )}
+
+            {node.body?.context && (
+              <CollapsibleDrawerSection
+                title="来龙去脉"
+                resetKey={node.id}
+                testId="drawer-section-context"
+              >
+                <p className="text-[15px] leading-[1.7] text-[var(--text-secondary)]">
+                  <RichNodeText
+                    text={node.body.context}
+                    currentNodeId={node.id}
+                    siblingNodes={ism.nodes}
+                    onNavigateNode={onNavigateNode}
+                  />
+                </p>
+              </CollapsibleDrawerSection>
+            )}
+
+            {node.body?.example && (
+              <CollapsibleDrawerSection
+                title="具体例子"
+                resetKey={node.id}
+                testId="drawer-section-example"
+              >
+                <p className="text-[15px] leading-[1.7] text-[var(--text-secondary)]">
+                  <RichNodeText
+                    text={node.body.example}
+                    currentNodeId={node.id}
+                    siblingNodes={ism.nodes}
+                    onNavigateNode={onNavigateNode}
+                  />
+                </p>
+              </CollapsibleDrawerSection>
+            )}
+
+            {node.body?.misconceptions && node.body.misconceptions.length > 0 && (
+              <CollapsibleDrawerSection
+                title="常见误解"
+                meta={`${node.body.misconceptions.length} 条`}
+                resetKey={node.id}
+                testId="drawer-section-misconceptions"
+              >
+                <div className="space-y-2.5">
+                  {node.body.misconceptions.map((m, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/55 p-3 text-[14px] leading-[1.65]"
+                    >
+                      <p className="text-[var(--text-muted)]">常见说法：{m.wrong}</p>
+                      <p className="mt-1 text-[var(--text-primary)]">辨析：{m.right}</p>
+                    </div>
+                  ))}
+                </div>
+              </CollapsibleDrawerSection>
+            )}
+
+            {node.body?.counterpart && (
+              <CollapsibleDrawerSection
+                title="对岸视角"
+                meta={ism.world === 'sky' ? '心理学对话' : '哲学对话'}
+                resetKey={node.id}
+                testId="drawer-section-counterpart"
+              >
+                <p className="text-[15px] leading-[1.7] text-[var(--text-secondary)]">
+                  <RichNodeText
+                    text={node.body.counterpart.text}
+                    currentNodeId={node.id}
+                    siblingNodes={ism.nodes}
+                    onNavigateNode={onNavigateNode}
+                  />
+                </p>
+                {node.body.counterpart.nodeIds && node.body.counterpart.nodeIds.length > 0 && (
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {node.body.counterpart.nodeIds.map((cid) => {
+                      const entry = crossNodeMap.get(cid);
+                      if (!entry) return null;
+                      return (
+                        <button
+                          key={cid}
+                          type="button"
+                          onClick={() => navigate(`/${entry.world}/${entry.ismId}/node/${entry.slug}`)}
+                          className="inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-2.5 py-1 text-[14px] text-[var(--accent-gold-light)] transition hover:border-[var(--accent-gold)]"
+                        >
+                          <span>{entry.ismTitle} · {entry.title}</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </CollapsibleDrawerSection>
+            )}
+
+            {/* 4. 原话引文（默认折叠 — Project Book §4.2，使用 Art-Pack Quote 组件） */}
             <CollapsibleDrawerSection
               title="原话引文"
               meta={quoteExtra.paraphrase ? '意译归整' : undefined}
@@ -1218,6 +1431,39 @@ export function NodeCardDrawer({
                 meta={quoteMetaText || undefined}
               />
             </CollapsibleDrawerSection>
+
+            {/* 5. 延伸阅读（默认折叠 — §8.2 & §8.5） */}
+            {node.reading && node.reading.length > 0 && (
+              <CollapsibleDrawerSection
+                title="延伸阅读"
+                meta={`${node.reading.length} 本`}
+                resetKey={node.id}
+                testId="drawer-section-reading"
+              >
+                <ul className="space-y-2">
+                  {node.reading.map((item, idx) => (
+                    <li
+                      key={idx}
+                      className="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/55 p-3 text-[14px]"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-medium text-[var(--text-primary)]">
+                          {formatReadingTitle(item.title)}
+                        </span>
+                        <span className="shrink-0 rounded-[var(--radius-tag)] border border-[var(--accent-gold-border)] px-2 py-0.5 text-[14px] text-[var(--accent-gold-light)]">
+                          {item.level}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-[14px] text-[var(--text-muted)]">
+                        {[item.author, item.translator ? `${item.translator} 译` : '', item.publisher, item.year]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </CollapsibleDrawerSection>
+            )}
 
             {/* 4. 精选学习视频（默认折叠） */}
             <CollapsibleDrawerSection

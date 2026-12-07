@@ -5,12 +5,17 @@ import {
   ManifestSchema,
   SearchEntrySchema,
   countBodyCharacters,
+  countExpandedNodeCharacters,
+  getNodeLengthBounds,
 } from '../packages/schema/dist/index.js';
 
 const ROOT = process.cwd();
 const CONTENT_ISMS_DIR = path.join(ROOT, 'content', 'isms');
 const PUBLIC_DATA_DIR = path.join(ROOT, 'apps', 'web', 'public', 'data');
 const PUBLIC_ISMS_DIR = path.join(PUBLIC_DATA_DIR, 'isms');
+const REVIEW_CHECKLIST_PATH = path.join(ROOT, 'docs', 'p4-review-checklist.md');
+
+const QUOTE_MARK_RE = /[“”「」"]/;
 
 const files = (await fs.readdir(CONTENT_ISMS_DIR)).filter((f) => f.endsWith('.json')).sort();
 if (files.length === 0) {
@@ -35,7 +40,6 @@ for (const file of files) {
   ismIdSet.add(parsed.id);
   allIsms.push(parsed);
 
-  // Verify no unverified bilibiliBvid leaked unless explicitly verified
   let maxBody = 0;
   let videoCount = 0;
   for (const node of parsed.nodes) {
@@ -84,6 +88,132 @@ for (const file of files) {
   console.log(
     `Validated ${file}: status=${parsed.status}, nodes=${parsed.nodes.length}, edges=${parsed.edges.length}, videosOnNodes=${videoCount}, maxBodyChars=${maxBody}/200`,
   );
+}
+
+// Cross-ism validation + P4 prose rules & review checklist generation
+const allNodeIdSet = new Set();
+for (const ism of allIsms) {
+  for (const node of ism.nodes) {
+    allNodeIdSet.add(node.id);
+  }
+}
+
+let totalExpanded = 0;
+const ismStatsRows = [];
+const overCapRows = [];
+const needsCheckRows = [];
+
+for (const ism of allIsms) {
+  let ismExpandedCount = 0;
+  const byType = new Map();
+
+  for (const node of ism.nodes) {
+    if (!node.body) continue;
+    ismExpandedCount += 1;
+    totalExpanded += 1;
+
+    // 1. Cross-world counterpart nodeIds check
+    for (const cid of node.body.counterpart?.nodeIds ?? []) {
+      if (!allNodeIdSet.has(cid)) {
+        throw new Error(`Broken counterpart nodeId ${cid} referenced by ${node.id}`);
+      }
+    }
+
+    // 2. Zero new quotation marks inside body.*
+    const bodyStrings = [
+      ...(node.body.explain ?? []),
+      node.body.context ?? '',
+      node.body.example ?? '',
+      ...(node.body.misconceptions ?? []).flatMap((m) => [m.wrong, m.right]),
+      node.body.counterpart?.text ?? '',
+    ];
+    for (const s of bodyStrings) {
+      if (QUOTE_MARK_RE.test(s)) {
+        throw new Error(`Forbidden quotation mark inside P4 body prose of ${node.id}: ${s.slice(0, 60)}`);
+      }
+    }
+
+    const chars = countExpandedNodeCharacters(node);
+    const bounds = getNodeLengthBounds(ism.id, node.type);
+    if (!byType.has(node.type)) {
+      byType.set(node.type, []);
+    }
+    byType.get(node.type).push(chars);
+
+    if (chars > bounds.max) {
+      overCapRows.push({
+        ism: ism.title,
+        id: node.id,
+        title: node.title,
+        type: node.type,
+        chars,
+        max: bounds.max,
+      });
+    }
+
+    const allNodeText = JSON.stringify(node);
+    if (allNodeText.includes('待人工核对')) {
+      needsCheckRows.push({
+        ism: ism.title,
+        id: node.id,
+        title: node.title,
+        type: node.type,
+      });
+    }
+  }
+
+  if (ismExpandedCount > 0) {
+    for (const [type, arr] of byType.entries()) {
+      const minC = Math.min(...arr);
+      const maxC = Math.max(...arr);
+      const avgC = Math.round(arr.reduce((a, b) => a + b, 0) / arr.length);
+      const b = getNodeLengthBounds(ism.id, type);
+      ismStatsRows.push({
+        ism: ism.title,
+        ismId: ism.id,
+        type,
+        count: arr.length,
+        minC,
+        maxC,
+        avgC,
+        tier: `${b.min}–${b.max}`,
+      });
+    }
+    console.log(
+      `  [P4] ${ism.id}: expanded=${ismExpandedCount}/${ism.nodes.length}, quoteViolations=0`,
+    );
+  }
+}
+
+if (totalExpanded > 0) {
+  const lines = [
+    '# P4 节点扩充字数与人工复核清单（自动生成）',
+    '',
+    `> 当前已扩充节点：**${totalExpanded} / 144**；所有 \`body.*\` 正文引号新增检查：**0 条违规**；跨界 \`counterpart.nodeIds\` 引用检查：**全部有效**。`,
+    '',
+    '## 一、各主义按节点类型分档字数统计',
+    '',
+    '| 主义 | 类型 | 节点数 | 目标区间（字） | 实测最小 | 实测最大 | 均值 |',
+    '| :--- | :--- | :---: | :---: | :---: | :---: | :---: |',
+    ...ismStatsRows.map(
+      (r) => `| ${r.ism} | ${r.type} | ${r.count} | ${r.tier} | ${r.minC} | ${r.maxC} | ${r.avgC} |`,
+    ),
+    '',
+    '## 二、超出软上限复核清单（仅记录供人工决定删减或保留，不阻断构建）',
+    '',
+    ...(overCapRows.length > 0
+      ? overCapRows.map((o) => `- **${o.ism}** · \`${o.id}\`（${o.title} · ${o.type}）：${o.chars} 字（软上限 ${o.max}）`)
+      : ['- 无超出分档软上限的节点。']),
+    '',
+    '## 三、标注「待人工核对」条目清单',
+    '',
+    ...(needsCheckRows.length > 0
+      ? needsCheckRows.map((c) => `- **${c.ism}** · \`${c.id}\`（${c.title} · ${c.type}）：含「待人工核对」标记`)
+      : ['- 当前已扩充节点中暂无标记「待人工核对」条目（引文页码均留待 P5 通读核对）。']),
+    '',
+  ];
+  await fs.writeFile(REVIEW_CHECKLIST_PATH, lines.join('\n'), 'utf8');
+  console.log(`Generated docs/p4-review-checklist.md (${totalExpanded} expanded nodes, ${overCapRows.length} soft-over-cap, ${needsCheckRows.length} needs-check).`);
 }
 
 summaries.sort((a, b) => a.order - b.order);

@@ -73,6 +73,49 @@ export function countBodyCharacters(definition: string, points: readonly string[
   return [definition, ...points].join('').replace(/\s+/g, '').length;
 }
 
+export function getNodeLengthBounds(
+  ismId: string,
+  nodeType: NodeType,
+): { min: number; max: number } {
+  if (ismId === 'existentialism') {
+    return { min: 1200, max: 1500 };
+  }
+  switch (nodeType) {
+    case 'concept':
+      return { min: 600, max: 800 };
+    case 'book':
+      return { min: 600, max: 900 };
+    case 'figure':
+    case 'article':
+    default:
+      return { min: 500, max: 800 };
+  }
+}
+
+export function countExpandedNodeCharacters(node: {
+  definition: string;
+  body?: {
+    explain?: string[];
+    context?: string;
+    example?: string;
+    misconceptions?: Array<{ wrong: string; right: string }>;
+    counterpart?: { text: string; nodeIds?: string[] };
+  };
+}): number {
+  if (!node.body) {
+    return node.definition.replace(/\s+/g, '').length;
+  }
+  const parts: string[] = [
+    node.definition,
+    ...(node.body.explain ?? []),
+    node.body.context ?? '',
+    node.body.example ?? '',
+    ...(node.body.misconceptions ?? []).flatMap((m) => [m.wrong, m.right]),
+    node.body.counterpart?.text ?? '',
+  ];
+  return parts.join('').replace(/\s+/g, '').length;
+}
+
 export const NodeSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+:(concept|figure|book|article):[a-z0-9-]+$/),
@@ -224,6 +267,80 @@ export const IsmFileSchema = z
       }
       idSet.add(n.id);
       slugSet.add(n.slug);
+
+      // P4 structured deep/standard tier validation when node.body is present
+      if (n.body) {
+        if (!n.body.explain || n.body.explain.length !== 3 || n.body.explain.some((p) => !p.trim())) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['nodes'],
+            message: `Expanded node ${n.id} must have 3 non-empty body.explain paragraphs`,
+          });
+        }
+        if (!n.body.context || !n.body.context.trim()) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['nodes'],
+            message: `Expanded node ${n.id} missing body.context`,
+          });
+        }
+        if (!n.body.example || !n.body.example.trim()) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['nodes'],
+            message: `Expanded node ${n.id} missing body.example`,
+          });
+        }
+        if (
+          !n.body.misconceptions ||
+          n.body.misconceptions.length < 1 ||
+          n.body.misconceptions.length > 2 ||
+          n.body.misconceptions.some((m) => !m.wrong.trim() || !m.right.trim())
+        ) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['nodes'],
+            message: `Expanded node ${n.id} must have 1-2 valid body.misconceptions entries`,
+          });
+        }
+        if (
+          !n.body.counterpart ||
+          !n.body.counterpart.text.trim() ||
+          !n.body.counterpart.nodeIds ||
+          n.body.counterpart.nodeIds.length < 1
+        ) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['nodes'],
+            message: `Expanded node ${n.id} must have body.counterpart text and at least 1 nodeId`,
+          });
+        }
+        if (!n.reading || n.reading.length < 2 || n.reading.length > 3) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['nodes'],
+            message: `Expanded node ${n.id} must have 2-3 reading recommendations`,
+          });
+        } else if (
+          n.reading.some((r) => !r.title.trim() || !r.author.trim() || !r.publisher?.trim() || r.year === undefined)
+        ) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['nodes'],
+            message: `Expanded node ${n.id} reading entries must include title, author, publisher, and year`,
+          });
+        }
+
+        const bounds = getNodeLengthBounds(ism.id, n.type);
+        const expandedChars = countExpandedNodeCharacters(n);
+        if (expandedChars < bounds.min) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['nodes'],
+            message: `Expanded node ${n.id} has ${expandedChars} chars (< tier min ${bounds.min})`,
+          });
+        }
+      }
     }
 
     for (const edge of ism.edges) {

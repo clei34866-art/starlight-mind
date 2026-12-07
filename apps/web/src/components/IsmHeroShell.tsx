@@ -371,6 +371,19 @@ export function IsmHeroShell({
                 >
                   <span>10 分钟读懂</span>
                 </button>
+
+                <button
+                  type="button"
+                  data-testid="hero-jump-installation-btn"
+                  onClick={() => {
+                    document
+                      .getElementById('installation-heading')
+                      ?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel)] px-5 text-[15px] text-[var(--accent-gold-light)] transition hover:border-[var(--accent-gold)] hover:bg-[var(--gold-veil)]"
+                >
+                  <span>3D 思想装置</span>
+                </button>
               </div>
             </div>
           </div>

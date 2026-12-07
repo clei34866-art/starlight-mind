@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import {
   BookMarked,
   BookOpen,
+  Box,
   Compass,
   Film,
   FlaskConical,
@@ -42,7 +43,9 @@ const SEA_ISMS = [
 
 const INSTRUMENT_TOOLS = [
   { to: '/universe', label: '全景星海', hint: '双界星桥与索引', icon: Compass },
-  { to: '/lab', label: '思想实验', hint: '六站直觉探索', icon: FlaskConical },
+  { to: '/lab', label: '思想实验', hint: '六站直觉坐标测评', icon: FlaskConical },
+  { to: '/lab?mode=installations', label: '6 座 3D 思想装置', hint: '六大主义 Blender 铜版画装置', icon: Box },
+  { to: '/lab?mode=classics', label: '3D 经典实验', hint: '巴甫洛夫 · 米尔格拉姆 · 霍桑', icon: FlaskConical },
   { to: '/my-stars', label: '我的星座', hint: '已点亮星轨与设置', icon: Sparkles },
   { to: '/timeline', label: '人物时间轴', hint: '思想家脉络谱系', icon: History },
   { to: '/cinema', label: '主义影单', hint: '24 部影片与场景解读', icon: Film },

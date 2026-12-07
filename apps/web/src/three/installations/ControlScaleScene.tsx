@@ -153,8 +153,8 @@ const TOUR_STOPS: TourStop[] = [
     title: '多立克石柱与雅典彩绘廊底座',
     narration: '天平稳坐于带沟槽的多立克石柱上，呼应斯多葛在雅典长廊公开辩难、锤炼稳固心性的传统。',
     partId: 'column-base',
-    cameraPos: [3.4, 1.1, 4.2],
-    cameraTarget: [0, -0.75, 0],
+    cameraPos: [4.0, 1.5, 5.2],
+    cameraTarget: [0, 0.1, 0],
     durationSec: 9,
   },
   {
@@ -409,9 +409,9 @@ export default function ControlScaleScene({
 
         const targetExp = st.exploded ? 1 : 0;
         explodeT += (targetExp - explodeT) * Math.min(1, dt * 6);
-        beamPivot.position.y = 1.32 + explodeT * 0.58;
-        colGroup.position.y = -explodeT * 0.38;
-        tablet.position.x = 0.75 + explodeT * 0.45;
+        beamPivot.position.y = 1.32 + explodeT * 0.28;
+        colGroup.position.y = -explodeT * 0.24;
+        tablet.position.x = 0.75 + explodeT * 0.35;
 
         // Tilt toward heavier side: positive rotation.z lifts right & lowers left
         const diff = Math.max(-5, Math.min(5, st.leftCount - st.rightCount));
@@ -478,7 +478,7 @@ export default function ControlScaleScene({
       onToggleExplode={() => setExploded((v) => !v)}
       onSelectPart={handleSelectPart}
       onResetView={() => {
-        sceneStateRef.current.pendingFlyTo = { pos: [0.6, 2.3, 4.9], target: [0, 0.25, 0] };
+        sceneStateRef.current.pendingFlyTo = { pos: [0.7, 2.4, 5.5], target: [0, 0.25, 0] };
         setExploded(false);
         setRenderTrigger((k) => k + 1);
       }}
@@ -489,7 +489,7 @@ export default function ControlScaleScene({
         <CopperplateViewport
           world={copperplateWorld}
           params={viewportParams}
-          cameraPosition={[0.6, 2.3, 4.9]}
+          cameraPosition={[0.7, 2.4, 5.5]}
           cameraTarget={[0, 0.25, 0]}
           renderTrigger={renderTrigger}
           ariaLabel="斯多葛控制二分天平 3D 思想装置"

@@ -129,8 +129,8 @@ const TOUR_STOPS: TourStop[] = [
     title: '地下根系：M（意义）与品格根基',
     narration: '一切生发先从可见水面/土表之下的意义深根出发（Peterson & Seligman, 2004）。',
     partId: 'tree-roots',
-    cameraPos: [3.4, -0.4, 4.2],
-    cameraTarget: [0, -0.95, 0],
+    cameraPos: [4.4, 0.8, 5.2],
+    cameraTarget: [0, 0.15, 0],
     durationSec: 8,
   },
   {
@@ -278,7 +278,7 @@ export default function PermaTreeScene({
     const groundPlate = createEngravedMesh(
       new THREE.CylinderGeometry(1.5, 1.65, 0.14, 24),
       copperplateWorld,
-      { partId: 'tree-roots', toneBias: -0.1 },
+      { partId: 'tree-roots', toneBias: -0.32, emissiveBoost: 0.02 },
     );
     groundPlate.position.set(0, -0.58, 0);
     rootsGroup.add(groundPlate);
@@ -427,11 +427,11 @@ export default function PermaTreeScene({
         explodeT += (targetExp - explodeT) * Math.min(1, dt * 6);
 
         // 5-strata exploded view separation
-        rootsGroup.position.y = -explodeT * 0.52;
+        rootsGroup.position.y = -explodeT * 0.34;
         branchesGroup.position.y = 0;
-        leavesGroup.position.y = explodeT * 0.45;
-        blossomsGroup.position.y = explodeT * 0.82;
-        auraGroup.position.y = explodeT * 1.12;
+        leavesGroup.position.y = explodeT * 0.24;
+        blossomsGroup.position.y = explodeT * 0.44;
+        auraGroup.position.y = explodeT * 0.62;
 
         const pNorm = st.perma.P / 100;
         const eNorm = st.perma.E / 100;
@@ -510,7 +510,7 @@ export default function PermaTreeScene({
       onToggleExplode={() => setExploded((v) => !v)}
       onSelectPart={handleSelectPart}
       onResetView={() => {
-        sceneStateRef.current.pendingFlyTo = { pos: [3.8, 2.1, 4.6], target: [0, 0.35, 0] };
+        sceneStateRef.current.pendingFlyTo = { pos: [4.5, 2.2, 5.2], target: [0, 0.3, 0] };
         setExploded(false);
         setRenderTrigger((k) => k + 1);
       }}
@@ -521,8 +521,8 @@ export default function PermaTreeScene({
         <CopperplateViewport
           world={copperplateWorld}
           params={viewportParams}
-          cameraPosition={[3.8, 2.1, 4.6]}
-          cameraTarget={[0, 0.35, 0]}
+          cameraPosition={[4.5, 2.2, 5.2]}
+          cameraTarget={[0, 0.3, 0]}
           renderTrigger={renderTrigger}
           ariaLabel="积极心理学 PERMA 生长之树 3D 思想装置"
           testId="installation-viewport"

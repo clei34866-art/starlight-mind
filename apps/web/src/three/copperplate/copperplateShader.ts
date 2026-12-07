@@ -177,9 +177,9 @@ void main() {
   }
 
   // Restrained gold bloom focus exclusively for interactive highlighted parts / emissive accents
-  float boost = clamp(uEmissiveBoost + uHighlight * 0.95, 0.0, 1.6);
+  float boost = clamp(uEmissiveBoost + uHighlight * 0.34, 0.0, 1.15);
   if (boost > 0.001) {
-    col += uGoldBright * boost * (0.32 + 0.55 * contour + 0.2 * lineMask);
+    col += uGoldBright * boost * (0.16 + 0.52 * contour + 0.22 * lineMask);
   }
 
   // Unified film grain matching art-pack tokens.css

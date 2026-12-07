@@ -99,15 +99,35 @@ for (const ism of allIsms) {
 }
 
 let totalExpanded = 0;
+let totalNodesAll = 0;
+let totalHumanReviewed = 0;
+let totalAiDraft = 0;
 const ismStatsRows = [];
 const overCapRows = [];
 const needsCheckRows = [];
+const reviewStatsRows = [];
 
 for (const ism of allIsms) {
   let ismExpandedCount = 0;
+  let ismHumanReviewed = 0;
+  let ismAiDraft = 0;
+  let ismConceptReviewed = 0;
   const byType = new Map();
 
   for (const node of ism.nodes) {
+    totalNodesAll += 1;
+    const reviewStatus = node.review?.status ?? 'ai_draft';
+    if (reviewStatus === 'human_reviewed') {
+      totalHumanReviewed += 1;
+      ismHumanReviewed += 1;
+      if (node.type === 'concept') {
+        ismConceptReviewed += 1;
+      }
+    } else {
+      totalAiDraft += 1;
+      ismAiDraft += 1;
+    }
+
     if (!node.body) continue;
     ismExpandedCount += 1;
     totalExpanded += 1;
@@ -183,7 +203,29 @@ for (const ism of allIsms) {
       `  [P4] ${ism.id}: expanded=${ismExpandedCount}/${ism.nodes.length}, quoteViolations=0`,
     );
   }
+
+  const isEx = ism.id === 'existentialism';
+  const quotaTarget = isEx ? ism.nodes.length : 6;
+  const quotaCompleted = isEx ? ismHumanReviewed : Math.min(ismConceptReviewed, 6);
+  const quotaNote = isEx
+    ? `${quotaCompleted} / 24（全量必审）`
+    : `${quotaCompleted} / 6（§8.4 ≥5 核心概念；已审概念 ${ismConceptReviewed}）`;
+
+  reviewStatsRows.push({
+    ism: ism.title,
+    ismId: ism.id,
+    total: ism.nodes.length,
+    humanReviewed: ismHumanReviewed,
+    aiDraft: ismAiDraft,
+    conceptReviewed: ismConceptReviewed,
+    quotaTarget,
+    quotaCompleted,
+    quotaNote,
+  });
 }
+
+const totalQuotaTarget = reviewStatsRows.reduce((s, r) => s + r.quotaTarget, 0);
+const totalQuotaCompleted = reviewStatsRows.reduce((s, r) => s + r.quotaCompleted, 0);
 
 if (totalExpanded > 0) {
   const lines = [
@@ -211,9 +253,23 @@ if (totalExpanded > 0) {
       ? needsCheckRows.map((c) => `- **${c.ism}** · \`${c.id}\`（${c.title} · ${c.type}）：含「待人工核对」标记`)
       : ['- 当前已扩充节点中暂无标记「待人工核对」条目（引文页码均留待 P5 通读核对）。']),
     '',
+    '## 四、人工审核进度统计（P5）',
+    '',
+    `> 按项目书 §8.4 与 §10 规定，仅当作者本人通读原典出处、译本页码与正文并确认后，方可将对应节点的 \`review.status\` 由 \`ai_draft\` 改为 \`human_reviewed\`；AI 代理严禁代签。当前进度：**${totalHumanReviewed} / ${totalNodesAll} \`human_reviewed\`**（§8.4 必审配额完成：**${totalQuotaCompleted} / ${totalQuotaTarget}**），清单见 [docs/p5-human-review-pack.md](./p5-human-review-pack.md)。`,
+    '',
+    '| 主义 | 节点总数 | 已人工终审 (`human_reviewed`) | 待审核 (`ai_draft`) | 核心概念已审 | §8.4 必审配额 |',
+    '| :--- | :---: | :---: | :---: | :---: | :--- |',
+    ...reviewStatsRows.map(
+      (r) =>
+        `| ${r.ism} | ${r.total} | ${r.humanReviewed} | ${r.aiDraft} | ${r.conceptReviewed} | ${r.quotaNote} |`,
+    ),
+    `| **全站合计** | **${totalNodesAll}** | **${totalHumanReviewed}** | **${totalAiDraft}** | **${reviewStatsRows.reduce((s, r) => s + r.conceptReviewed, 0)}** | **${totalQuotaCompleted} / ${totalQuotaTarget} 已完成** |`,
+    '',
   ];
   await fs.writeFile(REVIEW_CHECKLIST_PATH, lines.join('\n'), 'utf8');
-  console.log(`Generated docs/p4-review-checklist.md (${totalExpanded} expanded nodes, ${overCapRows.length} soft-over-cap, ${needsCheckRows.length} needs-check).`);
+  console.log(
+    `Generated docs/p4-review-checklist.md (${totalExpanded} expanded nodes, ${overCapRows.length} soft-over-cap, ${needsCheckRows.length} needs-check, humanReviewed=${totalHumanReviewed}/${totalNodesAll}).`,
+  );
 }
 
 summaries.sort((a, b) => a.order - b.order);

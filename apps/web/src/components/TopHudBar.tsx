@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CircleHelp, Menu, Search } from 'lucide-react';
 import type { WorldId } from '@starlight/schema';
+import { dataProvider } from '../data/provider';
 import { getLogoAssets } from '../utils/artPack';
 import { AtlasMenu } from './AtlasMenu';
 
@@ -27,9 +28,45 @@ export function triggerWorldSwitch(
 
 export function TopHudBar({ mode, activeWorld, onOpenSearch }: TopHudBarProps) {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const navItems = [
+    {
+      label: '全景星海',
+      to: '/universe',
+      active: pathname === '/universe',
+      onHover: () => {
+        void dataProvider.getUniverse();
+        void import('../pages/UniversePage');
+      },
+    },
+    {
+      label: '3D 思想装置',
+      to: '/lab?mode=installations',
+      active: pathname === '/lab' && search.includes('mode=installations'),
+      onHover: () => {
+        void import('../pages/LabPage');
+      },
+    },
+    {
+      label: '经典实验',
+      to: '/lab?mode=classics',
+      active: pathname === '/lab' && search.includes('mode=classics'),
+      onHover: () => {
+        void import('../pages/LabPage');
+      },
+    },
+    {
+      label: '思想测评',
+      to: '/lab',
+      active: pathname === '/lab' && !search.includes('mode=installations') && !search.includes('mode=classics'),
+      onHover: () => {
+        void import('../pages/LabPage');
+      },
+    },
+  ];
 
   const inferredWorld: WorldId =
     activeWorld ?? (pathname.startsWith('/sea') ? 'sea' : 'sky');
@@ -57,7 +94,7 @@ export function TopHudBar({ mode, activeWorld, onOpenSearch }: TopHudBarProps) {
         data-testid="observatory-bar"
         className={`fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between gap-4 px-6 transition-[background-color,border-color,backdrop-filter] duration-200 md:px-10 ${
           scrolled
-            ? 'border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/84 backdrop-blur-md'
+            ? 'border-b border-[var(--accent-gold-border)]/60 bg-[#050916]/82 backdrop-blur-xl'
             : 'border-b border-transparent bg-transparent'
         }`}
       >
@@ -153,6 +190,35 @@ export function TopHudBar({ mode, activeWorld, onOpenSearch }: TopHudBarProps) {
             </span>
           </button>
         </div>
+
+        {/* 中央：桌面端主导航（直达 3D 星海 / 6 思想装置 / 经典实验 / 坐标测评） */}
+        <nav
+          data-testid="top-primary-nav"
+          aria-label="主导航"
+          className="hidden items-center gap-1 lg:flex"
+        >
+          {navItems.map((item) => (
+            <button
+              key={item.to}
+              type="button"
+              onMouseEnter={item.onHover}
+              onClick={() => navigate(item.to)}
+              className={`relative cursor-pointer rounded-[var(--radius-control)] px-3 py-1.5 text-[14px] transition ${
+                item.active
+                  ? 'font-medium text-[var(--accent-gold-light)]'
+                  : 'text-[var(--text-secondary)] hover:bg-[var(--gold-veil)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              <span>{item.label}</span>
+              {item.active && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-3 -bottom-0.5 h-[1.5px] bg-[var(--accent-gold)]"
+                />
+              )}
+            </button>
+          ))}
+        </nav>
 
         {/* 右侧：搜索 + 快捷键 (?) + 全站目录 */}
         <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">

@@ -270,14 +270,46 @@ async function main() {
 
     await setViewport(1440, 900, false);
 
-    // [2/4] Home & /universe 3D Star-Sea
-    console.log(`[2/4] (${MODE}) Testing / and /universe (3D Star-Sea Astrolabe Rings)...`);
+    // [2/4] Home (Desktop 1440x900 + Mobile 375x812) & /universe 3D Star-Sea
+    console.log(`[2/4] (${MODE}) Testing / (Desktop + Mobile) and /universe (3D Star-Sea Astrolabe Rings)...`);
     await cdp.send('Page.navigate', { url: `${BASE}/` });
-    await sleep(2200);
+    await sleep(2400);
     const homeMetrics = await auditPageMetrics();
-    if (homeMetrics.overflowX > 1 || homeMetrics.smallTextCount > 0 || homeMetrics.brokenImgs.length > 0) {
-      throw new Error(`Home audit failed: ${JSON.stringify(homeMetrics)}`);
+    const coverCheck = await evalJs(`(() => ({
+      hasBackdropCanvas: Boolean(document.querySelector('[data-testid="cover-starsea-canvas"]')),
+      hasUniverseCta: Boolean(document.querySelector('[data-testid="cover-universe-cta"]')),
+      hasInstallationsCta: Boolean(document.querySelector('[data-testid="cover-installations-cta"]')),
+      hasTopPrimaryNav: Boolean(document.querySelector('[data-testid="top-primary-nav"]')),
+    }))()`);
+    if (
+      homeMetrics.overflowX > 1 ||
+      homeMetrics.smallTextCount > 0 ||
+      homeMetrics.brokenImgs.length > 0 ||
+      !coverCheck.hasBackdropCanvas ||
+      !coverCheck.hasUniverseCta ||
+      !coverCheck.hasInstallationsCta ||
+      !coverCheck.hasTopPrimaryNav
+    ) {
+      throw new Error(`Home audit failed: ${JSON.stringify({ homeMetrics, coverCheck })}`);
     }
+    const coverDesktopShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+    fs.writeFileSync(
+      path.join(SCREENSHOT_DIR, `${MODE === 'local' ? 'after' : 'live'}-cover-desktop.png`),
+      Buffer.from(coverDesktopShot.data, 'base64'),
+    );
+
+    await setViewport(375, 812, true);
+    await sleep(500);
+    const coverMobileMetrics = await auditPageMetrics();
+    if (coverMobileMetrics.overflowX > 1 || coverMobileMetrics.smallTextCount > 0) {
+      throw new Error(`Cover mobile 375px audit failed: ${JSON.stringify(coverMobileMetrics)}`);
+    }
+    const coverMobileShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+    fs.writeFileSync(
+      path.join(SCREENSHOT_DIR, `${MODE === 'local' ? 'after' : 'live'}-cover-mobile.png`),
+      Buffer.from(coverMobileShot.data, 'base64'),
+    );
+    await setViewport(1440, 900, false);
 
     await cdp.send('Page.navigate', { url: `${BASE}/universe` });
     const universeReady = await waitForSelectorCanvas('[data-testid="universe-canvas"]', 15000);

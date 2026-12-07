@@ -170,6 +170,20 @@ body,
   animation: starBurstParticle 600ms var(--ease-standard) forwards;
 }
 
+.cover-title-sheen {
+  background: linear-gradient(180deg, #faf6ec 0%, #f2e2bf 58%, #d9a441 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(217, 164, 65, 0.22));
+}
+
+.plaque-glass {
+  box-shadow:
+    inset 0 1px 0 rgba(242, 220, 168, 0.12),
+    0 12px 32px rgba(2, 6, 16, 0.45);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

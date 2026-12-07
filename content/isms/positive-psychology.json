@@ -99,8 +99,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "早年积极心理学常把研究重心偏向单纯愉悦心情或生活满意度打分，直到马丁·塞利格曼在《持续的幸福》做出重大理论修正，提出人类真正持久的繁荣远不止脸上的笑容，而是五根互不替代的独立支柱支撑起的整体生命结构。",
+          "这五根支柱依次是积极情绪（Positive Emotion）、全神贯注的投入心流（Engagement）、真挚支持性的人际关系（Relationships）、超越个人小我的意义归属（Meaning）以及为完成一件困难挑战而全力以赴的成就感（Accomplishment）。",
+          "没有任何人需要在五条维度同时拿满分，这组模型恰似一面体检仪：当某人成天追逐高薪成就却仍感内心枯竭空虚时，往往只是关系和意义这两栏亮起了缺血红灯。"
+        ],
+        "context": "发表于 2011 年《持续的幸福》（Flourish），标志着积极心理学由早年偏重主观测量的真实幸福观跨步迈向多维繁荣科学，与卡罗尔·里夫心理幸福感六维模型共同铸成当代福祉评估规范。",
+        "example": "一位专注修复古老古籍的手工匠人收入微薄也极少参加欢聚派对，每日工作伴随微弱汗水和枯燥（并非一直兴奋快乐），但高度沉浸投入、被师徒珍视且深信自己在守护文明记忆，其整体 PERMA 繁荣度反而远胜不少表面光鲜人士。",
+        "misconceptions": [
+          {
+            "wrong": "积极心理学要求无论顺境逆境都要保持每分钟开心微笑才是 PERMA 高分。",
+            "right": "在 PERMA 架构中积极情绪仅仅占五分之一；意义、关系和投入等支柱恰恰常于克制艰难乃至伴随平静哀思的庄重行动里结出最厚实果子。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照斯多葛唯一善美德伦理与意义哲学综述尤为清澈：塞利格曼纳入意义感与正向关系作为客观支柱，恰正呼应苏珊·沃尔夫和斯多葛哲人对单纯主观爽快无法独自撑起完整好生活的千年洞见。",
+          "nodeIds": [
+            "stoicism:concept:virtue-as-sole-good",
+            "nihilism:article:sep-life-meaning"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Flourish (《持续的幸福》)",
+          "author": "Martin E. P. Seligman（马丁·塞利格曼）",
+          "publisher": "Free Press",
+          "year": 2011,
+          "level": "入门"
+        },
+        {
+          "title": "Well-Being (Stanford Encyclopedia of Philosophy)",
+          "author": "Roger Crisp",
+          "publisher": "Stanford University (plato.stanford.edu)",
+          "year": 2017,
+          "level": "进阶"
+        }
+      ]
     },
     {
       "id": "positive-psychology:concept:flow",
@@ -158,8 +196,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "令人吃惊的是，大量经验采样跟踪测量证实人们最深刻饱和的幸福瞬间往往并不是周末瘫在沙发毫无要求地发呆，而是发生在全神贯注攀岩、精准缝合伤口或修改一行精妙代码的挑战高点之中——这正是契克森米哈赖发掘的心流状态。",
+          "心流出现须卡在一道精准黄金平衡线上：任务难度既不能高出自身当前能力一截（那会引发惊慌焦虑），也不能远远低于自身实力（那会让人百无聊赖）；当高度明确的即时反馈与专注动作严丝合缝咬合时，平时吵闹的自我怀疑与时间感会齐齐悄然退场。",
+          "长远看这种最优体验构成极具生长性的精神引擎：一次成功心流后技巧涨了三分，旧难度随即变得无聊，从而温柔推着个体主动迎向更高一层的新挑战台阶。"
+        ],
+        "context": "源起于契克森米哈赖二十世纪七十年代运用传呼机经验取样法跨国追踪画家、棋手、攀岩者及外科医生等上千份生活片段，1990 年凭畅销典籍《心流》完整奠定学界模型。",
+        "example": "调试一段卡了半天的小程序或专心弹奏练熟几周的钢琴奏鸣曲中段：原本打算只是小练十五分钟，忽抬头看表已悄然走过两小时，既不知饿也不想看微信，收手瞬间反觉得内心无比笃定明净。",
+        "misconceptions": [
+          {
+            "wrong": "心流指的是一种轻轻松松什么苦功夫都不用下就自然而然飘浮进去的放松状态。",
+            "right": "心流高度耗神且需要先期刻意忍耐起步时的零碎阻力并匹配清醒技巧挑战；刷短视频带来的只是碎片麻醉，绝非能滋养灵魂主动秩序的心流体验。"
+          }
+        ],
+        "counterpart": {
+          "text": "将其同叔本华审美静观及加缪西西弗推石时刻对照妙趣无穷：当主体把全副意识毫无保留地投入一项具体当下挑战而暂忘小我荣辱计较时，沉重重复动作或世界漠然反而化作了丰饶自足的心智秩序。",
+          "nodeIds": [
+            "existentialism:concept:absurd",
+            "nihilism:book:world-as-will-and-representation"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Flow: The Psychology of Optimal Experience (《心流》)",
+          "author": "Mihaly Csikszentmihalyi（米哈里·契克森米哈赖）",
+          "publisher": "Harper & Row",
+          "year": 1990,
+          "level": "入门"
+        },
+        {
+          "title": "Creativity: Flow and the Psychology of Discovery and Invention",
+          "author": "Mihaly Csikszentmihalyi（米哈里·契克森米哈赖）",
+          "publisher": "HarperCollins",
+          "year": 1996,
+          "level": "进阶"
+        }
+      ]
     },
     {
       "id": "positive-psychology:concept:learned-optimism",
@@ -212,8 +288,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "早年研究动物受持续不可逃避电击后即便打开逃生门依然躺地不动时，塞利格曼发现习得性无助的秘密根本不在痛苦有多剧烈，而在个体学到了我做什么都没用的绝望归因判断。随后他反转追问：反过来人能不能也把韧性乐观靠练习学出来。",
+          "真正划开悲观瘫痪与习得性乐观的分界尺是遇到坏事时的三项解释维度习惯（永久性、普遍性与个人内归因）：容易坠入消极的头脑总把一次失败念成我这人一辈子干啥全不行；乐观重构并非瞎骗自己说一切很好，而是精准拆解为今天这个办法暂时没对上路。",
+          "这一技巧的最高境界不是靠念几句正能量口号硬打鸡血，而是拿起理性辩驳（ABCD 法）的实证工具，像对待一名夸张报忧的辩手般去质询自己脑海里那股灾难化灾难预言。"
+        ],
+        "context": "脱胎于 1967 年塞利格曼与梅尔著名的习得性无助动物实验以及七八十年代同亚伦·贝克认知抑郁疗法的紧密跨界交流，1991 年经专著《习得性乐观》系统定型并广传校园及企业减压方案。",
+        "example": "一份重要提案遭客户冷漠否决：悲观解读马上滑入我就不是干这行的料，以后全完蛋了；训练出习得性乐观的人则在懊恼后追问到底缺失了哪个预算假设数据（局部、可改进），明天立刻查补重写。",
+        "misconceptions": [
+          {
+            "wrong": "习得性乐观教人遇到危机只管盲目相信明天一定大吉大利、坏事全当不存在。",
+            "right": "塞利格曼恰在书末专门单辟章节提醒现实危险时严禁使用盲目乐观（例如签高危合同或夜间开车）；它的真正功力在于打击没有实据支持的泛化自我否定。"
+          }
+        ],
+        "counterpart": {
+          "text": "这几乎堪称古代斯多葛控制二分法与爱比克泰德认知印证测试的现代量化兄弟版：两千年跨度里哲人与实验心理学者得出共同处方——改变遭遇后自动冒出的那条绝望认知旁白，便改写了随后的行动能量走向。",
+          "nodeIds": [
+            "stoicism:concept:dichotomy-of-control",
+            "stoicism:figure:epictetus"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Learned Optimism (《习得性乐观》)",
+          "author": "Martin E. P. Seligman（马丁·塞利格曼）",
+          "publisher": "Alfred A. Knopf",
+          "year": 1991,
+          "level": "入门"
+        },
+        {
+          "title": "Flourish (《持续的幸福》)",
+          "author": "Martin E. P. Seligman（马丁·塞利格曼）",
+          "publisher": "Free Press",
+          "year": 2011,
+          "level": "入门"
+        }
+      ]
     },
     {
       "id": "positive-psychology:concept:resilience",
@@ -263,8 +377,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "提及心理韧性（Resilience），大众经常把心智想象成一块哪怕拿锤子狠砸也一动不动毫无疼痛感觉的钢铁硬壳；实际上大批纵向追踪数据恰恰粉碎了这种神化，真正稳健的韧性更接近狂风弯腰后靠深根弹直身躯的高韧柔竹。",
+          "针对丧亲、重病及失业重创的长期跟踪（如乔治·博南诺研究）发现，高韧性者当然也会流出正常眼泪与体会数周剧烈失调，却具备令人安心的弹性平衡力：在哀痛间隙依然保有一丁点幽默感、稳定作息及求助支持网，防止失落无限吞没全盘生活。",
+          "部分个体在熬过震碎核心世界观的深重危机后甚至长出创伤后成长（PTG）——更敏锐辨认出真正重要亲友、彻底丢开蝇营狗苟之攀比并重新确立存在意义。"
+        ],
+        "context": "源起艾米·沃纳在夏威夷考艾岛跨越数十年跟踪极度贫困与病痛儿童竟然大半稳稳长成健康成人的著名奇迹纵向研究，经安·马斯滕称作普通魔法及特德斯奇于九十年代后期提出创伤后成长概念。",
+        "example": "一位专注筹备三年的关键研究项目突然遇上彻底撤资流产，失眠懊恼两天后这位学者并没有无限退缩怀疑人生，而是约老友痛快吃顿家常饭梳理可转移复用的实验经验模块，很快重起炉灶转进新方向。",
+        "misconceptions": [
+          {
+            "wrong": "有韧性的人必须咬牙闭嘴单打独斗熬过一切苦难，甚至宣称灾难真是太好了。",
+            "right": "所有可靠数据一致标示：韧性最强有力的外部依托恰恰是安全可托付的亲密支持关系；且创伤永远仍是悲痛事实，成长仅仅出自人后来对其极其艰难的重构而非赞美伤痛本身。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照尼采积极清理重组与斯多葛海角礁石隐喻、向死而生洞见尤为一致：真正能稳住人性的绝不是掩耳盗铃说没有灾难，而是看透外部无保之后从更底层的存在清醒与彼此扶持中寻得定力。",
+          "nodeIds": [
+            "stoicism:figure:marcus-aurelius",
+            "existentialism:concept:being-towards-death"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "The Other Side of Sadness",
+          "author": "George A. Bonanno",
+          "publisher": "Basic Books",
+          "year": 2009,
+          "level": "入门"
+        },
+        {
+          "title": "Posttraumatic Growth: Conceptual Foundations and Empirical Evidence",
+          "author": "Richard G. Tedeschi & Lawrence G. Calhoun",
+          "publisher": "Psychological Inquiry (Taylor & Francis)",
+          "year": 2004,
+          "level": "进阶"
+        }
+      ]
     },
     {
       "id": "positive-psychology:concept:growth-mindset",
@@ -312,8 +464,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "斯坦福大学发展心理学教授卡罗尔·德韦克历经数十年校园课堂观测发现了两套悄悄支配人类面对困难时刻反应的隐性底稿：若信奉固定型思维，你会把智商、乐感或领导力当成写死在出厂铭牌上的定额数值；而信奉成长型思维，则会视当前水平仅仅为有待加练的当前起跑线。",
+          "这两张底层信念卡片在顺风顺水、考拿全优时几乎看不出端倪；偏偏一旦撞上生词难关或比自己优秀得多的强手，分岔立刻立判高下：固定思维者深恐失败暴露自己天分不够，于是故意拖延摆烂或躲回极易稳赢的舒适区；成长型学习者则把错误报告视作最珍贵的故障诊断说明书。",
+          "需要严防的通俗跑偏则是所谓虚假成长思维——并非随便说句只要加油一切就会有结果，唯有结合刻意调换新策略、虚心吸纳刺耳反馈与切实扎实的持续打磨，成长才会真的兑现。"
+        ],
+        "context": "起步于二十世纪七八十年代德韦克对学童遇难退缩与挑战奋进两种反应分化的长期追踪试验，2006 年《终身成长》（Mindset）面世后深刻改造西方家庭夸奖方式与一线基础教育评价准则。",
+        "example": "两位中学生拿到一张只考了六十分的几何卷子：习惯接受你真聪明这类天赋标签赞美的孩子迅速觉得丢人、躲回房间拒绝再碰难题；常获表扬懂得换思路复盘错题的孩子却立刻拆开草稿本圈出卡住的两道辅助线。",
+        "misconceptions": [
+          {
+            "wrong": "成长型思维的意思是只要拼命埋头努力死背，世界上任何人都必定能拿下诺贝尔奖或成为百米冠军。",
+            "right": "德韦克明确反驳这种空头支票励志学：学说从不否认遗传起点或资源差距客观存在，重点强调无论起点在哪里，靠对策略及持续练功都能把自己当前潜能向外推进很大一段距离。"
+          }
+        ],
+        "counterpart": {
+          "text": "存在主义关于人并无先验固定本质、靠自由实践不断生成自身的断言堪称成长思维的哲学母体；而爱比克泰德用每一回受挫磨练自身判断能力的训练比喻更是早在两千年前便为心智可塑性投下坚定一票。",
+          "nodeIds": [
+            "existentialism:concept:existence-precedes-essence",
+            "stoicism:figure:epictetus"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Mindset: The New Psychology of Success (《终身成长》)",
+          "author": "Carol S. Dweck（卡罗尔·德韦克）",
+          "publisher": "Random House",
+          "year": 2006,
+          "level": "入门"
+        },
+        {
+          "title": "Character Strengths and Virtues: A Handbook and Classification",
+          "author": "Christopher Peterson & Martin E. P. Seligman",
+          "publisher": "Oxford University Press & APA",
+          "year": 2004,
+          "level": "进阶"
+        }
+      ]
     },
     {
       "id": "positive-psychology:concept:character-strengths",
@@ -361,8 +551,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "二十世纪主流心理咨询室手里一向握着极为严密的心理疾病与障碍诊断手册，却奇异地缺少一本同等权威系统的品格长处参考图谱。克里斯托弗·彼得森与马丁·塞利格曼决心补平这块长久空白，开启了一项跨文明宏大盘点工程。",
+          "团队遍访东西方主要宗教、伦理典籍与道德哲学文献（涵盖儒家、道家、古希腊美德及三大一神传统），筛选交集沉淀出全人类几乎高度共享的六项普世美德支柱——智慧、勇气、仁爱、公正、节制与超越精神，再具体落细成好奇心、坚毅、善良、宽恕、审慎、感恩等廿四项可实测评估品格优势。",
+          "实务研究表明真正高明持久的幸福秘诀往往不在于咬牙补齐所有短板直至平庸全面及格，而是识别出每个人最自然流畅且用起来感到受鼓舞的五项核心标志优势，每天为日常琐碎任务找回它们的新用武之地。"
+        ],
+        "context": "此工程历经多位发展、社会及哲学跨学科顶尖学者数年研讨编纂，于 2004 年由牛津大学出版社联合美国心理学会推出重磅大部头标准全书《品格优势与美德》（VIA 分类体系总成）。",
+        "example": "一名原本每天觉得表格核对工作枯燥乏味却经测试发现自己最突出标志优势是洞察力与爱护团队的新职员，尝试主动多花廿分钟把报表整理成清晰简洁的共享新人指引图并主动帮同事解惑，枯燥岗位立刻长出持久价值与满足感。",
+        "misconceptions": [
+          {
+            "wrong": "品格优势就像生辰八字或固化的性格测试结果，测完好记住前五名以后就算一劳永逸。",
+            "right": "彼得森与塞利格曼一再提示：品格优势完全不像静止石头那样一成不变——缺乏践行就会枯萎，过度毫无克制发挥同样会畸变成毛病（譬如过度好奇沦为八卦刺探、失去节制的勇敢变成鲁莽）。"
+          }
+        ],
+        "counterpart": {
+          "text": "几乎一眼即可认出这一 VIA 六大美德图谱同古典斯多葛智慧、勇敢、节制与正义四大枢德之间的血脉直承：现代实证统计把古代哲学讲坛上推崇为唯一之善的品德修养转化为极易在当代职场家庭中测量落地的每日操练清单。",
+          "nodeIds": [
+            "stoicism:concept:virtue-as-sole-good",
+            "stoicism:article:sep-stoicism"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Character Strengths and Virtues: A Handbook and Classification",
+          "author": "Christopher Peterson & Martin E. P. Seligman",
+          "publisher": "Oxford University Press & APA",
+          "year": 2004,
+          "level": "专业"
+        },
+        {
+          "title": "Flourish (《持续的幸福》)",
+          "author": "Martin E. P. Seligman（马丁·塞利格曼）",
+          "publisher": "Free Press",
+          "year": 2011,
+          "level": "入门"
+        }
+      ]
     },
     {
       "id": "positive-psychology:concept:self-determination",
@@ -416,8 +644,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "长久以来组织管理学和行为训练往往笃信要想叫人或动物干活只需两根外部工具——高额奖金胡萝卜加上严厉惩罚木棒。爱德华·德西与理查德·瑞安历经四十余年极严谨的对比试验颠覆了这一粗暴常识：给本来纯粹喜欢解难题或画画的孩子突然改用金钱重赏，一旦断赏，原本内在热爱居然比从没领过钱的那群孩子掉得更快。",
+          "由此他们铸成极具影响力的人类内在生长模型自我决定论（SDT）：决定人有没有持久不竭创造活力的关键土壤，在于能否同时滋养三大基本心理需要——我感觉自己有选择权而不是提线木偶的自主感、经过用心摸索我够格能做好的胜任感，以及被身边具体同类真诚关心包容的关系归属感。",
+          "这一发现绝不否定合理物质待遇之尊重价值，但狠狠戳破了单靠KPI鞭策与控制监控就能养出高创新持久投入度的虚幻神话。"
+        ],
+        "context": "起源自 1971 年德西著名索玛立方体报酬削弱内在动机实验，1985 年合著《人类行为的内在动机与自我决定》及 2000 年《美国心理学家》纲领名篇将有机整合、认知评价等子理论一并打造成跨教育、运动及职场的黄金指南。",
+        "example": "两位主管布置同项跨界重构难题：首位逐条强令怎么写代码并用严苛考勤奖惩紧盯每小时屏幕；第二位清晰讲清项目远景价值后放权由成员商讨路径、在遇阻时给予技巧指导并信任托底——第二组往往哪怕下班不发额外加班费也自愿多琢磨更稳方案。",
+        "misconceptions": [
+          {
+            "wrong": "强调自主感就是完全不要规矩、团队纪律及外部工资回报，任由每个人想干嘛就干嘛。",
+            "right": "在 SDT 框架中，自主的意思并非孤立无约束或放任任性，而是主人在真正理解并认同规则意义的前提下心甘情愿地主动背书践履职责。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照存在主义主体承担以及爱比克泰德对外部奖惩诱饵的免疫操练尤为明朗：外部控制即便穿着精美礼物外衣也在暗中削弱内生主权；唯有发自认同且对同类敞开的自主抉择才能点亮恒久生命劲头。",
+          "nodeIds": [
+            "existentialism:concept:existence-precedes-essence",
+            "stoicism:figure:epictetus"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Intrinsic Motivation and Self-Determination in Human Behavior",
+          "author": "Edward L. Deci & Richard M. Ryan",
+          "publisher": "Plenum Press",
+          "year": 1985,
+          "level": "专业"
+        },
+        {
+          "title": "Self-Determination Theory and the Facilitation of Intrinsic Motivation (American Psychologist)",
+          "author": "Richard M. Ryan & Edward L. Deci",
+          "publisher": "American Psychological Association",
+          "year": 2000,
+          "level": "进阶"
+        }
+      ]
     },
     {
       "id": "positive-psychology:concept:broaden-and-build",
@@ -463,8 +729,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "演化学向来擅长解释恐惧和怒火——它们将注意力与血液骤然收缩集中于逃跑或搏斗。那么为何自然还给人留下不立刻用来保命或充饥的温和喜悦、好奇与敬畏？",
+          "弗雷德里克森给出的回答精妙有力：积极情绪的功能不是瞬间冲锋，而是先拓宽（Broaden）当下的视觉全局视野与思维联结广度，鼓励人去探索尝试新方案。",
+          "紧接而来的则是长远建构（Build）：在一次次心境开朗时结交的诚挚友伴、习得的小技艺与平复后的心血管稳态，都会化作日后迎战重大暴风雨时的心理储备。"
+        ],
+        "context": "最初成型于弗雷德里克森 1998 及 2001 年《美国心理学家》核心论文，随后经由实验室眼动全局视野测量、创意联想测验及著名的心血管焦虑消解（Undoing Effect）实验严密佐证，成为当代情感科学核心支柱模型之一。",
+        "example": "实验室让经历限时突袭公开演讲高压刺激并心跳飙升的受试者随机看几段短片：相比中性平淡风光，观看一分钟令人会心微笑或升起自然敬畏感的短片组，各项心血管压力指标回稳常态速度竟比枯坐对照组快近一倍。",
+        "misconceptions": [
+          {
+            "wrong": "理论在提倡只保留愉快好情绪，把痛苦与愤怒等负面反应统统当垃圾清理掉。",
+            "right": "学说将负向应急收敛与正向视野储备看作存续两翼：紧急危险靠恐惧收窄保命，平静期则仰仗温和喜悦蓄水建构。"
+          }
+        ],
+        "counterpart": {
+          "text": "将其同宇宙漠然紧缩感及塞涅卡冷静去怒术互参极为贴切：恐惧与怨怒会将人心逼入窄门，而清醒豁达正是在平静期为你储备穿越风暴的厚实底盘。",
+          "nodeIds": [
+            "stoicism:concept:apatheia",
+            "nihilism:concept:cosmic-indifference"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "The Role of Positive Emotions in Positive Psychology: The Broaden-and-Build Theory",
+          "author": "Barbara L. Fredrickson（芭芭拉·弗雷德里克森）",
+          "publisher": "American Psychological Association (American Psychologist, Vol. 56)",
+          "year": 2001,
+          "level": "进阶"
+        },
+        {
+          "title": "Positivity (《积极情绪的力量》)",
+          "author": "Barbara L. Fredrickson（芭芭拉·弗雷德里克森）",
+          "publisher": "Crown Publishers",
+          "year": 2009,
+          "level": "入门"
+        }
+      ]
     },
     {
       "id": "positive-psychology:figure:martin-seligman",
@@ -512,8 +816,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "塞利格曼早年以发现习得性无助震撼心理病理学界；廿余年后就任 APA 主席时，他果断调转船头开启积极心理学浪潮。",
+          "他尖锐批评二战后心理学只会把人从负八分拉回零分修复创伤，却长期忽略普通人如何活向正八分的繁荣科学。",
+          "从《习得性乐观》归因训练到提出 PERMA 五维模型，他终生致力于用可测量实验推动心理繁荣教育普及。"
+        ],
+        "context": "1942 年生于纽约州奥尔巴尼，普林斯顿本科后获宾夕法尼亚大学博士并长期执掌宾大积极心理学中心；六十年代同梅尔发现习得性无助，1998 年就任 APA 主席鸣锣发起积极心理学运动，著有《习得性乐观》及《持续的幸福》等代表作。",
+        "example": "一次塞利格曼烦躁训斥五岁女儿时遭她正色反问：如果我五岁就能决定改掉爱哭习惯，那爸爸你难道改不掉动不动火山爆发的急躁脾气吗？这一刻顿悟促使他转向研究正面成长力量。",
+        "misconceptions": [
+          {
+            "wrong": "他转型积极心理学是因为早年苦痛和抑郁研究做不下去而刻意闭眼粉饰太平。",
+            "right": "恰恰因为目睹无数抑郁无助破坏力，他才比谁都急于在危机恶化之前锻造科学验证可学的韧性与乐观疫苗。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照尼采战胜消极虚无主义与斯多葛控制二分法则，哲学宣告旧日救赎退场，塞利格曼则在实验场将走出无助炼成具体可测路径。",
+          "nodeIds": [
+            "nihilism:concept:active-vs-passive-nihilism",
+            "stoicism:concept:dichotomy-of-control"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Learned Optimism (《习得性乐观》)",
+          "author": "Martin E. P. Seligman（马丁·塞利格曼）",
+          "publisher": "Alfred A. Knopf",
+          "year": 1991,
+          "level": "入门"
+        },
+        {
+          "title": "Flourish (《持续的幸福》)",
+          "author": "Martin E. P. Seligman（马丁·塞利格曼）",
+          "publisher": "Free Press",
+          "year": 2011,
+          "level": "入门"
+        }
+      ]
     },
     {
       "id": "positive-psychology:figure:mihaly-csikszentmihalyi",
@@ -570,8 +912,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "童年流离难民营中注视大人下国际象棋时的宁静专注，在契克森米哈赖心里种下毕生核心叩问：为何人在无任何物质奖赏时依然心甘情愿投入极难活动并深感饱满？",
+          "凭借发明随身寻呼机经验采样法追踪海量日常切片，他提炼出心流概念，证明清晰规则与技能挑战咬合之际如何平息焦虑无聊。",
+          "他联手塞利格曼发起积极心理学转型，终身致力于研究青少年专注力、创造源泉与夺回现代注意力秩序。"
+        ],
+        "context": "1934 年生于当年属意大利的阜姆（今克罗地亚里耶卡），战争期间随匈牙利家庭流亡，后孤身赴美值夜班攻读获芝加哥大学博士；先后执教芝加哥与克莱蒙特研究生大学，著《心流》（1990）及《创造力》（1996），2021 年辞世。",
+        "example": "他早期访谈一位普通画家：老人作画调色十数小时废寝忘食，成品一落款却随手丢靠墙角不再看——令人上瘾的不是拿画卖钱，而是专注作画时刻本身的秩序感。",
+        "misconceptions": [
+          {
+            "wrong": "心流只是少数孤高艺术家或攀岩高手才能碰巧进入的高大上神秘体验。",
+            "right": "采样数据表明用心调优装配节奏的流水线技工日常体尝心流的频率常远高于下班后被动看电视的高管。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照塞涅卡痛陈被外务窃走时间及加缪当下去活出荒诞质量，契克森米哈赖把夺回注意力主权落成了精确测度坐标。",
+          "nodeIds": [
+            "stoicism:book:on-the-shortness-of-life",
+            "existentialism:concept:absurd"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Flow: The Psychology of Optimal Experience (《心流》)",
+          "author": "Mihaly Csikszentmihalyi（米哈里·契克森米哈赖）",
+          "publisher": "Harper & Row",
+          "year": 1990,
+          "level": "入门"
+        },
+        {
+          "title": "Creativity: Flow and the Psychology of Discovery and Invention",
+          "author": "Mihaly Csikszentmihalyi（米哈里·契克森米哈赖）",
+          "publisher": "HarperCollins",
+          "year": 1996,
+          "level": "进阶"
+        }
+      ]
     },
     {
       "id": "positive-psychology:figure:barbara-fredrickson",
@@ -617,8 +997,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "早年刚进入情感科学殿堂时，几乎所有教科书和神经实验室都像挤满火警测试仪一样，死盯着恐惧、愤怒、悲伤及厌恶这几种各自具备鲜明面部特征和防卫保命动作的负向情绪；反倒是温和轻盈的喜悦与敬畏长期被学界冷落视作无法严密界定的模糊暖色调。",
+          "芭芭拉·弗雷德里克森凭着惊人毅力与精密实验彻底扭转了这一偏见。在创立著名的拓展与建构理论过程中，她用眼动追踪与创造力联结实验清清楚楚证明：微小正向体验绝非虚荣甜蜜的点心，而是能真实拓宽当时注意力视野并慢慢储蓄长远人际互信、体能康复弹性的隐形进化存钱罐。",
+          "面对学界曾经引发争议的某些过度简化数学比例尝试时，她秉持严谨的科学开放精神承认模型计算缺陷并更加聚焦到具有扎实实验重复证明的生理减压机制及微时刻共鸣温情（爱即微时刻共享积极共振）。"
+        ],
+        "context": "1964 年生于印第安纳州，斯坦福心理学博士，曾执教密歇根与北卡罗来纳大学教堂山分校领导情绪与生理实验室；2001 年奠基理论名篇引爆转向并著《积极情绪的力量》（2009）。",
+        "example": "在心血管撤除消极压力实验中：受试者做完突袭评分演讲心跳狂飙后，短短观看一段温和自然树影微微笑意片段，血压回稳速度比枯坐对照组明显加快。",
+        "misconceptions": [
+          {
+            "wrong": "弗雷德里克森认为只要每天强行大笑掩饰悲伤就能永远健康快乐成功。",
+            "right": "研究团队严正指出强颜欢笑不仅加重生理负担更无拓展效应；真实微小的好奇感恩从不可靠硬挤出来，也不能代替合理哀痛。"
+          }
+        ],
+        "counterpart": {
+          "text": "将其同萨特严厉驳斥的虚假表演自欺及斯多葛宁静无扰并观可见极强的学术诚实共振：无论是精神哲学还是当代实验情绪心理学，均同样警惕虚假勉强挤出来的假装欢笑，一致看重真实清明心境带来的沉着调节力。",
+          "nodeIds": [
+            "stoicism:concept:apatheia",
+            "existentialism:concept:bad-faith"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "The Role of Positive Emotions in Positive Psychology (American Psychologist)",
+          "author": "Barbara L. Fredrickson（芭芭拉·弗雷德里克森）",
+          "publisher": "American Psychological Association",
+          "year": 2001,
+          "level": "进阶"
+        },
+        {
+          "title": "Positivity (《积极情绪的力量》)",
+          "author": "Barbara L. Fredrickson（芭芭拉·弗雷德里克森）",
+          "publisher": "Crown Publishers",
+          "year": 2009,
+          "level": "入门"
+        }
+      ]
     },
     {
       "id": "positive-psychology:figure:carol-dweck",
@@ -666,8 +1084,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "观察成绩同等优秀的学童遇上超纲几何题后截然两极的分化反应，卡罗尔·德韦克觉察决定成长上限的并非一时智商高低，而是将能力看成定额石头还是活水的内隐信念。",
+          "她历经半世纪试验揭示了一个颠覆直觉的夸奖反噬效应：常被夸天生聪明的孩子极易为了保住天才人设而躲避难关，而被表扬找对策略的孩子反而愈战愈勇。",
+          "晚年她反复纠偏商业化口号滥用，严禁把成长型思维当作只喊加油却不改策略与忽略现实支撑资源的空头支票。"
+        ],
+        "context": "1946 年生于纽约，获耶鲁大学心理学博士并先后任教哥伦比亚与斯坦福大学讲席教授（当选美国国家科学院院士），2006 年凭《终身成长》影响全球教育评估体系。",
+        "example": "纽约百余名学童仅差一句夸奖实验显示：被夸你真聪明的孩子半数在下一轮选了保守简单套题，而被肯定具体解题思路和用功方法的孩子近九成主动挑战高难题。",
+        "misconceptions": [
+          {
+            "wrong": "最新复现实验指出夸努力根本没用，成长型思维已被全盘推翻。",
+            "right": "大规模规范调查虽证明商业宣传有所夸张、且不可缺少师资工具配合，但对处于学习瓶颈的群体仍稳妥展现稳定积极效用。"
+          }
+        ],
+        "counterpart": {
+          "text": "存在主义存在先于本质及鲁福斯身教均反抗先验标签定死人生；德韦克进一步通过小学课堂对照证实哪怕一句贴标签夸赞都能实时改写胆识。",
+          "nodeIds": [
+            "existentialism:concept:existence-precedes-essence",
+            "stoicism:figure:musonius-rufus"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Mindset: The New Psychology of Success (《终身成长》)",
+          "author": "Carol S. Dweck（卡罗尔·德韦克）",
+          "publisher": "Random House",
+          "year": 2006,
+          "level": "入门"
+        },
+        {
+          "title": "Self-Theories: Their Role in Motivation, Personality, and Development",
+          "author": "Carol S. Dweck（卡罗尔·德韦克）",
+          "publisher": "Psychology Press",
+          "year": 1999,
+          "level": "专业"
+        }
+      ]
     },
     {
       "id": "positive-psychology:figure:christopher-peterson",
@@ -705,8 +1161,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "克里斯托弗·彼得森堪称用数十年严谨实证把积极心理学大厦柱梁垒实的核心总工程师，温和幽默却绝不妥协于任何无据甜腻鸡汤。",
+          "他联手塞利格曼统筹五十余位跨学科专家遍访古代典籍，耗时数年编成能同精神诊断手册对标的《品格优势与美德》正典。",
+          "更传颂学界的则是其晚年极其凝练的总结：若把全部关于幸福的庞大数据缩成三个英文词，答案简单至极——他人即重要（Other people matter）。"
+        ],
+        "context": "1950 年生于伊利诺伊州，获科罗拉多大学博士后长期任教密歇根大学，极受全校师生尊崇；2004 年合著推出 VIA 美德标准百科，著《幸福入门指导》（2006），2012 年辞世。",
+        "example": "课堂每有学生热议如何单独靠正念提升个体分数，彼得森总温和在黑板标出经验铁律：跨洲数十年幸福追踪最稳固的指标永远离不开遇灾时你找谁、又向谁伸手。",
+        "misconceptions": [
+          {
+            "wrong": "设计廿四项品格目录等同于给天生聪明或守规矩模范生打分排榜的唯心等级。",
+            "right": "彼得森视其如同共享解剖骨骼，每个普通人都拥有独特前五项长处，绝非居高临下衡量他人高低优劣的工具。"
+          }
+        ],
+        "counterpart": {
+          "text": "彼得森这句他人即重要与斯多葛亲和同心圆遥相呼应，亦与萨特他人注视警示形成对比，互证真挚善意陪伴正是灵魂稳固家园。",
+          "nodeIds": [
+            "stoicism:concept:oikeiosis-cosmopolitanism",
+            "existentialism:concept:the-other"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Character Strengths and Virtues: A Handbook and Classification",
+          "author": "Christopher Peterson & Martin E. P. Seligman",
+          "publisher": "Oxford University Press & APA",
+          "year": 2004,
+          "level": "专业"
+        },
+        {
+          "title": "A Primer in Positive Psychology",
+          "author": "Christopher Peterson（克里斯托弗·彼得森）",
+          "publisher": "Oxford University Press",
+          "year": 2006,
+          "level": "入门"
+        }
+      ]
     },
     {
       "id": "positive-psychology:figure:ed-diener",
@@ -754,8 +1248,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "在学界普遍疑心快乐难以科学量化之际，埃德·迪纳凭五道简洁问卷（SWLS）与四十年跨洲追踪百万样本铸就了主观幸福感测量标准，人称幸福博士。",
+          "他精密拆出积极情绪高频、负面体验少以及理性回望生活满意度三大成分，打破单纯靠单次爽感冲高分数的俗套认知。",
+          "海量数据更揭示核心生活秘密：超越基本温饱线后金钱买到幸福的幅度急剧递减，且长期幸福取决于日常频繁微小的顺心累积而非一时中奖狂喜。"
+        ],
+        "context": "1946 年生于加州农家，华盛顿大学博士，长期执教伊利诺伊及弗吉尼亚大学并同儿子合著《心理财富》；1985 年首创生活满意度量表（SWLS）沿用至今，2021 年逝世。",
+        "example": "拼得高薪年终奖那周快乐飙到顶峰，数月归于日常后满意度迅即回落原点（享乐适应）；反而每晚同老友安静聊上廿分钟带来长年不曾衰减的温暖水位。",
+        "misconceptions": [
+          {
+            "wrong": "主观自评幸福量表极不可靠，受试者想吹牛瞎填满分随便骗过测验。",
+            "right": "团队持续将自评与亲友互评、面部编码、生理免疫及长寿记录交叉校验，严谨确证了该指标的高外部效度。"
+          }
+        ],
+        "counterpart": {
+          "text": "将迪纳的金钱幸福边际递减律与频率重于烈度结论对照斯多葛可取无差别物与意义危机思辨，恰如两千年后以数据核准哲人旧账。",
+          "nodeIds": [
+            "stoicism:concept:preferred-indifferents",
+            "nihilism:concept:meaning-crisis"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Happiness: Unlocking the Mysteries of Psychological Wealth",
+          "author": "Ed Diener & Robert Biswas-Diener",
+          "publisher": "Blackwell Publishing / Wiley-Blackwell",
+          "year": 2008,
+          "level": "入门"
+        },
+        {
+          "title": "The Satisfaction With Life Scale (Journal of Personality Assessment)",
+          "author": "Ed Diener, Robert A. Emmons, Randy J. Larsen & Sharon Griffin",
+          "publisher": "Lawrence Erlbaum / Taylor & Francis",
+          "year": 1985,
+          "level": "进阶"
+        }
+      ]
     },
     {
       "id": "positive-psychology:book:flow-book",
@@ -803,8 +1335,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "《心流》并非飘浮在空谈里的减压禅理书，而是契克森米哈赖基于数万份跨行业日常追踪总结的意识经济学名著。书首直白揭出人脑闲散时天然滑向散乱焦虑的精神熵，唯有设立恰当挑战才会回归清明有序。",
+          "书中总结八大心流特征：明确即时的规则反馈、挑战跟技能恰好咬合平衡、琐事忧虑彻底退出视域、忘掉时间流逝及他者目光评判，达到纯粹动作与自觉合一的饱满高度。",
+          "读法建议：全书共十章，推荐跳过稍慢引论，重点先精读第 3、4 章核心八维解构，接第 7 章看懂如何将日常无聊工作化作个人修行道场。"
+        ],
+        "context": "凝聚作者自 1975 年专著《超越无聊与焦虑》以来十五年间带着传呼机追踪跨国大样本普通人日常切片体验的心血精华，1990 年由 Harper & Row 出版后迅速风靡全球，深刻重塑交互游戏设计、美术教育及都市日常时间管理哲学。",
+        "example": "同听一场交响乐音乐会，只买贵宾票为了拍照炫耀抑或暗中发愁明日汇报的人很快疲倦走神；相反提前做过功课、带着专注耳朵追寻主题变奏与声部呼应的普通听众，则在末乐章收束瞬间体尝到了无比充沛饱满的澄澈心流。",
+        "misconceptions": [
+          {
+            "wrong": "沉迷刷短视频或纯依靠刺激游戏消磨时光都属于高效率心流状态。",
+            "right": "书末严谨划开真假界限：真正心流能令技艺稳健增长并拓展整合人生主题，被动浅层感官麻醉收尾后往往倍感疲惫空洞。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照《沉思录》专心致志做好手头每一刻事务以及尼采永恒轮回问你是否珍爱当下一小时尤为相通：超越生命无聊之途唯在全情投入可为之真事。",
+          "nodeIds": [
+            "stoicism:book:meditations",
+            "nihilism:concept:eternal-recurrence"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Flow: The Psychology of Optimal Experience (《心流：最优体验心理学》)",
+          "author": "Mihaly Csikszentmihalyi（米哈里·契克森米哈赖）",
+          "publisher": "Harper & Row",
+          "year": 1990,
+          "level": "入门"
+        },
+        {
+          "title": "Creativity: Flow and the Psychology of Discovery and Invention",
+          "author": "Mihaly Csikszentmihalyi（米哈里·契克森米哈赖）",
+          "publisher": "HarperCollins",
+          "year": 1996,
+          "level": "进阶"
+        }
+      ]
     },
     {
       "id": "positive-psychology:book:learned-optimism-book",
@@ -842,8 +1412,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "《习得性乐观》系塞利格曼完成生涯转折之际写给公众与学子的思维变革指南。全书先交代习得性无助试验发现动物如何放弃自救，随后提出破局关键：改变遇挫解释方式。",
+          "书中给出三组清晰标尺丈量消极自言自语：永久性、普遍性与个人内归因，并手把手教授用寻找替代证据、拆解后果的 ABCD 驳斥法正面质询脑海灾难预言。",
+          "读法建议：这是一本可一边用笔做自测问卷一边演练的实操书，极推荐重点演练第 3 章归因评分与第 12 章日常思维反驳。"
+        ],
+        "context": "撰写于作者离开纯粹病理无助实验室，并同认知疗法大师亚伦·贝克及大型保险团队、校园抗抑郁预防课题深入合作之后，1991 年由 Alfred A. Knopf 初次印行上市，直接催生风靡全球的宾大青年心理韧性预防课程。",
+        "example": "某大型保险公司面对冷面拒绝率极高的招聘困局时发现：专业试卷分数略低却测出乐观归因分数的新人（认为吃闭门羹只是时机未到或话术需再调整），第一年真实成单额与留存率竟显著压过了凡事归咎自己无能的悲观高分同侪。",
+        "misconceptions": [
+          {
+            "wrong": "本书无非教人对着镜子盲目自我暗示自己必胜、凡事忽视现实风险。",
+            "right": "书中特辟专章警告在驾驶安全检查、金融审计与司法风险中必须警惕盲目乐观；习得性乐观实指不被无据自责压垮而保有的调适灵活性。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照爱比克泰德《手册》检验坏印象之原则与萨特拒拿过去标签封死未来之自由主张，三者均致力将脑海灾难判决书改为可改进的草稿。",
+          "nodeIds": [
+            "stoicism:book:enchiridion",
+            "existentialism:concept:radical-freedom"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Learned Optimism: How to Change Your Mind and Your Life",
+          "author": "Martin E. P. Seligman（马丁·塞利格曼）",
+          "publisher": "Alfred A. Knopf",
+          "year": 1991,
+          "level": "入门"
+        },
+        {
+          "title": "Flourish (《持续的幸福》)",
+          "author": "Martin E. P. Seligman（马丁·塞利格曼）",
+          "publisher": "Free Press",
+          "year": 2011,
+          "level": "入门"
+        }
+      ]
     },
     {
       "id": "positive-psychology:book:flourish",
@@ -891,8 +1499,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "出版于学科开启十余年之际，《持续的幸福》（原题《繁荣》Flourish）是塞利格曼的坦诚自我修正之作——承认早年单一真实幸福满意感量表过于偏好天生爱笑人群，忽略了不轻松却极厚重的责任追求。",
+          "全书的核心发明是以 PERMA 五维框架取代单一快乐尺度：将情绪（P）、投入心流（E）、关系（R）、意义（M）和成就（A）并列为互相独立却协同撑起整全繁荣的关键支柱。",
+          "读法建议：建议先紧读前四章重构概念骨架并演练三件好事睡前归因记录，再按兴趣选读后半关于幸福学校教育及军中创伤预防的政策设计。"
+        ],
+        "context": "此作 2011 年由 Free Press 发行上市，不仅标志创立者对最初十年理论格局的系统反思与重塑，更因书中记录的三件好事每日积极归因练习及大兵韧性预防项目而引起教育界和公共机构广泛探讨。",
+        "example": "处于中度倦怠的技术编辑连续十四天每晚记下三件极小顺心事（如帮同事理清报错、傍晚慢走五分钟）及促成原因；两周后夜间负面反刍大幅减退且重燃可掌控感。",
+        "misconceptions": [
+          {
+            "wrong": "本书推崇的心理韧性训练是在粉饰高压职场剥削、劝民众闭眼硬扛苦役。",
+            "right": "塞利格曼明确提出韧性支持的目的恰恰是守住个体在逆境下不被焦虑无助夺去思考判断余地的主动权，从而有心力改善真实社会处境。"
+          }
+        ],
+        "counterpart": {
+          "text": "将其同亚里士多德与斯多葛哲学对繁荣生活之思辨及 SEP《生命的意义》互读极富启发：经历大量量化实验兜转，科学终于同古典哲人再次确认真实圆满源自品格、意义和连结。",
+          "nodeIds": [
+            "nihilism:article:sep-life-meaning",
+            "stoicism:concept:virtue-as-sole-good"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Flourish: A Visionary New Understanding of Happiness and Well-being",
+          "author": "Martin E. P. Seligman（马丁·塞利格曼）",
+          "publisher": "Free Press",
+          "year": 2011,
+          "level": "入门"
+        },
+        {
+          "title": "Authentic Happiness",
+          "author": "Martin E. P. Seligman（马丁·塞利格曼）",
+          "publisher": "Free Press",
+          "year": 2002,
+          "level": "入门"
+        }
+      ]
     },
     {
       "id": "positive-psychology:book:character-strengths-virtues",
@@ -930,8 +1576,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "《品格优势与美德》（2004）堪称心理学历史上体例极其雄伟的大部头标准百科，八百余页篇幅蓄意对标精神病学诊断圣经 DSM，旨在填补心理科学只管分类心理障碍却长期忽略健康美德的半壁空白。",
+          "彼得森与塞利格曼协调五十余位跨文明顶尖学者盘点古雅典、先秦诸子及多宗教伦理传统，立出严格十项准入准则筛选出六大美德总纲领及其下廿四项具体品格强项。",
+          "读法建议：切忌按文学读物一口气死啃；建议细读第 1、2 章建构总览准则后，当作案头字典挑读当下同工作或关系最贴近的三两项优势分章细品。"
+        ],
+        "context": "此工程历经数年跨哲学、发展与人格学科专家委员会反复校验讨论完成，于 2004 年由牛津大学出版社联合美国心理学会（APA）共同刊行问世，并同步推出了供全球数百万人免费自评品格长处的 VIA 线上测量系统。",
+        "example": "为严格避开将西方近代商业圈偏爱之竞争心、财富野心混充进普世美德目录，编委小组立下十道严苛门槛：唯独那些跨越各大古典文明普遍推崇、单独践履本身具备内在高尚性且不会因此打压贬低身旁同胞的美德方能入选。",
+        "misconceptions": [
+          {
+            "wrong": "分类全书把人类廿四项强项刻成出厂定型，有则有、无则终身难改。",
+            "right": "每章均专设科学章节实证阐述家庭教养、社会制度和刻意操练如何实际培育甚至丢失某项品格。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照古典斯多葛总论与四枢德理念极见历史呼应：古人确立以理性美德为唯一至善，当代实证科学则把美德化作全人类可度量可培育的行为百科。",
+          "nodeIds": [
+            "stoicism:article:sep-stoicism",
+            "stoicism:concept:virtue-as-sole-good"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Character Strengths and Virtues: A Handbook and Classification",
+          "author": "Christopher Peterson & Martin E. P. Seligman",
+          "publisher": "Oxford University Press & APA",
+          "year": 2004,
+          "level": "专业"
+        },
+        {
+          "title": "A Primer in Positive Psychology",
+          "author": "Christopher Peterson（克里斯托弗·彼得森）",
+          "publisher": "Oxford University Press",
+          "year": 2006,
+          "level": "入门"
+        }
+      ]
     },
     {
       "id": "positive-psychology:book:mindset",
@@ -979,8 +1663,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "《终身成长》（Mindset）以课堂、球场及商界公司董事会真实案例，揭示了平时暗中主宰人如何面对棘手考题的两把思维开关：究竟视才华为出厂锁死配额（固定型），还是可靠磨砺扩大的活水（成长型）。",
+          "全书极锋锐的洞察莫过于解剖高智商领导者在固定思维掌控下的自毁路径——因为怕认错暴露自己并非天选之才，他们压制异议甚至纵容造假来护住完美人设。",
+          "读法建议：全书语言生动易入，尤建议精读第 6 章剖析亲密关系里的默契幻想与第 7 章教养子女及团队如何改掉天赋标签赞美口癖。"
+        ],
+        "context": "作者卡罗尔·德韦克将自己跨越二十年严谨发表于发展与社会心理学顶尖期刊中的数百组学童和职场实验提炼为大众专著，2006 年由兰登书屋（Random House）推向全球书肆后长期名列管理及教育推荐清单。",
+        "example": "书中详细剖析曾震动全美的某著名公司高层塌方丑闻：几位自认始终最聪明的领导者遇上业务困局非但不肯正视一线漏洞，反倒打压提意见员工并用财务粉饰挽救聪明人设；懂得主动认错纠偏并敞怀听取异见的带队者则稳度寒冬。",
+        "misconceptions": [
+          {
+            "wrong": "全书教义归结为不问方法只靠硬拼死熬就能超越一切先天限制。",
+            "right": "德韦克再版后记重申警惕虚假成长思维：缺乏虚心查错、调整策略及寻求反馈的盲目咬牙只能酿出自我苛责倦怠。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照萨特《存在主义是一种人道主义》反对用先定本性开脱及斯多葛控制二分法则尤为和谐：勇于坦承自身当下不足反而打开向未来自由筹划的第一道门。",
+          "nodeIds": [
+            "existentialism:book:existentialism-is-a-humanism",
+            "stoicism:concept:dichotomy-of-control"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Mindset: The New Psychology of Success (《终身成长》)",
+          "author": "Carol S. Dweck（卡罗尔·德韦克）",
+          "publisher": "Random House",
+          "year": 2006,
+          "level": "入门"
+        },
+        {
+          "title": "Self-Theories: Their Role in Motivation, Personality, and Development",
+          "author": "Carol S. Dweck（卡罗尔·德韦克）",
+          "publisher": "Psychology Press",
+          "year": 1999,
+          "level": "专业"
+        }
+      ]
     },
     {
       "id": "positive-psychology:book:positivity",
@@ -1019,8 +1741,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "《积极情绪的力量》（Positivity, 2009）把弗雷德里克森十余年实验室成果融入普通生活日历，细腻梳理了常遭轻视的十种具体温和正向心愫——诸如宁静、好奇、感恩、敬畏及微小共鸣暖意。",
+          "全书重点区分真诚流露的自然正向感受同强迫露齿微笑的塑料积极：后者不仅无法激活思维拓展还会加大生理负担，唯独回归自然散步、全心对话或诚恳致谢才产生真正养分。",
+          "读法建议：建议重点先读第 1 至 5 章理解拓宽盲区与心血管缓解规律，对书中早期引用的某些特定量化数学阈值模型则可保持当代科学审慎看待，着重取其扎实可感的生活自调指南。"
+        ],
+        "context": "2009 年由 Crown Publishers 在纽约印行问世，全面汇聚了作者此前领导心智视野眼动追踪、血管迅速回稳及慈悲冥想纵向观察的大量一线实验积累，推动现代压力医学科普由被动忍耐转向日常积极复原资源储蓄。",
+        "example": "陷入僵化焦虑的加班傍晚停下反复内耗抱怨，外出林荫路散步廿分钟或给曾相助的老友写封简短致谢——温和开启的清明往往瞬间令方才卡死的难点冒出替代方案。",
+        "misconceptions": [
+          {
+            "wrong": "本书宣称必须天天强迫开怀喜乐、赶走面对欺凌与丧痛时的正常愤怒悲哀。",
+            "right": "书中明言遭遇背叛侵权抑或亲人丧失之际，适度愤怒和哀悼是守护自尊同接受丧失之必需回应，绝不能掩埋回避。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照斯多葛宁静无扰与《致卢基里乌斯书简》所倡温和恒定喜悦可谓东西相知：均舍弃狂躁浮夸波动而看重平静明澈之每日护持。",
+          "nodeIds": [
+            "stoicism:concept:apatheia",
+            "stoicism:book:letters-from-a-stoic"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Positivity: Groundbreaking Research Reveals How to Embrace the Hidden Strength of Positive Emotions",
+          "author": "Barbara L. Fredrickson（芭芭拉·弗雷德里克森）",
+          "publisher": "Crown Publishers",
+          "year": 2009,
+          "level": "入门"
+        },
+        {
+          "title": "The Role of Positive Emotions in Positive Psychology (American Psychologist)",
+          "author": "Barbara L. Fredrickson（芭芭拉·弗雷德里克森）",
+          "publisher": "American Psychological Association",
+          "year": 2001,
+          "level": "进阶"
+        }
+      ]
     },
     {
       "id": "positive-psychology:article:seligman-csikszentmihalyi-2000",
@@ -1069,8 +1829,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "刊于新千年《美国心理学家》特刊的〈积极心理学导论〉是现代心理科学最响亮的学科路线宣言：呼吁同业跳出二战以来只盯修理心理创伤缺口的单脚跳格局。",
+          "全文立起清晰的三大实证支柱维度：个体主观维度的满足、心流与希望；个体特质维度的勇气、坚毅与仁爱；以及公民共同体层面支持助人与公心的良好社会制度。",
+          "文章首尾斩钉截铁划清科学红线：坚决远离空谈正能量的廉价商业鸡汤，宣示这门新学门必须全程服从严苛对照试验检验准则。"
+        ],
+        "context": "刊布于 2000 年 1 月《美国心理学家》（American Psychologist）第 55 卷第 1 期第 5–14 页，正式宣告积极心理学跨学科议程起步并沿用为学科总纲蓝图。",
+        "example": "面对一位并无临床精神疾病却陷在枯燥空虚中的来访者，旧病理模型只能判定一切指标正常无药可治；依照本纲领的三维视角却能精准梳理其未展之强项与归属需求。",
+        "misconceptions": [
+          {
+            "wrong": "导论号召心理系关掉精神抑郁实验室并放弃创伤修复研究。",
+            "right": "全文反复致敬临床异常修复之不可替代性，只主张同步把关于人类如何走向强韧丰盈的另一半空白版图完整补齐。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照 SEP《存在主义》与《斯多葛》总条可见人文同心：哲学家与科学家共同追问人类免去温饱失序后该如何活出有骨气的价值高度。",
+          "nodeIds": [
+            "existentialism:article:sep-existentialism",
+            "stoicism:article:sep-stoicism"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Positive Psychology: An Introduction (American Psychologist, Vol. 55)",
+          "author": "Martin E. P. Seligman & Mihaly Csikszentmihalyi",
+          "publisher": "American Psychological Association",
+          "year": 2000,
+          "level": "进阶"
+        },
+        {
+          "title": "Flourish (《持续的幸福》)",
+          "author": "Martin E. P. Seligman（马丁·塞利格曼）",
+          "publisher": "Free Press",
+          "year": 2011,
+          "level": "入门"
+        }
+      ]
     },
     {
       "id": "positive-psychology:article:fredrickson-2001-broaden-build",
@@ -1115,8 +1913,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "这篇刊于 2001 年《美国心理学家》第 56 卷的奠基论文首次将分散实验整合为兼具演化论与实验检验力的拓展—建构（Broaden-and-Build）学说。",
+          "作者点出负向与正向情感分工的根本分野：恐惧与怒气引发立竿见影的窄化逃生动作，而喜悦、兴味与宁静则会放宽当下视觉和发散联想范围。",
+          "通过经典压力消解对照试验证实：安全时期激发的温和正向体验不仅加速平伏心血管反应，更能积淀日后面对艰难考验的持久适应资本。"
+        ],
+        "context": "刊于 2001 年《美国心理学家》（American Psychologist）第 56 卷第 3 期第 218–226 页，系罕见以单篇理论综述便确立领域长期主流范式的奠基文章。",
+        "example": "全局大正方形拼小三角视觉测试里：刚遭遇焦虑诱导者目光往往死盯零散微部，而先体尝温和喜悦者不仅兼顾整体大图，紧接的创意联想测试同样明显活跃开阔。",
+        "misconceptions": [
+          {
+            "wrong": "论文说明看看搞笑短视频就能代替治疗一切严重抑郁与深层创伤。",
+            "right": "本文严格界定在可调日常复原力与打破窄化僵局下的温和助推机制，绝不宣称能代替专业医学及长期深度干预。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照斯多葛宁静心境与《论愤怒》颇见共识：古哲惊惧怒火吞没视野，现代实验情感科学以生理回归曲线证实平静正向感确能松开窄视束缚。",
+          "nodeIds": [
+            "stoicism:concept:apatheia",
+            "stoicism:book:on-anger"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "The Role of Positive Emotions in Positive Psychology: The Broaden-and-Build Theory",
+          "author": "Barbara L. Fredrickson（芭芭拉·弗雷德里克森）",
+          "publisher": "American Psychological Association (American Psychologist, Vol. 56)",
+          "year": 2001,
+          "level": "进阶"
+        },
+        {
+          "title": "Positivity (《积极情绪的力量》)",
+          "author": "Barbara L. Fredrickson（芭芭拉·弗雷德里克森）",
+          "publisher": "Crown Publishers",
+          "year": 2009,
+          "level": "入门"
+        }
+      ]
     },
     {
       "id": "positive-psychology:article:sep-well-being",
@@ -1161,8 +1997,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "这篇由罗杰·克里斯普执笔的 SEP 旗舰条目，是架设在实证幸福心理与两千年规范哲学之间的总闸门，迫使人反思不能简单拿快感多寡等同好生活。",
+          "词条精密划定三大价值论战线：看重快感减去痛苦净余额的快乐论、看重清醒知情核心意愿达成的欲望满足论，以及认为真知友情等本具内在价值的客观清单理论。",
+          "通过介入罗伯特·诺齐克震撼哲坛的体验机测试，条目逼人直问：你究竟想躺在脑电槽里享受完美幻梦，还是在真实世界活出亲手成就。"
+        ],
+        "context": "牛津道德哲学者 Roger Crisp 于 2001 年初刊并于 2017 年大幅更新，站在当代价值论分析最前沿，为衡定心理测量指标边界立起严谨标尺。",
+        "example": "体验机实验拷问：若能插上电极一生在槽中极其逼真地体验得奖、爱与欢欣却于现实里毫无作为、也从未真爱过活人，绝大多数清醒者依然拒绝接入——一举击穿单纯快乐论极限。",
+        "misconceptions": [
+          {
+            "wrong": "一个人觉得好不好纯粹属于无凭无据的私人嗜好，哲学讨论毫无客观规范作用。",
+            "right": "条目借剥夺顺从的贫困期望适应、欺瞒案例证实关于真切有益之好生活的规范分析有着无可回避之严密依据。"
+          }
+        ],
+        "counterpart": {
+          "text": "与 SEP《生命的意义》及斯多葛美德至上对读尤为震撼：科学心理界与哲人一致拒绝以虚假麻醉体验替代实在担当。",
+          "nodeIds": [
+            "nihilism:article:sep-life-meaning",
+            "stoicism:concept:virtue-as-sole-good"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Well-Being (Stanford Encyclopedia of Philosophy)",
+          "author": "Roger Crisp",
+          "publisher": "Stanford University (plato.stanford.edu)",
+          "year": 2017,
+          "level": "进阶"
+        },
+        {
+          "title": "Reasons and Persons (Part III / Happiness & Well-Being Theories)",
+          "author": "Derek Parfit",
+          "publisher": "Oxford University Press",
+          "year": 1984,
+          "level": "专业"
+        }
+      ]
     },
     {
       "id": "positive-psychology:article:apa-positive-psychology",
@@ -1214,8 +2088,46 @@
       ],
       "review": {
         "status": "ai_draft",
-        "notes": "v3.0 P0 初建审校标记，待人工核对"
-      }
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "这一美国心理学会（APA）官方标准术语词典及基础实证研究综述组合，构成了将学术积极心理学与充斥着机场畅销区的虚假正能量成功学、盲目励志毒鸡汤彻底划清天壤边界的权威学术标尺。",
+          "词典体系精准梳理了积极情绪特质、主观幸福感（SWB）、乐观归因以及心理韧性（Resilience）等核心专业词条可检验测量操作边界——强调整门分支本质仍是彻头彻尾依托严谨控制组对比试验、长期追踪大数据和神经内分泌采样推动的实证心理科学，而不是教人对着镜子自欺欺人喊口号。",
+          "与此同时条目极其坦诚地汇入了近年学界自我纠错批判史：包括清醒抵制强制必须快乐带来的二次道德自责伤害（即所谓有毒积极性 Toxic Positivity），重申唯有接纳真实完整的人性脆弱苦难之后生长出的强韧希望才靠得住。"
+        ],
+        "context": "采编自全球最具学术权威心理科学联合体美国心理学会标准术语辞书（APA Dictionary of Psychology），代表国际学科共同体对这一千禧年崛起分支核心理论贡献与实验实效边际的公允审定标准。",
+        "example": "日常一旦碰到把一切职场不公或重度抑郁痛苦轻飘飘甩锅归咎于你不够感恩不够正念之流行说法时，只需翻查本 APA 规范界定即可立刻认清那恰恰严重违背科学积极心理底线——真正专业从业者绝不拿正向心理工具替代公正保护抑或正规心理医疗处置。",
+        "misconceptions": [
+          {
+            "wrong": "积极心理学教人逃避现实危机、闭上眼睛硬往好处想的唯心乐观派。",
+            "right": "APA 官方定义词条一再强调其方法论严守控制组试验与重复性检验纪律：任何经不起严苛量化样本跟踪考验的漂亮假说（哪怕曾一时极畅销）都会在同行评议修正中被果断清理或限缩边界。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照斯多葛 SEP 旗舰条目及存在主义反抗庸俗乐观逃避尤显严谨科学之美：跨越两千年的人文思辨与二十一世纪循证统计共同守护同一条底线——拒绝把哲学修养和心理学科学沦为廉价遮掩伤痛的安慰糖衣。",
+          "nodeIds": [
+            "stoicism:article:sep-stoicism",
+            "existentialism:article:sep-existentialism"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "APA Dictionary of Psychology (Positive Psychology / Well-Being Entries)",
+          "author": "Gary R. VandenBos (ed.)",
+          "publisher": "American Psychological Association",
+          "year": 2015,
+          "level": "入门"
+        },
+        {
+          "title": "A Primer in Positive Psychology",
+          "author": "Christopher Peterson（克里斯托弗·彼得森）",
+          "publisher": "Oxford University Press",
+          "year": 2006,
+          "level": "入门"
+        }
+      ]
     }
   ],
   "edges": [

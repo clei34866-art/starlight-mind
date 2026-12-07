@@ -713,7 +713,7 @@ export function StarSea3DCanvas({
       edgePositions[idx * 6 + 4] = p2[1];
       edgePositions[idx * 6 + 5] = p2[2];
 
-      const col = new THREE.Color(ISM_CLUSTER_CONFIG[e.ismId]?.accent ?? '#8fb8d6');
+      const col = new THREE.Color(ISM_CLUSTER_CONFIG[e.ismId]?.accent ?? '#D9A441');
       edgeMeta.push({
         id: e.id,
         minYear: e.minYear,
@@ -858,7 +858,7 @@ export function StarSea3DCanvas({
       const midVec = curve.getPoint(bridge.isCrossWorld ? Math.min(0.65, Math.max(0.35, bridge.horizonT)) : 0.5);
       const midPoint: [number, number, number] = [midVec.x, midVec.y, midVec.z];
 
-      const fromCol = new THREE.Color(ISM_CLUSTER_CONFIG[bridge.fromIsmId]?.accent ?? '#f2c478');
+      const fromCol = new THREE.Color(ISM_CLUSTER_CONFIG[bridge.fromIsmId]?.accent ?? '#E8C47A');
       const toCol = new THREE.Color(ISM_CLUSTER_CONFIG[bridge.targetIsmId]?.accent ?? '#D9A441');
       const phaseOffset = idx / Math.max(1, graph.bridges.length);
 

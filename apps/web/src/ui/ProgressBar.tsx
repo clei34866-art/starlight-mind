@@ -17,7 +17,7 @@ export function ProgressBar({
   return (
     <div className={className}>
       {label && (
-        <div className="mb-1.5 flex items-center justify-between text-[13px] text-[var(--text-secondary)]">
+        <div className="mb-1.5 flex items-center justify-between text-[14px] text-[var(--text-secondary)]">
           <span>{label}</span>
           <span className="font-mono text-[var(--text-primary)]">
             {value} / {max}

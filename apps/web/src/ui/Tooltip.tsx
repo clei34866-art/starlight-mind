@@ -21,7 +21,7 @@ export function Tooltip({ content, children, placement = 'top' }: TooltipProps) 
       {visible && (
         <span
           role="tooltip"
-          className={`pointer-events-none absolute left-1/2 z-50 w-max max-w-[260px] -translate-x-1/2 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-2 text-[13px] leading-snug text-[var(--text-primary)] shadow-xl ${
+          className={`pointer-events-none absolute left-1/2 z-50 w-max max-w-[260px] -translate-x-1/2 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-2 text-[14px] leading-snug text-[var(--text-primary)] shadow-xl ${
             placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'
           }`}
         >

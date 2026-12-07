@@ -30,6 +30,8 @@ export function LabPage({ onOpenSearch }: LabPageProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const savedResult = useUserStore((s) => s.labResult);
   const saveLabResult = useUserStore((s) => s.saveLabResult);
+  const visited3DIds = useUserStore((s) => s.visited3DIds);
+  const explored3DCount = Object.keys(visited3DIds).length;
 
   const sharedResultToken = searchParams.get('r');
   const compareToken = searchParams.get('compare');
@@ -154,14 +156,14 @@ export function LabPage({ onOpenSearch }: LabPageProps) {
         <div className="wallpaper-engraving-overlay fixed inset-0 z-0" aria-hidden="true" />
         <div className="wallpaper-grain-overlay fixed inset-0 z-0" aria-hidden="true" />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6 pb-14 pt-20 md:px-10 md:pt-24">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6 pb-12 pt-20 md:px-10 md:pt-20">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
             <div>
               <div className="text-[14px] text-[var(--accent-gold-light)]">
                 {activeTab === 'installations'
-                  ? 'P3 · Blender 5.2 铜版画 3D 思想装置总览（6 主义交互空间）'
+                  ? '六大主义 · 3D 铜版画交互思想装置'
                   : activeTab === 'classics'
-                    ? 'P3 · E 组经典心理学实验史复原（仅器物与空间，人物以平面剪影呈现）'
+                    ? '经典心理学实验史 · 3D 仪器与空间复原'
                     : '哲学与心理学 · 6 站直觉思想实验'}
               </div>
               <h1 className="font-serif-display mt-1 text-[28px] font-bold text-[var(--text-ivory)] md:text-[32px]">
@@ -176,6 +178,14 @@ export function LabPage({ onOpenSearch }: LabPageProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {(activeTab === 'installations' || activeTab === 'classics') && (
+                <span
+                  data-testid="lab-3d-explored-badge"
+                  className="num rounded-[var(--radius-tag)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-3 py-1.5 text-[14px] text-[var(--accent-gold-light)]"
+                >
+                  已探索 3D 场景 {explored3DCount}/9
+                </span>
+              )}
               <button
                 type="button"
                 data-testid="lab-tab-self"

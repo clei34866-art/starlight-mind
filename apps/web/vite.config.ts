@@ -13,6 +13,7 @@ export default defineConfig({
       injectRegister: 'auto',
       workbox: {
         globPatterns: ['**/*.{js,css,html}'],
+        globIgnores: ['**/draco_decoder*.js', '**/draco_wasm_wrapper*.js'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
@@ -34,6 +35,28 @@ export default defineConfig({
               cacheName: 'starlight-art-pack-v151',
               expiration: {
                 maxEntries: 120,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+            },
+          },
+          {
+            urlPattern: /\/draco\/.*\.(wasm|js)$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'starlight-draco-runtime',
+              expiration: {
+                maxEntries: 8,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+            },
+          },
+          {
+            urlPattern: /\/models\/.*\.glb$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'starlight-3d-models',
+              expiration: {
+                maxEntries: 16,
                 maxAgeSeconds: 60 * 60 * 24 * 30,
               },
             },

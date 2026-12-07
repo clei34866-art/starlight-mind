@@ -19,7 +19,9 @@
     "typecheck": "npm run build --workspace=@starlight/schema && npm run typecheck --workspace=@starlight/design-tokens && npm run typecheck --workspace=@starlight/bff && npm run typecheck --workspace=@starlight/web",
     "build": "npm run validate:content && npm run build --workspace=@starlight/bff && npm run build --workspace=@starlight/web",
     "build:pages": "npm run validate:content && npm run build --workspace=@starlight/web",
-    "deploy:pages": "node scripts/deploy-pages.mjs"
+    "deploy:pages": "node scripts/deploy-pages.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node scripts/e2e-verify.mjs local"
   },
   "optionalDependencies": {
     "ffmpeg-static": "^5.2.0"

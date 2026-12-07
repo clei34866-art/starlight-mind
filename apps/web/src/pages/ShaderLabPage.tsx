@@ -202,7 +202,7 @@ export function ShaderLabPage({ onOpenSearch }: ShaderLabPageProps) {
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <div className="text-[14px] text-[var(--accent-gold-light)]">
-                P3 · B 组版画风渲染管线调参台
+                铜版画风 3D 渲染管线调参台
               </div>
               <h1 className="font-serif-display mt-1 text-[28px] font-bold text-[var(--text-ivory)] md:text-[32px]">
                 金线铜版画着色器实验室

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Download, FileUp, Settings, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, Box, ChevronDown, Download, FileUp, Settings, Sparkles, Star } from 'lucide-react';
 import type { IsmData, KnowledgeNode, Manifest, UniverseBundle, WorldId } from '@starlight/schema';
 import type { ThemeMode } from '@starlight/design-tokens';
 import { TopHudBar } from '../components/TopHudBar';
@@ -27,6 +27,18 @@ const CONSTELLATION_NAMES: Record<string, string> = {
   'positive-psychology': '积极心理学 · 你的流光星群',
   behaviorism: '行为主义 · 你的潮汐星路',
 };
+
+const SCENE_3D_CATALOG: Array<{ key: string; label: string; to: string }> = [
+  { key: 'inst:existentialism', label: '《禁闭》房间', to: '/lab?mode=installations&inst=existentialism' },
+  { key: 'inst:stoicism', label: '控制二分天平', to: '/lab?mode=installations&inst=stoicism' },
+  { key: 'inst:nihilism', label: '熄灭四角星', to: '/lab?mode=installations&inst=nihilism' },
+  { key: 'inst:psychoanalysis', label: '冰山剖切', to: '/lab?mode=installations&inst=psychoanalysis' },
+  { key: 'inst:behaviorism', label: '斯金纳箱', to: '/lab?mode=installations&inst=behaviorism' },
+  { key: 'inst:positive-psychology', label: 'PERMA 树', to: '/lab?mode=installations&inst=positive-psychology' },
+  { key: 'exp:pavlov', label: '巴甫洛夫反射', to: '/lab?mode=classics&exp=pavlov' },
+  { key: 'exp:milgram', label: '米尔格拉姆实验', to: '/lab?mode=classics&exp=milgram' },
+  { key: 'exp:hawthorne', label: '霍桑照明实验', to: '/lab?mode=classics&exp=hawthorne' },
+];
 
 const THEME_OPTIONS: Array<{
   id: ThemeMode;
@@ -250,6 +262,8 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
   const theme = useUserStore((s) => s.theme);
   const setTheme = useUserStore((s) => s.setTheme);
   const visitedNodeIds = useUserStore((s) => s.visitedNodeIds);
+  const visited3DIds = useUserStore((s) => s.visited3DIds);
+  const explored3DCount = SCENE_3D_CATALOG.filter((item) => Boolean(visited3DIds[item.key])).length;
   const favorites = useUserStore((s) => s.favorites);
   const notes = useUserStore((s) => s.notes);
   const exportBackupJson = useUserStore((s) => s.exportBackupJson);
@@ -495,6 +509,63 @@ export function MyStarsPage({ onOpenSearch }: MyStarsPageProps) {
             </div>
           </section>
         )}
+
+        {/* 3D Installations & Classic Experiments Footprint */}
+        <section
+          data-testid="mystars-3d-footprint"
+          className="rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2 text-[15px] font-medium text-[var(--accent-gold-light)]">
+                <Box className="h-4 w-4 text-[var(--accent-gold)]" strokeWidth={1.5} />
+                <span>3D 思想装置与经典实验足迹</span>
+                <span className="num font-semibold">
+                  {explored3DCount} / {SCENE_3D_CATALOG.length}
+                </span>
+              </div>
+              <p className="mt-1 text-[14px] text-[var(--text-secondary)]">
+                亲手拆解并操作每一座 3D 铜版画思想装置与心理学实验仪器后，此处将自动点亮记录。
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/lab?mode=installations')}
+              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-4 text-[14px] font-medium text-[var(--accent-gold-light)] transition hover:border-[var(--accent-gold)]"
+            >
+              <span>前往 3D 实验室</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+          </div>
+
+          <div className="mt-4 h-2 w-full overflow-hidden rounded-[var(--radius-tag)] bg-[var(--border-subtle)]">
+            <div
+              className="h-full bg-[var(--accent-gold)] transition-[width] duration-300"
+              style={{ width: `${Math.round((explored3DCount / SCENE_3D_CATALOG.length) * 100)}%` }}
+            />
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            {SCENE_3D_CATALOG.map((item) => {
+              const lit = Boolean(visited3DIds[item.key]);
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => navigate(item.to)}
+                  className={`cursor-pointer rounded-[var(--radius-control)] border px-3 py-1.5 text-[14px] transition ${
+                    lit
+                      ? 'border-[var(--accent-gold)] bg-[var(--gold-veil)] font-medium text-[var(--accent-gold-light)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)]/45 text-[var(--text-muted)] hover:border-[var(--accent-gold-border)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {lit ? '✦ ' : '○ '}
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </section>
 
         {/* Favorites & Notes */}
         <section className="grid grid-cols-1 gap-10 border-t border-[var(--border-subtle)] pt-10 md:grid-cols-2">

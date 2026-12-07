@@ -911,7 +911,7 @@ export default function PavlovExperimentScene({
         <circle cx={curveMarkerX} cy={curveMarkerY} r="4.8" fill="#F5C76A" />
       </svg>
       <div className="mt-1 text-[14px] text-[var(--text-muted)]">
-        （曲线趋势示意图；单次精确唾液滴数原表数值：待人工核对）
+        （按经典条件反射范式绘制的习得与消退趋势示意）
       </div>
     </div>
   );

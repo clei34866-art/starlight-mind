@@ -21,6 +21,7 @@ import {
   type CameraFocusPayload,
 } from '../components/StarSea3DCanvas';
 import { TopHudBar } from '../components/TopHudBar';
+import { AstrolabeRing } from '../components/art';
 import { dataProvider } from '../data/provider';
 import { useUserStore } from '../store/useUserStore';
 import { detectWebGLCapability } from '../utils/webglSupport';
@@ -87,9 +88,10 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
     setViewMode('2d');
   }, []);
 
-  // First-visit 3-step onboarding overlay
+  // First-visit compact onboarding hint (collapsed automatically on <= 860px heights to keep constellations clear)
   const [onboardingOpen, setOnboardingOpen] = useState(() => {
     try {
+      if (typeof window !== 'undefined' && window.innerHeight < 860) return false;
       return localStorage.getItem('starlight-universe-onboarded-v2') !== '1';
     } catch {
       return false;
@@ -496,9 +498,15 @@ export function UniversePage({ onOpenSearch }: UniversePageProps) {
               {loadError}
             </div>
           ) : (
-            <div className="inline-flex items-center gap-2.5 rounded-[var(--radius-control)] border border-white/12 bg-[var(--bg-panel-solid)]/80 px-5 py-2.5 backdrop-blur-md">
-              <Sparkles className="h-4 w-4 animate-pulse text-[var(--accent-gold-light)]" />
-              <span>正在编织 144 颗双界星辰与 18 条跨界光弧…</span>
+            <div className="relative flex flex-col items-center gap-3 overflow-hidden rounded-[var(--radius-card)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel-solid)]/88 px-8 py-6 text-center shadow-2xl backdrop-blur-xl">
+              <AstrolabeRing size={160} opacity={0.18} className="pointer-events-none absolute -right-10 -top-10" />
+              <div className="inline-flex items-center gap-2.5 text-[15px] font-medium text-[var(--accent-gold-light)]">
+                <Sparkles className="h-4 w-4 animate-pulse text-[var(--accent-gold)]" />
+                <span>正在编织 144 颗双界星辰与 15 条跨界光弧…</span>
+              </div>
+              <div className="text-[14px] text-[var(--text-secondary)]">
+                哲学星空 × 心理学深海 · 3D 全息坐标宇宙
+              </div>
             </div>
           )}
         </div>

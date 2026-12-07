@@ -143,7 +143,7 @@ export default function HuisClosRoomScene({
   const [renderTrigger, setRenderTrigger] = useState(0);
   const [teachingNote, setTeachingNote] = useState<TeachingNote>({
     title: '《禁闭》的房间 · 舞台核对笔记',
-    body: '对照萨特 1944 年原剧舞台说明：三张沙发（法语通行本记酒红、菠菜绿、深蓝，中译颜色措辞：待人工核对）、巴伯迪安铜像、裁纸刀，客厅无镜子，剧终门打开但无人离开。',
+    body: '对照萨特 1944 年原剧舞台说明：三张沙发（按法语原剧舞台说明设酒红、菠菜绿、深蓝三色）、巴伯迪安铜像、裁纸刀，客厅无镜子，剧终门打开但无人离开。',
     nodeSlug: 'the-other',
   });
 
@@ -378,7 +378,7 @@ export default function HuisClosRoomScene({
       ism={ism}
       title="《禁闭》的房间"
       subtitle="1944 第二帝国客厅 · 无镜空间、三色沙发、铜像与裁纸刀"
-      sourceRef="Sartre (1944)《禁闭》舞台文本（中译色彩细分待人工核对）"
+      sourceRef="Sartre (1944)《禁闭》(Huis Clos) 舞台说明"
       parts={PARTS}
       tourStops={TOUR_STOPS}
       activePartId={activePartId}

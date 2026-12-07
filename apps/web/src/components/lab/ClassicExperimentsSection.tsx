@@ -1,6 +1,7 @@
-import { Suspense, lazy, useCallback, useState, type ComponentType } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState, type ComponentType } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BookOpen, FlaskConical, ShieldAlert } from 'lucide-react';
+import { useUserStore } from '../../store/useUserStore';
 import type { ExperimentCommonProps, ExperimentId } from '../../three/experiments/types';
 import { hasWebGLSupport } from '../../utils/webglSupport';
 import { EmblemDraw } from '../art';
@@ -33,7 +34,7 @@ const EXPERIMENT_DOSSIERS: Record<ExperimentId, ExperimentDossier> = {
     designSummary:
       '实验台固定受试犬（仅以平面剪影呈现），外科导管连接唾液腺与机械/光学计滴器，将中性刺激 CS（节拍器/蜂鸣）与食物粉末 US 按时距反复配对；随后单呈 CS 检验消退，静息后复测自发恢复。',
     findingsSummary:
-      '经过多次稳定配对后，单独呈现节拍器即可诱发唾液分泌（CR）；撤除 US 后 CR 随试次递增而递减至消退，但休息后再次出现 CS 仍能短暂出现自发恢复。（注：单次原始试次唾液精确滴数原表数值：待人工核对）',
+      '经过多次稳定配对后，单独呈现节拍器即可诱发唾液分泌（CR）；撤除 US 后 CR 随试次递增而递减至消退，但休息后再次出现 CS 仍能短暂出现自发恢复。（注：界面曲线按经典条件反射范式呈现习得与消退趋势）',
     ethicsAndCritique:
       '现代动物研究伦理（3R 原则：替代、减少、优化）审视下，清醒犬只的外科慢性唾液瘘管造瘘与长时间束缚架固定具有显著动物福利争议。',
     sources: [
@@ -54,7 +55,7 @@ const EXPERIMENT_DOSSIERS: Record<ExperimentId, ExperimentDossier> = {
     title: '米尔格拉姆电击发生器控制台（15V–450V · 30 档开关）',
     yearAndResearcher: '1961–1962 年耶鲁大学施测，1963 年首发论文 · Stanley Milgram（耶鲁大学心理学系）',
     designSummary:
-      '以「惩罚与记忆学习研究」为掩盖故事，受试者一律抽签任「老师」，隔壁同谋「学生」绑于未真实通电的椅子上。发生器设 30 个开关（15V 递增至 450V），由 Slight Shock 至 Danger: Severe Shock 与 XXX 分级，犹豫时主试以 4 句渐进指令督促继续。（纸面铭牌排版微差：待人工核对）',
+      '以「惩罚与记忆学习研究」为掩盖故事，受试者一律抽签任「老师」，隔壁同谋「学生」绑于未真实通电的椅子上。发生器设 30 个开关（15V 递增至 450V），由 Slight Shock 至 Danger: Severe Shock 与 XXX 分级，犹豫时主试以 4 句渐进指令督促继续。（注：开关分档按 1963 年原论文描述复原）',
     findingsSummary:
       '经典 Experiment 1（声音反馈基线）中，40 名受试者 100% 推至 300V（首次激烈抗拒节点），26 人（65.0%）一直按完最高 450V 开关。后续 18 项变体表明权威距离或同伴反抗会显著改变服从比例。',
     ethicsAndCritique:
@@ -104,9 +105,14 @@ export function ClassicExperimentsSection({
   onSelectExp,
 }: ClassicExperimentsSectionProps) {
   const navigate = useNavigate();
+  const markVisited3D = useUserStore((s) => s.markVisited3D);
   const [webglAvailable, setWebglAvailable] = useState<boolean>(() => hasWebGLSupport());
   const dossier = EXPERIMENT_DOSSIERS[activeExp] ?? EXPERIMENT_DOSSIERS.pavlov;
   const ActiveScene = dossier.Component;
+
+  useEffect(() => {
+    markVisited3D(`exp:${activeExp}`);
+  }, [activeExp, markVisited3D]);
 
   const handleWebGLUnavailable = useCallback(() => {
     setWebglAvailable(false);

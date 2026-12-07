@@ -67,6 +67,7 @@ interface PersistedUserState {
   schemaVersion: 1;
   theme: ThemeMode;
   visitedNodeIds: Record<string, string>;
+  visited3DIds: Record<string, string>;
   favorites: string[];
   notes: Record<string, NodeNote>;
   filmNotes: Record<string, FilmNote>;
@@ -80,6 +81,7 @@ interface UserStore extends PersistedUserState {
   ambientSoundEnabled: boolean;
   setTheme: (theme: ThemeMode) => void;
   markVisited: (nodeId: string) => void;
+  markVisited3D: (sceneId: string) => void;
   setLastRead: (record: Omit<LastReadRecord, 'updatedAt'>) => void;
   toggleFavorite: (nodeId: string) => void;
   saveNote: (payload: Omit<NodeNote, 'updatedAt'>) => void;
@@ -105,6 +107,7 @@ export const useUserStore = create<UserStore>()(
       schemaVersion: 1,
       theme: 'auto',
       visitedNodeIds: {},
+      visited3DIds: {},
       favorites: [],
       notes: {},
       filmNotes: {},
@@ -135,6 +138,22 @@ export const useUserStore = create<UserStore>()(
             : {
                 ...state.visitedNodeIds,
                 [nodeId]: new Date().toISOString(),
+              },
+          studyDates: hasToday ? state.studyDates : [...state.studyDates.slice(-89), today],
+        }));
+      },
+
+      markVisited3D: (sceneId) => {
+        const existing = get().visited3DIds[sceneId];
+        const today = todayKey();
+        const hasToday = get().studyDates.includes(today);
+        if (existing && hasToday) return;
+        set((state) => ({
+          visited3DIds: existing
+            ? state.visited3DIds
+            : {
+                ...state.visited3DIds,
+                [sceneId]: new Date().toISOString(),
               },
           studyDates: hasToday ? state.studyDates : [...state.studyDates.slice(-89), today],
         }));
@@ -269,6 +288,7 @@ export const useUserStore = create<UserStore>()(
           schemaVersion,
           theme,
           visitedNodeIds,
+          visited3DIds,
           favorites,
           notes,
           filmNotes,
@@ -282,6 +302,7 @@ export const useUserStore = create<UserStore>()(
             exportedAt: new Date().toISOString(),
             theme,
             visitedNodeIds,
+            visited3DIds,
             favorites,
             notes,
             filmNotes,
@@ -307,6 +328,8 @@ export const useUserStore = create<UserStore>()(
           set({
             theme: importedTheme,
             visitedNodeIds: parsed.visitedNodeIds ?? {},
+            visited3DIds:
+              parsed.visited3DIds && typeof parsed.visited3DIds === 'object' ? parsed.visited3DIds : {},
             favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
             notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
             filmNotes: parsed.filmNotes && typeof parsed.filmNotes === 'object' ? parsed.filmNotes : {},
@@ -327,6 +350,7 @@ export const useUserStore = create<UserStore>()(
         schemaVersion: state.schemaVersion,
         theme: state.theme,
         visitedNodeIds: state.visitedNodeIds,
+        visited3DIds: state.visited3DIds,
         favorites: state.favorites,
         notes: state.notes,
         filmNotes: state.filmNotes,

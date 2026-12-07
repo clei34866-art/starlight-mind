@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useMemo, useState, type ComponentType } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState, type ComponentType } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { IsmData, KnowledgeNode, WorldId } from '@starlight/schema';
 import type { CopperplateWorld } from '../three/copperplate/copperplateShader';
@@ -45,6 +45,11 @@ function InstallationLoadingCard({ ism }: { ism: IsmData }) {
 export function ThoughtInstallationSection({ ism, world }: ThoughtInstallationSectionProps) {
   const navigate = useNavigate();
   const markVisited = useUserStore((s) => s.markVisited);
+  const markVisited3D = useUserStore((s) => s.markVisited3D);
+
+  useEffect(() => {
+    markVisited3D(`inst:${ism.id}`);
+  }, [ism.id, markVisited3D]);
 
   const [webglAvailable, setWebglAvailable] = useState<boolean>(() => hasWebGLSupport());
   const [drawerNode, setDrawerNode] = useState<KnowledgeNode | null>(null);

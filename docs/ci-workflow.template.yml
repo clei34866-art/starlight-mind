@@ -25,6 +25,7 @@ jobs:
       - run: npm ci
       - run: npm run validate:content
       - run: npm run typecheck
+      - run: npm test
       - run: npm run build:pages
         env:
           VITE_BASE_PATH: /starlight-mind/

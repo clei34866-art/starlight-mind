@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
+  Box,
   ChevronRight,
   Compass,
   Download,
@@ -25,13 +26,13 @@ interface LabResultViewProps {
   onRetake: () => void;
 }
 
-const ISM_DISPLAY: Record<string, { title: string }> = {
-  stoicism: { title: '斯多葛主义' },
-  existentialism: { title: '存在主义' },
-  nihilism: { title: '虚无主义' },
-  behaviorism: { title: '行为主义' },
-  'positive-psychology': { title: '积极心理学' },
-  psychoanalysis: { title: '精神分析' },
+const ISM_DISPLAY: Record<string, { title: string; instTitle: string }> = {
+  stoicism: { title: '斯多葛主义', instTitle: '斯多葛 · 控制二分天平' },
+  existentialism: { title: '存在主义', instTitle: '《禁闭》的房间' },
+  nihilism: { title: '虚无主义', instTitle: '虚无主义 · 熄灭的四角星' },
+  behaviorism: { title: '行为主义', instTitle: '斯金纳箱与累积记录器' },
+  'positive-psychology': { title: '积极心理学', instTitle: '积极心理学 · PERMA 生长之树' },
+  psychoanalysis: { title: '精神分析', instTitle: '精神分析 · 冰山剖切' },
 };
 
 export function LabResultView({
@@ -198,6 +199,56 @@ export function LabResultView({
       </CornerFrame>
 
       <Divider />
+
+      {/* Direct Resonant 3D Thought Installations CTA */}
+      <section
+        data-testid="lab-result-3d-recs"
+        className="rounded-[var(--radius-card)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel)] p-6 backdrop-blur-md"
+      >
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-[17px] font-medium text-[var(--text-primary)]">
+            <Box className="h-4 w-4 text-[var(--accent-gold)]" strokeWidth={1.5} />
+            <span>走进与你最共鸣的 2 座 3D 思想装置</span>
+          </div>
+          <span className="text-[14px] text-[var(--text-muted)]">由双界得分最高主义直连 3D 交互空间</span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {[
+            { tag: '星空共鸣推荐', ismId: result.topSkyIsmId, meta: skyMeta, emblem: skyEmblem },
+            { tag: '深海共鸣推荐', ismId: result.topSeaIsmId, meta: seaMeta, emblem: seaEmblem },
+          ].map((rec) => (
+            <button
+              key={rec.ismId}
+              type="button"
+              data-testid={`lab-result-3d-rec-${rec.ismId}`}
+              onClick={() => navigate(`/lab?mode=installations&inst=${rec.ismId}`)}
+              className="group flex cursor-pointer items-center justify-between gap-4 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-4 text-left transition hover:border-[var(--accent-gold)] hover:bg-[var(--gold-veil)]"
+            >
+              <div className="flex min-w-0 items-center gap-3.5">
+                {rec.emblem && (
+                  <img
+                    src={rec.emblem}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-9 w-9 shrink-0 rounded-[var(--radius-tag)] border border-[var(--accent-gold-border)] bg-[var(--bg-panel)] p-1.5"
+                  />
+                )}
+                <div className="min-w-0">
+                  <div className="text-[14px] text-[var(--accent-gold-light)]">{rec.tag}</div>
+                  <div className="font-serif-display mt-0.5 truncate text-[18px] font-bold text-[var(--text-primary)]">
+                    {rec.meta?.instTitle ?? rec.meta?.title ?? rec.ismId}
+                  </div>
+                </div>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 text-[14px] font-medium text-[var(--accent-gold-light)]">
+                <span>进入 3D</span>
+                <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
 
       {/* Connected 5-Step Personal Reading Trail */}
       <section className="rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-6 backdrop-blur-md">

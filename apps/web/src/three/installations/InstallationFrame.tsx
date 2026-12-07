@@ -118,8 +118,11 @@ export function InstallationFrame({
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 text-[14px]">
-            <span className="rounded-[var(--radius-tag)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-2.5 py-0.5 text-[var(--accent-gold-light)]">
-              思想装置 · Blender 铜版画 3D
+            <span
+              data-testid="installation-badge"
+              className="rounded-[var(--radius-tag)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-2.5 py-0.5 text-[var(--accent-gold-light)]"
+            >
+              思想装置 · 铜版画 3D
             </span>
             <span className="text-[var(--text-muted)]">{subtitle}</span>
           </div>

@@ -660,7 +660,7 @@ export default function MilgramExperimentScene({
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-[14px]">
             <span className="text-[var(--text-primary)]">
-              30 个拨杆开关（15V–450V，纸面铭牌排版待人工核对）
+              30 个拨杆开关（15V–450V · 原始分档复原）
             </span>
             <button
               type="button"

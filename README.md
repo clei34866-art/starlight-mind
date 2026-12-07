@@ -22,7 +22,7 @@
 ### 2. 金线铜版画 3D 思想装置、经典实验与天球仪
 > 所有 3D 场景一律采用 `gold-copperplate` GLSL 交叉排线与法线描边着色器、克制金色泛光（预设参数记录于 [art-pack/DESIGN.md](./art-pack/DESIGN.md)，可在 `/dev/shader-lab` 实时调试），严禁构建写实人物或动物模型（需要人形/动物时一律使用铜版剪影）；所有 3D 学术出处集中登记于 [docs/sources-3d.md](./docs/sources-3d.md)。在无 GPU、WebGL 创建失败或开启「减少动态效果」时，全站 0 白屏、0 报错并自动切换为静态底图与 2D 交互列表。
 
-- **C 组 · 6 座交互思想装置**（位于各主义主页，含可旋转镜头、爆炸/剖切视图、点击零件弹出节点卡片与引导导览，并直链相关经典实验）：
+- **C 组 · 6 座交互思想装置**（聚合总览于 `/lab?mode=installations`，同时在各主义专题页首屏提供直达跳转；使用 **Blender 5.2 + Draco `.glb`** 程序化铜版画建模，支持可旋转镜头、爆炸/剖切视图、点击零件弹出节点卡片与引导导览，并直链相关经典实验）：
   - **存在主义**：《禁闭》的房间（无窗无镜、三色沙发、青铜雕像、裁纸刀与自开之门）
   - **斯多葛主义**：控制二分天平（多立克石柱底座、12 张生活事件卡拖放、`Enchiridion` 第 1 章对照解释）
   - **虚无主义**：熄灭的四角星（开裂 → 崩塌 → 燃尽并聚拢为永恒轮回之环着色器演进）
@@ -56,13 +56,15 @@ starlight-mind/
 ├── packages/
 │   ├── design-tokens/         # 引入 art-pack/tokens.css 的语义设计令牌包
 │   └── schema/                # Zod 共享契约（分档字数校验、body.* 引号校验、审核状态字段）
+├── blender/                   # Blender 5.2 Python 程序化建模脚本（导出 Draco .glb 至 apps/web/public/models/）
+├── tests/                     # 零依赖 Node 原生自动化测试套件（Schema、GLB 资产、文案守卫、计分编解码）
 ├── apps/
 │   ├── web/                   # React 19 + TypeScript + Vite + Tailwind v4 + Three.js 前端
-│   │   ├── public/            # 同步后的 art-pack/、data/（编译 JSON）、og/（1200x630 分享图）
+│   │   ├── public/            # 同步后的 art-pack/、models/ (.glb)、draco/、data/（编译 JSON）、og/（1200x630 分享图）
 │   │   └── src/
 │   │       ├── components/    # TopHudBar、WallpaperStage、IsmHeroShell、StarSea3DCanvas、NodeCardDrawer 等
-│   │       ├── three/         # 铜版画 GLSL 着色器、6 座思想装置、3 个经典实验与 3D 下潜转场
-│   │       ├── pages/         # 封面、主义页、2D 星图、天球仪、实验、ShaderLab、书架/名句/影单等全站页面
+│   │       ├── three/         # 铜版画 GLSL 着色器、Draco GLB 加载器、6 座思想装置、3 个经典实验与 3D 下潜转场
+│   │       ├── pages/         # 封面、主义页、2D 星图、天球仪、实验（测评/经典复原/6 装置总览）、ShaderLab 等全站页面
 │   │       ├── ui/            # ≥ 14px 对话与规范化 UI 原语组件
 │   │       ├── lab/           # 个人坐标计分、分享编码与 1080×1520 海报渲染
 │   │       └── data/          # 阅读路径、书架、对比、谱系、题库与经核验的影单数据
@@ -70,7 +72,7 @@ starlight-mind/
 ├── content/
 │   └── isms/                  # 6 个主义权威知识库 JSON（144 节点唯一事实源）
 ├── docs/                      # P4 字数清单、P5 作者人工审核包、3D 学术出处清单 sources-3d.md 等
-└── scripts/                   # sync-art-pack、generate-og-cards、validate-content、check-videos、deploy-pages
+└── scripts/                   # sync-art-pack、build-blender-models、generate-og-cards、validate-content、e2e-verify、deploy-pages
 ```
 
 ---
@@ -89,6 +91,12 @@ npm run validate:content
 # 全仓 TypeScript 类型检查
 npm run typecheck
 
+# 运行仓库自动化契约与资产完整度测试
+npm test
+
+# 按需重铸 Blender 5.2 Draco .glb 模型（需系统安装 Blender >= 4.0/5.2）
+npm run build:models
+
 # 本地前端开发（Vite 开发服务器）
 npm run dev
 
@@ -98,6 +106,9 @@ npm run dev:full
 # 构建全仓 / 构建 GitHub Pages 静态包（支持自定义 VITE_BASE_PATH）
 npm run build
 VITE_BASE_PATH='/starlight-mind/' npm run build:pages
+
+# 运行本地无头 Chrome 全路由 E2E 门禁（覆盖桌面 + 375px 移动 + WebGL 切换压力检查）
+npm run test:e2e
 
 # 巡检视频与外部接口可用性
 npm run check:videos

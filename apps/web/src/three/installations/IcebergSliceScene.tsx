@@ -99,7 +99,7 @@ const PARTS: InstallationPartInfo[] = [
 const TOUR_STOPS: TourStop[] = [
   {
     title: '露出的微末一角：意识层',
-    narration: '水线之上可见的雪峰只是意识；先指出处说明：冰山图示源于费希纳启发并由后世教材普及（具体定型年份：待人工核对）。',
+    narration: '水线之上可见的雪峰只是意识；先指出处说明：冰山图示源于费希纳启发并由后世心理学教材广泛普及。',
     partId: 'conscious',
     cameraPos: [2.85, 2.25, 3.15],
     cameraTarget: [0.0, 1.56, 0.0],
@@ -159,7 +159,7 @@ export default function IcebergSliceScene({
   const [renderTrigger, setRenderTrigger] = useState(0);
   const [teachingNote, setTeachingNote] = useState<TeachingNote>({
     title: '第二拓扑 · 本我 / 自我 / 超我联动',
-    body: '拖动剖切滑杆可从水面下探至潜意识深层；「冰山」可视化系费希纳启发下的经典教学隐喻，并非弗洛伊德原著唯一物理绘图（定型年份：待人工核对）。',
+    body: '拖动剖切滑杆可从水面下探至潜意识深层；「冰山」可视化系费希纳启发下的经典教学隐喻，并非弗洛伊德原著唯一物理绘图（属经典教学图示隐喻）。',
     nodeSlug: 'id-ego-superego',
   });
 

@@ -5,16 +5,37 @@ import type { DepthLayer, WorldId } from '@starlight/schema';
 import { ambientAudio } from '../audio/ambientAudio';
 import type { LabResult } from '../store/useUserStore';
 import {
-  COPPERPLATE_DEFAULTS,
-  createCopperplateMaterial,
-  updateCopperplateUniforms,
-} from '../three/copperplate/copperplateShader';
-import {
   ARMILLARY_META,
   ISM_CLUSTER_CONFIG,
   type UniverseGraphData,
   type UniversePathResult,
 } from '../universe/universeModel';
+
+function buildDegreeTickGeometry(
+  innerR: number,
+  outerR: number,
+  count: number,
+  cardinalExtra = 0,
+): THREE.BufferGeometry {
+  const verts = new Float32Array(count * 6);
+  const cardinalStep = Math.max(1, Math.floor(count / 4));
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2;
+    const isCardinal = cardinalExtra > 0 && i % cardinalStep === 0;
+    const rOut = isCardinal ? outerR + cardinalExtra : outerR;
+    const ca = Math.cos(a);
+    const sa = Math.sin(a);
+    verts[i * 6] = ca * innerR;
+    verts[i * 6 + 1] = sa * innerR;
+    verts[i * 6 + 2] = 0;
+    verts[i * 6 + 3] = ca * rOut;
+    verts[i * 6 + 4] = sa * rOut;
+    verts[i * 6 + 5] = 0;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(verts, 3));
+  return geo;
+}
 
 export type CameraFocusPayload =
   | { kind: 'overview' }
@@ -72,7 +93,7 @@ function getCameraPoseForCommand(
 ): { pos: THREE.Vector3; target: THREE.Vector3 } | null {
   switch (cmd.kind) {
     case 'overview':
-      return { pos: new THREE.Vector3(0, 26, 178), target: new THREE.Vector3(0, 2, 0) };
+      return { pos: new THREE.Vector3(0, 28, 224), target: new THREE.Vector3(-14, 0, 0) };
     case 'sky':
       return { pos: new THREE.Vector3(0, 74, 128), target: new THREE.Vector3(0, 44, -4) };
     case 'sea':
@@ -270,7 +291,7 @@ export function StarSea3DCanvas({
     scene.fog = new THREE.FogExp2(0x040812, 0.0021);
 
     const camera = new THREE.PerspectiveCamera(48, initW / initH, 0.5, 650);
-    camera.position.set(0, 26, 178);
+    camera.position.set(0, 28, 224);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -279,8 +300,8 @@ export function StarSea3DCanvas({
     controls.zoomSpeed = 0.92;
     controls.panSpeed = 0.75;
     controls.minDistance = 26;
-    controls.maxDistance = 275;
-    controls.target.set(0, 2, 0);
+    controls.maxDistance = 310;
+    controls.target.set(-14, 0, 0);
 
     const onControlsStart = () => {
       flyTargetRef.current = null;
@@ -381,15 +402,16 @@ export function StarSea3DCanvas({
         uniform float uTime;
         void main() {
           float dist = length(vWorldPos.xz);
-          float edgeFade = 1.0 - smoothstep(90.0, 172.0, dist);
+          float edgeFade = 1.0 - smoothstep(92.0, 174.0, dist);
           float rings = 0.5 + 0.5 * sin(dist * 0.22 - uTime * 1.25);
           float fine = 0.5 + 0.5 * sin(vWorldPos.x * 0.18 + vWorldPos.z * 0.14 + uTime * 0.9);
-          vec3 deepCol = vec3(0.035, 0.14, 0.24);
-          vec3 cyanRim = vec3(0.36, 0.88, 0.90);
-          vec3 goldHint = vec3(0.89, 0.70, 0.39);
-          vec3 col = mix(deepCol, cyanRim, rings * 0.22 + fine * 0.08);
-          col = mix(col, goldHint, (1.0 - smoothstep(0.0, 48.0, dist)) * 0.12);
-          float alpha = edgeFade * (0.08 + rings * 0.04);
+          float horizonBand = smoothstep(78.0, 96.0, dist) * (1.0 - smoothstep(96.0, 110.0, dist));
+          vec3 deepCol = vec3(0.03, 0.15, 0.26);
+          vec3 cyanRim = vec3(0.42, 0.88, 0.90);
+          vec3 goldHint = vec3(0.92, 0.75, 0.44);
+          vec3 col = mix(deepCol, cyanRim, rings * 0.26 + fine * 0.10 + horizonBand * 0.28);
+          col = mix(col, goldHint, horizonBand * 0.22 + (1.0 - smoothstep(0.0, 48.0, dist)) * 0.12);
+          float alpha = edgeFade * (0.14 + rings * 0.075 + horizonBand * 0.16);
           gl_FragColor = vec4(col, alpha);
         }
       `,
@@ -399,14 +421,15 @@ export function StarSea3DCanvas({
     scene.add(waterMesh);
     disposables.push(waterGeo, waterMat);
 
-    // Subtle concentric horizon ring markers + Copperplate Armillary Sphere Chassis (§7 F Group)
-    const ringGeo = new THREE.RingGeometry(108, 108.55, 128);
+    // Subtle concentric horizon ring markers + Luminous Star-Sea Astrolabe Chassis
+    const ringGeo = new THREE.RingGeometry(108, 108.4, 144);
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0x8adff0,
       transparent: true,
-      opacity: 0.04,
+      opacity: 0.08,
       side: THREE.DoubleSide,
       depthWrite: false,
+      blending: THREE.AdditiveBlending,
     });
     const horizonRing = new THREE.Mesh(ringGeo, ringMat);
     horizonRing.rotation.x = -Math.PI / 2;
@@ -416,62 +439,203 @@ export function StarSea3DCanvas({
     const armillaryGroup = new THREE.Group();
     scene.add(armillaryGroup);
 
-    const meridianGeo = new THREE.TorusGeometry(92, 0.72, 10, 112);
-    const meridianMat = createCopperplateMaterial({ world: 'sky', toneBias: 0.14, emissiveBoost: 0.1 });
-    const meridianRing = new THREE.Mesh(meridianGeo, meridianMat);
-    armillaryGroup.add(meridianRing);
+    // 2a. Equatorial Horizon Astrolabe (fine gold inner halo, cyan outer halo, 72 degree ticks)
+    const horizonAstrolabeGroup = new THREE.Group();
+    horizonAstrolabeGroup.rotation.x = -Math.PI / 2;
+    armillaryGroup.add(horizonAstrolabeGroup);
 
-    const equatorialGeo = new THREE.TorusGeometry(95, 0.88, 10, 112);
-    const equatorialMat = createCopperplateMaterial({ world: 'sea', toneBias: 0.18, emissiveBoost: 0.14 });
-    const equatorialRing = new THREE.Mesh(equatorialGeo, equatorialMat);
-    equatorialRing.rotation.x = Math.PI / 2;
-    armillaryGroup.add(equatorialRing);
-
-    const eclipticGeo = new THREE.TorusGeometry(88, 0.56, 10, 112);
-    const eclipticMat = createCopperplateMaterial({ world: 'sky', toneBias: 0.16, emissiveBoost: 0.12 });
-    const eclipticRing = new THREE.Mesh(eclipticGeo, eclipticMat);
-    eclipticRing.rotation.set(Math.PI / 2 + (23.4 * Math.PI) / 180, 0.15, 0);
-    armillaryGroup.add(eclipticRing);
-
-    const polarAxisGeo = new THREE.CylinderGeometry(0.28, 0.28, 184, 12);
-    const polarAxisMat = createCopperplateMaterial({ world: 'sky', toneBias: 0.05, emissiveBoost: 0.08 });
-    const polarAxis = new THREE.Mesh(polarAxisGeo, polarAxisMat);
-    armillaryGroup.add(polarAxis);
-
-    // Submerged sea hemisphere dome visually embracing the lower 3 sea constellations beneath Y = 0
-    const seaBowlGeo = new THREE.SphereGeometry(94, 48, 20, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
-    const seaBowlMat = new THREE.MeshBasicMaterial({
-      color: 0x0b3d44,
+    const eqInnerGeo = new THREE.RingGeometry(95.4, 96.0, 180);
+    const eqInnerMat = new THREE.MeshBasicMaterial({
+      color: 0xe8c47a,
       transparent: true,
-      opacity: 0.1,
+      opacity: 0.42,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    horizonAstrolabeGroup.add(new THREE.Mesh(eqInnerGeo, eqInnerMat));
+
+    const eqOuterGeo = new THREE.RingGeometry(101.6, 102.0, 180);
+    const eqOuterMat = new THREE.MeshBasicMaterial({
+      color: 0x7cdad4,
+      transparent: true,
+      opacity: 0.24,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    horizonAstrolabeGroup.add(new THREE.Mesh(eqOuterGeo, eqOuterMat));
+
+    const eqTickGeo = buildDegreeTickGeometry(96.3, 98.2, 72, 3.0);
+    const eqTickMat = new THREE.LineBasicMaterial({
+      color: 0xf2dca8,
+      transparent: true,
+      opacity: 0.36,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    horizonAstrolabeGroup.add(new THREE.LineSegments(eqTickGeo, eqTickMat));
+
+    // 2b. Delicate Inclined Ecliptic Ribbon + 36 Ecliptic Star Beads
+    const eclipticGroup = new THREE.Group();
+    eclipticGroup.rotation.set(Math.PI / 2 + (23.4 * Math.PI) / 180, 0.15, 0);
+    armillaryGroup.add(eclipticGroup);
+
+    const eclipticGeo = new THREE.RingGeometry(91.7, 92.05, 180);
+    const eclipticMat = new THREE.MeshBasicMaterial({
+      color: 0xf2dca8,
+      transparent: true,
+      opacity: 0.24,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    eclipticGroup.add(new THREE.Mesh(eclipticGeo, eclipticMat));
+
+    const eclipticBeadCount = 36;
+    const eclipticBeadPos = new Float32Array(eclipticBeadCount * 3);
+    for (let i = 0; i < eclipticBeadCount; i++) {
+      const a = (i / eclipticBeadCount) * Math.PI * 2;
+      eclipticBeadPos[i * 3] = Math.cos(a) * 91.88;
+      eclipticBeadPos[i * 3 + 1] = Math.sin(a) * 91.88;
+      eclipticBeadPos[i * 3 + 2] = 0;
+    }
+    const eclipticBeadGeo = new THREE.BufferGeometry();
+    eclipticBeadGeo.setAttribute('position', new THREE.BufferAttribute(eclipticBeadPos, 3));
+    const eclipticBeadMat = new THREE.PointsMaterial({
+      size: 2.2,
+      map: glowTexture,
+      color: 0xf7dfad,
+      transparent: true,
+      opacity: 0.55,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    eclipticGroup.add(new THREE.Points(eclipticBeadGeo, eclipticBeadMat));
+
+    // 2c. Two Orthogonal Airy Meridian Hairlines + Celestial Polar Beacons
+    const meridianGeo = new THREE.RingGeometry(95.85, 96.15, 180);
+    const meridianMatA = new THREE.MeshBasicMaterial({
+      color: 0xd8c79a,
+      transparent: true,
+      opacity: 0.14,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const meridianMeshA = new THREE.Mesh(meridianGeo, meridianMatA);
+    armillaryGroup.add(meridianMeshA);
+
+    const meridianMatB = new THREE.MeshBasicMaterial({
+      color: 0x9ec5ff,
+      transparent: true,
+      opacity: 0.14,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const meridianMeshB = new THREE.Mesh(meridianGeo, meridianMatB);
+    meridianMeshB.rotation.y = Math.PI / 2;
+    armillaryGroup.add(meridianMeshB);
+
+    const polarAxisGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(0, -96, 0),
+      new THREE.Vector3(0, 96, 0),
+    ]);
+    const polarAxisMat = new THREE.LineBasicMaterial({
+      color: 0xe8c47a,
+      transparent: true,
+      opacity: 0.06,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    armillaryGroup.add(new THREE.Line(polarAxisGeo, polarAxisMat));
+
+    const northBeaconMat = new THREE.SpriteMaterial({
+      map: glowTexture,
+      color: 0xf5dfa6,
+      transparent: true,
+      opacity: 0.52,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const northBeacon = new THREE.Sprite(northBeaconMat);
+    northBeacon.position.set(0, 96, 0);
+    northBeacon.scale.set(7, 7, 1);
+    armillaryGroup.add(northBeacon);
+
+    const southBeaconMat = new THREE.SpriteMaterial({
+      map: glowTexture,
+      color: 0x78dce0,
+      transparent: true,
+      opacity: 0.52,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const southBeacon = new THREE.Sprite(southBeaconMat);
+    southBeacon.position.set(0, -96, 0);
+    southBeacon.scale.set(7, 7, 1);
+    armillaryGroup.add(southBeacon);
+
+    // 2d. Upper Sky Nocturnal Vault & Submerged Sea Hemisphere Dome
+    const skyDomeGeo = new THREE.SphereGeometry(95, 48, 20, 0, Math.PI * 2, 0, Math.PI / 2);
+    const skyDomeMat = new THREE.MeshBasicMaterial({
+      color: 0x121b42,
+      transparent: true,
+      opacity: 0.09,
       side: THREE.BackSide,
       depthWrite: false,
     });
-    const seaBowl = new THREE.Mesh(seaBowlGeo, seaBowlMat);
-    armillaryGroup.add(seaBowl);
+    armillaryGroup.add(new THREE.Mesh(skyDomeGeo, skyDomeMat));
+
+    const seaBowlGeo = new THREE.SphereGeometry(94, 48, 20, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
+    const seaBowlMat = new THREE.MeshBasicMaterial({
+      color: 0x072b36,
+      transparent: true,
+      opacity: 0.13,
+      side: THREE.BackSide,
+      depthWrite: false,
+    });
+    armillaryGroup.add(new THREE.Mesh(seaBowlGeo, seaBowlMat));
 
     disposables.push(
-      meridianGeo,
-      meridianMat,
-      equatorialGeo,
-      equatorialMat,
+      eqInnerGeo,
+      eqInnerMat,
+      eqOuterGeo,
+      eqOuterMat,
+      eqTickGeo,
+      eqTickMat,
       eclipticGeo,
       eclipticMat,
+      eclipticBeadGeo,
+      eclipticBeadMat,
+      meridianGeo,
+      meridianMatA,
+      meridianMatB,
       polarAxisGeo,
       polarAxisMat,
+      northBeaconMat,
+      southBeaconMat,
+      skyDomeGeo,
+      skyDomeMat,
       seaBowlGeo,
       seaBowlMat,
     );
 
-    // Per-Ism Orbital Armillary Groups (拨动各自的星座铜环)
+    // Per-Ism Orbital Luminous Astrolabe Halos (拨动各自的星海光环)
     interface IsmRingVisual {
       ismId: string;
       center: [number, number, number];
       group: THREE.Group;
-      orbitalRing: THREE.Mesh;
+      orbitalRing: THREE.Group;
+      satellite: THREE.Sprite;
+      satRadius: number;
+      satSpeed: number;
+      satPhase: number;
       currentAngle: number;
     }
     const ismRingVisuals = new Map<string, IsmRingVisual>();
+    let hubIdx = 0;
     for (const hub of graph.hubs) {
       const grp = new THREE.Group();
       grp.position.set(hub.position[0], hub.position[1], hub.position[2]);
@@ -479,28 +643,87 @@ export function StarSea3DCanvas({
 
       const meta = ARMILLARY_META[hub.ismId];
       const radius = meta?.ringRadius ?? 26;
-      const ringTorusGeo = new THREE.TorusGeometry(radius, 0.36, 8, 84);
-      const ringTorusMat = createCopperplateMaterial({
-        world: hub.world === 'sea' ? 'sea' : 'sky',
-        toneBias: 0.14,
-        emissiveBoost: 0.12,
-      });
-      const orbitalRing = new THREE.Mesh(ringTorusGeo, ringTorusMat);
-      orbitalRing.rotation.set(
+      const isSeaHub = hub.world === 'sea';
+      const isNihilismHub = hub.ismId === 'nihilism';
+      const primaryColor = isSeaHub ? 0x76dce0 : isNihilismHub ? 0xd9a441 : 0xf2dca8;
+      const secondaryColor = isSeaHub ? 0xe8c47a : isNihilismHub ? 0x9ab4d8 : 0x7cdad4;
+
+      const orbitPlane = new THREE.Group();
+      orbitPlane.rotation.set(
         Math.PI / 2 + (meta?.ringTiltX ?? 0.25),
         0,
         meta?.ringTiltZ ?? 0.18,
       );
-      grp.add(orbitalRing);
-      disposables.push(ringTorusGeo, ringTorusMat);
+      grp.add(orbitPlane);
+
+      const mainHaloGeo = new THREE.RingGeometry(radius - 0.16, radius + 0.16, 128);
+      const mainHaloMat = new THREE.MeshBasicMaterial({
+        color: primaryColor,
+        transparent: true,
+        opacity: isSeaHub ? 0.34 : isNihilismHub ? 0.28 : 0.36,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      orbitPlane.add(new THREE.Mesh(mainHaloGeo, mainHaloMat));
+
+      const accentHaloGeo = new THREE.RingGeometry(radius + 1.18, radius + 1.42, 128);
+      const accentHaloMat = new THREE.MeshBasicMaterial({
+        color: secondaryColor,
+        transparent: true,
+        opacity: isSeaHub ? 0.18 : 0.14,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      orbitPlane.add(new THREE.Mesh(accentHaloGeo, accentHaloMat));
+
+      const tickGeo = buildDegreeTickGeometry(radius + 0.35, radius + 1.0, 12, 0.45);
+      const tickMat = new THREE.LineBasicMaterial({
+        color: primaryColor,
+        transparent: true,
+        opacity: 0.3,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      orbitPlane.add(new THREE.LineSegments(tickGeo, tickMat));
+
+      const satMat = new THREE.SpriteMaterial({
+        map: glowTexture,
+        color: primaryColor,
+        transparent: true,
+        opacity: 0.85,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      const satPhase = hubIdx * 1.1;
+      const satellite = new THREE.Sprite(satMat);
+      satellite.position.set(Math.cos(satPhase) * radius, Math.sin(satPhase) * radius, 0);
+      satellite.scale.set(4.5, 4.5, 1);
+      orbitPlane.add(satellite);
+
+      disposables.push(
+        mainHaloGeo,
+        mainHaloMat,
+        accentHaloGeo,
+        accentHaloMat,
+        tickGeo,
+        tickMat,
+        satMat,
+      );
 
       ismRingVisuals.set(hub.ismId, {
         ismId: hub.ismId,
         center: [...hub.position],
         group: grp,
-        orbitalRing,
+        orbitalRing: orbitPlane,
+        satellite,
+        satRadius: radius,
+        satSpeed: 0.18 + (hubIdx % 3) * 0.04,
+        satPhase,
         currentAngle: 0,
       });
+      hubIdx += 1;
     }
 
     // 3. Shared Geometries for Nodes & Hubs
@@ -1255,11 +1478,15 @@ export function StarSea3DCanvas({
         hoveredBridgeId: hovBridge,
       } = stateRef.current;
 
-      // Update copperplate shaders & rotate dialed armillary rings
-      updateCopperplateUniforms(armillaryGroup, COPPERPLATE_DEFAULTS, elapsed);
+      // Orbiting astrolabe micro-stars & smooth dialed ring rotation
       let anyRingMoving = false;
       for (const [ismId, rv] of ismRingVisuals.entries()) {
-        updateCopperplateUniforms(rv.orbitalRing, COPPERPLATE_DEFAULTS, elapsed);
+        const satAng = rv.satPhase + elapsed * rv.satSpeed;
+        rv.satellite.position.set(
+          Math.cos(satAng) * rv.satRadius,
+          Math.sin(satAng) * rv.satRadius,
+          0,
+        );
         const targetRad = ((curRingOffsets?.[ismId] ?? 0) * Math.PI) / 180;
         const diff = targetRad - rv.currentAngle;
         if (Math.abs(diff) > 0.0008) {
@@ -1737,6 +1964,7 @@ export function StarSea3DCanvas({
         d.dispose();
       }
       renderer.dispose();
+      renderer.forceContextLoss();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }

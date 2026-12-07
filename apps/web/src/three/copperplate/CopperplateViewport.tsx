@@ -446,6 +446,8 @@ export function CopperplateViewport({
       });
       composer.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
+      renderer.domElement.remove();
       sceneRef.current = null;
       bloomPassRef.current = null;
       composerRef.current = null;

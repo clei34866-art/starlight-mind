@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 14" preserveAspectRatio="none">
+  <!-- v1.5 星象仪金线分隔符：双微菱星点 + 中央纤细四角星，横向拉伸保线宽 -->
+  <defs>
+    <linearGradient id="ruleL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D9A441" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#D9A441" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#E8C47A" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="ruleR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E8C47A" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#D9A441" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#D9A441" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round">
+    <path d="M0 7 H143" stroke="url(#ruleL)" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
+    <path d="M177 7 H320" stroke="url(#ruleR)" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
+    <path d="M148.5 7 L150.2 5.4 L151.9 7 L150.2 8.6 Z" fill="#D9A441" opacity="0.72"/>
+    <path d="M168.1 7 L169.8 5.4 L171.5 7 L169.8 8.6 Z" fill="#D9A441" opacity="0.72"/>
+    <path d="M160 1.2 L161.4 5.5 L165.8 7 L161.4 8.5 L160 12.8 L158.6 8.5 L154.2 7 L158.6 5.5 Z" fill="#E8C47A"/>
+  </g>
+</svg>

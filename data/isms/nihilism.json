@@ -1,0 +1,2403 @@
+{
+  "id": "nihilism",
+  "title": "虚无主义",
+  "enTitle": "NIHILISM",
+  "world": "sky",
+  "status": "ready",
+  "order": 3,
+  "estimatedMinutes": 25,
+  "epigraph": "当一切现成价值失去效力，真正的问题才刚刚开始：之后如何重估一切价值？",
+  "summary": "直面终极意义、价值与目的的消解，梳理消极虚无与积极创造的哲学分野。",
+  "visual": {
+    "world": "sky",
+    "titleAnchor": "left",
+    "scrim": "linear-gradient(90deg, rgba(4,6,14,0.94) 0%, rgba(5,8,18,0.80) 38%, rgba(5,8,18,0.34) 68%, rgba(5,8,18,0.16) 100%)",
+    "palette": {
+      "primary": "#04060d",
+      "secondary": "#10182b",
+      "accent": "#a9b8d9"
+    },
+    "video": {
+      "mp4": "/media/wallpapers/nihilism.mp4",
+      "poster": "/media/wallpapers/nihilism-poster.webp",
+      "caption": "静夜星岭 · 虚无主义动态壁纸"
+    },
+    "starCoord": {
+      "xPct": 28,
+      "yPct": 20
+    }
+  },
+  "readingPath": {
+    "id": "nihilism-intro",
+    "title": "5 步穿越虚无星岭",
+    "description": "从存在虚无出发，经由上帝已死、消极与积极分野、道德错误理论，走向永恒轮回的肯认试炼。",
+    "steps": [
+      "nihilism:concept:existential-nihilism",
+      "nihilism:concept:death-of-god",
+      "nihilism:concept:active-vs-passive-nihilism",
+      "nihilism:concept:moral-nihilism",
+      "nihilism:concept:eternal-recurrence"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "nihilism:concept:existential-nihilism",
+      "slug": "existential-nihilism",
+      "title": "存在虚无主义",
+      "enTitle": "Existential Nihilism",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -132,
+      "definition": "认为人类生命并不先天附带宇宙预设的终极目的、客观意义或神圣脚本，一切宏大意义均非外在既定。",
+      "points": [
+        "否认先验宇宙目的：浩瀚宇宙并不会因为个体存在而改变法则，人类并非受某种超越蓝图眷顾的中心。",
+        "非即等于“生命无喜乐”：不存在客观宇宙脚本，不代表友谊、爱、美学体验或当下创造没有个人意义。",
+        "存在主义与虚无分水岭：承认基底悬空只是出发点——消极派沉溺冷漠放弃，创造派则在空旷处自定尺度。"
+      ],
+      "quote": {
+        "text": "Existential nihilism is the philosophical theory that life has no intrinsic meaning or value.",
+        "attribution": "Internet Encyclopedia of Philosophy: Nihilism 核心词义概述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "存在虚无主义直指一个令传统心智倍感寒意的前提：人并非宇宙剧场里拿着写好剧本降生的主角，客观自然既未替任何个体预约高尚使命，也没有在银河背板刻下通用人生答案。",
+          "这一诊断本身并不等同于消极自弃，反倒构成澄清诚实态度的起点——当外部神圣目的论悄然退场之后，原本用来解释人生苦难和偶然的廉价代偿叙事同步失去了遮蔽力。",
+          "面对客观意义的缺席，哲学家推演出截然不同的两条道路：陷入无聊疲惫的退缩，或是在没有先验剧本的空白舞台上亲手担负自我价值创造的自由重量。"
+        ],
+        "context": "随近代天文学打破地球中心图景与达尔文自然演化论改写物种起源叙事，基督教神学宇宙秩序松动；经叔本华揭破意志盲目驱动及尼采在《快乐的科学》中宣示价值坍塌，形成贯穿二十世纪存在思考的核心底色。",
+        "example": "一位自幼按考取名校、进大厂、买学区房单线履历表奔跑十年的青年，在终于拿齐全部世俗勋章的深夜忽然感到刺骨空虚。并非生活物质出了毛病，而是外人代写的标准剧本演完之后，自己从未认真决定过为何而活。",
+        "misconceptions": [
+          {
+            "wrong": "存在虚无主义主张人生没有任何值得体验的快乐与责任，鼓励人干脆得过且过。",
+            "right": "承认宇宙本身不主动颁布客观意义，并不妨碍个体在爱情、科学探究、艺术创作与助人担当中自行锻造真实充沛的意义感。"
+          }
+        ],
+        "counterpart": {
+          "text": "积极心理学的 PERMA 幸福框架和心流理论从实证心理学切面给予积极回应：意义感未必需要超自然剧本担保，当主体自觉投入有挑战性的创造活动并服务更广关系网时，幸福感即可自发生成。",
+          "nodeIds": [
+            "positive-psychology:concept:perma-model",
+            "positive-psychology:concept:flow"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Nihilism",
+          "author": "Nolen Gertz",
+          "publisher": "MIT Press",
+          "year": 2019,
+          "level": "入门"
+        },
+        {
+          "title": "The Gay Science (《快乐的科学》)",
+          "author": "Friedrich Nietzsche（弗里德里希·尼采）",
+          "translator": "Josefine Nauckhoff",
+          "publisher": "Cambridge University Press",
+          "year": 2001,
+          "level": "进阶"
+        }
+      ],
+      "videos": [
+        {
+          "title": "Is life meaningless? And other absurd questions -  Nina Medvinskaya",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "vPtzpjC7TF4",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 11,
+          "bilibiliSearchKeyword": "TED-Ed 生命没有意义吗 存在虚无主义",
+          "duration": "06:13"
+        },
+        {
+          "title": "The philosophy of absurdism | What is the point of life? | A-Z of ISMs Episode 1 - BBC Ideas",
+          "channel": "BBC Ideas",
+          "channelType": "public_media",
+          "youtubeId": "QoePDl14Eyc",
+          "bilibiliBvid": "BV1XL411h72c",
+          "bilibiliPage": 18,
+          "bilibiliSearchKeyword": "BBC Ideas A-Z of ISMs 人生意义"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Internet Encyclopedia of Philosophy: Nihilism",
+          "url": "https://iep.utm.edu/nihilism/"
+        },
+        {
+          "citation": "Thaddeus Metz, \"The Meaning of Life\", SEP (2026)",
+          "url": "https://plato.stanford.edu/entries/life-meaning/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "存在虚无",
+        "无预设脚本",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "nihilism:concept:death-of-god",
+      "slug": "death-of-god",
+      "title": "上帝已死与价值重估",
+      "enTitle": "Death of God & Revaluation of Values",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -86,
+      "definition": "尼采并非发出得意宣言，而是冷静诊断现代人所依赖的超感官形而上与神学根基已然丧失文化公信力。",
+      "points": [
+        "不是简单无神论口号：“上帝已死”意味着整座建立于他世许诺与绝对真理之上的旧价值体系失去了支撑权威。",
+        "清理旧尺度的必然危机：随着传统偶像坍塌，若无法产出站得住脚的新价值尺度，社会必将滑入深层失序。",
+        "召唤创造者重估价值：尼采呼吁告别借岸外神祇自欺，勇敢站在大地此刻亲手确立肯认生命的新尺度。"
+      ],
+      "quote": {
+        "text": "God is dead. God remains dead. And we have killed him. How shall we comfort ourselves, the murderers of all murderers?",
+        "attribution": "尼采，《快乐的科学》（第 125 节，1882）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "尼采借疯人之口宣称上帝已死，既非无神论者在科学胜利后的轻浮欢呼，也不是神学意义上探讨至高实体何时寿终，而是冷静记录一场已经发生的欧洲文化地震。",
+          "昔日被用来支撑道德戒律、真理客观性与社会正义的整套超感官绝对尺度——无论叫作天国、理性本体抑或必然历史法则——已在现代世俗化与理性批判下丧失公信力。",
+          "当最高价值自我贬值之后，留下的并不是立刻天亮后的狂喜，而是一片令人无所适从的寒冷黑夜；如果不亲手重估旧价值、重铸健康尺度，社会极易滑入狂热偏执或全面犬儒之中。"
+        ],
+        "context": "最早由让·保罗文学意象与黑格尔宗教讨论孕育，1882 年由尼采铸入《快乐的科学》第 125 节《疯人》成为西方思想史最震耳欲聋的现代性诊断，并作为全盘重估一切价值的起点。",
+        "example": "一位从小靠老一辈绝对不可违逆的家训或统一成功学信条行事的人，突然目睹权威坍塌且规则失灵；最危险的不是失去旧管束的茫然期，而是他因害怕真空而随便抱住更粗糙盲从的新偶像。",
+        "misconceptions": [
+          {
+            "wrong": "上帝死了之后一切事都被允许了，尼采是鼓励人类抛弃同理心并随意作恶的狂徒。",
+            "right": "恰恰相反，尼采正担忧失去旧尺度后民众会沦为缺乏自律与尊严的消极犬儒，才迫切要求创造出更诚实、更具生命力的更高尚伦理。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照精神分析信号焦虑模型与心理韧性研究可见内在呼应：旧有绝对保护性超我权威崩塌后引发的失依恐慌并非尽头，个体通过接纳不确定性并重整自我价值体系可以重建稳固心理秩序。",
+          "nodeIds": [
+            "psychoanalysis:concept:anxiety",
+            "positive-psychology:concept:resilience"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "The Gay Science (§125: The Madman)",
+          "author": "Friedrich Nietzsche（弗里德里希·尼采）",
+          "translator": "Walter Kaufmann",
+          "publisher": "Vintage Books",
+          "year": 1974,
+          "level": "入门"
+        },
+        {
+          "title": "The Genealogy of Morality (《道德的谱系》)",
+          "author": "Friedrich Nietzsche（弗里德里希·尼采）",
+          "translator": "Maudemarie Clark & Alan J. Swensen",
+          "publisher": "Hackett Publishing",
+          "year": 1998,
+          "level": "进阶"
+        }
+      ],
+      "videos": [
+        {
+          "title": "14. Nietzsche on Power, Knowledge and Morality",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "ALiZkclxdko",
+          "bilibiliBvid": "BV1MV41147PR",
+          "bilibiliPage": 14,
+          "bilibiliSearchKeyword": "耶鲁公开课 现代社会思想基础 第14讲 尼采",
+          "duration": "46:17"
+        },
+        {
+          "title": "PHILOSOPHY - The Good Life: Nietzsche [HD]",
+          "channel": "Wireless Philosophy",
+          "channelType": "education_nonprofit",
+          "youtubeId": "AMFkSM5bHMo",
+          "bilibiliBvid": "BV16apazcE7W",
+          "bilibiliSearchKeyword": "Wi-Phi The Good Life Nietzsche 尼采",
+          "duration": "05:12"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Friedrich Nietzsche, The Gay Science (§125, 1882)",
+          "year": 1882
+        },
+        {
+          "citation": "R. Lanier Anderson, \"Friedrich Nietzsche\", SEP (2026)",
+          "url": "https://plato.stanford.edu/entries/nietzsche/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "上帝已死",
+        "价值重估",
+        "跨世界桥",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "nihilism:concept:active-vs-passive-nihilism",
+      "slug": "active-vs-passive-nihilism",
+      "title": "积极虚无与消极虚无",
+      "enTitle": "Active vs. Passive Nihilism",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -38,
+      "definition": "尼采在晚期笔记中区分虚无症候的两种去向：弱化意志的“消极疲惫退缩”与锤碎旧偶像腾出空间的“积极清理”。",
+      "points": [
+        "消极虚无即精神疲惫：看穿旧承诺破产后选择玩世不恭、犬儒冷嘲与沉溺麻醉，以躺平逃避建构责任。",
+        "积极虚无则是破旧前奏：清醒承认不再自欺，并把旧虚幻彻底推倒当作为新创造清扫废墟的必要力量。",
+        "尼采终究拒斥永久虚无：他研究虚无只为跨越而非停驻其中，将其视作生命哲学自我手术的过渡阶段。"
+      ],
+      "quote": {
+        "text": "Nihilism as a sign of increased power of the spirit: as active nihilism. Nihilism as a decline and recession of the power of the spirit: as passive nihilism.",
+        "attribution": "尼采，1887 年遗稿笔记（参见 SEP 尼采条目引证）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "尼采在晚期遗产笔记中明确反对把所有虚无感混为一谈，而是用生命力强弱两把刻度将其精准拆成消极与积极两极：两者面对的是同一个旧价值轰然坍塌的现代现场。",
+          "消极虚无主义者发现虚幻承诺破灭后便彻底泄气瘫坐废墟之中，认为既然找不到完美永恒保证便万事无趣，往往转向麻木享乐、跟风讽刺或依赖麻醉品打发余生。",
+          "积极虚无主义者恰如一把冷峻却清醒的清道夫铁锤：看出陈旧偶像早就中空腐朽后不再替其遮掩缝补，果断亲自敲碎残墙断壁，只为给尚未诞生的创造腾开清白大地。"
+        ],
+        "context": "此概念核心片段集中写于尼采 1887 至 1888 年极度高产却临近崩溃前的笔记本（后被编入《权力意志》第 22 节等残稿），深刻区别了叔本华式的厌世否定意志与尼采自身的悲剧生命肯定态度。",
+        "example": "同一批在行业变革中发现过去老经验完全失效的从业者：消极者整天在社交网络发牢骚，认定努力全是无用功；积极者则清醒认清旧模式已亡，亲手拆光过时套路去试错开辟全新领域。",
+        "misconceptions": [
+          {
+            "wrong": "积极虚无主义就是纯粹以摧毁秩序为乐的极端破坏狂。",
+            "right": "在尼采哲学词典里，销毁废墟始终是短暂而必要的过渡阶段，真正的目标在于通过自我超越创造出值得肯定和热爱的丰饶新价值。"
+          }
+        ],
+        "counterpart": {
+          "text": "积极心理学中的心理韧性与自我决定理论精确印证了这两条心理分岔路：面对失效规则带来的失落，习得性无助使人陷入退缩瘫痪，而重获自主性驱动则令人在废墟之上爆发强韧复原行动。",
+          "nodeIds": [
+            "positive-psychology:concept:resilience",
+            "positive-psychology:concept:self-determination"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Writings from the Late Notebooks",
+          "author": "Friedrich Nietzsche（弗里德里希·尼采）",
+          "translator": "Kate Sturge",
+          "publisher": "Cambridge University Press",
+          "year": 2003,
+          "level": "专业"
+        },
+        {
+          "title": "Nihilism",
+          "author": "Nolen Gertz",
+          "publisher": "MIT Press",
+          "year": 2019,
+          "level": "入门"
+        }
+      ],
+      "videos": [
+        {
+          "title": "PHILOSOPHY - The Good Life: Nietzsche [HD]",
+          "channel": "Wireless Philosophy",
+          "channelType": "education_nonprofit",
+          "youtubeId": "AMFkSM5bHMo",
+          "bilibiliBvid": "BV16apazcE7W",
+          "bilibiliSearchKeyword": "Wi-Phi Nietzsche 积极虚无主义",
+          "duration": "05:12"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Friedrich Nietzsche, late notebooks (1887)",
+          "year": 1887
+        },
+        {
+          "citation": "R. Lanier Anderson, \"Friedrich Nietzsche\", SEP (2026)",
+          "url": "https://plato.stanford.edu/entries/nietzsche/",
+          "year": 2026
+        },
+        {
+          "citation": "Internet Encyclopedia of Philosophy: Nihilism",
+          "url": "https://iep.utm.edu/nihilism/"
+        }
+      ],
+      "tags": [
+        "积极虚无",
+        "消极虚无",
+        "自我超越",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "nihilism:concept:moral-nihilism",
+      "slug": "moral-nihilism",
+      "title": "道德虚无主义与错误理论",
+      "enTitle": "Moral Nihilism & Error Theory",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 12,
+      "definition": "元伦理学反实在论立场：世间并不存在独立于人类约定之外、如物理常数般客观悬空的“善恶事实”。",
+      "points": [
+        "麦基“怪异性论证”：若客观道德属性存在且自带必须服从的命令魔力，它就会是宇宙中极难融入自然科学的奇异实体。",
+        "区分“价值无客观根基”与“随心为恶”：承认善恶并非宇宙先天预设，仍可基于同情、合作契约建立可靠公共守则。",
+        "揭示价值争论的起源：促使人们检验道德愤怒背后是否混杂了权力习惯、演化情感与历史偶发建制。"
+      ],
+      "quote": {
+        "text": "There are no objective values... although most people in making moral judgements implicitly claim that there are.",
+        "attribution": "J. L. 麦基，《伦理学：发明对与错》(1977) 错误理论核心论点"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "道德虚无主义属于严肃的元伦理学反实在论立场，与日常不守规矩的无赖截然不同：它关注的是客观上世界里到底有没有不依赖于人类愿望、像重力常数一样天然悬浮在宇宙里的绝对好与坏。",
+          "作为当代最强辩护代表的错误理论（由 J. L. Mackie 系统论证）认为，每当人们说残酷折磨动物在客观上就是错的时候，大家暗中假定了某种神秘且与物理常识格格不入的非自然道德属性，而世界上根本没有这种怪异粒子。",
+          "看破这层形而上幻觉并不意味着必须毁掉法律、同情心与礼仪；恰恰相反，正因为世上没有天外飞仙替人类写下铁律，社会各界才更得像修订重要城市交通法典般清醒协商、共担共同体规则发明之责。"
+        ],
+        "context": "思想根芽可溯及古希腊智者派自然与习俗之争以及大卫·休谟对事实无法推出应当的著名切割；1977 年牛津哲人 J. L. Mackie 出版《伦理学：发明对与错》引发了持续至今的当代元伦理学大论战。",
+        "example": "两位棋手在公园对弈，马走日象走田并非银河系物理定律强制如此，而是棋手共同认下这套玩法才生出棋局乐趣与犯规概念。道德准则就像人类在彼此不伤害共存前提下合力缔结的防互害契约。",
+        "misconceptions": [
+          {
+            "wrong": "道德虚无主义者认为杀人抢劫跟救死扶伤完全一样、没有任何理由去阻止恶行。",
+            "right": "否认抽象客观道德实体存在，并不抹除同情心、理性共赢考量以及对暴力惩罚的现实需求；很多反实在论哲人恰是最坚定的公共福利与公正契约倡导者。"
+          }
+        ],
+        "counterpart": {
+          "text": "行为主义研究从操作规律角度展示合作、诚实与抑制侵害并非需要神秘形而上规则支撑：群体强化网络、同伴效法以及互惠结果反馈足以在经验现实中稳固支撑起可靠亲社会规范。",
+          "nodeIds": [
+            "behaviorism:concept:operant-conditioning",
+            "positive-psychology:concept:perma-model"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Ethics: Inventing Right and Wrong (《伦理学：发明对与错》)",
+          "author": "J. L. Mackie",
+          "publisher": "Penguin Books",
+          "year": 1977,
+          "level": "进阶"
+        },
+        {
+          "title": "Moral Anti-Realism (Stanford Encyclopedia of Philosophy)",
+          "author": "Richard Joyce",
+          "publisher": "Stanford University (plato.stanford.edu)",
+          "year": 2021,
+          "level": "进阶"
+        }
+      ],
+      "videos": [
+        {
+          "title": "Metaethics: Crash Course Philosophy #32",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "FOoffXFpAlU",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 32,
+          "bilibiliSearchKeyword": "CrashCourse Philosophy 32 Metaethics 元伦理学",
+          "duration": "09:34"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "J. L. Mackie, Ethics: Inventing Right and Wrong (1977)",
+          "year": 1977
+        },
+        {
+          "citation": "Richard Joyce, \"Moral Anti-Realism\", SEP (2021)",
+          "url": "https://plato.stanford.edu/entries/moral-anti-realism/",
+          "year": 2021
+        }
+      ],
+      "tags": [
+        "道德虚无",
+        "错误理论",
+        "元伦理学",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "nihilism:concept:epistemological-nihilism",
+      "slug": "epistemological-nihilism",
+      "title": "认识论虚无与激进怀疑",
+      "enTitle": "Epistemological Nihilism & Radical Skepticism",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 58,
+      "definition": "极端质疑人类感官与理性究竟能否确知客观外部世界存在与普遍真理，追问知识确信边界的哲学挑战。",
+      "points": [
+        "源自古希腊三段疑难：早于现代哲人前，高尔吉亚已提出“无物存在、即使存在亦无法被认识、亦无法传达”。",
+        "感官欺骗与论证循环：任何试图证明自己理性可靠的前提，往往不得不同时预设理性自身已经可靠。",
+        "激发认识论精确自省：虽少有人真在生活中停步，却迫使科学哲学用可证伪、共识检验而非绝对无误定义知识。"
+      ],
+      "quote": {
+        "text": "Epistemological nihilism denies the possibility of genuine knowledge, maintaining that every putative truth claim rests on unproven assumptions.",
+        "attribution": "据 IEP: Nihilism 与 SEP: Skepticism 定义综述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "认识论虚无主义将审视的解剖刀对准人类最习以为常的把握现实自信：凭着五官神经电信号与局部大脑进化出的概念分类网，我们真能断定认识到的事物本身就如实存在吗。",
+          "追溯古希腊高尔吉亚著名的三重否定连环论证可见其极锋利内核：即使有某个本质实体存在，它也受限无法被人的思维完全把握；即使被某人彻底理解，语言文字的模糊差错也无法让它原样传递进另一颗大脑。",
+          "这种彻骨怀疑并不必然把人逼疯，相反扮演了科学探索与哲学谦卑不可或缺的防狂妄校准器——反复提醒一切模型都只是权宜逼近的地图，任何学说或专断意识形态都没资格自封掌握终极真理。"
+        ],
+        "context": "源于古希腊智者高尔吉亚《论非存在》与皮浪式古代怀疑主义传统，近代历经笛卡尔梦境怀疑假说、休谟因果归纳批判以及雅可比针对绝对理性哲学陷入虚空的尖锐质疑，延展至当代缸中之脑与知觉局限思辨。",
+        "example": "你通过显微镜、手机屏幕与自然语言向朋友描述一片从未见过的深海奇景：哪怕词句再精准，光波折转、语言译码失真以及接收者原有记忆滤镜已注定对方脑海浮现的绝不会跟你的原初体会严丝合缝。",
+        "misconceptions": [
+          {
+            "wrong": "认识论虚无主义证明科学测算与日常穿衣吃饭都只是毫无根据的瞎猜。",
+            "right": "严肃怀疑论者针对的是绝对形而上确信边界；在经验日常层面上仍靠反复实验试错与实用成功度行事，只是戒除了不可一世的独断论。"
+          }
+        ],
+        "counterpart": {
+          "text": "行为主义极端方法论刻意对不可直接观察的心智黑箱保持克制、转向可验证外显环境事件关系，与精神分析揭示记忆经无意识滤镜涂改重塑的洞见一样，均承认人类主观直接认知绝非透明镜面。",
+          "nodeIds": [
+            "behaviorism:concept:radical-behaviorism",
+            "psychoanalysis:concept:unconscious"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Early Greek Philosophy, Vol. VIII: Sophists Part 1 (Gorgias)",
+          "author": "André Laks & Glenn W. Most (eds.)",
+          "publisher": "Loeb Classical Library (Harvard University Press)",
+          "year": 2016,
+          "level": "专业"
+        },
+        {
+          "title": "The Skepticism of Ancient Philosophy",
+          "author": "Richard Bett (ed.)",
+          "publisher": "Cambridge University Press",
+          "year": 2010,
+          "level": "进阶"
+        }
+      ],
+      "videos": [
+        {
+          "title": "Cartesian Skepticism - Neo, Meet Rene: Crash Course Philosophy #5",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "MLKrmw906TM",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 5,
+          "bilibiliSearchKeyword": "CrashCourse Philosophy 5 笛卡尔怀疑论",
+          "duration": "10:01"
+        },
+        {
+          "title": "PHILOSOPHY - Epistemology: Three Responses to Skepticism [HD]",
+          "channel": "Wireless Philosophy",
+          "channelType": "education_nonprofit",
+          "youtubeId": "xehTcQeqDWs",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 8,
+          "bilibiliSearchKeyword": "Wi-Phi 认识论 怀疑论",
+          "duration": "09:50"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Juan Comesaña, \"Skepticism\", SEP (2026)",
+          "url": "https://plato.stanford.edu/entries/skepticism/",
+          "year": 2026
+        },
+        {
+          "citation": "Internet Encyclopedia of Philosophy: Nihilism",
+          "url": "https://iep.utm.edu/nihilism/"
+        }
+      ],
+      "tags": [
+        "认识论虚无",
+        "怀疑论",
+        "知识边界"
+      ]
+    },
+    {
+      "id": "nihilism:concept:eternal-recurrence",
+      "slug": "eternal-recurrence",
+      "title": "永恒轮回与命运之爱",
+      "enTitle": "Eternal Recurrence & Amor Fati",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 106,
+      "definition": "尼采设想的终极生活试金石：若你当下的欢笑、痛苦与平庸必须分毫不差重演无数次，你还会拥抱此刻吗？",
+      "points": [
+        "重估选择重量的思想实验：不一定要当作物理学宇宙猜想，它像一面澄澈镜子把人从凑合度日中惊醒。",
+        "爱命运 (Amor Fati)：超越仅在顺境里感恩的廉价姿态，甚至把厄运、悲剧与伤口也整体接纳为生命雕塑自身的一笔。",
+        "跨越虚无深渊的出口：当人不再以彼岸来世作为当下痛苦的救赎债票，时间本身就在此时此地获得神圣性。"
+      ],
+      "quote": {
+        "text": "My formula for greatness in a human being is amor fati: that one wants nothing to be different, not forward, not backward, not in all eternity.",
+        "attribution": "尼采，《瞧！这个人》（Ecce Homo, 1888）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "尼采在《快乐的科学》尾段抛出了西洋哲学史最骇人也最清澈的心理思想实验：如果此刻夜半有个精灵悄悄告诉你，眼下经历的每一口叹息、每次失败羞辱、所有微小欢欣都将在无限时间长河里丝毫不改地重演无数遍，你会彻底崩溃还是昂然欢呼。",
+          "无论从物理宇宙论角度看时间循环是否真的存在，尼采的真正意图完全聚焦在当下的生命态度检验：大多数人得以忍受平庸妥协甚至自我欺骗，全靠指望来世补偿抑或幻想糟糕的今天很快就会过去翻篇。",
+          "唯有敢于说出即便再来无数遍我也愿意这样选择的时刻，一个人才算摆脱对虚假明天抑或死后天国的赊账，真正锻造出尼采所赞美的不加滤镜却热爱到底的命运之爱。"
+        ],
+        "context": "此思辨首次闪电般登场于 1882 年《快乐的科学》第 341 节最重之重，随后展开为《查拉图斯特拉如是说》整个叙事高峰，与斯多葛历史循环回溯观念形成微妙对话却赋予全新个体自由价值肯定力。",
+        "example": "面对一份毫无热爱却报酬还算稳妥、让你每天醒来就想快进到周末和退休的工作，试着用永恒轮回提问测试：如果接下来一万年反复重播这一成不变的周二早晨，你还舍得轻易把这一天廉价凑合掉吗。",
+        "misconceptions": [
+          {
+            "wrong": "永恒轮回是要求人盲目热爱战争、虐待乃至自身犯过的愚蠢过错。",
+            "right": "恰恰相反，正因为要逼着自己做出的每步选择都能经得住重放一万遍的凝视，这一思想实验才驱使人即刻痛改自欺与怯懦，把当下打磨得值得重复。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照积极心理学的心流及积极情绪拓展建构理论可见鲜明契合：不再拿眼下当成换取远方奖励的苦役工具、转而全心珍惜并投入眼前可感经验时刻，恰是最高浓度的主观圆满感源头。",
+          "nodeIds": [
+            "positive-psychology:concept:flow",
+            "positive-psychology:concept:broaden-and-build"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "The Gay Science (§341: The Greatest Weight)",
+          "author": "Friedrich Nietzsche（弗里德里希·尼采）",
+          "translator": "Walter Kaufmann",
+          "publisher": "Vintage Books",
+          "year": 1974,
+          "level": "入门"
+        },
+        {
+          "title": "Nietzsche: Life as Literature",
+          "author": "Alexander Nehamas",
+          "publisher": "Harvard University Press",
+          "year": 1985,
+          "level": "进阶"
+        }
+      ],
+      "videos": [
+        {
+          "title": "Ethical dilemma: What makes life worth living? - Douglas MacLean",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "2aEQDi2ZYCI",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 7,
+          "bilibiliSearchKeyword": "TED-Ed What makes life worth living 生命价值",
+          "duration": "05:20"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Friedrich Nietzsche, The Gay Science (§341, 1882)",
+          "year": 1882
+        },
+        {
+          "citation": "R. Lanier Anderson, \"Friedrich Nietzsche\", SEP (2026)",
+          "url": "https://plato.stanford.edu/entries/nietzsche/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "永恒轮回",
+        "命运之爱",
+        "跨世界桥",
+        "入门路径"
+      ]
+    },
+    {
+      "id": "nihilism:concept:cosmic-indifference",
+      "slug": "cosmic-indifference",
+      "title": "宇宙漠然与哲学悲观主义",
+      "enTitle": "Cosmic Indifference & Philosophical Pessimism",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": 152,
+      "definition": "承认自然宇宙无视个体痛苦与愿望，人受永不枯竭的盲目生命意志驱策并在匮乏与无聊间反复摆荡。",
+      "points": [
+        "欲望满足的钟摆规律：叔本华指出愿望受阻即生痛苦，一旦满足又迅即坠入空虚厌倦，快乐往往只是痛苦的短暂缺席。",
+        "不假修饰直面存在实相：拒绝用廉价目的论安慰自己“受苦必有神圣回馈”，反而以此唤醒对世间一切有情众生的同情。",
+        "审美静观与克己解脱：人唯独在暂时卸下占有欲念的纯艺术凝视与共情中，方得片刻摆脱意志奴役。"
+      ],
+      "quote": {
+        "text": "Life swings like a pendulum backward and forward between pain and boredom, and these two are in fact its ultimate constituents.",
+        "attribution": "阿图尔·叔本华，《作为意志和表象的世界》(1818)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "宇宙漠然剥除了人类把天穹星海当作专为自己搭建道德温室的温柔幻觉：风霜冰雪、生物生灭及疾病突袭从来不会阅读好人卡，大自然既无偏袒善人的奖赏机制，也没有专门惩罚傲慢者的情绪化算计。",
+          "阿图尔·叔本华将这种底色进一步剖析成永不停歇且毫无最终归宿的盲目生命意志冲动：个体渴求某物不得便深陷痛苦煎熬，好不容易费劲抓进手里又在三日之内滑入更加空虚折磨的厌倦无聊，人生仿佛钟摆般在两极之间来回晃荡。",
+          "正视宇宙冷峻旁观并非叫人从此不再温柔相待；当头顶没有慈眉善目的家长时刻兜底时，世间唯一能相互托举温暖彼此的火种，就仅仅只剩同在冷风里彼此怜悯扶一把的人类同类而已。"
+        ],
+        "context": "这一悲观却极诚实的传统源于叔本华《作为意志和表象的世界》（融汇康德物自体批判与印度佛教对贪爱轮回苦海的洞察），下启二十世纪加缪荒诞哲学以及艾米尔·齐奥朗等人冷彻透明的随笔写作。",
+        "example": "经历一整年兢兢业业劳作的农夫遭遇罕见雹灾一夜颗粒无收，无论求神问卜或愤懑控诉上天忘恩负义都丝毫改变不了冰雹落下的物理轨迹。看透自然的冷漠无意针对谁，才能免除被老天惩罚的额外羞辱，迅速展开互助救灾与重整耕地。",
+        "misconceptions": [
+          {
+            "wrong": "承认宇宙漠然无心必然导致世上好人吃亏、自私冷血者得利。",
+            "right": "叔本华由此反推出极深的慈悲伦理学：看破你我在盲目苦海中本属同源命运，消除小我界限而生发的不求回报同情心才是世间唯一真正的道德基石。"
+          }
+        ],
+        "counterpart": {
+          "text": "精神分析指出人类早年常因无助感而幻想全能慈父宇宙投影来对抗渺小恐惧；积极心理学心理韧性研究亦显示，放弃不切实际的公平世界幻想后转而建构扎实同伴互助网，反而能显著减缓受挫后的二次创伤。",
+          "nodeIds": [
+            "psychoanalysis:concept:defense-mechanisms",
+            "positive-psychology:concept:resilience"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "The World as Will and Representation (Vol. 1)",
+          "author": "Arthur Schopenhauer（阿图尔·叔本华）",
+          "translator": "E. F. J. Payne",
+          "publisher": "Dover Publications",
+          "year": 1966,
+          "level": "进阶"
+        },
+        {
+          "title": "Arthur Schopenhauer (Stanford Encyclopedia of Philosophy)",
+          "author": "Robert Wicks",
+          "publisher": "Stanford University (plato.stanford.edu)",
+          "year": 2003,
+          "level": "进阶"
+        }
+      ],
+      "videos": [
+        {
+          "title": "Perspectives on Death: Crash Course Philosophy #17",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "mjQwedC1WzI",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 17,
+          "bilibiliSearchKeyword": "CrashCourse Philosophy 17 死亡视角",
+          "duration": "09:01"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Arthur Schopenhauer, The World as Will and Representation (1818)",
+          "year": 1818
+        },
+        {
+          "citation": "Robert Wicks, \"Arthur Schopenhauer\", SEP (2026)",
+          "url": "https://plato.stanford.edu/entries/schopenhauer/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "宇宙漠然",
+        "悲观主义",
+        "欲望钟摆"
+      ]
+    },
+    {
+      "id": "nihilism:concept:meaning-crisis",
+      "slug": "meaning-crisis",
+      "title": "现代意义危机与虚无克服",
+      "enTitle": "Crisis of Meaning & Overcoming Nihilism",
+      "type": "concept",
+      "ring": 1,
+      "angleDeg": -170,
+      "definition": "传统宗教秩序退潮与工具理性膨胀之后，现代人在极高物质丰裕下普遍面对方向感缺失与价值悬空难题。",
+      "points": [
+        "祛魅世界的代价：科学精确回答“世界如何运转”，却无法自动产出“我为何要如此去爱与活着”的价值回答。",
+        "伪意义麻醉与真实面对：消费狂欢与回音室沉迷往往用高频刺激掩盖意义空洞，一旦安静便陷入深层焦灼。",
+        "虚无之后的心理与哲学重建：正视既定意义缺席，反而迫使个体与社区学会靠韧性投入、公共关怀与诚实创造撑起锚点。"
+      ],
+      "quote": {
+        "text": "What is the meaning of life? Philosophers have increasingly treated the question in secular terms, examining what makes a human life worth living even without cosmic guarantees.",
+        "attribution": "据 Thaddeus Metz, SEP: The Meaning of Life (2026) 核心框架概述"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "现代意义危机诞生于一场史无前例的历史脱节：人类首次拥有远超古代帝王的物资丰裕度、平均寿命及信息连接效率，却同步目睹传统宗教、故乡宗族及单一理想共同体秩序的大面积解体。",
+          "当一切事物都被工具理性量化成可定价可替换的功能模块之后，人们极精通如何更高效地计算明天、推高绩效指标（手段日益精密），却突然卡死在究竟为什么要继续往这里走（目的悄然悬空）上。",
+          "克服这股现代流行失落症的出路不可能靠退回蒙昧旧梦，而要求重新拾回非功利体验能力：敢于不因实用回报就珍视深度友情、纯粹审美专注和具体公共担当。"
+        ],
+        "context": "此脉络发端自十九世纪欧洲虚无症候诊察，二十世纪经马克斯·韦伯提出世界除魅与铁笼隐喻、维克多·弗兰克尔关注存在真空以及当代哲学家对算法社交时代的考察而成为跨学科焦点议题。",
+        "example": "现代通勤族习惯在下班刷短片解压、把健身看作维持职场体能指标、连交友都带点人脉置换心态——样样追求性价比却唯独感到时间愈发贫瘠。真正让人松一口气的往往是周末纯粹无偿地陪一位落魄好友慢走两小时不看一次手表。",
+        "misconceptions": [
+          {
+            "wrong": "现代感到空虚全是物质压力不够大、吃太饱的矫情毛病。",
+            "right": "当代社会学与临床心理统计表明意义感匮乏恰恰高发于基本温饱早已解决、却缺失深层归属感和自主价值目标的现代高流动性都市人群。"
+          }
+        ],
+        "counterpart": {
+          "text": "与积极心理学幸福综述（SEP Well-Being）和自我决定论对话可知：仅靠感官享乐与外在绩效激励永远无法弥补自主、胜任与归属三大基础心理需要空洞；真实意义源自自我主动确立超越小我的连结投入。",
+          "nodeIds": [
+            "positive-psychology:concept:self-determination",
+            "positive-psychology:article:sep-well-being"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "The Meaning of Life (Stanford Encyclopedia of Philosophy)",
+          "author": "Thaddeus Metz",
+          "publisher": "Stanford University (plato.stanford.edu)",
+          "year": 2007,
+          "level": "进阶"
+        },
+        {
+          "title": "Meaning in Life and Why It Matters",
+          "author": "Susan Wolf",
+          "publisher": "Princeton University Press",
+          "year": 2010,
+          "level": "进阶"
+        }
+      ],
+      "videos": [
+        {
+          "title": "The Meaning of Knowledge: Crash Course Philosophy #7",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "kXhJ3hHK9hQ",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 7,
+          "bilibiliSearchKeyword": "CrashCourse Philosophy 7 知识的意义",
+          "duration": "10:12"
+        },
+        {
+          "title": "Ethical dilemma: What makes life worth living? - Douglas MacLean",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "2aEQDi2ZYCI",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 7,
+          "bilibiliSearchKeyword": "TED-Ed 什么让生命值得过",
+          "duration": "05:20"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Thaddeus Metz, \"The Meaning of Life\", SEP (2026)",
+          "url": "https://plato.stanford.edu/entries/life-meaning/",
+          "year": 2026
+        },
+        {
+          "citation": "Internet Encyclopedia of Philosophy: Nihilism",
+          "url": "https://iep.utm.edu/nihilism/"
+        }
+      ],
+      "tags": [
+        "意义危机",
+        "世界祛魅",
+        "跨世界桥"
+      ]
+    },
+    {
+      "id": "nihilism:figure:gorgias",
+      "slug": "gorgias",
+      "title": "高尔吉亚",
+      "enTitle": "Gorgias of Leontini (c. 483–375 BCE)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": 42,
+      "definition": "古希腊智者派雄辩大师，在奇书《论非存在》中提出颠覆常识的三连否定论证，常被追认为古典虚无思潮远祖。",
+      "points": [
+        "存在、认知与语言三层斩断：论证即便有物存在也不可能被清晰认知，即便认知也因词物隔绝无法精准传达给他人。",
+        "修辞与语言构建力：若客观绝对真理无法直接握住，人类公共生活更显露语言说服与叙事建构的重要性。",
+        "归谬法训练哲学免疫：是否彻底认信其否定尚存学界争论，但其悖论迫使柏拉图与亚里士多德深化存在论辩护。"
+      ],
+      "quote": {
+        "text": "Nothing exists; even if something exists, nothing can be known about it; and even if it can be known, knowledge about it cannot be communicated to others.",
+        "attribution": "塞克斯都·恩披里柯转述高尔吉亚《论非存在》（见 IEP: Nihilism）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "在后人眼里高尔吉亚只是以收费高昂的辩论课耍弄狡辩之术，但他在《论非存在》中所提出的三重否定推论实则是古典思想史罕见一击：第一，毫无固定本体实在存在；第二，即便存在亦绝无把握途径；第三，即便悟透亦绝难依靠语音文字精准转交给他人。",
+          "这记冲击并不是要让人绝望闭嘴、再不读书写字，而是猛烈掀翻了以巴门尼德为代表的绝对存在一元论自信，宣告人类在宇宙中接触的永远只有不断流变中的局部现象、概率推断与语言修饰作用。",
+          "作为修辞学的伟大开山大师，他证明语言并不是透明传真机，而是一种如同药物般能塑造公众想象与城邦共识的主动塑造力量。"
+        ],
+        "context": "约公元前 483 年生于西西里岛城市莱昂蒂尼，相传师从恩培多克勒，前 427 年率外交使团抵达雅典以奇绝雄辩风靡全城并授徒致富；卒年据载逾百岁（约前 375 年）；《论非存在》原书今已亡佚，核心论证借由塞克斯图斯·恩披里柯及亚里士多德派伪托文本得以保存。",
+        "example": "当高尔吉亚在古雅典撰写演说辞为传统罪人海伦辩护时，旨在展示哪怕所有人公认一桩历史恶行铁证如山，言辞排列与情理视角一换便能撼动人心裁决——语言塑造认识边界而非单纯贴标签。",
+        "misconceptions": [
+          {
+            "wrong": "高尔吉亚主张世上万物皆无、绝对不该讲真话。",
+            "right": "当代古希腊学者多认为该论题既是严厉检验巴门尼德形而上学矛盾的概念实验，也在于呼吁重视人类实践认知与语境交流的有限性。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照激进行为主义与精神分析语言观可见惊人共振：前者质疑不可观察形而上内核实体的实指意义，后者尤其拉康学派看清人类永远受困在词与物无法完全重合的能指链缝隙中徘徊。",
+          "nodeIds": [
+            "behaviorism:concept:radical-behaviorism",
+            "psychoanalysis:concept:unconscious"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Early Greek Philosophy, Vol. VIII: Sophists Part 1",
+          "author": "André Laks & Glenn W. Most (eds.)",
+          "publisher": "Loeb Classical Library (Harvard University Press)",
+          "year": 2016,
+          "level": "专业"
+        },
+        {
+          "title": "The Older Sophists",
+          "author": "Rosamond Kent Sprague (ed.)",
+          "publisher": "Hackett Publishing",
+          "year": 2001,
+          "level": "进阶"
+        }
+      ],
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Sextus Empiricus, Against the Logicians (reporting Gorgias' On Not-Being)"
+        },
+        {
+          "citation": "Internet Encyclopedia of Philosophy: Nihilism",
+          "url": "https://iep.utm.edu/nihilism/"
+        }
+      ],
+      "tags": [
+        "高尔吉亚",
+        "智者派",
+        "古典怀疑"
+      ]
+    },
+    {
+      "id": "nihilism:figure:friedrich-jacobi",
+      "slug": "friedrich-jacobi",
+      "title": "弗里德里希·雅可比",
+      "enTitle": "Friedrich Heinrich Jacobi (1743–1819)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -52,
+      "definition": "德国反启蒙哲人与哲学“虚无主义”关键定名者，批判纯粹理性体系演进到极端终将吞噬神圣信仰与自由本身。",
+      "points": [
+        "最早将“虚无主义”带入哲学争论：1799 年《致费希特信》直接指控德国观念论把一切外在实在化为“我”之投影即为虚无。",
+        "警惕机械理性自噬：主张纯粹逻辑推理追问到底，必然消解人格上帝、自由意志并剩下苍白的决定论真空。",
+        "主张以直觉确信抗衡：认为道德自由与日常感知的真实感，根植于先于推论证明的直接信念体验。"
+      ],
+      "quote": {
+        "text": "Truly, my dear Fichte, I would not be angry if you or anyone else wishes to call Chimerism that which I oppose to Idealism—which I accuse of Nihilism.",
+        "attribution": "雅可比，1799 年《致费希特公开信》（参见 SEP: Jacobi）"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "令人意想不到的是，把虚无主义（Nihilismus）这个震撼近现代欧洲的核心术语推入哲学正殿的，绝非反叛宗教的狂徒，而是一位满心护守具体信仰与真实生命直观的德国哲学家弗里德里希·雅可比。",
+          "他在著名的泛神论争论与致费希特公开信里尖锐发出警告：当启蒙主义或纯粹唯心哲学企图依靠严谨演绎推导解释世上一切存在时，所有活生生事物终将消融成冷冰冰的自给推理链，最后人甚至把上帝、自由与外部现实通通推理架空归零。",
+          "针对这一理性自身导向虚无的危险死胡同，雅可比倡导人必须敢于跃过孤立理性推演局限，承认发自直觉信念与活体人格相遇的直接确定性。"
+        ],
+        "context": "生于 1743 年德国杜塞尔多夫商贾家庭，早年赴日内瓦研学深受休谟与卢梭影响并终生与歌德、莱辛往来密切；1785 年揭发泛神论争震动全德哲坛，1799 年《致费希特公开信》中正式使用 Nihilismus 指称彻底纯粹观念论对客观与自由的吞噬，卒于 1819 年。",
+        "example": "试想一位纯粹依靠冷硬逻辑推导感情关系的辩手：当他把每句温情拆分成多巴胺激素和利己博弈算法并得出结论世上根本无所谓无私之爱时，推理无懈可击却恰恰在那一刻弄丢了本来就真实发生着的人间温情。",
+        "misconceptions": [
+          {
+            "wrong": "雅可比自己是一位反对一切神明与道理的彻底虚无主义先驱。",
+            "right": "他恰好是首位诊断并强烈报警理性一旦独霸万物必酿虚无灾祸的批评家，创造或流行化该词旨在挽救人类对具体事实与精神自由的敬畏。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照积极心理学自我决定论与幸福综述阅读可见一脉延续的警告：当人类将活生生的幸福与自由仅仅还原成冰冷可测算法和机械指标时，反而最容易造成主体实感的贫乏与疏离。",
+          "nodeIds": [
+            "positive-psychology:concept:self-determination",
+            "positive-psychology:article:sep-well-being"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "The Main Philosophical Writings and the Novel Allwill",
+          "author": "Friedrich Heinrich Jacobi（弗里德里希·雅可比）",
+          "translator": "George di Giovanni",
+          "publisher": "McGill-Queen's University Press",
+          "year": 1994,
+          "level": "专业"
+        },
+        {
+          "title": "Jacobi and the Pantheism Controversy (in The Fate of Reason)",
+          "author": "Frederick C. Beiser",
+          "publisher": "Harvard University Press",
+          "year": 1987,
+          "level": "进阶"
+        }
+      ],
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Friedrich Heinrich Jacobi, Letter to Fichte (1799)",
+          "year": 1799
+        },
+        {
+          "citation": "Paolo Livieri, \"Friedrich Heinrich Jacobi\", SEP (2023)",
+          "url": "https://plato.stanford.edu/entries/friedrich-jacobi/",
+          "year": 2023
+        }
+      ],
+      "tags": [
+        "雅可比",
+        "词源先驱",
+        "反理性自噬"
+      ]
+    },
+    {
+      "id": "nihilism:figure:ivan-turgenev",
+      "slug": "ivan-turgenev",
+      "title": "伊万·屠格涅夫",
+      "enTitle": "Ivan Sergeyevich Turgenev (1818–1883)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": 134,
+      "definition": "19 世纪俄国现实主义巨匠，凭借小说《父与子》塑造巴扎罗夫，使“虚无主义者”一词跨出哲学圈传遍欧洲。",
+      "points": [
+        "定格代际精神裂谷：刻画崇尚自然科学解剖却嘲笑旧贵族礼教与权威的年轻一代。",
+        "批判与同情并存：既展现巴扎罗夫清醒诚实，也不回避虚无者在爱与死前的崩溃。",
+        "重塑词义文化传播：使该词自学院术语转为指称“否认现成权威、唯信实证”的态度。"
+      ],
+      "quote": {
+        "text": "A nihilist is a person who does not bow down to any authority, who does not take any principle on faith, however much that principle may be revered.",
+        "attribution": "屠格涅夫，《父与子》(1862) 对虚无主义者之经典界定"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "让虚无主义跨越德国哲学教授书房、化作席卷欧陆广场与小说沙龙时代词汇的决定性人物，并非玄学大师，而是文笔温厚节制的俄国小说家屠格涅夫。",
+          "他透过《父与子》中青年医学生巴扎罗夫创造了一类至今仍在各时代重复登场的精神人格画像：彻底厌烦空洞贵族艺术沙龙、只认科学解剖实证并嘲笑一切无法用手触摸证明的传统尊荣；然而当巴扎罗夫本人突如其来陷入炽热单恋并面临感染致命病痛时，原先坚硬如铁的否定立场瞬间在脆弱人性面前裂开撕痛。",
+          "屠格涅夫的高明在于从不站在任何一代人的立场上简单判胜负——既同情青年拆解旧虚伪的魄力，又悲悯老派温情在急流淘汰下依然值得珍惜的部分。"
+        ],
+        "context": "1818 年生于俄国奥廖尔贵族庄园，曾赴柏林大学深造黑格尔哲学；1852 年出版反农奴制名作《猎人笔记》名动欧洲；1862 年《父与子》掀动整个俄国激进与保守两派激烈攻讦，遂长期寓居法国并与福楼拜、左拉过从甚密，卒于 1883 年。",
+        "example": "家庭聚会上新锐青年博士用严冷逻辑彻底拆解了长辈引以为傲的传统家风和古董藏书，讲完痛快极了；却在夜深看到父母沉默衰老端出自己爱吃的笨拙晚餐时内心突然陷入愧疚动摇。",
+        "misconceptions": [
+          {
+            "wrong": "屠格涅夫极度仇恨青年革命与科学派，故意写书抹黑巴扎罗夫。",
+            "right": "作者亲笔信件多次吐露自己几乎在心底深爱并敬重巴扎罗夫直面真相的硬朗诚实；同时如实记录了任何激进理智否定都难抵御人类情感突袭的悲剧复杂性。"
+          }
+        ],
+        "counterpart": {
+          "text": "精神分析防御机制揭示了人如何用看似坚不可摧的理智化铠甲去压制依恋渴望与脆弱恐慌；一旦遭遇深厚爱意与死亡冲击，理智化防线往往迅速显现其保护之下的悲伤痛楚。",
+          "nodeIds": [
+            "psychoanalysis:concept:defense-mechanisms",
+            "positive-psychology:concept:resilience"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Fathers and Sons (《父与子》Norton Critical Edition)",
+          "author": "Ivan Turgenev（伊万·屠格涅夫）",
+          "translator": "Michael R. Katz",
+          "publisher": "W. W. Norton & Company",
+          "year": 1995,
+          "level": "入门"
+        },
+        {
+          "title": "Fathers and Sons (Oxford World's Classics)",
+          "author": "Ivan Turgenev（伊万·屠格涅夫）",
+          "translator": "Richard Freeborn",
+          "publisher": "Oxford University Press",
+          "year": 1991,
+          "level": "入门"
+        }
+      ],
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Ivan Turgenev, Fathers and Sons (1862)",
+          "year": 1862
+        },
+        {
+          "citation": "Internet Encyclopedia of Philosophy: Nihilism",
+          "url": "https://iep.utm.edu/nihilism/"
+        }
+      ],
+      "tags": [
+        "屠格涅夫",
+        "俄国文学",
+        "父与子"
+      ]
+    },
+    {
+      "id": "nihilism:figure:arthur-schopenhauer",
+      "slug": "arthur-schopenhauer",
+      "title": "阿图尔·叔本华",
+      "enTitle": "Arthur Schopenhauer (1788–1860)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": 72,
+      "definition": "欧洲现代悲观主义核心代表，揭露隐藏于理性假面下的盲目“生命意志”，并深刻启迪尼采及后世存在主义。",
+      "points": [
+        "逆转理性主义傲慢：抗衡黑格尔进步观，直指世界核心是盲目非理性冲动 (Will) 的永恒焦灼。",
+        "同情伦理取代抽象律令：一切生命同受意志煎熬，道德真正源头在于看破自我壁垒后的慈悲。",
+        "艺术静观缓解煎熬：推崇音乐与悲剧能让观者短暂脱离占有欲，触及宁静审美心境。"
+      ],
+      "quote": {
+        "text": "Mostly it is loss which teaches us about the worth of things.",
+        "attribution": "阿图尔·叔本华关于人性欲望与价值觉醒核心警句"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "在欧洲近代几乎一致高歌理性必然凯旋进步的十九世纪讲堂旁，叔本华孤独却极为尖锐地指出人类根本不是理智驾驶着身体战车的清明主人，反倒像双目失明的壮汉背着看得见方向却腿脚无力的跛子——人绝大部分行为都在替盲目求生欲望与本能拼命寻找合理化借口。",
+          "依托康德现象与物自体切分，他将世界隐蔽底核命名为盲目奔腾却毫无目的的生命意志，从而一针刺穿浅薄乐观主义幻想，诚实承认人生常态多在求而不得的痛苦与得到之后的无聊间摇摆。",
+          "但绝望之外他亦辟出双条拯救窄径：借助无功利纯粹艺术观照（尤重超越概念的纯音乐）暂时停息欲念纠缠，或生起看透彼我一体后消融自私疆界的真正同情心。"
+        ],
+        "context": "1788 年生于商业自由城邦但泽，父丧后弃商赴格丁根与柏林求学，终生因愤恨黑格尔空洞体系而刻意把上课时间排在对方同一刻却惨遭学生零落冷遇；1818 年底问世的巨著《作为意志和表象的世界》沉寂近三十载，直至晚年小品集爆火方迎全欧崇拜，卒于 1860 年法兰克福公寓。",
+        "example": "设想一个人拼命熬夜攒钱三年总算购入梦寐以求的新车：签约那天激动不已，三个月后上下班堵车时却又立刻感到跟从前同样沉闷空虚，开始紧盯下一代高配型号——这正是欲求钟摆摆动的标准日常写照。",
+        "misconceptions": [
+          {
+            "wrong": "悲观大师叔本华天天郁郁寡欢甚至提倡人们尽早结束生命以解脱苦海。",
+            "right": "他在多篇论说里极其明确谴责自杀——因为自杀并非否定盲目意志，反而是对无法按我愿享乐依然执迷不悟的强烈渴望表达；真出路在于认清真相、节欲并怀抱善意。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照精神分析无意识驱动学说可见惊人血脉：弗洛伊德早年深受德语意志哲学熏陶，把理性自我定位为奋力约束奔腾盲目本我欲望烈马的无助骑手，与叔本华的跛子骑瞎马隐喻一脉相通。",
+          "nodeIds": [
+            "psychoanalysis:concept:unconscious",
+            "psychoanalysis:concept:id-ego-superego"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "The World as Will and Representation (Vol. 1)",
+          "author": "Arthur Schopenhauer（阿图尔·叔本华）",
+          "translator": "E. F. J. Payne",
+          "publisher": "Dover Publications",
+          "year": 1966,
+          "level": "进阶"
+        },
+        {
+          "title": "Schopenhauer: A Very Short Introduction",
+          "author": "Christopher Janaway",
+          "publisher": "Oxford University Press",
+          "year": 2002,
+          "level": "入门"
+        }
+      ],
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Arthur Schopenhauer, The World as Will and Representation (1818/1844)",
+          "year": 1818
+        },
+        {
+          "citation": "Robert Wicks, \"Arthur Schopenhauer\", SEP (2026)",
+          "url": "https://plato.stanford.edu/entries/schopenhauer/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "叔本华",
+        "生命意志",
+        "哲学悲观"
+      ]
+    },
+    {
+      "id": "nihilism:figure:friedrich-nietzsche",
+      "slug": "friedrich-nietzsche",
+      "title": "弗里德里希·尼采",
+      "enTitle": "Friedrich Wilhelm Nietzsche (1844–1900)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -112,
+      "definition": "近代西方思想最具震慑力的虚无主义诊断师与克服者，剖析旧信仰坍塌并号召个体亲手成为价值创造者。",
+      "points": [
+        "谱系法拆解道德神坛：揭示所谓普世善恶常生发于权力格局与“怨恨心理学”的历史演变。",
+        "诊断而非兜售绝望：视永久性虚无为欧洲必须穿过的精神高烧，绝非自甘堕落宣传者。",
+        "自我超越 (Self-Overcoming)：摆脱从众叹息，把混乱遭遇锻炼成风格独特的生命作品。"
+      ],
+      "quote": {
+        "text": "He who has a why to live for can bear almost any how.",
+        "attribution": "尼采，《偶像的黄昏》（1888）箴言"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "尼采不是虚无主义冷酷传播者，恰好自命为近代第一位走透虚无深渊并用尽全力将其克服的大夫：他一眼洞穿欧洲文明虽还挂着陈旧教堂钟声与体面道德标语，底部早已溃空。",
+          "与把痛苦推给来世补偿抑或逃向厌世否定不同，他勇敢提出必须先用哲学铁锤敲打每一尊镀金偶像听听哪座是空心的，拆解善恶概念如何在历史冲突、怨恨情绪与弱者复仇想象里逐渐成型。",
+          "废墟之后唯有通过主人式的创造力、用饱满强健的心胸说出即便是无尽苦痛与平凡一并重演我也愿彻底承当的悲剧精神，人才能真正跨越虚无泥潭长出自主生命尺度。"
+        ],
+        "context": "1844 年生于普鲁士萨克森牧师世家，廿四岁即获任巴塞尔大学古典语文学教授；因严重偏头痛和近视危机 1879 年毅然辞职，在阿尔卑斯山村及意大利旅馆独居流浪写作十年，陆续刊印《快乐的科学》《查拉图斯特拉如是说》及《道德的谱系》；1889 年于都灵崩溃后卧床十余年，1900 年辞世。",
+        "example": "同样遭遇事业重创与挚友背离，一个人用都是社会和命运太残忍来自怜甚至沉溺抱怨毒汁；另一个人则正视创伤毫不自欺，把失去的旧幻想当作清理盲区的契机，亲手重塑全新人生尺度。",
+        "misconceptions": [
+          {
+            "wrong": "尼采是只赞美军国暴力崇拜和压迫弱者的纳粹种族先声。",
+            "right": "这一极端污名纯系其妹夫与伊丽莎白·尼采在哥哥瘫痪去世后恶意删改拼凑遗稿并谄媚极端政权所酿惨剧；尼采本人毕生激烈蔑视极端民族主义及反犹偏执。"
+          }
+        ],
+        "counterpart": {
+          "text": "积极心理学将尼采式的生命挑战转化为经验检验课题：心理韧性并非靠幻想世界永远仁慈得来，反倒需要承认现实无保障后主动在行动里建立自主目标与可承受挑战感。",
+          "nodeIds": [
+            "positive-psychology:concept:resilience",
+            "positive-psychology:concept:perma-model"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "The Gay Science (《快乐的科学》)",
+          "author": "Friedrich Nietzsche（弗里德里希·尼采）",
+          "translator": "Josefine Nauckhoff",
+          "publisher": "Cambridge University Press",
+          "year": 2001,
+          "level": "进阶"
+        },
+        {
+          "title": "Friedrich Nietzsche (Stanford Encyclopedia of Philosophy)",
+          "author": "R. Lanier Anderson",
+          "publisher": "Stanford University (plato.stanford.edu)",
+          "year": 2022,
+          "level": "进阶"
+        }
+      ],
+      "videos": [
+        {
+          "title": "14. Nietzsche on Power, Knowledge and Morality",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "ALiZkclxdko",
+          "bilibiliBvid": "BV1MV41147PR",
+          "bilibiliPage": 14,
+          "bilibiliSearchKeyword": "耶鲁公开课 第14讲 尼采 权力与道德",
+          "duration": "46:17"
+        },
+        {
+          "title": "PHILOSOPHY - The Good Life: Nietzsche [HD]",
+          "channel": "Wireless Philosophy",
+          "channelType": "education_nonprofit",
+          "youtubeId": "AMFkSM5bHMo",
+          "bilibiliBvid": "BV16apazcE7W",
+          "bilibiliSearchKeyword": "Wi-Phi Nietzsche The Good Life",
+          "duration": "05:12"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Friedrich Nietzsche, The Gay Science (1882) & On the Genealogy of Morality (1887)",
+          "year": 1887
+        },
+        {
+          "citation": "R. Lanier Anderson, \"Friedrich Nietzsche\", SEP (2026)",
+          "url": "https://plato.stanford.edu/entries/nietzsche/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "尼采",
+        "价值重估",
+        "克服虚无"
+      ]
+    },
+    {
+      "id": "nihilism:figure:emil-cioran",
+      "slug": "emil-cioran",
+      "title": "埃米尔·齐奥朗",
+      "enTitle": "Emil Cioran (1911–1995)",
+      "type": "figure",
+      "ring": 2,
+      "angleDeg": -160,
+      "definition": "20 世纪罗马尼亚裔法语箴言家，长期深受严重失眠折磨后写下透骨澄明的存在怀疑随笔，在清醒失落中探寻美学慰藉。",
+      "points": [
+        "清醒失眠逼出存在透视：在人人熟睡的暗夜独自直面无常与宇宙冷寂，拒绝一切敷衍人心的制度与乐观修辞。",
+        "以语言锋利缓解生存重负：自言若无把绝望打磨成简洁犀利格言的能力，人很难承受过分透明的现实重压。",
+        "怀疑者的意外温和：虽文字如剃刀般解剖虚幻野心，却主张清醒看淡执念能令人更宽容对待他人有限与脆弱。"
+      ],
+      "quote": {
+        "text": "Write books only if you are going to say things you would never dare confide to anyone.",
+        "attribution": "埃米尔·齐奥朗随笔箴言体现的极致诚实写作态度"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "二十世纪很少有人像埃米尔·齐奥朗般以近乎零度抒情的法语警句，将失眠、落空感、时间停滞以及清醒之痛写成水晶般脆亮却又令人屏息的文学珍品。他公开拒绝建造逻辑体系，坚持认为哲学思想一旦落成严密楼房便开始欺骗住户。",
+          "齐奥朗的悖论哲学蕴含极深的心理疗愈张力：他在彻底揭露人类徒劳荒唐与必死终局后并不冲向毁灭，反而轻声自白正是能随时结束生命或看清不过如此的清醒自觉，奇迹般让他耐心地熬过无数惨白煎熬夜空、保有了活下去的温和自由感。",
+          "文字极短且极具锋锐反讽力，每逢遭遇失落低潮，读两行他那坦诚不饰的清醒吐露，反比满纸廉价励志鸡汤更让心口奇异地喘过一口真气。"
+        ],
+        "context": "1911 年生于罗马尼亚乡村东正教牧师家里，青春期饱受极度顽固长期失眠煎熬，廿二岁用罗马尼亚语刊出激越处女作《在绝望之巅》（1934）。1937 年领奖学金移居巴黎并在二战后彻底改用法语艰难锤炼文风直至成为顶流文体家，长年极简租住巴黎拉丁区阁楼躲避一切勋章名誉直至 1995 年辞世。",
+        "example": "连续失眠至凌晨四点的书房窗边，看着整座喧嚣都市沉入睡乡而唯独大脑异常清晰：日常一切升迁抢购显得何其渺小微弱。写下几段刻薄清醒却又不忘端起凉水润润干裂双唇的短札，竟然成了走出漫长深夜的奇特浮标。",
+        "misconceptions": [
+          {
+            "wrong": "读齐奥朗这种充满死、崩溃、厌倦词藻的文字肯定把人推向彻底消极坠落。",
+            "right": "无数读者在严重抑郁困顿中反倒因为齐奥朗从不撒谎安慰而感到无比真实共鸣——被人痛痛快快承认活着确实极苦，反而卸下了还得假装开心快乐的那份沉重二次负担。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照积极心理学对过度追求快乐反噬效应的警示与精神分析坦然容纳哀恸原则可知：真实接纳不可避免的生命痛感而不再强行表演乐观，反倒是恢复内在真实弹性第一步。",
+          "nodeIds": [
+            "positive-psychology:concept:broaden-and-build",
+            "psychoanalysis:concept:anxiety"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "On the Heights of Despair (《在绝望之巅》)",
+          "author": "E. M. Cioran（埃米尔·齐奥朗）",
+          "translator": "Ilinca Zarifopol-Johnston",
+          "publisher": "University of Chicago Press",
+          "year": 1992,
+          "level": "入门"
+        },
+        {
+          "title": "The Trouble with Being Born",
+          "author": "E. M. Cioran（埃米尔·齐奥朗）",
+          "translator": "Richard Howard",
+          "publisher": "Arcade Publishing",
+          "year": 2013,
+          "level": "入门"
+        }
+      ],
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Emil Cioran, On the Heights of Despair (1934) & The Trouble with Being Born (1973)",
+          "year": 1934
+        },
+        {
+          "citation": "Internet Encyclopedia of Philosophy: Nihilism",
+          "url": "https://iep.utm.edu/nihilism/"
+        }
+      ],
+      "tags": [
+        "齐奥朗",
+        "法语箴言",
+        "失眠透视"
+      ]
+    },
+    {
+      "id": "nihilism:book:fathers-and-sons",
+      "slug": "fathers-and-sons",
+      "title": "《父与子》",
+      "enTitle": "Fathers and Sons (Ottsy i deti, 1862)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": 102,
+      "definition": "屠格涅夫刻画两代俄国知识分子信念碰撞的长篇巨著，通过青年医学生巴扎罗夫将“虚无主义者”推上时代舞台。",
+      "points": [
+        "全盘质询既定传统权威：主角巴扎罗夫宣称只相信解剖青蛙可见的实证科学，唾弃浪漫主义艺术与贵族礼仪。",
+        "理智傲慢碰壁于真实情感：这位坚称世上不存在神秘爱情的彻底怀疑者，却在爱上奥金佐娃时遭遇内心规则坍塌。",
+        "跨时代的精神对照镜：揭示纯粹破除旧秩序不能凭空建出新意义，青年反叛在摧毁陈腐之外仍要面对爱与死。"
+      ],
+      "quote": {
+        "text": "At the present time, negation is the most useful of all—and we deny.",
+        "attribution": "屠格涅夫，《父与子》(1862) 巴扎罗夫核心宣言"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "《父与子》是西方长篇小说史最罕见的时代肖像定格：全书以十九世纪六十年代正步入农奴制崩溃前夕的俄国偏乡庄园为舞台，令风雅伤感的老派绅士基尔萨诺夫兄弟与崇尚青蛙实验实证、一切靠传统风俗和优雅诗歌维系的权威皆加否定拒斥的新锐青年巴扎罗夫正面交锋。",
+          "屠格涅夫不落俗套地打破单纯观念辩论图式，随着巴扎罗夫冷峻地嘲笑纯真爱情和古典交响乐之后却在庄园女主人面前情不自禁溃不成军，并最终因尸体解剖割伤意外染上致命斑疹伤寒，小说骤然显露出冰冷学说面对血肉悸动和生命骤熄时的全部悲悯颤栗。",
+          "读法建议：建议先静下心顺读前十四章中巴扎罗夫与老庄园主帕维尔餐桌决斗前剑拔弩张的思想语言交锋，再将全书最后两章那片乡间小坟墓里一对默默流泪的衰老双亲身影与巴扎罗夫的锐气互相映照着合卷深思。"
+        ],
+        "context": "此作完成于 1861 年俄国沙皇亚历山大二世刚刚签署解放农奴法令、平民出身的激进科学派知识分子正猛烈批判老一代温和自由派贵族的激烈裂变夜色里，于 1862 年连载出版并引发全俄左右剧烈混战。它凭文学之笔使虚无主义者成为跨国政治及哲学大论争核心标签。",
+        "example": "巴扎罗夫常把自然不是神庙而是工作间、人不需要诗歌只需要一把结实鞋子看作不可动摇之铁律；直到亲耳听见临终前父亲颤抖的手紧握着自己发高烧的臂弯，原本用来鄙夷世俗感情的冰冷解剖刀才缓缓落进安静的悲凉与尊严里。",
+        "misconceptions": [
+          {
+            "wrong": "这部小说单纯只是讽刺年轻人目中无人、否定祖先文化最终落得悲惨报应的守旧寓言。",
+            "right": "屠格涅夫恰通过全书展现了老一辈礼仪体制的苍白衰老与无能；巴扎罗夫虽然因时代早产和人性宿命陨落，临死时拒不乞怜伪善安慰的高昂风骨照亮全书。"
+          }
+        ],
+        "counterpart": {
+          "text": "行为主义唯物视角欣赏巴扎罗夫拒斥空洞心智玄谈转向实验测量实效的清醒，而精神分析客体依恋研究则准确解释为何任何坚称爱情纯属生理反应的人仍会深刻受困在亲密丧失伤痛之下。",
+          "nodeIds": [
+            "behaviorism:concept:radical-behaviorism",
+            "psychoanalysis:concept:object-relations"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Fathers and Sons (Norton Critical Edition)",
+          "author": "Ivan Turgenev（伊万·屠格涅夫）",
+          "translator": "Michael R. Katz",
+          "publisher": "W. W. Norton & Company",
+          "year": 1995,
+          "level": "入门"
+        },
+        {
+          "title": "Fathers and Sons (Oxford World's Classics)",
+          "author": "Ivan Turgenev（伊万·屠格涅夫）",
+          "translator": "Richard Freeborn",
+          "publisher": "Oxford University Press",
+          "year": 1991,
+          "level": "入门"
+        }
+      ],
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Ivan Turgenev, Fathers and Sons (1862)",
+          "year": 1862
+        },
+        {
+          "citation": "Internet Encyclopedia of Philosophy: Nihilism",
+          "url": "https://iep.utm.edu/nihilism/"
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "父与子",
+        "巴扎罗夫"
+      ]
+    },
+    {
+      "id": "nihilism:book:world-as-will-and-representation",
+      "slug": "world-as-will-and-representation",
+      "title": "《作为意志和表象的世界》",
+      "enTitle": "The World as Will and Representation (1818 / 1844)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": 36,
+      "definition": "叔本华毕生哲学巅峰，融汇康德认识论、印度《奥义书》智慧与悲剧美学，深刻解剖理性背后无穷欲念的根源。",
+      "points": [
+        "世界之双重面相：表面看去是一切受因果时空框定的“表象”（表层），本质上却是永不安歇的盲目“意志”。",
+        "拆解快乐错觉与焦虑来源：凡渴望即源自匮乏，满足只会开启下一个新欲念循环，唯克制占有欲可减损内耗。",
+        "哲学美学的救赎通道：阐明唯独音乐最直接诉说世界内在律动而不借用日常物象，赋予绝境以无功利静观解脱。"
+      ],
+      "quote": {
+        "text": "The world is my representation.",
+        "attribution": "阿图尔·叔本华，《作为意志和表象的世界》(1818) 全书开卷第一句"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "《作为意志和表象的世界》构建起欧洲十九世纪最庞大宏浑却极易读懂的悲观形而上学系统。第一、二卷颠覆人们看世界的常规习惯：眼耳所及的红花街道仅是主体知性依时空因果框出来的表象幻屏；拨开表象，世间万象底层原来全是同一股毫无目标、盲目挣扎渴求的强大生命意志。",
+          "全书第三、四卷给出两道极富美学和悲悯光泽的出路：艺术欣赏尤其是不受物象牵绊的纯音乐能够短暂把人类灵魂从欲壑难填的利益计算器变成纯洁认识主体；而彻悟众生同受生命意志苦役驱动所生出的无界同情与禁欲节制，则能熄灭那团自我折磨的饥火。",
+          "读法建议：原著两卷宏篇超过千页但文风痛快幽默、全无黑格尔学派那种晦涩纠结字词。强烈推荐入门读者避开第一卷前段略枯燥的康德认识论推演，直接跳读第一卷附录前对日常幸福钟摆的解剖，再潜入第三卷论音乐与第四卷同情伦理学。"
+        ],
+        "context": "此生平巅峰巨著由时年仅三十岁的叔本华闭关写就、最初于 1818 年底由莱比锡布罗克豪斯出版社印出第一卷（版权页署 1819 年），整整十六年因遇时代崇尚大理性胜利热潮竟差点因无人问津遭化纸浆回收；1844 年作者无怨无悔增补更丰富可读的第二卷详解本出版后终于震撼瓦格纳、托尔斯泰与青年尼采，掀起欧陆思潮转向。",
+        "example": "当你全神贯注站在美术馆画作前或闭眼聆听纯器乐交响曲的那几分钟里，原本满脑子计算房租、职务攀比和报复某人的焦灼突然彻底歇息。叔本华用这最常见的经验论证瞬间抽离小我求生意志、化作纯粹认知明镜是如何切实发生的。",
+        "misconceptions": [
+          {
+            "wrong": "此书宣扬人生只有无尽受苦没有任何希望，干脆什么也不必做等着毁灭。",
+            "right": "整部著作近一半篇幅献给了美学艺术静观崇高和彻底慈悲无私之道德圣洁，证明摆脱浅薄自私期待后反而能收获澄澈极静的深沉安宁。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照积极心理学心流研究和精神分析本我本能理论：心流证实无功利专注沉浸能够截断贪求匮乏焦虑；精神分析则以实证临床语言重构了这股不受理智操纵的隐秘无意识冲动力量。",
+          "nodeIds": [
+            "positive-psychology:concept:flow",
+            "psychoanalysis:concept:id-ego-superego"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "The World as Will and Representation (Vol. 1)",
+          "author": "Arthur Schopenhauer（阿图尔·叔本华）",
+          "translator": "E. F. J. Payne",
+          "publisher": "Dover Publications",
+          "year": 1966,
+          "level": "进阶"
+        },
+        {
+          "title": "The World as Will and Representation (Cambridge Edition, Vol. 1)",
+          "author": "Arthur Schopenhauer（阿图尔·叔本华）",
+          "translator": "Judith Norman, Alistair Welchman & Christopher Janaway",
+          "publisher": "Cambridge University Press",
+          "year": 2010,
+          "level": "专业"
+        }
+      ],
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Arthur Schopenhauer, Die Welt als Wille und Vorstellung (1818 / 2nd ed. 1844)",
+          "year": 1818
+        },
+        {
+          "citation": "Robert Wicks, \"Arthur Schopenhauer\", SEP (2026)",
+          "url": "https://plato.stanford.edu/entries/schopenhauer/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "意志与表象",
+        "叔本华"
+      ]
+    },
+    {
+      "id": "nihilism:book:gay-science",
+      "slug": "gay-science",
+      "title": "《快乐的科学》",
+      "enTitle": "The Gay Science (Die fröhliche Wissenschaft, 1882)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -128,
+      "definition": "尼采充满诗意、警句与生命肯定的关键转折名著，既发出“上帝已死”震撼警钟又首次提出“永恒轮回”。",
+      "points": [
+        "狂人提灯于白昼市场（§125）：以震撼寓言说明当时连无神论者自己都尚未真正体认失去绝对支撑究竟意味何等震荡。",
+        "重审苦痛的孕育之力：提出痛苦并非纯粹减分项，许多深邃透彻的哲学清醒恰恰来自穿过漫长苦冬的康复体验。",
+        "首次亮出永恒轮回拷问（§341）：用魔鬼现身预言人生每瞬都将无限重演，把平庸犹豫逼出答案。"
+      ],
+      "quote": {
+        "text": "How if some day or night a demon were to steal after you into your loneliest loneliness and say to you: 'This life as you now live it and have lived it, you will have to live once more and innumerable times more'?",
+        "attribution": "尼采，《快乐的科学》§341 (1882)"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "《快乐的科学》堪称尼采个人写作生涯最明亮敏捷、闪耀地中海海风与惊悚洞察的思想转折点。所谓快乐科学特指在拆穿旧世界形而上担保谎言并走出病榻大病初愈之后，一种怀着好奇、轻盈反讽与毫无幻觉热爱生命的自由精神风貌。",
+          "全书先后甩出西方近现代两大地震级思想命题：第 125 节《疯人》白天提灯冲入市场宣布上帝已死、人类亲手毁掉了自己的价值重力中心；第 341 节则亮出考验人生真实成色的终极标尺永恒轮回，以及第 276 节发誓从此唯独做一名说声是的肯定者。",
+          "读法建议：全书由五卷共三百八十三段长短不一、如钻石切面般明亮独立的箴言短章与诗歌构成，极适合不按顺序翻读。推荐立刻先读第四卷第 276 节（命运之爱新年立愿）、第 125 节、第 341 节，并接读 1887 年追补之极为通透的第五卷无畏者们。"
+        ],
+        "context": "书名脱胎于中世纪普罗旺斯游吟诗人（Troubadours）将精湛作诗法与欢乐生活称作 Gai Saber 的典故；1882 年作者于严重健康剧痛缓解间歇写成初版四卷并在热那亚冬阳下印行，1887 年再添极具冷峻透彻感之第五卷，稳居走入尼采后期《查拉图斯特拉》世界观最清澈安全的入口。",
+        "example": "面对同一条冬日海湾风浪或漫长生活困境，书中最著名的第 276 节新年愿景并非许愿来年事事大吉顺遂，而是祈求无论遭遇何等困苦挫败都练出把必然遭遇转化为美丽与成长燃料的命运之爱能力。",
+        "misconceptions": [
+          {
+            "wrong": "看名字像教人怎么没心没肺开心玩乐的实用快乐小手册。",
+            "right": "书中所言快乐恰建立在直面虚无深渊与上帝已死恐慌之后依然敢于歌唱生命的不屈勇气之上，比世俗甜腻鸡汤不知高出几重维度。"
+          }
+        ],
+        "counterpart": {
+          "text": "积极心理学的习得性乐观与心理韧性重塑实验印证了这种生命肯定力：不依赖掩饰厄运存在的天真乐观，而是靠面对恶劣逆境后重塑意义叙事的勇决激发持续内在动力。",
+          "nodeIds": [
+            "positive-psychology:concept:learned-optimism",
+            "positive-psychology:concept:resilience"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "The Gay Science (Cambridge Texts in the History of Philosophy)",
+          "author": "Friedrich Nietzsche（弗里德里希·尼采）",
+          "translator": "Josefine Nauckhoff",
+          "publisher": "Cambridge University Press",
+          "year": 2001,
+          "level": "入门"
+        },
+        {
+          "title": "The Gay Science",
+          "author": "Friedrich Nietzsche（弗里德里希·尼采）",
+          "translator": "Walter Kaufmann",
+          "publisher": "Vintage Books",
+          "year": 1974,
+          "level": "进阶"
+        }
+      ],
+      "videos": [
+        {
+          "title": "PHILOSOPHY - The Good Life: Nietzsche [HD]",
+          "channel": "Wireless Philosophy",
+          "channelType": "education_nonprofit",
+          "youtubeId": "AMFkSM5bHMo",
+          "bilibiliBvid": "BV16apazcE7W",
+          "bilibiliSearchKeyword": "Wi-Phi 尼采 快乐的科学",
+          "duration": "05:12"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Friedrich Nietzsche, The Gay Science (1882 / 1887)",
+          "year": 1882
+        },
+        {
+          "citation": "R. Lanier Anderson, \"Friedrich Nietzsche\", SEP (2026)",
+          "url": "https://plato.stanford.edu/entries/nietzsche/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "快乐的科学",
+        "永恒轮回"
+      ]
+    },
+    {
+      "id": "nihilism:book:on-the-genealogy-of-morality",
+      "slug": "on-the-genealogy-of-morality",
+      "title": "《道德的谱系》",
+      "enTitle": "On the Genealogy of Morality (Zur Genealogie der Moral, 1887)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -96,
+      "definition": "尼采最富体系性的伦理学三论，通过语源学和心理分析拆解“道德并非天生神圣，而是历史斗争产物”。",
+      "points": [
+        "主人与奴隶道德两分：揭示善恶判断诞生于强弱张力，弱者将无力克制重塑为“谦卑美德”。",
+        "内疚与坏良心起源：阐明攻击冲动被社会压抑转而内向鞭挞自身后，如何锻造出自我厌恶。",
+        "拆解禁欲主义理想：点破连对“绝对客观真理”的狂热崇拜，也常延续着彼岸自我否定影子。"
+      ],
+      "quote": {
+        "text": "We need a critique of moral values, the value of these values themselves must first be called in question.",
+        "attribution": "尼采，《道德的谱系》(1887) 序言核心问题意识"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "《道德的谱系》系尼采生平罕见采用严谨学术论文体裁一气呵成的三论合集，他像冷酷无情却又敏锐极深的考古语言学者般拿起铲子挖掘善与恶这对神圣词语的泥土底根——揭破所谓天经地义永恒道德并非天外来物，而是漫长历史权势较量与心理转化的结果。",
+          "三篇长文各自切入极辛辣的三重病灶：第一论对比贵族好坏评价与弱者因压抑无力生出的怨恨逆转为善恶对立；第二论将惩罚、罪疚内疚良心溯源至债权债务违约偿付肉痛以及被圈养城市人类把对外攻击转回撕咬自我内脏；第三论解剖苦行僧禁欲理想为何令人宁愿把毫无意义看作受罪自责也不愿忍受彻底空白。",
+          "读法建议：尽管篇幅不过百来页却是读懂现代伦理怀疑与心理分析的绝佳硬核台阶。极推荐依照一二三论次序慢慢推进，每篇开篇段落的语言线索先抓稳，着重对照现实中的愧疚内耗反思尼采如何剖析人为何会替痛苦编织神圣理由。"
+        ],
+        "context": "写于 1887 年夏季短短几周之间（紧随反响冷清的《善恶的彼岸》作为补充及论证注脚自费印行）。全书深刻启发了日后西格蒙德·弗洛伊德有关超我残酷自责起源的学说与米歇尔·福柯著名的历史知识考古谱系学方法论革命。",
+        "example": "当一个长期敢怒不敢言的职场老实人反复对自己说没关系我忍让是因为高尚宽容而那些强横获益的竞争对手本质都是邪恶罪人时，尼采立刻从这股安静笑容底层指认出怨恨创造替代正义价值的秘密心理炼金术。",
+        "misconceptions": [
+          {
+            "wrong": "尼采赞赏贵族强权欺凌，主张现代社会退回丛林法则随便欺压弱势。",
+            "right": "书中最惊人的判断恰好指出人借着这番内化煎熬才长出了极其深邃复杂与可造就的灵魂；尼采拆穿虚伪道德的真正用意在于警惕群体以弱者受害姿态作为新型道德绑架凶器，唤起更高自主责任。"
+          }
+        ],
+        "counterpart": {
+          "text": "精神分析理论对本我冲动压抑转化为内在惩罚性超我的形成解剖几乎直接接过了《道德的谱系》第二论的接力棒，解释了个体为何频繁遭受来源隐秘的过度内疚感与自我苛责折磨。",
+          "nodeIds": [
+            "psychoanalysis:concept:id-ego-superego",
+            "psychoanalysis:article:sep-self-deception"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "On the Genealogy of Morality",
+          "author": "Friedrich Nietzsche（弗里德里希·尼采）",
+          "translator": "Maudemarie Clark & Alan J. Swensen",
+          "publisher": "Hackett Publishing",
+          "year": 1998,
+          "level": "进阶"
+        },
+        {
+          "title": "On the Genealogy of Morality (Cambridge Edition)",
+          "author": "Friedrich Nietzsche（弗里德里希·尼采）",
+          "translator": "Carol Diethe",
+          "publisher": "Cambridge University Press",
+          "year": 2006,
+          "level": "进阶"
+        }
+      ],
+      "videos": [
+        {
+          "title": "14. Nietzsche on Power, Knowledge and Morality",
+          "channel": "YaleCourses",
+          "channelType": "university",
+          "youtubeId": "ALiZkclxdko",
+          "bilibiliBvid": "BV1MV41147PR",
+          "bilibiliPage": 14,
+          "bilibiliSearchKeyword": "耶鲁公开课 第14讲 道德的谱系",
+          "duration": "46:17"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Friedrich Nietzsche, Zur Genealogie der Moral (1887)",
+          "year": 1887
+        },
+        {
+          "citation": "R. Lanier Anderson, \"Friedrich Nietzsche\", SEP (2026)",
+          "url": "https://plato.stanford.edu/entries/nietzsche/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "道德谱系",
+        "尼采"
+      ]
+    },
+    {
+      "id": "nihilism:book:ethics-inventing-right-and-wrong",
+      "slug": "ethics-inventing-right-and-wrong",
+      "title": "《伦理学：发明对与错》",
+      "enTitle": "Ethics: Inventing Right and Wrong (J. L. Mackie, 1977)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -28,
+      "definition": "现代元伦理学奠基名著，直言不存在独立于人类创造的客观价值，却认真论证我们必须共同“发明”道德规则。",
+      "points": [
+        "跨文化相对性观察：伦理分歧更宜解释为人类各自建构的生活方式，而非有人看错了“宇宙法则”。",
+        "著名的道德错误理论：人们断言“偷窃客观上错了”暗含客观属性预设，但这一本体论前提不成立。",
+        "否定客观性≠毁掉伦理：承认价值由人类基于互相脆弱合作而发明，才更聚焦如何建好制度。"
+      ],
+      "quote": {
+        "text": "Morality is not to be discovered but to be made: we have to decide what moral views to adopt, what moral stands to take.",
+        "attribution": "J. L. 麦基，《伦理学：发明对与错》(1977) 实践建构主旨"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "牛津哲学家 J. L. Mackie 在《伦理学：发明对与错》开宗明义抛出一句令现代伦理界震动半个世纪的冷酷论断：客观价值并不存在。这一表述并非虚无疯话，而是经由严密元伦理学分析提出著名的相对性与奇异性两大哲学质疑。",
+          "所谓奇异性论证极其犀利明白：假如宇宙中真的飘浮着某种独立于人脑意愿、自带必须听从神圣吸力的客观道德事实，它就必然彻底异于世间已知的任何自然物理事实，我们完全说不清人体到底要靠哪种诡异的第六感雷达去接收这种指令。",
+          "难能可贵的是全书下半部极其严肃稳重地接住了摧毁旧基地后留下的重担：道德原则既然不是在矿井里挖出来的自然矿石，而是人类为了在资源有限、难免自私互撞的社会中维持基本和平共处而必须齐心协力共同发明与不断修改的实用互保规则工具。"
+        ],
+        "context": "此书首版刊行于 1977 年由企鹅出版公司推出平装读本，迅速超越干涩的英美分析学院范畴、成为英语大学伦理课堂最广为人知的里程碑著作，不仅掀动了近五十年元伦理学实在论与虚构主义/错误理论大论战，亦使道德虚无主义获得极严谨的分析定义。",
+        "example": "红绿灯规则既不是隐藏在宇宙大爆炸初始物理定律之中的永恒天意（不同时代甚至通行左右方向都不同），却也绝非没有约束意义的儿戏——每条路口的红灯规则都是驾驶人必须清醒发明并严厉执行的共同底线契约。",
+        "misconceptions": [
+          {
+            "wrong": "说不存在客观好坏的作者一定是个提倡废除所有道德约束、允许大干坏事的人。",
+            "right": "书的后大半卷极其详实具体地设计了一整套保护弱者、信守承诺与限制酷刑的反伤害实践法典，堪称冷峻实在论批评与热情公共伦理建筑合一的典范。"
+          }
+        ],
+        "counterpart": {
+          "text": "行为主义研究证明亲社会合作规矩在没有超自然指令下一样可以牢靠运转：社会学习模仿、互惠正强化与惩罚约束条件（操作性条件作用）正是把人们发明的规则刻进群体日常行为的可靠力量。",
+          "nodeIds": [
+            "behaviorism:concept:operant-conditioning",
+            "behaviorism:concept:radical-behaviorism"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Ethics: Inventing Right and Wrong",
+          "author": "J. L. Mackie",
+          "publisher": "Penguin Books",
+          "year": 1977,
+          "level": "进阶"
+        },
+        {
+          "title": "Moral Anti-Realism (Stanford Encyclopedia of Philosophy)",
+          "author": "Richard Joyce",
+          "publisher": "Stanford University (plato.stanford.edu)",
+          "year": 2021,
+          "level": "进阶"
+        }
+      ],
+      "videos": [
+        {
+          "title": "Metaethics: Crash Course Philosophy #32",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "FOoffXFpAlU",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 32,
+          "bilibiliSearchKeyword": "CrashCourse Philosophy 32 麦基 错误理论",
+          "duration": "09:34"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "J. L. Mackie, Ethics: Inventing Right and Wrong (Penguin, 1977)",
+          "year": 1977
+        },
+        {
+          "citation": "Richard Joyce, \"Moral Anti-Realism\", SEP (2021)",
+          "url": "https://plato.stanford.edu/entries/moral-anti-realism/",
+          "year": 2021
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "麦基",
+        "错误理论"
+      ]
+    },
+    {
+      "id": "nihilism:book:on-the-heights-of-despair",
+      "slug": "on-the-heights-of-despair",
+      "title": "《在绝望之巅》",
+      "enTitle": "On the Heights of Despair (Pe culmile disperării, 1934)",
+      "type": "book",
+      "ring": 3,
+      "angleDeg": -158,
+      "definition": "齐奥朗二十二岁饱受顽固失眠煎熬写下的激情处女作，以如火如刀的抒情散文刻画年轻灵魂失去意义幻觉后的撕裂。",
+      "points": [
+        "极痛之中逼问终极幻觉：拒绝温吞体系推演，直接写人被无休止苦痛与清醒逼迫至语言悬崖时的真实战栗。",
+        "讽刺庸常生活的麻醉剂：指出多数人不是真正解决了意义问题，而是靠忙碌、琐碎社交与习惯遗忘维持表层安全。",
+        "悲观抒情里的反抗微光：正是将绝望推向极致并赋予形式美感本身，成为活下去的一道奇怪盾牌。"
+      ],
+      "quote": {
+        "text": "It is not worth the bother of killing yourself, since you always kill yourself too late.",
+        "attribution": "埃米尔·齐奥朗存在与虚无随笔经典悖论格言"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "很难相信这篇充满火焰喷发、冰冷骨感与直击死亡震颤的奇书竟出自一名年方廿二岁的年轻人手笔。《在绝望之巅》打破了正统学术哲学平心静气摆前提列推论的四平八稳，将彻夜不眠的灼热躯体感觉直接熔铸进百余节抒情短论之中。",
+          "全书反复围绕理性明晰度与生命活力之间的惨烈张力打转：一个生物越失去懵懂浑噩与本能自欺掩护，就越是感到存在无由且毫无保障；作者既冷峻刺穿人类依附宗教与功名止痛的怯懦，同时在极苦绝境之中对一切渺小落寞造物爆出令人鼻酸的炽烈柔情。",
+          "读法建议：请千万别用考据严密逻辑论证的眼光去读它，全书就像一部灵魂受了七年重度失眠酷刑后用生命刻出的高烧日记；建议挑夜深人静时刻每日读三两章短篇即可，细细感受作者如何凭借极度坦白书写反倒从死寂边缘抢回一口生的余地。"
+        ],
+        "context": "作者齐奥朗生平十七岁以后即患上延续数年的惨重顽固失眠，在布加勒斯特深夜街头游荡苦熬之后于 1933 年一气写出此份充满震撼力的青年爆发笔记，1934 年在罗马尼亚首都初次印行面世。它如同一枚预言般提前立定了齐奥朗晚年整套法语怀疑美学的骨血原貌。",
+        "example": "当一个平时靠刷社交信息、开会任务填满每个白天的上班族突然遇上一场停电与严重失眠、一整晚睁眼数着钟摆在黑暗空房跳动，书中写到失去琐事遮掩时人突然赤条条落入空虚时间深海的那段白描便会瞬间直击心房。",
+        "misconceptions": [
+          {
+            "wrong": "青年齐奥朗写作这本关于痛苦绝望的小书是为了鼓动年轻人放弃生命。",
+            "right": "齐奥朗晚年回顾反复感叹：正是把所有漆黑恐慌直白宣泄敲落成书页上的华丽句读，这场疯狂写作成了当年亲手拉住自己不曾堕入死亡行动的真正救命绳索。"
+          }
+        ],
+        "counterpart": {
+          "text": "积极情绪研究提醒警惕强迫快乐掩耳盗铃；精神分析潜意识理论与焦虑模型进一步证实，将无法承受的内在孤寂感通过文学表达转译成可见可触形式，恰是避免内心积压崩溃的深层防御转化为创造力的通道。",
+          "nodeIds": [
+            "psychoanalysis:concept:anxiety",
+            "positive-psychology:concept:broaden-and-build"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "On the Heights of Despair (《在绝望之巅》)",
+          "author": "E. M. Cioran（埃米尔·齐奥朗）",
+          "translator": "Ilinca Zarifopol-Johnston",
+          "publisher": "University of Chicago Press",
+          "year": 1992,
+          "level": "入门"
+        },
+        {
+          "title": "The Trouble with Being Born",
+          "author": "E. M. Cioran（埃米尔·齐奥朗）",
+          "translator": "Richard Howard",
+          "publisher": "Arcade Publishing",
+          "year": 2013,
+          "level": "入门"
+        }
+      ],
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Emil Cioran, On the Heights of Despair (1934)",
+          "year": 1934
+        },
+        {
+          "citation": "Thaddeus Metz, \"The Meaning of Life\", SEP (2026)",
+          "url": "https://plato.stanford.edu/entries/life-meaning/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "经典原著",
+        "齐奥朗",
+        "绝望随笔"
+      ]
+    },
+    {
+      "id": "nihilism:article:iep-nihilism",
+      "slug": "iep-nihilism",
+      "title": "IEP: Nihilism",
+      "enTitle": "Internet Encyclopedia of Philosophy: Nihilism",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": -62,
+      "definition": "权威同侪评议哲学百科全书虚无主义旗舰专篇，清晰划分存在、认识、政治与道德四种虚无主义形态与俄罗斯文学流变。",
+      "points": [
+        "五重学术分型正本清源：细拆哲学、存在、道德、认识论与俄国政治革新思潮下的虚无语义，杜绝“一锅烩”滥用。",
+        "厘清尼采被长期误读之处：点明尼采不是歌颂毁灭的代言人，恰恰预警欧洲必须先直面虚无方得跨越它。",
+        "连接当代流行文化诊断：审视工业现代性、科学主义与意义剥离感在当代艺术及焦虑体验中的长久投射。"
+      ],
+      "quote": {
+        "text": "Nihilism is the belief that all values are baseless and that nothing can be known or communicated. It is often associated with extreme pessimism and a radical skepticism that condemns existence.",
+        "attribution": "IEP: Nihilism｜一切价值皆无根据的虚无谱系"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "这篇互联网哲学百科全书旗舰条目堪称梳理虚无概念极佳的一站式总览地图：它极有力地厘清了世人往往将虚无当成一个笼统骂人的大口袋带来的严重混乱，精密划分为存在、道德、认识、政治与宇宙五大各不相同的维度。",
+          "词条特辟大篇幅梳理该思潮自德国唯心论争议起跑、经由十九世纪沙皇俄国文学激进派社会革新思潮爆发直至最终融入尼采及二十世纪存在困境的跨国迁徙史，清晰解释为何同一个名字竟然同时牵动了革命青年与形而上悲观哲学家。",
+          "无论用于入门厘清基本派系版图，抑或快速分清尼采主动清理虚无和庸俗犬儒躺平之间到底差了什么，这份同行审阅词条都兼具高度易读性与学术精准度。"
+        ],
+        "context": "由哲学者 Alan Pratt 主持撰稿编写于权威同侪评议线上工具书互联网哲学百科全书（Internet Encyclopedia of Philosophy），因其概念切片清晰、兼顾文学与哲学跨界来源而成为众多大学课程必配基础索引文篇。",
+        "example": "某次讨论会一人说自己不相信世界有任何天生标准却照常严格守护诚信不欺骗同事，另一人说任何努力都没有尽头不如全天躺平。查阅本条目概念类型划分马上能定位出前者仅属道德及宇宙论反实在论立场，后者才是存在疲惫退缩。",
+        "misconceptions": [
+          {
+            "wrong": "俄国十九世纪那批虚无主义青年是一群消极厌世躲家里发牢骚的抑郁群体。",
+            "right": "词条史料清楚记录了当时俄国虚无主义派反倒是最崇拜自然实证科学、激进投身推翻农奴制封建旧礼教的社会革新实干青壮派。"
+          }
+        ],
+        "counterpart": {
+          "text": "参照积极心理学关于幸福架构的 SEP 综述与心理韧性研究可更全面衡量人类应对无外在担保困境的两大途径：一方面厘清理论维度不混淆意义缺失与客观事实，另一方面在实证上重建可控参与感。",
+          "nodeIds": [
+            "positive-psychology:article:sep-well-being",
+            "positive-psychology:concept:resilience"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Nihilism (Internet Encyclopedia of Philosophy)",
+          "author": "Alan Pratt",
+          "publisher": "Internet Encyclopedia of Philosophy (iep.utm.edu)",
+          "year": "在线版",
+          "level": "入门"
+        },
+        {
+          "title": "Nihilism",
+          "author": "Nolen Gertz",
+          "publisher": "MIT Press",
+          "year": 2019,
+          "level": "入门"
+        }
+      ],
+      "videos": [
+        {
+          "title": "Is life meaningless? And other absurd questions -  Nina Medvinskaya",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "vPtzpjC7TF4",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 11,
+          "bilibiliSearchKeyword": "TED-Ed 虚无主义 生命意义",
+          "duration": "06:13"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Internet Encyclopedia of Philosophy: Nihilism",
+          "url": "https://iep.utm.edu/nihilism/"
+        }
+      ],
+      "tags": [
+        "IEP",
+        "百科专篇",
+        "虚无谱系"
+      ]
+    },
+    {
+      "id": "nihilism:article:sep-moral-anti-realism",
+      "slug": "sep-moral-anti-realism",
+      "title": "SEP: Moral Anti-Realism",
+      "enTitle": "Stanford Encyclopedia of Philosophy: Moral Anti-Realism",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": 4,
+      "definition": "斯坦福哲学百科全书元伦理学权威词条，精密辨析道德错误理论、非认知表达论与现代道德虚无诸辩护。",
+      "points": [
+        "区分两大反实在论：非认知派视道德判断为态度指令；错误理论承认想陈述事实，但该事实不存在。",
+        "废除主义 vs 虚构主义：若客观善恶为假，我们应停用道德语词，还是将其作为合作约定保留？",
+        "高精度元伦理图谱：为理解“价值没有神授绝对基础后世界会怎样”提供最严密的分析哲学澄清。"
+      ],
+      "quote": {
+        "text": "Moral anti-realism stands in denial of the thesis that moral properties are objective, mind-independent features of the world.",
+        "attribution": "Richard Joyce, SEP: Moral Anti-Realism (2007/2021) 核心界定"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "这篇由著名元伦理学家撰写的斯坦福专条是分析哲学界剖析世上究竟有无客观善恶这一千年难题最严密清晰的坐标图。它没有陷在粗浅主观争执中，而是严整拆解出反实在论内部迥异的三股现代精细流派。",
+          "词条逐次展现非认知情感表达论（道德判断如一声赞叹或反对怒吼，并非对外部客观物件陈述真假）、成功论及最接近道德虚无主轴的错误理论——承认道德判断力图宣称客观存在某种必须遵守的规范性质，可惜世界上根本不存在对应实体。",
+          "最后一部分直面错误理论之后应当怎么办的废墟重建议题：我们应当彻底弃用善恶语词（废除论），抑或把它改造成一种有益促进社会协调的坦白好故事工具（虚构主义）。"
+        ],
+        "context": "本 SEP 权威条目由聚焦道德心理、进化伦理学及反实在论错误理论的知名哲人 Richard Joyce 主持编写与修订，全面综合自休谟、A. J. Ayer 乃至 J. L. Mackie 以后最近数十年英文哲学界最精细严谨的方法学辩论进展。",
+        "example": "假如两位朋友吵得面红耳赤争论偷窃到底是不是天生刻在石头上的客观恶行，打开本词条对比表瞬间即可分流：如果是表达个人坚决拒斥厌恶和号召大家都不偷窃的群体约定，根本无需非去虚构一座形而上宇宙法庭也可护住规则。",
+        "misconceptions": [
+          {
+            "wrong": "哲学上否认客观道德属性实在性跟日常生活中胡作非为毫无约束完全是一回事。",
+            "right": "词条严谨证明元伦理学立场的真假并不自动改变日常人类对合作和平、反抗暴力疼痛的现实强烈偏爱与规则维系力。"
+          }
+        ],
+        "counterpart": {
+          "text": "行为主义研究与积极心理学均侧面支持了反实在论后的规则建构可行性：社会群体借助日常行为反馈（操作性条件作用）及品格优势共同体培育，足以维持可靠稳定的协作秩序。",
+          "nodeIds": [
+            "behaviorism:concept:operant-conditioning",
+            "positive-psychology:concept:perma-model"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Moral Anti-Realism (Stanford Encyclopedia of Philosophy)",
+          "author": "Richard Joyce",
+          "publisher": "Stanford University (plato.stanford.edu)",
+          "year": 2021,
+          "level": "进阶"
+        },
+        {
+          "title": "Ethics: Inventing Right and Wrong",
+          "author": "J. L. Mackie",
+          "publisher": "Penguin Books",
+          "year": 1977,
+          "level": "进阶"
+        }
+      ],
+      "videos": [
+        {
+          "title": "Metaethics: Crash Course Philosophy #32",
+          "channel": "CrashCourse",
+          "channelType": "education_nonprofit",
+          "youtubeId": "FOoffXFpAlU",
+          "bilibiliBvid": "BV143PGzMEaH",
+          "bilibiliPage": 32,
+          "bilibiliSearchKeyword": "CrashCourse 哲学 32 道德反实在论",
+          "duration": "09:34"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Richard Joyce, \"Moral Anti-Realism\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/moral-anti-realism/",
+          "year": 2021
+        }
+      ],
+      "tags": [
+        "SEP",
+        "道德反实在论",
+        "元伦理学"
+      ]
+    },
+    {
+      "id": "nihilism:article:sep-life-meaning",
+      "slug": "sep-life-meaning",
+      "title": "SEP: The Meaning of Life",
+      "enTitle": "Stanford Encyclopedia of Philosophy: The Meaning of Life",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": 136,
+      "definition": "综述分析哲学界如何回应“虚无与意义危机”的前沿词条，对比超自然主义、主观满足论与客观自然主义。",
+      "points": [
+        "拆解虚无三步论证：回应“人生太渺小、终必死亡且无外在绝对保障所以一切无意义”的现代推理。",
+        "主观 vs 客观意义张力：纯靠主观快乐易陷入“玩弹珠也能高度有意义”反例；结合真善美创造更稳健。",
+        "证明世俗意义可能：即使宇宙终将冷寂，人的爱、探索与助人依然能在有限历程里扎实成立。"
+      ],
+      "quote": {
+        "text": "Many major historical figures in philosophy have provided an answer to the question of what, if anything, makes life meaningful...",
+        "attribution": "Thaddeus Metz, SEP (Revised Jun 26, 2026)｜正面追问究竟什么使生命成为有意义的存在"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "在长达一个世纪里英美分析哲学界曾讳谈什么生命有什么意义这样过于宏大空洞的问题；而这篇 SEP 旗舰条目标志着当代专业哲学带着逻辑清晰刀重新勇敢归来正视现代虚无主义与生命无常的根本挑战。",
+          "词条将百花齐放的解答精密归纳为两大框架三股脉络：一方面探讨依赖永恒上帝抑或灵魂不灭的超自然主义是否一旦丧失神学前提即必然坠入虚无；另一方面详细剖析无神论背景下的自然主义如何分别用主观投入感与客观有价值创造（真善美追求）填补虚空。",
+          "尤为亮眼的则是引入了融合哲学名家苏珊·沃尔夫的双轨标准：有意义人生绝不只靠单方面感觉高兴或死扛苦差事，而必须是主观深深沉浸投入于具备真正客观价值的事物之中实现圆满契合。"
+        ],
+        "context": "该条目由全球研究生命意义分析哲学首屈一指的核心领军教授 Thaddeus Metz 撰写，汇集近三十年分析价值论、存在主义对话与世俗伦理学的顶尖文献，澄清了一切非此即彼的虚假两难。",
+        "example": "若仅靠主观开心就叫有意义，一个人躲屋里日复一日刷假数据积分自鸣得意岂不也算伟大人生态？而倘若完全否定主观感受只做冷酷无私苦工又难免干枯乏味——沃尔夫式的交汇恰正像全身心享受且造福孩子的良师工作一样将二者妥善缝合。",
+        "misconceptions": [
+          {
+            "wrong": "如果人早晚都要死去、地球最终冷却一切归零，那今天做的所有好作品全部失去意义。",
+            "right": "词条详细反驳这种永恒尺度谬误：正如一场精美动人的交响乐或助人摆脱危难，绝不会因为不能永久播放一亿年就否定掉当下一刻展现过的真实光辉。"
+          }
+        ],
+        "counterpart": {
+          "text": "将此哲学综述同积极心理学 PERMA 框架与 SEP《幸福哲学》互读极富启迪：哲学从规范维度定义了高尚投入标准，经验心理学则通过量化研究证明真实投入有价值之奉献恰好最能带来深沉持久的满足感。",
+          "nodeIds": [
+            "positive-psychology:concept:perma-model",
+            "positive-psychology:article:sep-well-being"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "The Meaning of Life (Stanford Encyclopedia of Philosophy)",
+          "author": "Thaddeus Metz",
+          "publisher": "Stanford University (plato.stanford.edu)",
+          "year": 2007,
+          "level": "进阶"
+        },
+        {
+          "title": "Meaning in Life and Why It Matters",
+          "author": "Susan Wolf",
+          "publisher": "Princeton University Press",
+          "year": 2010,
+          "level": "进阶"
+        }
+      ],
+      "videos": [
+        {
+          "title": "Ethical dilemma: What makes life worth living? - Douglas MacLean",
+          "channel": "TED-Ed",
+          "channelType": "education_nonprofit",
+          "youtubeId": "2aEQDi2ZYCI",
+          "bilibiliBvid": "BV1BMnqzNEMG",
+          "bilibiliPage": 7,
+          "bilibiliSearchKeyword": "TED-Ed 什么让生命值得活",
+          "duration": "05:20"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Thaddeus Metz, \"The Meaning of Life\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/life-meaning/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "SEP",
+        "生命意义",
+        "分析哲学"
+      ]
+    },
+    {
+      "id": "nihilism:article:sep-schopenhauer",
+      "slug": "sep-schopenhauer",
+      "title": "SEP: Arthur Schopenhauer",
+      "enTitle": "Stanford Encyclopedia of Philosophy: Arthur Schopenhauer",
+      "type": "article",
+      "ring": 3,
+      "angleDeg": 68,
+      "definition": "斯坦福哲学百科全书叔本华权威词条，深入阐释为何这位 19 世纪哲学家率先宣称宇宙根本核心并不受理性主宰。",
+      "points": [
+        "定位哲学悲观与亚洲汇流：详解他如何嫁接康德物自体与佛学、《奥义书》，以破除西方盲目理性中心主义。",
+        "厘清艺术与克己两步解脱：从短暂忘我观画听乐，进一步转向以普遍慈悲弱化自私贪爱之根本痛苦机制。",
+        "显影对百年思想深远震波：点明瓦格纳、尼采、弗洛伊德、维特根斯坦乃至陀思妥耶夫斯基均直接受其深层震撼。"
+      ],
+      "quote": {
+        "text": "Arthur Schopenhauer was among the first 19th century philosophers to contend that at its core, the universe is not a rational place.",
+        "attribution": "Robert Wicks, SEP (Revised Nov 23, 2026)｜宇宙核心根本不是一个讲理性的处所"
+      },
+      "review": {
+        "status": "ai_draft",
+        "notes": "v3.0 P4b 标准版扩写（AI 初稿 · 字数与结构自检通过，待人工抽查校订）"
+      },
+      "body": {
+        "explain": [
+          "这篇斯坦福百科全书专条彻底打破了十九世纪以来将叔本华草率贴上怪癖悲观老头和格言发牢骚大师标签的庸俗观感，严格从康德《纯粹理性批判》认识论后续遗产的严谨学院高度重新定位他的整座大厦。",
+          "词条逐层梳理他为何用大胆直观跃入人类唯一能从内部直接亲历的秘密通道——我们通过肉身动作与欲望渴求直接把握到了原本高不可攀的物自体背影，原来并非冷漠有序的天神理性，而是一团永不餍足且无意识奔窜的能量冲动。",
+          "后半卷详实审辨其常受人误会的双重解脱通道（审美无私静观与彻底打破自我与他者区隔的无条件悲悯）及其对早期弗洛伊德无意识假设、维特根斯坦乃至整个二十世纪悲剧哲学爆发产生的深刻震荡波。"
+        ],
+        "context": "由专注十九世纪欧陆哲学、尼采及禅宗与佛教跨文化哲思比较研究的学者 Robert Wicks 执笔写成。条目精辟对照东西方无我悲悯哲学脉络，梳理出清晰可靠的英文研读线索。",
+        "example": "康德认为世界本质藏在现象幕布背后人永远摸不着边；读到叔本华借自身抬手瞬间发觉自己这具身体从外面看只是一副物理表象机械、从里面体验则直接是一股想要去抓握的意欲冲动——读完本条目对这道直观突破的解析瞬间就能明白这位哲人的思想魄力。",
+        "misconceptions": [
+          {
+            "wrong": "叔本华的思想只剩一句抱怨活着痛苦、对现代科学和哲学分析没有实在帮助。",
+            "right": "当代研究证明他在身体现象学、无意识心理动机前驱以及审美艺术在对抗消费焦灼中的独特超脱价值上，影响甚至直接奠定了维特根斯坦早期的伦理视野。"
+          }
+        ],
+        "counterpart": {
+          "text": "对照精神分析无意识驱动学说与积极心流理论观之：前者实证化了人被隐匿盲目冲动牵制的临床真相，而心流与审美忘我体验恰恰呼应了叔本华用无私专注暂歇求欲焦虑的精神自救直觉。",
+          "nodeIds": [
+            "psychoanalysis:concept:unconscious",
+            "positive-psychology:concept:flow"
+          ]
+        }
+      },
+      "reading": [
+        {
+          "title": "Arthur Schopenhauer (Stanford Encyclopedia of Philosophy)",
+          "author": "Robert Wicks",
+          "publisher": "Stanford University (plato.stanford.edu)",
+          "year": 2003,
+          "level": "进阶"
+        },
+        {
+          "title": "Schopenhauer: A Very Short Introduction",
+          "author": "Christopher Janaway",
+          "publisher": "Oxford University Press",
+          "year": 2002,
+          "level": "入门"
+        }
+      ],
+      "videos": [],
+      "sources": [
+        {
+          "citation": "Robert Wicks, \"Arthur Schopenhauer\", Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/schopenhauer/",
+          "year": 2026
+        }
+      ],
+      "tags": [
+        "SEP",
+        "叔本华",
+        "非理性主义"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:existential-nihilism",
+      "kind": "belong",
+      "label": "虚无起点"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:death-of-god",
+      "kind": "belong",
+      "label": "根基瓦解"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:active-vs-passive-nihilism",
+      "kind": "belong",
+      "label": "双向分岔"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:moral-nihilism",
+      "kind": "belong",
+      "label": "元伦理质疑"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:epistemological-nihilism",
+      "kind": "belong",
+      "label": "怀疑极限"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:eternal-recurrence",
+      "kind": "belong",
+      "label": "克服试炼"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:cosmic-indifference",
+      "kind": "belong",
+      "label": "宇宙漠然"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:concept:meaning-crisis",
+      "kind": "belong",
+      "label": "现代危局"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:figure:gorgias",
+      "kind": "belong",
+      "label": "古典远祖"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:figure:friedrich-jacobi",
+      "kind": "belong",
+      "label": "哲学定名者"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:figure:ivan-turgenev",
+      "kind": "belong",
+      "label": "文学定格"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:figure:arthur-schopenhauer",
+      "kind": "belong",
+      "label": "悲观主义"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:figure:friedrich-nietzsche",
+      "kind": "belong",
+      "label": "核心诊断师"
+    },
+    {
+      "from": "ism:nihilism",
+      "to": "nihilism:figure:emil-cioran",
+      "kind": "belong",
+      "label": "现代绝望箴言"
+    },
+    {
+      "from": "nihilism:figure:gorgias",
+      "to": "nihilism:concept:epistemological-nihilism",
+      "kind": "belong",
+      "label": "三连否定"
+    },
+    {
+      "from": "nihilism:figure:friedrich-jacobi",
+      "to": "nihilism:concept:moral-nihilism",
+      "kind": "belong",
+      "label": "定名警戒"
+    },
+    {
+      "from": "nihilism:figure:ivan-turgenev",
+      "to": "nihilism:concept:meaning-crisis",
+      "kind": "belong",
+      "label": "代际裂谷"
+    },
+    {
+      "from": "nihilism:figure:ivan-turgenev",
+      "to": "nihilism:book:fathers-and-sons",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "nihilism:figure:arthur-schopenhauer",
+      "to": "nihilism:concept:cosmic-indifference",
+      "kind": "belong",
+      "label": "盲目意志论"
+    },
+    {
+      "from": "nihilism:figure:arthur-schopenhauer",
+      "to": "nihilism:book:world-as-will-and-representation",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "nihilism:figure:friedrich-nietzsche",
+      "to": "nihilism:concept:death-of-god",
+      "kind": "belong",
+      "label": "诊断"
+    },
+    {
+      "from": "nihilism:figure:friedrich-nietzsche",
+      "to": "nihilism:concept:active-vs-passive-nihilism",
+      "kind": "belong",
+      "label": "区分"
+    },
+    {
+      "from": "nihilism:figure:friedrich-nietzsche",
+      "to": "nihilism:concept:eternal-recurrence",
+      "kind": "belong",
+      "label": "提出"
+    },
+    {
+      "from": "nihilism:figure:friedrich-nietzsche",
+      "to": "nihilism:book:gay-science",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "nihilism:figure:friedrich-nietzsche",
+      "to": "nihilism:book:on-the-genealogy-of-morality",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "nihilism:figure:emil-cioran",
+      "to": "nihilism:concept:existential-nihilism",
+      "kind": "belong",
+      "label": "清醒直视"
+    },
+    {
+      "from": "nihilism:figure:emil-cioran",
+      "to": "nihilism:book:on-the-heights-of-despair",
+      "kind": "belong",
+      "label": "著"
+    },
+    {
+      "from": "nihilism:concept:existential-nihilism",
+      "to": "nihilism:concept:death-of-god",
+      "kind": "related",
+      "label": "路径①→②"
+    },
+    {
+      "from": "nihilism:concept:death-of-god",
+      "to": "nihilism:concept:active-vs-passive-nihilism",
+      "kind": "related",
+      "label": "路径②→③"
+    },
+    {
+      "from": "nihilism:concept:active-vs-passive-nihilism",
+      "to": "nihilism:concept:moral-nihilism",
+      "kind": "related",
+      "label": "路径③→④"
+    },
+    {
+      "from": "nihilism:concept:moral-nihilism",
+      "to": "nihilism:concept:eternal-recurrence",
+      "kind": "related",
+      "label": "路径④→⑤"
+    },
+    {
+      "from": "nihilism:concept:moral-nihilism",
+      "to": "nihilism:book:ethics-inventing-right-and-wrong",
+      "kind": "related",
+      "label": "错误理论名著"
+    },
+    {
+      "from": "nihilism:book:ethics-inventing-right-and-wrong",
+      "to": "nihilism:article:sep-moral-anti-realism",
+      "kind": "related",
+      "label": "元伦理词条"
+    },
+    {
+      "from": "nihilism:concept:existential-nihilism",
+      "to": "nihilism:concept:meaning-crisis",
+      "kind": "related",
+      "label": "现世回应"
+    },
+    {
+      "from": "nihilism:concept:meaning-crisis",
+      "to": "nihilism:article:sep-life-meaning",
+      "kind": "related",
+      "label": "学术词条索引"
+    },
+    {
+      "from": "nihilism:concept:existential-nihilism",
+      "to": "nihilism:article:iep-nihilism",
+      "kind": "related",
+      "label": "虚无百科总览"
+    },
+    {
+      "from": "nihilism:figure:arthur-schopenhauer",
+      "to": "nihilism:article:sep-schopenhauer",
+      "kind": "related",
+      "label": "学术词条索引"
+    },
+    {
+      "from": "nihilism:figure:arthur-schopenhauer",
+      "to": "nihilism:figure:friedrich-nietzsche",
+      "kind": "related",
+      "label": "悲观到肯认转折"
+    },
+    {
+      "from": "nihilism:concept:death-of-god",
+      "to": "nihilism:book:gay-science",
+      "kind": "related",
+      "label": "§125 原典出处"
+    },
+    {
+      "from": "nihilism:concept:epistemological-nihilism",
+      "to": "nihilism:article:iep-nihilism",
+      "kind": "related",
+      "label": "认识论怀疑谱系"
+    }
+  ],
+  "crossWorldLinks": [
+    {
+      "fromNodeId": "nihilism:concept:death-of-god",
+      "targetWorld": "sky",
+      "targetIsmId": "existentialism",
+      "targetNodeId": "existentialism:concept:existence-precedes-essence",
+      "targetLabel": "存在主义 · 存在先于本质",
+      "relation": "旧价值担保退场后，人在虚空起点亲手筹划本质"
+    },
+    {
+      "fromNodeId": "nihilism:concept:eternal-recurrence",
+      "targetWorld": "sky",
+      "targetIsmId": "stoicism",
+      "targetNodeId": "stoicism:concept:logos-and-nature",
+      "targetLabel": "斯多葛主义 · 逻各斯与顺应自然",
+      "relation": "尼采式 Amor Fati 与古代斯多葛顺应命运本然的跨时空对照"
+    },
+    {
+      "fromNodeId": "nihilism:concept:meaning-crisis",
+      "targetWorld": "sea",
+      "targetIsmId": "positive-psychology",
+      "targetNodeId": "positive-psychology:concept:resilience",
+      "targetLabel": "积极心理学 · 心理韧性",
+      "relation": "面对价值悬空冲击后，从意义危机走向现代心理韧性与投入重建"
+    }
+  ]
+}

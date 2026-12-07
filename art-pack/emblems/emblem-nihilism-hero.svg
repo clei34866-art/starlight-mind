@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 虚无主义：开裂的熄灭之星 -->
+  <path d="M12 4 C13.5 8.5 15.5 10.5 20 12 C15.5 13.5 13.5 15.5 12 20 C10.5 15.5 8.5 13.5 4 12 C8.5 10.5 10.5 8.5 12 4 Z"/>
+  <path d="M12 4.5 L11 8 L13.2 9.5" stroke-width="0.5"/>
+  <path d="M16 8.5 L13.5 10.5" stroke-width="0.5"/>
+  <path d="M9 14.5 L11.5 12.8" stroke-width="0.5"/>
+</svg>

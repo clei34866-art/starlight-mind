@@ -1,16 +1,16 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { COPPERPLATE_DEFAULTS, setCopperplateHighlight } from '../copperplate/copperplateShader';
+import {
+  COPPERPLATE_DEFAULTS,
+  setCopperplateEmissive,
+  setCopperplateHighlight,
+} from '../copperplate/copperplateShader';
 import {
   CopperplateViewport,
   type CopperplateSceneHooks,
   type CopperplateSceneSetupContext,
 } from '../copperplate/CopperplateViewport';
-import {
-  createEngravedMesh,
-  createSilhouettePlane,
-  tagPart,
-} from '../copperplate/copperplateHelpers';
+import { loadCopperplateModel } from '../copperplate/loadCopperplateModel';
 import type { ExperimentCommonProps } from './types';
 
 type LightingMode = 'low' | 'baseline' | 'high' | 'placebo';
@@ -46,17 +46,8 @@ const LIGHTING_PRESETS: Record<
   },
 };
 
-const WORKER_SILHOUETTE: Array<[number, number]> = [
-  [-0.14, 0],
-  [0.14, 0],
-  [0.15, 0.45],
-  [0.1, 0.68],
-  [0.08, 0.88],
-  [0, 0.95],
-  [-0.08, 0.88],
-  [-0.1, 0.68],
-  [-0.15, 0.45],
-];
+const WORKER_XS = [-1.14, -0.69, -0.24, 0.21, 0.66];
+const LAMP_XS = [-0.94, -0.24, 0.46];
 
 export default function HawthorneExperimentScene({
   webglAvailable,
@@ -68,90 +59,153 @@ export default function HawthorneExperimentScene({
   const [renderTrigger, setRenderTrigger] = useState(0);
 
   const preset = LIGHTING_PRESETS[lighting];
-  const sceneStateRef = useRef({ lighting: 'high' as LightingMode, intensity: 0.95 });
+  const sceneStateRef = useRef({
+    lighting: 'high' as LightingMode,
+    intensity: 0.95,
+    interp: 'reanalysis' as InterpretationMode,
+  });
   sceneStateRef.current.lighting = lighting;
   sceneStateRef.current.intensity = preset.intensity;
+  sceneStateRef.current.interp = interp;
 
-  const setupScene = useCallback(({ scene }: CopperplateSceneSetupContext): CopperplateSceneHooks => {
-    // Relay Assembly Workbench
-    const bench = createEngravedMesh(new THREE.BoxGeometry(3.6, 0.14, 1.35), 'sea', {
-      partId: 'workbench',
-      toneBias: 0.02,
-    });
-    bench.position.set(0, -0.36, 0.1);
-    scene.add(bench);
+  const setupScene = useCallback(
+    ({ scene, requestRender }: CopperplateSceneSetupContext): CopperplateSceneHooks => {
+      let disposed = false;
+      let loadedDispose: (() => void) | null = null;
 
-    // 4 Relay Assembly Jigs + Trays along workbench
-    for (let i = 0; i < 4; i += 1) {
-      const jig = createEngravedMesh(new THREE.BoxGeometry(0.42, 0.18, 0.36), 'sea', {
-        partId: 'relay-jigs',
-        toneBias: 0.16,
-      });
-      jig.position.set(-1.15 + i * 0.76, -0.2, 0.12);
-      scene.add(jig);
-    }
+      const bulbs: THREE.Object3D[] = [];
+      const chuteTicks: THREE.Object3D[] = [];
+      const tallyBars: THREE.Object3D[] = [];
+      let sundayBadge: THREE.Object3D | undefined;
+      let observerSil: THREE.Object3D | undefined;
 
-    // Overhead Industrial Lamps + Variable Glow Cones
-    const lamps: THREE.Mesh[] = [];
-    const cones: THREE.Mesh[] = [];
-    for (let i = 0; i < 3; i += 1) {
-      const lx = -1.1 + i * 1.1;
-      const shade = createEngravedMesh(
-        new THREE.ConeGeometry(0.28, 0.24, 16, 1, true),
-        'sea',
-        { partId: 'lamps', toneBias: 0.2, side: THREE.DoubleSide },
-      );
-      shade.position.set(lx, 1.15, 0.08);
-      scene.add(shade);
-      lamps.push(shade);
-
-      const coneMat = new THREE.MeshBasicMaterial({
-        color: '#E8C47A',
-        transparent: true,
-        opacity: 0.12,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-      });
-      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.75, 1.45, 16, 1, true), coneMat);
-      cone.position.set(lx, 0.35, 0.08);
-      scene.add(cone);
-      cones.push(cone);
-      tagPart(shade, 'lamps');
-    }
-
-    // 2 Flat Worker Silhouettes + 1 Observer Silhouette (STRICTLY NO 3D humans)
-    for (const wx of [-0.65, 0.55]) {
-      const worker = createSilhouettePlane(WORKER_SILHOUETTE, 'sea', 'workers', '#8FE0DC');
-      worker.position.set(wx, -0.35, -0.58);
-      scene.add(worker);
-    }
-    const observerDesk = createEngravedMesh(new THREE.BoxGeometry(0.7, 0.55, 0.48), 'sea', {
-      partId: 'observer',
-      toneBias: -0.08,
-    });
-    observerDesk.position.set(1.58, -0.52, -0.82);
-    const observer = createSilhouettePlane(WORKER_SILHOUETTE, 'sea', 'observer', '#E8C47A');
-    observer.position.set(1.58, -0.24, -1.12);
-    scene.add(observerDesk, observer);
-
-    return {
-      update: () => {
-        const lvl = sceneStateRef.current.intensity;
-        cones.forEach((cone) => {
-          const m = cone.material as THREE.MeshBasicMaterial;
-          m.opacity = 0.05 + lvl * 0.14;
+      // Volumetric golden light cones suspended under the 3 factory pendant lamps
+      const lightCones: THREE.Mesh[] = [];
+      for (const lx of LAMP_XS) {
+        const coneGeo = new THREE.ConeGeometry(0.62, 1.02, 24, 1, true);
+        const coneMat = new THREE.MeshBasicMaterial({
+          color: '#E8C47A',
+          transparent: true,
+          opacity: 0.14,
+          depthWrite: false,
+          side: THREE.DoubleSide,
         });
-        lamps.forEach((lamp) => {
-          setCopperplateHighlight(lamp, lvl > 0.75);
+        const cone = new THREE.Mesh(coneGeo, coneMat);
+        // Lamp shade rim at y = 1.44, z = +0.14 (Blender y = -0.14)
+        cone.position.set(lx, 0.96, 0.14);
+        scene.add(cone);
+        lightCones.push(cone);
+      }
+
+      // Observer Sight-Line Rays radiating from elevated right desk to the 5 assemblers (Textbook view)
+      const sightLines: THREE.Line[] = [];
+      const obsOrigin = new THREE.Vector3(1.42, 1.32, -0.12);
+      for (const wx of WORKER_XS) {
+        const lGeo = new THREE.BufferGeometry().setFromPoints([
+          obsOrigin,
+          new THREE.Vector3(wx, 0.98, -0.24),
+        ]);
+        const lMat = new THREE.LineBasicMaterial({
+          color: '#F2DCA8',
+          transparent: true,
+          opacity: 0.65,
         });
-      },
-      onHoverPart: () => {},
-      onClickPart: () => {},
-    };
-  }, []);
+        const line = new THREE.Line(lGeo, lMat);
+        scene.add(line);
+        sightLines.push(line);
+      }
+
+      void loadCopperplateModel('/models/exp-hawthorne.glb', 'sea')
+        .then((res) => {
+          if (disposed) {
+            res.dispose();
+            return;
+          }
+          loadedDispose = res.dispose;
+          scene.add(res.root);
+
+          for (let i = 0; i < 3; i += 1) {
+            const b = res.byName.get(`anim_bulb_${i}_noedge`);
+            if (b) bulbs.push(b);
+          }
+          for (let i = 0; i < 5; i += 1) {
+            const tick = res.byName.get(`anim_chute_tick_${i}_noedge`);
+            if (tick) chuteTicks.push(tick);
+            const bar = res.byName.get(`anim_tally_bar_${i}`);
+            if (bar) tallyBars.push(bar);
+          }
+          sundayBadge = res.byName.get('part_feedback__sunday_badge');
+          observerSil = res.byName.get('part_observer__silhouette_noedge');
+
+          requestRender();
+        })
+        .catch(() => {});
+
+      return {
+        update: (_dt, elapsed) => {
+          const st = sceneStateRef.current;
+          const isTextbook = st.interp === 'textbook';
+          const lvl = st.intensity;
+
+          // 1. Pendant lamp radiance & volumetric cones
+          for (const cone of lightCones) {
+            const m = cone.material as THREE.MeshBasicMaterial;
+            m.opacity = isTextbook ? 0.06 + lvl * 0.18 : 0.02 + lvl * 0.04;
+          }
+          for (const b of bulbs) {
+            setCopperplateEmissive(b, isTextbook ? 0.25 + lvl * 1.05 : 0.14 + lvl * 0.35);
+          }
+
+          // 2. Observer gaze lines highlight ONLY under 1939 Textbook narrative
+          if (observerSil) {
+            setCopperplateHighlight(observerSil, isTextbook);
+          }
+          for (let i = 0; i < sightLines.length; i += 1) {
+            const mat = sightLines[i].material as THREE.LineBasicMaterial;
+            mat.opacity = isTextbook ? 0.42 + 0.25 * Math.sin(elapsed * 2.4 + i) : 0.0;
+          }
+
+          // 3. Piece-rate chutes, tally board & Sunday swap highlight under 1974 / 2011 Reanalysis
+          const speed = isTextbook ? 0.32 : 1.05;
+          const tSafe = Math.max(0, elapsed);
+          for (let i = 0; i < chuteTicks.length; i += 1) {
+            const t = (((tSafe * speed + i * 0.2) % 1) + 1) % 1;
+            const wx = WORKER_XS[i] - 0.08;
+            // Slide along inclined chute at bench front (Three.js z = +0.34 -> +0.58, y = 0.69 -> 0.59)
+            chuteTicks[i].position.set(wx, 0.70 - t * 0.11, 0.34 + t * 0.24);
+            chuteTicks[i].scale.setScalar(isTextbook ? 0.7 : 1.25);
+            setCopperplateEmissive(chuteTicks[i], isTextbook ? 0.12 : 1.3);
+          }
+          for (let i = 0; i < tallyBars.length; i += 1) {
+            const pulse = 0.88 + 0.12 * Math.sin(elapsed * 2.2 + i * 0.6);
+            tallyBars[i].scale.x = isTextbook ? 0.42 : pulse;
+            setCopperplateEmissive(tallyBars[i], isTextbook ? 0.08 : 1.15);
+          }
+          if (sundayBadge) {
+            setCopperplateEmissive(sundayBadge, isTextbook ? 0.08 : 1.2);
+          }
+        },
+        onHoverPart: () => {},
+        onClickPart: () => {},
+        dispose: () => {
+          disposed = true;
+          loadedDispose?.();
+          for (const cone of lightCones) {
+            cone.geometry.dispose();
+            (cone.material as THREE.Material).dispose();
+          }
+          for (const l of sightLines) {
+            l.geometry.dispose();
+            (l.material as THREE.Material).dispose();
+          }
+        },
+      };
+    },
+    [],
+  );
 
   const viewportParams = useMemo(
-    () => ({ ...COPPERPLATE_DEFAULTS, bloomStrength: 0.34 }),
+    () => ({ ...COPPERPLATE_DEFAULTS, bloomStrength: 0.36 }),
     [],
   );
 
@@ -159,12 +213,12 @@ export default function HawthorneExperimentScene({
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <div className="lg:col-span-7">
         {webglAvailable ? (
-          <div className="relative h-[400px] w-full overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] md:h-[440px]">
+          <div className="relative h-[430px] w-full overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] md:h-[470px]">
             <CopperplateViewport
               world="sea"
               params={viewportParams}
-              cameraPosition={[3.2, 2.3, 4.1]}
-              cameraTarget={[0.1, 0.05, -0.15]}
+              cameraPosition={[2.55, 2.38, 4.10]}
+              cameraTarget={[0.04, 0.82, -0.05]}
               renderTrigger={renderTrigger}
               ariaLabel="霍桑工厂继电器装配室 3D 复原场景"
               testId="classic-exp-viewport"
@@ -173,10 +227,15 @@ export default function HawthorneExperimentScene({
               onWebGLUnavailable={onWebGLUnavailable}
             />
             {fps !== null && (
-              <span className="num absolute right-3 top-3 rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80 px-2.5 py-0.5 text-[14px] text-[var(--accent-gold-light)]">
+              <span className="num absolute right-3 top-3 rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 px-2.5 py-0.5 text-[14px] text-[var(--accent-gold-light)]">
                 {fps} FPS
               </span>
             )}
+            <div className="pointer-events-none absolute bottom-3 left-3 rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 px-3 py-1 text-[14px] text-[var(--accent-gold-light)]">
+              {interp === 'textbook'
+                ? '1939 经典叙事聚焦：顶灯照度 × 观察员凝视'
+                : '1974 / 2011 再检验聚焦：计件滑槽反馈 × 后墙产量板 × 周日换灯混杂'}
+            </div>
           </div>
         ) : (
           <div
@@ -229,7 +288,10 @@ export default function HawthorneExperimentScene({
             <button
               type="button"
               data-testid="hawthorne-interp-textbook"
-              onClick={() => setInterp('textbook')}
+              onClick={() => {
+                setInterp('textbook');
+                setRenderTrigger((n) => n + 1);
+              }}
               className={`cursor-pointer rounded-[var(--radius-tag)] border px-3 py-1 text-[14px] transition ${
                 interp === 'textbook'
                   ? 'border-[var(--accent-gold)] bg-[var(--gold-veil)] font-medium text-[var(--accent-gold-light)]'
@@ -241,7 +303,10 @@ export default function HawthorneExperimentScene({
             <button
               type="button"
               data-testid="hawthorne-interp-reanalysis"
-              onClick={() => setInterp('reanalysis')}
+              onClick={() => {
+                setInterp('reanalysis');
+                setRenderTrigger((n) => n + 1);
+              }}
               className={`cursor-pointer rounded-[var(--radius-tag)] border px-3 py-1 text-[14px] transition ${
                 interp === 'reanalysis'
                   ? 'border-[var(--accent-gold)] bg-[var(--gold-veil)] font-medium text-[var(--accent-gold-light)]'
@@ -261,11 +326,11 @@ export default function HawthorneExperimentScene({
               : `【学术再检验（Levitt & List, 2011; Parsons, 1974）】重新检索原始周报后发现：许多灯泡更换正好在周日执行，工人周一恢复工作天然高于周末前，季节日照与计件绩效反馈混杂严重；${preset.reanalysisNote}`}
           </p>
 
-          <svg viewBox="0 0 300 84" className="mt-3 h-20 w-full">
-            <line x1="20" y1="68" x2="280" y2="68" stroke="#E8C47A" strokeOpacity="0.3" />
+          <svg viewBox="0 0 320 92" className="mt-3 h-24 w-full">
+            <line x1="20" y1="74" x2="300" y2="74" stroke="#E8C47A" strokeOpacity="0.3" />
             {interp === 'textbook' ? (
               <path
-                d="M 24 44 L 88 38 L 152 34 L 216 30 L 272 28"
+                d="M 24 48 L 92 42 L 160 36 L 228 32 L 292 29"
                 fill="none"
                 stroke="#D9A441"
                 strokeWidth="2.4"
@@ -273,13 +338,13 @@ export default function HawthorneExperimentScene({
             ) : (
               <>
                 <path
-                  d="M 24 48 L 62 32 L 88 46 L 126 30 L 152 45 L 194 28 L 236 44 L 272 29"
+                  d="M 24 52 L 66 36 L 94 50 L 136 33 L 166 49 L 210 31 L 254 48 L 292 32"
                   fill="none"
-                  stroke="#8FE0DC"
-                  strokeWidth="2"
+                  stroke="#E8C47A"
+                  strokeWidth="2.2"
                 />
-                <text x="150" y="18" textAnchor="middle" fill="#8FE0DC" fontSize="10">
-                  周期波动：周日换灯 / 周一复工自然周期混杂
+                <text x="160" y="18" textAnchor="middle" fill="#F2DCA8" fontSize="14">
+                  周期波动：周日换灯 / 周一复工混杂
                 </text>
               </>
             )}

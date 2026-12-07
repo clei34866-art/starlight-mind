@@ -110,6 +110,15 @@ def set_pivot(obj: bpy.types.Object, world_pivot: tuple[float, float, float]) ->
     obj.location = pv
 
 
+def parent_keep_world(child: bpy.types.Object, parent: bpy.types.Object) -> None:
+    """Attach `child` under `parent` AFTER `set_pivot(parent, ...)` while preserving exact world pose."""
+    bpy.context.view_layer.update()
+    mw = child.matrix_world.copy()
+    child.parent = parent
+    child.matrix_parent_inverse = parent.matrix_world.inverted()
+    child.matrix_world = mw
+
+
 def make_box(
     name: str,
     size: tuple[float, float, float],

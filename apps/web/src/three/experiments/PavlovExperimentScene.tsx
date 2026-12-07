@@ -1,38 +1,25 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { COPPERPLATE_DEFAULTS, setCopperplateHighlight } from '../copperplate/copperplateShader';
+import {
+  COPPERPLATE_DEFAULTS,
+  setCopperplateEmissive,
+  setCopperplateHighlight,
+} from '../copperplate/copperplateShader';
 import {
   CopperplateViewport,
   type CopperplateSceneHooks,
   type CopperplateSceneSetupContext,
 } from '../copperplate/CopperplateViewport';
-import {
-  createEngravedMesh,
-  createSilhouettePlane,
-  tagPart,
-} from '../copperplate/copperplateHelpers';
+import { loadCopperplateModel } from '../copperplate/loadCopperplateModel';
 import type { ExperimentCommonProps } from './types';
 
 type PavlovPhase = 'acquisition' | 'extinction' | 'recovery';
 
-// Flat canine profile cutout points (STRICTLY NO 3D animal mesh)
-const CANINE_SILHOUETTE_PTS: Array<[number, number]> = [
-  [-0.75, 0.0],
-  [-0.72, 0.55],
-  [-0.5, 0.62],
-  [0.25, 0.68],
-  [0.52, 0.92],
-  [0.64, 1.06],
-  [0.72, 0.92],
-  [0.95, 0.86],
-  [0.95, 0.72],
-  [0.68, 0.68],
-  [0.58, 0.0],
-  [0.44, 0.0],
-  [0.44, 0.42],
-  [-0.44, 0.42],
-  [-0.48, 0.0],
-];
+const STAGE_BANNER: Record<PavlovPhase, string> = {
+  acquisition: 'CS 节拍器 + US 食盘旋入配对 → 建立唾液条件反射',
+  extinction: '撤除 US 食盘 · 仅呈 CS 节拍器 → 条件反应逐步消退',
+  recovery: '静息后无 US 复呈 CS → 短暂自发恢复现象',
+};
 
 export default function PavlovExperimentScene({
   webglAvailable,
@@ -60,133 +47,159 @@ export default function PavlovExperimentScene({
   sceneStateRef.current.pairings = pairings;
   sceneStateRef.current.crStrength = crStrength;
 
-  const setupScene = useCallback(({ scene }: CopperplateSceneSetupContext): CopperplateSceneHooks => {
-    // Harness Table & Stand
-    const table = createEngravedMesh(new THREE.BoxGeometry(3.4, 0.14, 1.8), 'sea', {
-      partId: 'bench',
-      toneBias: -0.06,
-    });
-    table.position.set(0, -0.58, 0);
-    scene.add(table);
+  const setupScene = useCallback(
+    ({ scene, requestRender }: CopperplateSceneSetupContext): CopperplateSceneHooks => {
+      let disposed = false;
+      let loadedDispose: (() => void) | null = null;
 
-    for (const [fx, fz] of [
-      [-1.1, 0.58],
-      [-1.1, -0.58],
-      [0.6, 0.58],
-    ]) {
-      const post = createEngravedMesh(new THREE.CylinderGeometry(0.04, 0.04, 1.35, 8), 'sea', {
-        partId: 'bench',
-        toneBias: 0.08,
-        addEdges: false,
+      let pendulum: THREE.Object3D | undefined;
+      let foodArm: THREE.Object3D | undefined;
+      let dropBead: THREE.Object3D | undefined;
+      let fluidCol: THREE.Object3D | undefined;
+      let kymoDrum: THREE.Object3D | undefined;
+      let kymoStylus: THREE.Object3D | undefined;
+
+      // Dynamic acoustic CS wave rings emitting from the metronome
+      const soundWaves: Array<{ mesh: THREE.Mesh; phase: number }> = [];
+      for (let i = 0; i < 3; i += 1) {
+        const ringGeo = new THREE.RingGeometry(0.08, 0.102, 36);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: '#F2DCA8',
+          transparent: true,
+          opacity: 0.0,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.position.set(-1.11, 1.16, 0.48);
+        ring.rotation.x = Math.PI / 2 - 0.35;
+        scene.add(ring);
+        soundWaves.push({ mesh: ring, phase: i / 3 });
+      }
+
+      // Live glowing 3D ink-trace curve attached to kymograph drum once loaded
+      const traceCount = 48;
+      const tracePositions = new Float32Array(traceCount * 3);
+      const traceGeo = new THREE.BufferGeometry();
+      traceGeo.setAttribute('position', new THREE.BufferAttribute(tracePositions, 3));
+      const traceMat = new THREE.LineBasicMaterial({
+        color: '#F2DCA8',
+        transparent: true,
+        opacity: 0.9,
       });
-      post.position.set(fx, 0.12, fz);
-      scene.add(post);
-    }
+      const kymoTrace = new THREE.Line(traceGeo, traceMat);
 
-    // Top crossbeam over harness
-    const beam = createEngravedMesh(new THREE.BoxGeometry(2.1, 0.06, 0.08), 'sea', {
-      partId: 'bench',
-      toneBias: 0.12,
-    });
-    beam.position.set(-0.25, 0.82, 0);
-    scene.add(beam);
+      void loadCopperplateModel('/models/exp-pavlov.glb', 'sea')
+        .then((res) => {
+          if (disposed) {
+            res.dispose();
+            return;
+          }
+          loadedDispose = res.dispose;
+          scene.add(res.root);
 
-    // Flat luminous canine silhouette (STRICTLY NO 3D animal mesh)
-    const canineSil = createSilhouettePlane(CANINE_SILHOUETTE_PTS, 'sea', 'subject', '#8FE0DC');
-    canineSil.position.set(-0.25, -0.5, 0);
-    scene.add(canineSil);
+          pendulum = res.byName.get('anim_metronome_pendulum');
+          foodArm = res.byName.get('anim_food_arm');
+          dropBead = res.byName.get('anim_drop_bead_noedge');
+          fluidCol = res.byName.get('anim_fluid_column_noedge');
+          kymoDrum = res.byName.get('anim_kymograph_drum');
+          kymoStylus = res.byName.get('anim_kymograph_stylus');
 
-    // Glass-style Salivary Tube + Fistula Collector + Rising Column
-    const fistulaTube = createEngravedMesh(
-      new THREE.CylinderGeometry(0.045, 0.045, 0.72, 12),
-      'sea',
-      { partId: 'saliva-tube', toneBias: 0.2 },
-    );
-    fistulaTube.position.set(0.74, -0.18, 0.14);
-    fistulaTube.rotation.z = 0.32;
-    scene.add(fistulaTube);
+          if (kymoDrum) {
+            kymoDrum.add(kymoTrace);
+          }
 
-    // Mechanical Drop Counter / Kymograph beside stand
-    const kymoBase = createEngravedMesh(new THREE.BoxGeometry(0.75, 0.25, 0.65), 'sea', {
-      partId: 'drop-counter',
-      toneBias: 0.02,
-    });
-    kymoBase.position.set(1.18, -0.38, 0.15);
-    const kymoDrum = createEngravedMesh(
-      new THREE.CylinderGeometry(0.24, 0.24, 0.52, 20),
-      'sea',
-      { partId: 'drop-counter', toneBias: 0.22, emissiveBoost: 0.14 },
-    );
-    kymoDrum.position.set(1.18, 0.02, 0.15);
-    scene.add(kymoBase, kymoDrum);
+          requestRender();
+        })
+        .catch(() => {
+          // Errors surface through failed network monitoring if asset is missing
+        });
 
-    const dropBead = createEngravedMesh(new THREE.SphereGeometry(0.045, 10, 8), 'sea', {
-      partId: 'drop-counter',
-      toneBias: 0.34,
-      emissiveBoost: 0.28,
-      addEdges: false,
-    });
-    dropBead.position.set(0.92, 0.08, 0.14);
-    scene.add(dropBead);
+      return {
+        update: (dt, elapsed) => {
+          const st = sceneStateRef.current;
+          st.trialPulse = Math.max(0, st.trialPulse - dt * 1.4);
+          const crFrac = st.crStrength / 100;
 
-    // CS Metronome on table right
-    const metroBody = createEngravedMesh(
-      new THREE.CylinderGeometry(0.08, 0.22, 0.62, 4),
-      'sea',
-      { partId: 'metronome', toneBias: 0.12 },
-    );
-    metroBody.position.set(-1.32, -0.2, 0.42);
-    metroBody.rotation.y = Math.PI / 4;
-    const pendulumPivot = new THREE.Group();
-    pendulumPivot.position.set(-1.32, -0.4, 0.56);
-    const wand = createEngravedMesh(new THREE.BoxGeometry(0.03, 0.64, 0.025), 'sea', {
-      partId: 'metronome',
-      toneBias: 0.28,
-      emissiveBoost: 0.22,
-    });
-    wand.position.set(0, 0.32, 0);
-    pendulumPivot.add(wand);
-    scene.add(metroBody, pendulumPivot);
+          // 1. CS Metronome swing + acoustic waves
+          const beatFreq = st.trialPulse > 0.05 ? 9.2 : 4.2;
+          const swing = Math.sin(elapsed * beatFreq);
+          if (pendulum) {
+            pendulum.rotation.z = swing * 0.34;
+          }
 
-    // US Food Powder Dish
-    const dish = createEngravedMesh(new THREE.CylinderGeometry(0.24, 0.18, 0.14, 16), 'sea', {
-      partId: 'food-dish',
-      toneBias: 0.24,
-      emissiveBoost: 0.18,
-    });
-    dish.position.set(0.84, -0.44, -0.35);
-    scene.add(dish);
-    tagPart(dish, 'food-dish');
+          const csStrength = st.trialPulse > 0.05 ? 1.0 : 0.65;
+          for (const w of soundWaves) {
+            w.phase = (w.phase + dt * (0.55 + st.trialPulse * 0.7)) % 1;
+            const sc = 0.6 + w.phase * 4.2;
+            w.mesh.scale.setScalar(sc);
+            (w.mesh.material as THREE.MeshBasicMaterial).opacity =
+              (1 - w.phase) * 0.42 * csStrength;
+          }
 
-    return {
-      update: (dt, elapsed) => {
-        const st = sceneStateRef.current;
-        st.trialPulse = Math.max(0, st.trialPulse - dt * 1.4);
+          // 2. US Mechanical Swivel Food Bowl: swings forward only in Acquisition
+          if (foodArm) {
+            const targetRot = st.phase === 'acquisition' ? 0.0 : -1.35;
+            foodArm.rotation.y += (targetRot - foodArm.rotation.y) * Math.min(1, dt * 5.2);
+            setCopperplateHighlight(foodArm, st.phase === 'acquisition' || st.trialPulse > 0.2);
+          }
 
-        const beatFreq = st.trialPulse > 0.05 ? 9.0 : 4.2;
-        pendulumPivot.rotation.z = Math.sin(elapsed * beatFreq) * 0.42;
+          // 3. CR Salivary Drop & Rising Fluid Column inside graduated glass cylinder
+          const dropSpeed = 0.55 + crFrac * 1.9;
+          const tSafe = Math.max(0, elapsed);
+          const dropPhase = (((tSafe * dropSpeed) % 1) + 1) % 1;
+          if (dropBead) {
+            dropBead.position.y = 1.24 - dropPhase * 0.41;
+            const vis = st.crStrength > 10 ? 0.95 : 0.01;
+            dropBead.scale.set(vis, vis * (1.0 + dropPhase * 0.35), vis);
+            setCopperplateEmissive(dropBead, 0.3 + crFrac * 0.8 + st.trialPulse * 0.5);
+          }
+          if (fluidCol) {
+            const targetScaleY = Math.max(0.08, crFrac);
+            fluidCol.scale.y += (targetScaleY - fluidCol.scale.y) * Math.min(1, dt * 6);
+            setCopperplateEmissive(fluidCol, 0.16 + crFrac * 0.48);
+          }
 
-        kymoDrum.rotation.y += dt * (0.35 + (st.crStrength / 100) * 0.55);
-
-        // Animated saliva drop proportional to CR strength
-        const speed = 0.8 + (st.crStrength / 100) * 1.8;
-        const dropPhase = (elapsed * speed) % 1;
-        dropBead.position.y = 0.05 - dropPhase * 0.38;
-        dropBead.scale.setScalar(st.crStrength > 12 ? 0.85 : 0.05);
-
-        setCopperplateHighlight(dish, st.phase === 'acquisition' || st.trialPulse > 0.2);
-      },
-      onHoverPart: () => {},
-      onClickPart: () => {},
-    };
-  }, []);
-
-  const viewportParams = useMemo(
-    () => ({ ...COPPERPLATE_DEFAULTS, bloomStrength: 0.34 }),
+          // 4. Kymograph drum rotation, stylus deflection & live inscribed 3D spiral curve
+          if (kymoDrum) {
+            kymoDrum.rotation.y += dt * (0.4 + crFrac * 0.65);
+            const posAttr = traceGeo.getAttribute('position') as THREE.BufferAttribute;
+            for (let i = 0; i < traceCount; i += 1) {
+              const frac = i / (traceCount - 1);
+              const ang = frac * Math.PI * 1.85;
+              const spike = Math.pow(Math.max(0, Math.sin(ang * 4 - elapsed * 2.2)), 4);
+              const yOff = 0.25 + (spike - 0.3) * (0.015 + crFrac * 0.065);
+              posAttr.setXYZ(i, Math.cos(ang) * 0.194, yOff, Math.sin(ang) * 0.194);
+            }
+            posAttr.needsUpdate = true;
+          }
+          if (kymoStylus) {
+            const wiggle = Math.sin(elapsed * 8.0) * (0.015 + crFrac * 0.055);
+            kymoStylus.rotation.z = wiggle;
+          }
+        },
+        onHoverPart: () => {},
+        onClickPart: () => {},
+        dispose: () => {
+          disposed = true;
+          loadedDispose?.();
+          for (const w of soundWaves) {
+            w.mesh.geometry.dispose();
+            (w.mesh.material as THREE.Material).dispose();
+          }
+          traceGeo.dispose();
+          traceMat.dispose();
+        },
+      };
+    },
     [],
   );
 
-  // Build SVG conditioning curve path across 20 trials
+  const viewportParams = useMemo(
+    () => ({ ...COPPERPLATE_DEFAULTS, bloomStrength: 0.36 }),
+    [],
+  );
+
   const curveSvgPath = useMemo(() => {
     const pts: string[] = [];
     for (let i = 0; i <= 20; i += 1) {
@@ -208,12 +221,12 @@ export default function PavlovExperimentScene({
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <div className="lg:col-span-7">
         {webglAvailable ? (
-          <div className="relative h-[400px] w-full overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] md:h-[440px]">
+          <div className="relative h-[430px] w-full overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] md:h-[470px]">
             <CopperplateViewport
               world="sea"
               params={viewportParams}
-              cameraPosition={[3.6, 2.0, 4.1]}
-              cameraTarget={[0.05, -0.05, 0]}
+              cameraPosition={[3.25, 2.05, 3.65]}
+              cameraTarget={[0.02, 0.78, 0.02]}
               renderTrigger={renderTrigger}
               ariaLabel="巴甫洛夫经典条件反射实验 3D 复原装置"
               testId="classic-exp-viewport"
@@ -222,10 +235,13 @@ export default function PavlovExperimentScene({
               onWebGLUnavailable={onWebGLUnavailable}
             />
             {fps !== null && (
-              <span className="num absolute right-3 top-3 rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80 px-2.5 py-0.5 text-[14px] text-[var(--accent-gold-light)]">
+              <span className="num absolute right-3 top-3 rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 px-2.5 py-0.5 text-[14px] text-[var(--accent-gold-light)]">
                 {fps} FPS
               </span>
             )}
+            <div className="pointer-events-none absolute bottom-3 left-3 rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 px-3 py-1 text-[14px] text-[var(--accent-gold-light)]">
+              {STAGE_BANNER[phase]}
+            </div>
           </div>
         ) : (
           <div
@@ -236,11 +252,11 @@ export default function PavlovExperimentScene({
               当前设备不支持 3D，已切换为 2D 实验仪示意图
             </div>
             <svg viewBox="0 0 360 180" className="mx-auto h-44 w-full max-w-[380px]">
-              <rect x="48" y="130" width="260" height="10" fill="#10363D" stroke="#D9A441" />
+              <rect x="48" y="130" width="260" height="10" fill="#062029" stroke="#D9A441" />
               <line x1="90" y1="60" x2="90" y2="130" stroke="#E8C47A" strokeWidth="2" />
-              <rect x="135" y="75" width="90" height="55" rx="6" fill="none" stroke="#8FE0DC" />
+              <rect x="135" y="75" width="90" height="55" rx="6" fill="none" stroke="#E8C47A" />
               <circle cx="275" cy="95" r="20" fill="#0B3D44" stroke="#E8C47A" />
-              <text x="180" y="106" textAnchor="middle" fill="#F2DCA8" fontSize="12">
+              <text x="180" y="108" textAnchor="middle" fill="#F2DCA8" fontSize="14">
                 CR 条件反应强度：{crStrength}%
               </text>
             </svg>

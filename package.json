@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "sync:art": "node scripts/sync-art-pack.mjs && node scripts/generate-og-cards.mjs",
+    "build:models": "node scripts/build-blender-models.mjs",
     "process:media": "node scripts/process-wallpapers.mjs",
     "validate:content": "npm run sync:art && npm run build --workspace=@starlight/schema && node scripts/validate-content.mjs",
     "dev": "npm run validate:content && npm run dev --workspace=@starlight/web",

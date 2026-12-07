@@ -170,9 +170,10 @@ void main() {
 
   // Crisp silhouette & crease contour detection
   float ndotv = clamp(abs(dot(Nv, V)), 0.0, 1.0);
-  float fresnel = pow(1.0 - ndotv, 2.6);
+  float fresnelExp = (uRole < 1.5) ? 4.4 : 2.6;
+  float fresnel = pow(1.0 - ndotv, fresnelExp);
   float normalEdge = clamp(length(fwidth(N)) * 1.9, 0.0, 1.0);
-  float contour = clamp(max(fresnel * 0.95, normalEdge * 0.78) * uOutlineStrength, 0.0, 1.0);
+  float contour = clamp(max(fresnel * 0.92, normalEdge * 0.82) * uOutlineStrength, 0.0, 1.0);
 
   vec3 col = uBgDeep;
   float alpha = uOpacity;
@@ -180,11 +181,11 @@ void main() {
   int role = int(uRole + 0.5);
 
   if (role == 6) {
-    // Silhouette: sleek pitch-dark matte figure with razor-sharp gold contour
-    col = uBgDeep * 0.72;
-    float edgeGlow = pow(1.0 - ndotv, 3.2);
-    col = mix(col, uGoldLight * 0.95 * uGoldBrightness, clamp(edgeGlow * 0.85, 0.0, 1.0));
-    col += uGoldBright * uHighlight * (0.14 + 0.45 * edgeGlow);
+    // Silhouette: sleek pitch-dark matte figure with crisp etched antique-gold contour
+    col = uBgDeep * 0.65;
+    float edgeGlow = pow(1.0 - ndotv, 2.2) + normalEdge * 0.35;
+    col = mix(col, uGoldLight * uGoldBrightness, clamp(edgeGlow * 0.92, 0.0, 1.0));
+    col += uGoldBright * uHighlight * (0.14 + 0.45 * clamp(edgeGlow, 0.0, 1.0));
   } else if (role == 3) {
     // Glass: translucent dark crystal body + luminous Fresnel rim & specular glint
     float rim = clamp(pow(1.0 - ndotv, 1.9) * 1.25 + normalEdge * 0.4, 0.0, 1.0);

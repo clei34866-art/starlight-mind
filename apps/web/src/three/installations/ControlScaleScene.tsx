@@ -2,14 +2,19 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import {
   COPPERPLATE_DEFAULTS,
+  createCopperplateMaterial,
+  setCopperplateDim,
   setCopperplateHighlight,
+  setCopperplateSignalColor,
 } from '../copperplate/copperplateShader';
 import {
   CopperplateViewport,
   type CopperplateSceneHooks,
   type CopperplateSceneSetupContext,
+  type SpatialAnnotation,
 } from '../copperplate/CopperplateViewport';
-import { createEngravedMesh, tagPart } from '../copperplate/copperplateHelpers';
+import { loadCopperplateModel } from '../copperplate/loadCopperplateModel';
+import { experimentSfx } from '../experiments/soundFx';
 import { InstallationFrame } from './InstallationFrame';
 import type {
   InstallationCommonProps,
@@ -107,8 +112,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '控制二分法（可控域）',
     explanation: '判断、意愿、欲望与厌恶归于自身心智之内——《手册》第 1 章称其本质自由、无人可夺。',
     nodeSlug: 'dichotomy-of-control',
-    cameraPos: [-3.2, 2.5, 4.0],
-    cameraTarget: [-1.15, 0.3, 0],
+    cameraPos: [-2.25, 1.95, 2.85],
+    cameraTarget: [-0.88, 1.05, 0.0],
   },
   {
     id: 'pan-outside',
@@ -116,8 +121,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '外境与可取无差别物',
     explanation: '身体、财产、名声与外部结果受制于他人与偶然；视为可控便生焦虑，学会悬置便得解放。',
     nodeSlug: 'preferred-indifferents',
-    cameraPos: [3.2, 2.5, 4.0],
-    cameraTarget: [1.15, 0.3, 0],
+    cameraPos: [2.25, 1.95, 2.85],
+    cameraTarget: [0.88, 1.05, 0.0],
   },
   {
     id: 'balance-beam',
@@ -125,8 +130,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '宁静无扰（Apatheia）',
     explanation: '天平在辨别清「在我 / 不在我」边界后重回平稳，恰如斯多葛学派不被非理性激情颠簸的内心状态。',
     nodeSlug: 'apatheia',
-    cameraPos: [0.3, 2.8, 4.6],
-    cameraTarget: [0, 0.75, 0],
+    cameraPos: [0.55, 2.15, 4.15],
+    cameraTarget: [0.0, 1.15, 0.0],
   },
   {
     id: 'column-base',
@@ -134,8 +139,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '爱比克泰德与彩绘廊传统',
     explanation: '带沟槽的多立克石柱呼应雅典彩绘廊（Stoa Poikile）与斯多葛徽章，支撑整座理性的衡量器械。',
     nodeSlug: 'epictetus',
-    cameraPos: [3.4, 1.1, 4.2],
-    cameraTarget: [0, -0.75, 0],
+    cameraPos: [2.55, 1.35, 3.15],
+    cameraTarget: [0.0, 0.72, 0.0],
   },
   {
     id: 'enchiridion-tablet',
@@ -143,8 +148,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '《手册》第一章纲领',
     explanation: '门生阿里安记录的《手册》开篇第一句便立下整座装置的分类原则：「世上事物分两类……」',
     nodeSlug: 'enchiridion',
-    cameraPos: [2.4, 1.5, 3.8],
-    cameraTarget: [0.6, -1.05, 0.75],
+    cameraPos: [1.85, 1.12, 2.45],
+    cameraTarget: [0.76, 0.28, 0.68],
   },
 ];
 
@@ -153,35 +158,44 @@ const TOUR_STOPS: TourStop[] = [
     title: '多立克石柱与雅典彩绘廊底座',
     narration: '天平稳坐于带沟槽的多立克石柱上，呼应斯多葛在雅典长廊公开辩难、锤炼稳固心性的传统。',
     partId: 'column-base',
-    cameraPos: [4.0, 1.5, 5.2],
-    cameraTarget: [0, 0.1, 0],
+    cameraPos: [2.55, 1.35, 3.15],
+    cameraTarget: [0.0, 0.72, 0.0],
     durationSec: 9,
   },
   {
     title: '左盘：完全在我掌控的心智行为',
     narration: '把判断、意愿与自身行动放入左盘——无论外界风雨，没有人能强迫你认同错误判断。',
     partId: 'pan-within',
-    cameraPos: [-3.2, 2.5, 4.0],
-    cameraTarget: [-1.15, 0.3, 0],
+    cameraPos: [-2.25, 1.95, 2.85],
+    cameraTarget: [-0.88, 1.05, 0.0],
     durationSec: 9,
   },
   {
     title: '右盘：受制于外境的结果与名声',
     narration: '财产、健康、他人评价都落在右盘；把心平静置于右盘，必然随外部起伏震荡。',
     partId: 'pan-outside',
-    cameraPos: [3.2, 2.5, 4.0],
-    cameraTarget: [1.15, 0.3, 0],
+    cameraPos: [2.25, 1.95, 2.85],
+    cameraTarget: [0.88, 1.05, 0.0],
     durationSec: 9,
   },
   {
     title: '衡杆回平：《手册》第一章的清醒',
     narration: '分清两盘边界之后，衡杆不再因误把外物当作自身所有而剧烈倾斜——这就是 Apatheia。',
     partId: 'balance-beam',
-    cameraPos: [0.3, 2.8, 4.6],
-    cameraTarget: [0, 0.75, 0],
+    cameraPos: [0.55, 2.15, 4.15],
+    cameraTarget: [0.0, 1.15, 0.0],
     durationSec: 9,
   },
 ];
+
+function tagObjectTree(obj: THREE.Object3D, partId: string, buckets: Map<string, THREE.Object3D[]>) {
+  obj.traverse((child) => {
+    child.userData.partId = partId;
+  });
+  const arr = buckets.get(partId) ?? [];
+  arr.push(obj);
+  buckets.set(partId, arr);
+}
 
 export default function ControlScaleScene({
   ism,
@@ -198,11 +212,13 @@ export default function ControlScaleScene({
   });
   const [selectedCardId, setSelectedCardId] = useState<string>('c3');
   const [activePartId, setActivePartId] = useState<string | null>('balance-beam');
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [cameraResetNonce, setCameraResetNonce] = useState(0);
   const [fps, setFps] = useState<number | null>(null);
   const [renderTrigger, setRenderTrigger] = useState(0);
   const [teachingNote, setTeachingNote] = useState<TeachingNote>({
     title: '控制二分天平 ·《手册》第一章练习',
-    body: '把下面 12 张生活事件卡拖入或点击放入左盘「在我」与右盘「不在我」，观察石制天平倾斜并对照爱比克泰德原典判断。',
+    body: '把下面 12 张生活事件卡拖入或点击放入左盘「在我」与右盘「不在我」，观察多立克石柱天平倾斜并对照爱比克泰德原典判断。',
     nodeSlug: 'dichotomy-of-control',
   });
 
@@ -215,12 +231,14 @@ export default function ControlScaleScene({
     [placed],
   );
 
+  const soundEnabledRef = useRef(false);
+  soundEnabledRef.current = soundEnabled;
+
   const sceneStateRef = useRef({
     exploded: false,
     leftCount: 1,
     rightCount: 1,
     activePartId: 'balance-beam' as string | null,
-    pendingFlyTo: null as { pos: [number, number, number]; target: [number, number, number] } | null,
   });
 
   sceneStateRef.current.exploded = exploded;
@@ -237,12 +255,17 @@ export default function ControlScaleScene({
     setPlaced((prev) => ({ ...prev, [cardId]: side }));
     setActivePartId(side === 'within' ? 'pan-within' : 'pan-outside');
     const isCorrect = card.correctSide === side;
+    experimentSfx.coinBalance(soundEnabledRef.current, isCorrect);
     const prefix = isCorrect
-      ? '归类吻合《手册》第一章：'
-      : `请再辨析（原典更偏向${card.correctSide === 'within' ? '「在我」' : '「不在我」'}）：`;
+      ? side === 'within'
+        ? '【判断准确 · 归入可控域】'
+        : '【判断准确 · 悬置外物】'
+      : side === 'within'
+        ? '【注意边界 · 误把外物揽入自身控制】'
+        : '【注意边界 · 忽略了可自主调整的内部态度】';
     setTeachingNote({
       title: `${card.title}`,
-      body: `${prefix}${card.enchiridionNote}`,
+      body: `${prefix} ${card.enchiridionNote}`,
       nodeSlug: side === 'within' ? 'dichotomy-of-control' : 'preferred-indifferents',
     });
 
@@ -261,7 +284,6 @@ export default function ControlScaleScene({
         body: part.explanation,
         nodeSlug: part.nodeSlug,
       });
-      sceneStateRef.current.pendingFlyTo = { pos: part.cameraPos, target: part.cameraTarget };
       if (openDrawer) onOpenNodeSlug(part.nodeSlug);
       setRenderTrigger((k) => k + 1);
     },
@@ -277,179 +299,192 @@ export default function ControlScaleScene({
       body: stop.narration,
       nodeSlug: part?.nodeSlug ?? 'dichotomy-of-control',
     });
-    sceneStateRef.current.pendingFlyTo = { pos: stop.cameraPos, target: stop.cameraTarget };
+    setRenderTrigger((k) => k + 1);
   }, []);
 
   const setupScene = useCallback(
-    ({ scene, flyTo }: CopperplateSceneSetupContext): CopperplateSceneHooks => {
-    const partGroups = new Map<string, THREE.Object3D[]>();
-    const reg = (id: string, obj: THREE.Object3D) => {
-      tagPart(obj, id);
-      const arr = partGroups.get(id) ?? [];
-      arr.push(obj);
-      partGroups.set(id, arr);
-    };
+    ({ scene, requestRender }: CopperplateSceneSetupContext): CopperplateSceneHooks => {
+      let disposed = false;
+      let loadedDispose: (() => void) | null = null;
+      const partGroups = new Map<string, THREE.Object3D[]>();
+      const stageObjs: THREE.Object3D[] = [];
 
-    // Fluted Doric Stone Column Base
-    const colGroup = new THREE.Group();
-    const plinth = createEngravedMesh(new THREE.BoxGeometry(1.65, 0.24, 1.65), copperplateWorld, {
-      partId: 'column-base',
-      toneBias: -0.06,
-    });
-    plinth.position.set(0, -1.25, 0);
-    const shaft = createEngravedMesh(
-      new THREE.CylinderGeometry(0.32, 0.38, 1.55, 16),
-      copperplateWorld,
-      { partId: 'column-base', toneBias: 0.05 },
-    );
-    shaft.position.set(0, -0.36, 0);
-    const capital = createEngravedMesh(new THREE.BoxGeometry(0.86, 0.18, 0.86), copperplateWorld, {
-      partId: 'column-base',
-      toneBias: 0.1,
-    });
-    capital.position.set(0, 0.48, 0);
-    colGroup.add(plinth, shaft, capital);
-    scene.add(colGroup);
-    reg('column-base', colGroup);
+      let beam: THREE.Object3D | undefined;
+      let leftPan: THREE.Object3D | undefined;
+      let rightPan: THREE.Object3D | undefined;
+      let pointerMesh: THREE.Object3D | undefined;
 
-    // Enchiridion Tablet beside column base
-    const tablet = createEngravedMesh(new THREE.BoxGeometry(0.66, 0.82, 0.1), copperplateWorld, {
-      partId: 'enchiridion-tablet',
-      toneBias: 0.16,
-      emissiveBoost: 0.14,
-    });
-    tablet.position.set(0.75, -0.82, 0.72);
-    tablet.rotation.set(-0.24, -0.35, 0);
-    scene.add(tablet);
-    reg('enchiridion-tablet', tablet);
+      const coinGeo = new THREE.CylinderGeometry(0.105, 0.105, 0.028, 18);
+      const withinCoinMat = createCopperplateMaterial({
+        world: copperplateWorld,
+        role: 'emissive',
+        toneBias: 0.0,
+        emissiveBoost: 0.18,
+      });
+      const outsideCoinMat = createCopperplateMaterial({
+        world: copperplateWorld,
+        role: 'brass',
+        toneBias: 0.1,
+        emissiveBoost: 0.25,
+      });
+      setCopperplateSignalColor(new THREE.Mesh(coinGeo, withinCoinMat), '#9DE2DC');
 
-    // Balance Pillar Spine + Tilting Beam
-    const spine = createEngravedMesh(
-      new THREE.CylinderGeometry(0.08, 0.11, 0.85, 12),
-      copperplateWorld,
-      { partId: 'balance-beam', toneBias: 0.12 },
-    );
-    spine.position.set(0, 0.92, 0);
-    scene.add(spine);
-    reg('balance-beam', spine);
+      const leftTokens: THREE.Mesh[] = [];
+      const rightTokens: THREE.Mesh[] = [];
+      for (let i = 0; i < 12; i += 1) {
+        const ang = i * 1.45;
+        const rad = i === 0 ? 0 : 0.14;
+        const ox = Math.cos(ang) * rad;
+        const oz = Math.sin(ang) * rad;
+        const layerY = -0.76 + Math.floor(i / 4) * 0.032;
 
-    const beamPivot = new THREE.Group();
-    beamPivot.position.set(0, 1.32, 0);
-    const beamBar = createEngravedMesh(new THREE.BoxGeometry(2.75, 0.1, 0.14), copperplateWorld, {
-      partId: 'balance-beam',
-      toneBias: 0.22,
-      emissiveBoost: 0.15,
-    });
-    const fulcrumCap = createEngravedMesh(
-      new THREE.OctahedronGeometry(0.16, 0),
-      copperplateWorld,
-      { partId: 'balance-beam', toneBias: 0.28 },
-    );
-    beamPivot.add(beamBar, fulcrumCap);
-    scene.add(beamPivot);
-    reg('balance-beam', beamPivot);
+        const lt = new THREE.Mesh(coinGeo, withinCoinMat);
+        lt.position.set(ox, layerY, oz);
+        lt.userData.partId = 'pan-within';
+        leftTokens.push(lt);
 
-    // Helper for left/right pan assemblies
-    const createPanAssembly = (xSign: -1 | 1, partId: string) => {
-      const hanger = new THREE.Group();
-      hanger.position.set(xSign * 1.25, 0, 0);
-
-      for (const zOff of [-0.18, 0.18]) {
-        const rod = createEngravedMesh(
-          new THREE.CylinderGeometry(0.015, 0.015, 0.85, 6),
-          copperplateWorld,
-          { partId, toneBias: 0.15, addEdges: false },
-        );
-        rod.position.set(0, -0.42, zOff);
-        hanger.add(rod);
+        const rt = new THREE.Mesh(coinGeo, outsideCoinMat);
+        rt.position.set(ox, layerY, oz);
+        rt.userData.partId = 'pan-outside';
+        rightTokens.push(rt);
       }
 
-      const dish = createEngravedMesh(
-        new THREE.CylinderGeometry(0.54, 0.36, 0.12, 20),
-        copperplateWorld,
-        { partId, toneBias: 0.2, emissiveBoost: 0.14 },
-      );
-      dish.position.set(0, -0.85, 0);
-      hanger.add(dish);
-
-      // Up to 6 stacked weight tokens representing dropped event cards
-      const tokens: THREE.Mesh[] = [];
-      for (let i = 0; i < 6; i += 1) {
-        const tok = createEngravedMesh(
-          new THREE.BoxGeometry(0.32, 0.09, 0.24),
-          copperplateWorld,
-          { partId, toneBias: 0.28, emissiveBoost: 0.2 },
-        );
-        const col = i % 2 === 0 ? -0.14 : 0.14;
-        const row = Math.floor(i / 2);
-        tok.position.set(col, -0.74 + row * 0.11, (i % 3 - 1) * 0.08);
-        tok.visible = false;
-        hanger.add(tok);
-        tokens.push(tok);
-      }
-
-      beamPivot.add(hanger);
-      reg(partId, hanger);
-      return { hanger, tokens };
-    };
-
-    const leftPan = createPanAssembly(-1, 'pan-within');
-    const rightPan = createPanAssembly(1, 'pan-outside');
-
-    let explodeT = 0;
-    let currentTilt = 0;
-
-    return {
-      update: (dt) => {
-        const st = sceneStateRef.current;
-        if (st.pendingFlyTo) {
-          flyTo(st.pendingFlyTo.pos, st.pendingFlyTo.target);
-          st.pendingFlyTo = null;
-        }
-
-        const targetExp = st.exploded ? 1 : 0;
-        explodeT += (targetExp - explodeT) * Math.min(1, dt * 6);
-        beamPivot.position.y = 1.32 + explodeT * 0.28;
-        colGroup.position.y = -explodeT * 0.24;
-        tablet.position.x = 0.75 + explodeT * 0.35;
-
-        // Tilt toward heavier side: positive rotation.z lifts right & lowers left
-        const diff = Math.max(-5, Math.min(5, st.leftCount - st.rightCount));
-        const targetTilt = diff * 0.065;
-        currentTilt += (targetTilt - currentTilt) * Math.min(1, dt * 5.5);
-        beamPivot.rotation.z = currentTilt;
-        // Keep pans hanging upright due to gravity
-        leftPan.hanger.rotation.z = -currentTilt;
-        rightPan.hanger.rotation.z = -currentTilt;
-
-        leftPan.tokens.forEach((tok, idx) => {
-          tok.visible = idx < st.leftCount;
-        });
-        rightPan.tokens.forEach((tok, idx) => {
-          tok.visible = idx < st.rightCount;
-        });
-
-        for (const [id, objs] of partGroups.entries()) {
-          const active = st.activePartId === id;
-          for (const o of objs) {
-            setCopperplateHighlight(o, active);
+      void loadCopperplateModel('/models/inst-stoicism.glb', copperplateWorld)
+        .then((res) => {
+          if (disposed) {
+            res.dispose();
+            return;
           }
-        }
+          loadedDispose = res.dispose;
+          scene.add(res.root);
+
+          for (const [pid, list] of res.parts.entries()) {
+            if (pid === 'stage') {
+              stageObjs.push(...list);
+              continue;
+            }
+            partGroups.set(pid, [...list]);
+          }
+
+          beam = res.byName.get('anim_scale_beam');
+          leftPan = res.byName.get('anim_pan_within');
+          rightPan = res.byName.get('anim_pan_outside');
+          pointerMesh = res.byName.get('part_balance-beam__pointer');
+
+          if (beam) tagObjectTree(beam, 'balance-beam', partGroups);
+          if (leftPan) {
+            tagObjectTree(leftPan, 'pan-within', partGroups);
+            leftTokens.forEach((t) => leftPan!.add(t));
+          }
+          if (rightPan) {
+            tagObjectTree(rightPan, 'pan-outside', partGroups);
+            rightTokens.forEach((t) => rightPan!.add(t));
+          }
+
+          requestRender();
+        })
+        .catch(() => {});
+
+      let currentTilt = 0;
+      let explodeT = 0;
+
+      return {
+        update: (dt, elapsed) => {
+          const st = sceneStateRef.current;
+
+          stageObjs.forEach((o) => setCopperplateDim(o, 0.54));
+
+          const targetExp = st.exploded ? 1 : 0;
+          explodeT += (targetExp - explodeT) * Math.min(1, dt * 6);
+          if (beam) {
+            beam.position.y = 1.73 + explodeT * 0.24;
+          }
+
+          // Right-hand rule around +Z: positive alpha lowers LEFT pan (-0.98), raises RIGHT pan (+0.98)
+          const diff = st.leftCount - st.rightCount;
+          const isBalanced = Math.abs(diff) <= 1;
+          const targetTilt = Math.max(-0.22, Math.min(0.22, diff * 0.048));
+          const settleWave = Math.sin(elapsed * 2.2) * 0.004;
+          currentTilt += (targetTilt + settleWave - currentTilt) * Math.min(1, dt * 4.5);
+
+          if (beam) beam.rotation.z = currentTilt;
+          // Counter-rotate pans to hang strictly plumb under gravity
+          if (leftPan) leftPan.rotation.z = -currentTilt;
+          if (rightPan) rightPan.rotation.z = -currentTilt;
+
+          if (pointerMesh) {
+            setCopperplateSignalColor(pointerMesh, isBalanced ? '#9DE2DC' : '#F5C76A');
+          }
+
+          leftTokens.forEach((tok, idx) => {
+            tok.visible = idx < st.leftCount;
+          });
+          rightTokens.forEach((tok, idx) => {
+            tok.visible = idx < st.rightCount;
+          });
+
+          for (const [id, objs] of partGroups.entries()) {
+            const active = st.activePartId === id;
+            for (const o of objs) {
+              setCopperplateHighlight(o, active);
+            }
+          }
+        },
+        onHoverPart: () => {},
+        onClickPart: (partId) => {
+          const part = PARTS.find((p) => p.id === partId);
+          if (!part) return;
+          setActivePartId(partId);
+          setTeachingNote({
+            title: `${part.label} · ${part.concept}`,
+            body: part.explanation,
+            nodeSlug: part.nodeSlug,
+          });
+          callbacksRef.current.onOpenNodeSlug(part.nodeSlug);
+        },
+        dispose: () => {
+          disposed = true;
+          loadedDispose?.();
+          coinGeo.dispose();
+          withinCoinMat.dispose();
+          outsideCoinMat.dispose();
+        },
+      };
+    },
+    [copperplateWorld],
+  );
+
+  const activePart = PARTS.find((p) => p.id === activePartId) ?? PARTS[2];
+  const isBalanced = Math.abs(leftCount - rightCount) <= 1;
+
+  const annotations = useMemo<SpatialAnnotation[]>(() => {
+    return [
+      {
+        id: 'stoic-left',
+        worldPos: [-1.12, 0.94, 0.0],
+        label: `在我之事 · ${leftCount} 项`,
+        sublabel: '判断、意愿与自身态度（可控）',
+        tone: 'cyan',
+        visible: true,
       },
-      onHoverPart: () => {},
-      onClickPart: (partId) => {
-        const part = PARTS.find((p) => p.id === partId);
-        if (!part) return;
-        setActivePartId(partId);
-        setTeachingNote({
-          title: `${part.label} · ${part.concept}`,
-          body: part.explanation,
-          nodeSlug: part.nodeSlug,
-        });
-        callbacksRef.current.onOpenNodeSlug(part.nodeSlug);
+      {
+        id: 'stoic-beam',
+        worldPos: [0.0, 2.12, 0.0],
+        label: isBalanced ? '衡杆归平 · Apatheia' : leftCount > rightCount ? '重心偏「在我」一侧' : '重心偏外境一侧',
+        sublabel: '分清可控边界，内心重回稳固',
+        tone: isBalanced ? 'cyan' : 'gold',
+        visible: true,
       },
-    };
-  }, [copperplateWorld]);
+      {
+        id: 'stoic-right',
+        worldPos: [1.12, 0.94, 0.0],
+        label: `不在我之事 · ${rightCount} 项`,
+        sublabel: '他人评价、过往与偶然（不可控）',
+        tone: 'gold',
+        visible: true,
+      },
+    ];
+  }, [leftCount, rightCount, isBalanced]);
 
   const viewportParams = useMemo(
     () => ({
@@ -475,11 +510,16 @@ export default function ControlScaleScene({
       fps={fps}
       teachingNote={teachingNote}
       linkedExperiment={{ id: 'milgram', label: '前往米尔格拉姆权威服从实验' }}
+      stageTag={`${activePart.label} · 已分类 ${Object.keys(placed).length}/12`}
+      stageNotice={teachingNote.body}
+      soundEnabled={soundEnabled}
+      onToggleSound={() => setSoundEnabled((s) => !s)}
       onToggleExplode={() => setExploded((v) => !v)}
       onSelectPart={handleSelectPart}
       onResetView={() => {
-        sceneStateRef.current.pendingFlyTo = { pos: [0.7, 2.4, 5.5], target: [0, 0.25, 0] };
         setExploded(false);
+        setActivePartId('balance-beam');
+        setCameraResetNonce((n) => n + 1);
         setRenderTrigger((k) => k + 1);
       }}
       onOpenNodeSlug={onOpenNodeSlug}
@@ -489,8 +529,10 @@ export default function ControlScaleScene({
         <CopperplateViewport
           world={copperplateWorld}
           params={viewportParams}
-          cameraPosition={[0.7, 2.4, 5.5]}
-          cameraTarget={[0, 0.25, 0]}
+          cameraPosition={activePart.cameraPos}
+          cameraTarget={activePart.cameraTarget}
+          cameraResetNonce={cameraResetNonce}
+          annotations={annotations}
           renderTrigger={renderTrigger}
           ariaLabel="斯多葛控制二分天平 3D 思想装置"
           testId="installation-viewport"
@@ -506,12 +548,12 @@ export default function ControlScaleScene({
             <line x1="72" y1="96" x2="288" y2="96" stroke="#F2DCA8" strokeWidth="3" />
             <line x1="72" y1="96" x2="72" y2="142" stroke="#E8C47A" />
             <line x1="288" y1="96" x2="288" y2="142" stroke="#E8C47A" />
-            <rect x="44" y="142" width="56" height="10" rx="2" fill="#D9A441" />
-            <rect x="260" y="142" width="56" height="10" rx="2" fill="#9A7432" />
-            <text x="72" y="170" textAnchor="middle" fill="#F2DCA8" fontSize="11">
+            <rect x="44" y="142" width="56" height="10" rx="2" fill="#9DE2DC" />
+            <rect x="260" y="142" width="56" height="10" rx="2" fill="#D9A441" />
+            <text x="72" y="170" textAnchor="middle" fill="#9DE2DC" fontSize="14">
               在我 ({leftCount})
             </text>
-            <text x="288" y="170" textAnchor="middle" fill="#E8C47A" fontSize="11">
+            <text x="288" y="170" textAnchor="middle" fill="#E8C47A" fontSize="14">
               不在我 ({rightCount})
             </text>
           </g>
@@ -529,7 +571,7 @@ export default function ControlScaleScene({
           </div>
 
           {/* Draggable / Clickable Event Card Chips */}
-          <div className="grid max-h-36 grid-cols-2 gap-1.5 overflow-y-auto pr-1">
+          <div className="grid max-h-36 grid-cols-1 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
             {EVENT_CARDS.map((c) => {
               const side = placed[c.id];
               const isSelected = selectedCardId === c.id;
@@ -561,7 +603,7 @@ export default function ControlScaleScene({
           </div>
 
           {/* Two Pan Drop Zones + 1-Click Assignment */}
-          <div className="grid grid-cols-2 gap-2 pt-1">
+          <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2">
             <button
               type="button"
               data-testid="stoicism-drop-within"
@@ -572,9 +614,9 @@ export default function ControlScaleScene({
                 assignCard(id, 'within');
               }}
               onClick={() => assignCard(selectedCard.id, 'within')}
-              className="cursor-pointer rounded-[var(--radius-control)] border border-[var(--accent-gold-border)] bg-[var(--gold-veil)] px-2.5 py-2 text-left text-[14px] transition hover:border-[var(--accent-gold)]"
+              className="cursor-pointer rounded-[var(--radius-control)] border border-[#9DE2DC]/60 bg-[#9DE2DC]/10 px-2.5 py-2 text-left text-[14px] transition hover:border-[#9DE2DC]"
             >
-              <div className="font-medium text-[var(--accent-gold-light)]">
+              <div className="font-medium text-[#9DE2DC]">
                 放左盘：在我 ({leftCount})
               </div>
               <div className="text-[14px] text-[var(--text-muted)]">判断、意愿与自身态度</div>
@@ -592,7 +634,7 @@ export default function ControlScaleScene({
               onClick={() => assignCard(selectedCard.id, 'outside')}
               className="cursor-pointer rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-2.5 py-2 text-left text-[14px] transition hover:border-[var(--accent-gold-border)]"
             >
-              <div className="font-medium text-[var(--text-primary)]">
+              <div className="font-medium text-[var(--accent-gold-light)]">
                 放右盘：不在我 ({rightCount})
               </div>
               <div className="text-[14px] text-[var(--text-muted)]">他人评价、过往与偶然</div>

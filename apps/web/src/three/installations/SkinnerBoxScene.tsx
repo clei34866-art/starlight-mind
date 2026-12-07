@@ -2,14 +2,19 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import {
   COPPERPLATE_DEFAULTS,
+  setCopperplateDim,
+  setCopperplateEmissive,
   setCopperplateHighlight,
+  setCopperplateSignalColor,
 } from '../copperplate/copperplateShader';
 import {
   CopperplateViewport,
   type CopperplateSceneHooks,
   type CopperplateSceneSetupContext,
+  type SpatialAnnotation,
 } from '../copperplate/CopperplateViewport';
-import { createEngravedMesh, tagPart } from '../copperplate/copperplateHelpers';
+import { loadCopperplateModel } from '../copperplate/loadCopperplateModel';
+import { experimentSfx } from '../experiments/soundFx';
 import { InstallationFrame } from './InstallationFrame';
 import type {
   InstallationCommonProps,
@@ -69,8 +74,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '操作性条件作用',
     explanation: '受试者主动按压杠杆改变了环境后果；当按压带来食丸，这一行为在后续情境中概率上升。',
     nodeSlug: 'operant-conditioning',
-    cameraPos: [3.2, 1.8, 3.0],
-    cameraTarget: [0.55, 0.2, 0.25],
+    cameraPos: [2.15, 1.35, 2.35],
+    cameraTarget: [0.76, 0.52, 0.14],
   },
   {
     id: 'pellet-chute',
@@ -78,8 +83,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '效果律与正强化',
     explanation: '紧随杠杆反应掉落的食丸作为正强化物，验证桑代克与斯金纳总结的后果塑形原理。',
     nodeSlug: 'law-of-effect',
-    cameraPos: [3.3, 1.5, 2.7],
-    cameraTarget: [0.7, -0.35, -0.35],
+    cameraPos: [2.25, 1.32, 1.95],
+    cameraTarget: [0.85, 0.62, -0.22],
   },
   {
     id: 'signal-lamp',
@@ -87,8 +92,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '辨别刺激与泛化',
     explanation: '上方信号灯亮起时按压才可能获益，说明前因线索如何获得控制行为发生的辨别功能。',
     nodeSlug: 'stimulus-generalization',
-    cameraPos: [2.8, 2.6, 3.2],
-    cameraTarget: [0.6, 0.95, 0.2],
+    cameraPos: [2.05, 1.65, 2.35],
+    cameraTarget: [0.82, 1.0, 0.14],
   },
   {
     id: 'recorder',
@@ -96,8 +101,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '间歇强化程序',
     explanation: '外接纸带以恒速走纸、每次反应上移一格；斜率越陡表示此刻反应越快，水平线表示无反应。',
     nodeSlug: 'reinforcement-schedules',
-    cameraPos: [-3.3, 1.9, 3.4],
-    cameraTarget: [-1.85, 0.05, 0.15],
+    cameraPos: [-2.35, 1.68, 2.55],
+    cameraTarget: [-1.14, 0.72, 0.04],
   },
   {
     id: 'grid-floor',
@@ -105,8 +110,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '消退与行为塑造',
     explanation: '可控栅格地板与模块化箱体隔绝外界干扰，使强化与消退实验得失分离、精确测量。',
     nodeSlug: 'extinction-and-shaping',
-    cameraPos: [2.4, 2.1, 3.9],
-    cameraTarget: [0, -0.75, 0],
+    cameraPos: [1.85, 1.45, 2.75],
+    cameraTarget: [0.22, 0.34, 0.0],
   },
   {
     id: 'chamber',
@@ -114,8 +119,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '伯尔赫斯·斯金纳',
     explanation: '斯金纳将心理测量重心由「刺激-反射」转向「行为-后果（三项应急）」的可控实验室范式。',
     nodeSlug: 'bf-skinner',
-    cameraPos: [4.4, 2.8, 4.6],
-    cameraTarget: [-0.3, 0.15, 0],
+    cameraPos: [1.85, 2.15, 4.15],
+    cameraTarget: [-0.18, 0.74, 0.0],
   },
 ];
 
@@ -124,32 +129,32 @@ const TOUR_STOPS: TourStop[] = [
     title: '隔音箱与光点剪影',
     narration: '斯金纳箱隔离了无关噪声；按约定箱内不建写实动物模型，以光点表示主动探索的有机体。',
     partId: 'chamber',
-    cameraPos: [4.4, 2.8, 4.6],
-    cameraTarget: [-0.3, 0.15, 0],
+    cameraPos: [2.95, 2.05, 3.65],
+    cameraTarget: [-0.08, 0.74, 0.0],
     durationSec: 9,
   },
   {
     title: '信号灯与操作杠杆',
     narration: '辨别信号灯亮起形成前因（SD），光点主动压下杠杆（R）触发记录脉冲。',
     partId: 'lever',
-    cameraPos: [3.2, 1.8, 3.0],
-    cameraTarget: [0.55, 0.2, 0.25],
+    cameraPos: [2.15, 1.35, 2.35],
+    cameraTarget: [0.76, 0.52, 0.14],
     durationSec: 9,
   },
   {
     title: '食丸槽与后果强化',
-    narration: '当满足当前程序（FR/VR/FI/VI），分配器投入金光食丸（S+），形成三项应急闭环。',
+    narration: '当满足当前程序（FR/VR/FI/VI），分配器投入青光食丸（S+），形成三项应急闭环。',
     partId: 'pellet-chute',
-    cameraPos: [3.3, 1.5, 2.7],
-    cameraTarget: [0.7, -0.35, -0.35],
+    cameraPos: [2.25, 1.32, 1.95],
+    cameraTarget: [0.85, 0.62, -0.22],
     durationSec: 9,
   },
   {
     title: '累积记录纸带斜率',
     narration: '旁侧纸鼓连续滚动：VR 拉出持续高斜率直线，FI 画出经典「扇贝形」脉冲波纹。',
     partId: 'recorder',
-    cameraPos: [-3.3, 1.9, 3.4],
-    cameraTarget: [-1.85, 0.05, 0.15],
+    cameraPos: [-2.35, 1.68, 2.55],
+    cameraTarget: [-1.14, 0.72, 0.04],
     durationSec: 9,
   },
 ];
@@ -183,6 +188,15 @@ function generateInitialCurve(sched: ScheduleKind): RecorderPoint[] {
   return pts;
 }
 
+function tagObjectTree(obj: THREE.Object3D, partId: string, buckets: Map<string, THREE.Object3D[]>) {
+  obj.traverse((child) => {
+    child.userData.partId = partId;
+  });
+  const arr = buckets.get(partId) ?? [];
+  arr.push(obj);
+  buckets.set(partId, arr);
+}
+
 export default function SkinnerBoxScene({
   ism,
   copperplateWorld,
@@ -193,9 +207,11 @@ export default function SkinnerBoxScene({
 }: InstallationCommonProps) {
   const [exploded, setExploded] = useState(false);
   const [schedule, setSchedule] = useState<ScheduleKind>('FI');
-  const [activePartId, setActivePartId] = useState<string | null>('lever');
+  const [activePartId, setActivePartId] = useState<string | null>('chamber');
   const [fps, setFps] = useState<number | null>(null);
   const [autoRunning, setAutoRunning] = useState(true);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [cameraResetNonce, setCameraResetNonce] = useState(0);
   const [renderTrigger, setRenderTrigger] = useState(0);
   const [responses, setResponses] = useState(12);
   const [reinforcements, setReinforcements] = useState(3);
@@ -206,6 +222,9 @@ export default function SkinnerBoxScene({
     nodeSlug: 'reinforcement-schedules',
   });
 
+  const soundEnabledRef = useRef(false);
+  soundEnabledRef.current = soundEnabled;
+
   const sceneStateRef = useRef({
     exploded: false,
     activePartId: 'lever' as string | null,
@@ -214,7 +233,6 @@ export default function SkinnerBoxScene({
     pelletPulse: 0,
     lampOn: true,
     cumLevel: 12,
-    pendingFlyTo: null as { pos: [number, number, number]; target: [number, number, number] } | null,
   });
 
   sceneStateRef.current.exploded = exploded;
@@ -228,101 +246,104 @@ export default function SkinnerBoxScene({
     ratioCount: 0,
     vrTarget: 3,
     lastRewardAt: 0,
-    viTargetMs: 3600,
-    timeStep: 24,
+    viInterval: 3800,
+    tickTime: 24,
   });
 
-  const triggerResponse = useCallback(
-    (sched: ScheduleKind, manual: boolean) => {
-      const st = scheduleStepStateRef.current;
-      const now = performance.now();
-      st.timeStep += 1;
-      st.ratioCount += 1;
+  const triggerResponse = useCallback((sched: ScheduleKind, manual: boolean) => {
+    const now = performance.now();
+    const s = scheduleStepStateRef.current;
+    s.tickTime += 1;
+    s.ratioCount += 1;
 
-      let gotReward = false;
-      let stepSlope = 1;
-
-      if (sched === 'FR') {
-        if (st.ratioCount >= 4) {
-          gotReward = true;
-          st.ratioCount = 0;
-        }
-        stepSlope = 1.2;
-      } else if (sched === 'VR') {
-        if (st.ratioCount >= st.vrTarget) {
-          gotReward = true;
-          st.ratioCount = 0;
-          st.vrTarget = 2 + Math.floor((st.timeStep * 7) % 5);
-        }
-        stepSlope = 1.45;
-      } else if (sched === 'FI') {
-        const elapsedMs = now - st.lastRewardAt;
-        if (elapsedMs >= 5000) {
-          gotReward = true;
-          st.lastRewardAt = now;
-        }
-        stepSlope = elapsedMs < 1800 ? 0.18 : elapsedMs < 3600 ? 0.72 : 1.75;
-      } else if (sched === 'VI') {
-        const elapsedMs = now - st.lastRewardAt;
-        if (elapsedMs >= st.viTargetMs) {
-          gotReward = true;
-          st.lastRewardAt = now;
-          st.viTargetMs = 2600 + ((st.timeStep * 530) % 2800);
-        }
-        stepSlope = 0.85;
-      } else {
-        gotReward = false;
-        stepSlope = manual ? 0.65 : 0.08;
+    let rewarded = false;
+    if (sched === 'FR') {
+      if (s.ratioCount >= 4) {
+        rewarded = true;
+        s.ratioCount = 0;
       }
-
-      sceneStateRef.current.pressPulse = 1.0;
-      if (gotReward) {
-        sceneStateRef.current.pelletPulse = 1.0;
-        setReinforcements((r) => r + 1);
+    } else if (sched === 'VR') {
+      if (s.ratioCount >= s.vrTarget) {
+        rewarded = true;
+        s.ratioCount = 0;
+        s.vrTarget = 2 + Math.floor(Math.random() * 5);
       }
-      setResponses((n) => n + 1);
-      setCurve((prev) => {
-        const last = prev[prev.length - 1] ?? { t: 0, cum: 0 };
-        const nextPt: RecorderPoint = {
-          t: last.t + 1,
-          cum: Number((last.cum + stepSlope).toFixed(2)),
-          reinforced: gotReward,
-        };
-        const updated = [...prev, nextPt];
-        return updated.length > 36 ? updated.slice(updated.length - 36) : updated;
-      });
+    } else if (sched === 'FI') {
+      if (now - s.lastRewardAt >= 4800) {
+        rewarded = true;
+        s.lastRewardAt = now;
+      }
+    } else if (sched === 'VI') {
+      if (now - s.lastRewardAt >= s.viInterval) {
+        rewarded = true;
+        s.lastRewardAt = now;
+        s.viInterval = 2200 + Math.floor(Math.random() * 3600);
+      }
+    } else {
+      rewarded = false;
+    }
+
+    sceneStateRef.current.pressPulse = 1.0;
+    if (rewarded) {
+      sceneStateRef.current.pelletPulse = 1.0;
+    }
+    sceneStateRef.current.cumLevel += 1;
+    if (manual) {
+      experimentSfx.leverSnap(soundEnabledRef.current, rewarded);
+    }
+
+    setResponses((r) => r + 1);
+    if (rewarded) {
+      setReinforcements((f) => f + 1);
+    }
+    setCurve((prev) => {
+      const lastCum = prev[prev.length - 1]?.cum ?? 0;
+      const stepDelta = sched === 'EXT' ? Math.max(0.1, 0.9 - prev.length * 0.02) : 1.0;
+      const next = [...prev, { t: s.tickTime, cum: lastCum + stepDelta, reinforced: rewarded }];
+      return next.length > 36 ? next.slice(next.length - 36) : next;
+    });
+
+    if (manual) {
       setRenderTrigger((k) => k + 1);
-    },
-    [],
-  );
+    }
+  }, []);
 
-  // Subtle periodic simulation steps when autoRunning is active
   useEffect(() => {
     if (!autoRunning) return;
-    const ms = schedule === 'VR' ? 520 : schedule === 'FR' ? 680 : schedule === 'EXT' ? 1400 : 760;
-    const id = window.setInterval(() => {
+    const intervalMs =
+      schedule === 'FR'
+        ? 950
+        : schedule === 'VR'
+          ? 760
+          : schedule === 'FI'
+            ? 1250
+            : schedule === 'VI'
+              ? 980
+              : 1700;
+    const timer = window.setInterval(() => {
       triggerResponse(schedule, false);
-    }, ms);
-    return () => window.clearInterval(id);
+    }, intervalMs);
+    return () => window.clearInterval(timer);
   }, [autoRunning, schedule, triggerResponse]);
 
   const handleSelectSchedule = (next: ScheduleKind) => {
     setSchedule(next);
+    sceneStateRef.current.lampOn = next !== 'EXT';
     setCurve(generateInitialCurve(next));
     scheduleStepStateRef.current = {
       ratioCount: 0,
       vrTarget: 3,
       lastRewardAt: performance.now(),
-      viTargetMs: 3200,
-      timeStep: 24,
+      viInterval: 3400,
+      tickTime: 24,
     };
-    sceneStateRef.current.lampOn = next !== 'EXT';
+    const meta = SCHEDULE_META[next];
     setTeachingNote({
-      title: SCHEDULE_META[next].title,
-      body: SCHEDULE_META[next].body,
+      title: meta.title,
+      body: meta.body,
       nodeSlug: next === 'EXT' ? 'extinction-and-shaping' : 'reinforcement-schedules',
     });
-    setActivePartId('recorder');
+    experimentSfx.lampClick(soundEnabledRef.current);
     setRenderTrigger((k) => k + 1);
   };
 
@@ -336,13 +357,7 @@ export default function SkinnerBoxScene({
         body: part.explanation,
         nodeSlug: part.nodeSlug,
       });
-      sceneStateRef.current.pendingFlyTo = {
-        pos: part.cameraPos,
-        target: part.cameraTarget,
-      };
-      if (openDrawer) {
-        onOpenNodeSlug(part.nodeSlug);
-      }
+      if (openDrawer) onOpenNodeSlug(part.nodeSlug);
       setRenderTrigger((k) => k + 1);
     },
     [onOpenNodeSlug],
@@ -357,322 +372,240 @@ export default function SkinnerBoxScene({
       body: stop.narration,
       nodeSlug: part?.nodeSlug ?? 'operant-conditioning',
     });
-    sceneStateRef.current.pendingFlyTo = {
-      pos: stop.cameraPos,
-      target: stop.cameraTarget,
-    };
+    setRenderTrigger((k) => k + 1);
   }, []);
 
   const setupScene = useCallback(
-    ({ scene, flyTo }: CopperplateSceneSetupContext): CopperplateSceneHooks => {
-    const partGroups = new Map<string, THREE.Object3D[]>();
-    const registerPart = (id: string, obj: THREE.Object3D) => {
-      tagPart(obj, id);
-      const list = partGroups.get(id) ?? [];
-      list.push(obj);
-      partGroups.set(id, list);
-    };
+    ({ scene, requestRender }: CopperplateSceneSetupContext): CopperplateSceneHooks => {
+      let disposed = false;
+      let loadedDispose: (() => void) | null = null;
+      const partGroups = new Map<string, THREE.Object3D[]>();
+      const stageObjs: THREE.Object3D[] = [];
 
-    const boxGroup = new THREE.Group();
-    scene.add(boxGroup);
+      let frontGlass: THREE.Object3D | undefined;
+      let leftGlass: THREE.Object3D | undefined;
+      let roof: THREE.Object3D | undefined;
+      let leverArm: THREE.Object3D | undefined;
+      let pelletBead: THREE.Object3D | undefined;
+      let signalBulb: THREE.Object3D | undefined;
+      let organismCore: THREE.Object3D | undefined;
+      let recorderDrum: THREE.Object3D | undefined;
+      let recorderPen: THREE.Object3D | undefined;
 
-    // Base plinth + grid floor
-    const plinth = createEngravedMesh(new THREE.BoxGeometry(2.8, 0.22, 2.2), copperplateWorld, {
-      partId: 'grid-floor',
-      toneBias: -0.05,
-    });
-    plinth.position.set(0.25, -0.92, 0);
-    boxGroup.add(plinth);
-    registerPart('grid-floor', plinth);
+      // Live glowing 3D ink-trace curve attached to Cumulative Recorder drum
+      const traceCount = 48;
+      const tracePositions = new Float32Array(traceCount * 3);
+      const traceGeo = new THREE.BufferGeometry();
+      traceGeo.setAttribute('position', new THREE.BufferAttribute(tracePositions, 3));
+      const traceMat = new THREE.LineBasicMaterial({
+        color: '#9DE2DC',
+        transparent: true,
+        opacity: 0.92,
+      });
+      const drumTrace = new THREE.Line(traceGeo, traceMat);
 
-    const gridBars = new THREE.Group();
-    for (let i = -5; i <= 5; i += 1) {
-      const bar = createEngravedMesh(
-        new THREE.CylinderGeometry(0.025, 0.025, 1.78, 8),
-        copperplateWorld,
-        { partId: 'grid-floor', toneBias: 0.14, addEdges: false },
-      );
-      bar.rotation.x = Math.PI / 2;
-      bar.position.set(0.25 + i * 0.2, -0.78, 0);
-      gridBars.add(bar);
-    }
-    boxGroup.add(gridBars);
-    registerPart('grid-floor', gridBars);
-
-    // Chamber frame & back walls
-    const backWall = createEngravedMesh(
-      new THREE.BoxGeometry(2.55, 1.85, 0.08),
-      copperplateWorld,
-      { partId: 'chamber', toneBias: -0.14 },
-    );
-    backWall.position.set(0.25, 0.14, -0.95);
-    boxGroup.add(backWall);
-
-    const rightWall = createEngravedMesh(
-      new THREE.BoxGeometry(0.08, 1.85, 1.9),
-      copperplateWorld,
-      { partId: 'chamber', toneBias: 0.02 },
-    );
-    rightWall.position.set(1.5, 0.14, 0);
-    boxGroup.add(rightWall);
-
-    const leftWall = createEngravedMesh(
-      new THREE.BoxGeometry(0.08, 1.85, 1.9),
-      copperplateWorld,
-      { partId: 'chamber', toneBias: -0.08 },
-    );
-    leftWall.position.set(-1.0, 0.14, 0);
-    boxGroup.add(leftWall);
-
-    const roof = createEngravedMesh(new THREE.BoxGeometry(2.68, 0.1, 2.04), copperplateWorld, {
-      partId: 'chamber',
-      toneBias: 0.06,
-    });
-    roof.position.set(0.25, 1.12, 0);
-    boxGroup.add(roof);
-
-    // Front glass wireframe ribs (transparent look via clean lines)
-    const frontFrame = createEngravedMesh(
-      new THREE.BoxGeometry(2.58, 1.85, 1.94),
-      copperplateWorld,
-      { partId: 'chamber', addEdges: true, edgeOpacity: 0.55 },
-    );
-    frontFrame.position.set(0.25, 0.14, 0);
-    const wireframeMat = (frontFrame.material as THREE.ShaderMaterial);
-    wireframeMat.transparent = true;
-    // Keep back faces invisible, draw crisp chamber outline bars via pillars
-    frontFrame.visible = false;
-    boxGroup.add(frontFrame);
-
-    for (const [px, pz] of [
-      [-1.0, 0.94],
-      [1.5, 0.94],
-    ]) {
-      const pillar = createEngravedMesh(
-        new THREE.CylinderGeometry(0.04, 0.04, 1.88, 10),
-        copperplateWorld,
-        { partId: 'chamber', toneBias: 0.16, addEdges: false },
-      );
-      pillar.position.set(px, 0.14, pz);
-      boxGroup.add(pillar);
-    }
-    registerPart('chamber', backWall);
-    registerPart('chamber', rightWall);
-    registerPart('chamber', leftWall);
-    registerPart('chamber', roof);
-
-    // Lever Assembly
-    const leverPivot = new THREE.Group();
-    leverPivot.position.set(1.42, 0.05, 0.25);
-    const leverPlate = createEngravedMesh(
-      new THREE.BoxGeometry(0.08, 0.34, 0.36),
-      copperplateWorld,
-      { partId: 'lever', toneBias: 0.12 },
-    );
-    leverPivot.add(leverPlate);
-
-    const leverArm = createEngravedMesh(
-      new THREE.BoxGeometry(0.42, 0.05, 0.24),
-      copperplateWorld,
-      { partId: 'lever', toneBias: 0.22, emissiveBoost: 0.16 },
-    );
-    leverArm.position.set(-0.22, 0, 0);
-    leverPivot.add(leverArm);
-    boxGroup.add(leverPivot);
-    registerPart('lever', leverPivot);
-
-    // Food Pellet Chute & Tray
-    const chuteGroup = new THREE.Group();
-    chuteGroup.position.set(1.26, -0.35, -0.45);
-    const chuteTube = createEngravedMesh(
-      new THREE.CylinderGeometry(0.09, 0.07, 0.85, 12),
-      copperplateWorld,
-      { partId: 'pellet-chute', toneBias: 0.1 },
-    );
-    chuteTube.position.set(0.06, 0.35, 0);
-    chuteTube.rotation.z = 0.25;
-    chuteGroup.add(chuteTube);
-
-    const hopper = createEngravedMesh(
-      new THREE.CylinderGeometry(0.18, 0.1, 0.28, 12),
-      copperplateWorld,
-      { partId: 'pellet-chute', toneBias: 0.18 },
-    );
-    hopper.position.set(0.18, 0.84, 0);
-    chuteGroup.add(hopper);
-
-    const dish = createEngravedMesh(
-      new THREE.CylinderGeometry(0.18, 0.14, 0.12, 16),
-      copperplateWorld,
-      { partId: 'pellet-chute', toneBias: 0.15 },
-    );
-    dish.position.set(-0.08, -0.22, 0);
-    chuteGroup.add(dish);
-
-    const pelletBead = createEngravedMesh(
-      new THREE.SphereGeometry(0.065, 12, 10),
-      copperplateWorld,
-      { partId: 'pellet-chute', toneBias: 0.3, emissiveBoost: 0.28, addEdges: false },
-    );
-    pelletBead.position.set(-0.08, -0.14, 0);
-    pelletBead.scale.setScalar(0.01);
-    chuteGroup.add(pelletBead);
-
-    boxGroup.add(chuteGroup);
-    registerPart('pellet-chute', chuteGroup);
-
-    // Discriminative Signal Lamp
-    const lampGroup = new THREE.Group();
-    lampGroup.position.set(1.36, 0.68, 0.25);
-    const lampSocket = createEngravedMesh(
-      new THREE.CylinderGeometry(0.11, 0.13, 0.12, 14),
-      copperplateWorld,
-      { partId: 'signal-lamp', toneBias: 0.08 },
-    );
-    lampSocket.rotation.z = Math.PI / 2;
-    lampGroup.add(lampSocket);
-
-    const lampBulb = createEngravedMesh(
-      new THREE.SphereGeometry(0.12, 16, 12),
-      copperplateWorld,
-      { partId: 'signal-lamp', toneBias: 0.28, emissiveBoost: 0.22, addEdges: false },
-    );
-    lampBulb.position.set(-0.09, 0, 0);
-    lampGroup.add(lampBulb);
-    boxGroup.add(lampGroup);
-    registerPart('signal-lamp', lampGroup);
-
-    // Light-point Organism (STRICTLY NO 3D animal mesh)
-    const subjectGroup = new THREE.Group();
-    subjectGroup.position.set(0.2, -0.52, 0.15);
-    const subjectCore = createEngravedMesh(
-      new THREE.OctahedronGeometry(0.15, 0),
-      copperplateWorld,
-      { partId: 'chamber', toneBias: 0.3, emissiveBoost: 0.28 },
-    );
-    const subjectHalo = createEngravedMesh(
-      new THREE.TorusGeometry(0.24, 0.014, 8, 32),
-      copperplateWorld,
-      { partId: 'chamber', toneBias: 0.25, emissiveBoost: 0.18, addEdges: false },
-    );
-    subjectHalo.rotation.x = Math.PI / 2;
-    subjectGroup.add(subjectCore, subjectHalo);
-    boxGroup.add(subjectGroup);
-
-    // Cumulative Recorder Unit (outside left)
-    const recorderGroup = new THREE.Group();
-    recorderGroup.position.set(-1.92, -0.22, 0.15);
-    const recorderHousing = createEngravedMesh(
-      new THREE.BoxGeometry(0.95, 0.92, 1.05),
-      copperplateWorld,
-      { partId: 'recorder', toneBias: -0.02 },
-    );
-    recorderHousing.position.set(0, -0.22, 0);
-    recorderGroup.add(recorderHousing);
-
-    const paperDrum = createEngravedMesh(
-      new THREE.CylinderGeometry(0.32, 0.32, 0.72, 24),
-      copperplateWorld,
-      { partId: 'recorder', toneBias: 0.2 },
-    );
-    paperDrum.rotation.z = Math.PI / 2;
-    paperDrum.position.set(0, 0.38, 0);
-    recorderGroup.add(paperDrum);
-
-    const stylusArm = createEngravedMesh(
-      new THREE.BoxGeometry(0.55, 0.035, 0.045),
-      copperplateWorld,
-      { partId: 'recorder', toneBias: 0.28, emissiveBoost: 0.2 },
-    );
-    stylusArm.position.set(0.08, 0.73, 0.28);
-    recorderGroup.add(stylusArm);
-
-    scene.add(recorderGroup);
-    registerPart('recorder', recorderGroup);
-
-    let explodeT = 0;
-
-    return {
-      update: (dt, elapsed) => {
-        const st = sceneStateRef.current;
-
-        if (st.pendingFlyTo) {
-          flyTo(st.pendingFlyTo.pos, st.pendingFlyTo.target);
-          st.pendingFlyTo = null;
-        }
-
-        // Smooth exploded-view transition
-        const targetExp = st.exploded ? 1 : 0;
-        explodeT += (targetExp - explodeT) * Math.min(1, dt * 6);
-        roof.position.y = 1.12 + explodeT * 0.78;
-        leftWall.position.x = -1.0 - explodeT * 0.42;
-        rightWall.position.x = 1.5 + explodeT * 0.48;
-        backWall.position.z = -0.95 - explodeT * 0.55;
-        recorderGroup.position.x = -1.92 - explodeT * 0.65;
-        plinth.position.y = -0.92 - explodeT * 0.28;
-        gridBars.position.y = -explodeT * 0.14;
-
-        // Lever press impulse decay
-        st.pressPulse = Math.max(0, st.pressPulse - dt * 3.2);
-        st.pelletPulse = Math.max(0, st.pelletPulse - dt * 1.4);
-        leverPivot.rotation.z = st.pressPulse * 0.38;
-
-        // Light-point organism hops cleanly toward lever when responding
-        const hopX = 0.2 + st.pressPulse * 0.78 + Math.sin(elapsed * 1.6) * 0.12;
-        const hopY = -0.52 + Math.sin(elapsed * 2.8) * 0.06 + st.pressPulse * 0.28;
-        const hopZ = 0.15 + Math.cos(elapsed * 1.3) * 0.14;
-        subjectGroup.position.set(hopX, hopY, hopZ);
-        subjectCore.rotation.y += dt * 1.4;
-        subjectHalo.rotation.z += dt * 0.9;
-
-        // Pellet drop visual
-        if (st.pelletPulse > 0.01) {
-          const s = Math.sin(Math.min(1, st.pelletPulse) * Math.PI * 0.5);
-          pelletBead.scale.setScalar(s);
-          pelletBead.position.y = -0.14 + st.pelletPulse * 0.38;
-        } else {
-          pelletBead.scale.setScalar(0.01);
-        }
-
-        // Signal lamp glow (dimmed in Extinction)
-        const bulbMat = lampBulb.material as THREE.ShaderMaterial;
-        if (bulbMat.uniforms?.uEmissiveBoost) {
-          bulbMat.uniforms.uEmissiveBoost.value = st.lampOn
-            ? 0.24 + 0.08 * Math.sin(elapsed * 3.0)
-            : 0.02;
-        }
-
-        // Cumulative recorder drum rotation & stylus oscillation
-        paperDrum.rotation.x += dt * 0.55;
-        stylusArm.position.x = -0.15 + Math.sin(elapsed * 2.2) * 0.18 + st.pressPulse * 0.14;
-
-        // Apply active highlight across parts
-        for (const [id, objs] of partGroups.entries()) {
-          const active = st.activePartId === id;
-          for (const o of objs) {
-            setCopperplateHighlight(o, active);
+      void loadCopperplateModel('/models/inst-behaviorism.glb', copperplateWorld)
+        .then((res) => {
+          if (disposed) {
+            res.dispose();
+            return;
           }
-        }
+          loadedDispose = res.dispose;
+          scene.add(res.root);
+
+          for (const [pid, list] of res.parts.entries()) {
+            if (pid === 'stage') {
+              stageObjs.push(...list);
+              continue;
+            }
+            partGroups.set(pid, [...list]);
+          }
+
+          frontGlass = res.byName.get('anim_chamber_front_noedge');
+          leftGlass = res.byName.get('anim_chamber_left_noedge');
+          roof = res.byName.get('anim_chamber_roof');
+          leverArm = res.byName.get('anim_lever_arm');
+          pelletBead = res.byName.get('anim_pellet_bead_noedge');
+          signalBulb = res.byName.get('anim_signal_bulb_noedge');
+          organismCore = res.byName.get('anim_organism_core_noedge');
+          recorderDrum = res.byName.get('anim_recorder_drum');
+          recorderPen = res.byName.get('anim_recorder_pen');
+
+          if (frontGlass) tagObjectTree(frontGlass, 'chamber', partGroups);
+          if (leftGlass) tagObjectTree(leftGlass, 'chamber', partGroups);
+          if (roof) tagObjectTree(roof, 'chamber', partGroups);
+          if (organismCore) {
+            tagObjectTree(organismCore, 'chamber', partGroups);
+            setCopperplateSignalColor(organismCore, '#F5C76A');
+          }
+          if (leverArm) tagObjectTree(leverArm, 'lever', partGroups);
+          if (pelletBead) {
+            tagObjectTree(pelletBead, 'pellet-chute', partGroups);
+            setCopperplateSignalColor(pelletBead, '#9DE2DC');
+          }
+          if (signalBulb) tagObjectTree(signalBulb, 'signal-lamp', partGroups);
+          if (recorderDrum) {
+            tagObjectTree(recorderDrum, 'recorder', partGroups);
+            recorderDrum.add(drumTrace);
+          }
+          if (recorderPen) {
+            tagObjectTree(recorderPen, 'recorder', partGroups);
+            setCopperplateSignalColor(recorderPen, '#9DE2DC');
+          }
+
+          requestRender();
+        })
+        .catch(() => {});
+
+      let explodeT = 0;
+
+      return {
+        update: (dt, elapsed) => {
+          const st = sceneStateRef.current;
+
+          stageObjs.forEach((o) => setCopperplateDim(o, 0.56));
+
+          const targetExp = st.exploded ? 1 : 0;
+          explodeT += (targetExp - explodeT) * Math.min(1, dt * 6);
+          if (frontGlass) frontGlass.position.z = 0.54 + explodeT * 0.56;
+          if (leftGlass) leftGlass.position.x = -0.49 - explodeT * 0.48;
+          if (roof) roof.position.y = 1.395 + explodeT * 0.58;
+
+          // Lever depression pulse (tips down around Z pivot)
+          st.pressPulse = Math.max(0, st.pressPulse - dt * 3.0);
+          st.pelletPulse = Math.max(0, st.pelletPulse - dt * 1.15);
+          if (leverArm) {
+            leverArm.rotation.z = st.pressPulse * 0.36;
+          }
+
+          // Light-point abstract organism hops smoothly toward lever
+          if (organismCore) {
+            const hopX = 0.1 + st.pressPulse * 0.42 + Math.sin(elapsed * 1.6) * 0.1;
+            const hopY = 0.38 + Math.sin(elapsed * 2.8) * 0.04 + st.pressPulse * 0.14;
+            const hopZ = Math.cos(elapsed * 1.3) * 0.12 + st.pressPulse * 0.1;
+            organismCore.position.set(hopX, hopY, hopZ);
+            organismCore.rotation.y += dt * 1.3;
+          }
+
+          // Falling silver-cyan food pellet drop along chute mouth
+          if (pelletBead) {
+            if (st.pelletPulse > 0.01) {
+              const p = 1.0 - st.pelletPulse;
+              const s = Math.sin(Math.min(1, st.pelletPulse) * Math.PI * 0.55);
+              pelletBead.scale.setScalar(Math.max(0.05, s * 1.15));
+              pelletBead.position.y = 0.62 - p * 0.3;
+              setCopperplateEmissive(pelletBead, 0.85 + st.pelletPulse * 0.5);
+            } else {
+              pelletBead.scale.setScalar(0.01);
+              setCopperplateEmissive(pelletBead, 0.05);
+            }
+          }
+
+          // Discriminative Signal Lamp: warm gold in conditioning, crimson warning in EXT
+          if (signalBulb) {
+            setCopperplateSignalColor(signalBulb, st.lampOn ? '#F5C76A' : '#E0635A');
+            setCopperplateEmissive(
+              signalBulb,
+              st.lampOn ? 0.65 + 0.25 * Math.sin(elapsed * 3.2) : 0.32,
+            );
+          }
+
+          // Cumulative Recorder drum rotation + stylus climbing + live 3D spiral curve
+          if (recorderDrum) {
+            recorderDrum.rotation.y += dt * (st.schedule === 'EXT' ? 0.25 : 0.62);
+            const posAttr = traceGeo.getAttribute('position') as THREE.BufferAttribute;
+            for (let i = 0; i < traceCount; i += 1) {
+              const frac = i / (traceCount - 1);
+              const ang = frac * Math.PI * 1.9;
+              const stair =
+                st.schedule === 'FI'
+                  ? Math.pow(frac, 2.2)
+                  : st.schedule === 'EXT'
+                    ? 1 - Math.exp(-frac * 3.2)
+                    : frac;
+              const yOff = 0.06 + stair * 0.36;
+              posAttr.setXYZ(i, Math.cos(ang) * 0.206, yOff, Math.sin(ang) * 0.206);
+            }
+            posAttr.needsUpdate = true;
+          }
+          if (recorderPen) {
+            const climb = ((st.cumLevel % 14) / 14) * 0.36;
+            recorderPen.position.y = 0.66 + climb + st.pressPulse * 0.04;
+          }
+
+          for (const [id, objs] of partGroups.entries()) {
+            const active = st.activePartId === id;
+            for (const o of objs) {
+              setCopperplateHighlight(o, active);
+            }
+          }
+        },
+        onHoverPart: () => {},
+        onClickPart: (partId) => {
+          const part = PARTS.find((p) => p.id === partId);
+          if (!part) return;
+          setActivePartId(partId);
+          setTeachingNote({
+            title: `${part.label} · ${part.concept}`,
+            body: part.explanation,
+            nodeSlug: part.nodeSlug,
+          });
+          callbacksRef.current.onOpenNodeSlug(part.nodeSlug);
+        },
+        dispose: () => {
+          disposed = true;
+          loadedDispose?.();
+          traceGeo.dispose();
+          traceMat.dispose();
+        },
+      };
+    },
+    [copperplateWorld],
+  );
+
+  const activePart = PARTS.find((p) => p.id === activePartId) ?? PARTS[0];
+
+  const annotations = useMemo<SpatialAnnotation[]>(() => {
+    return [
+      {
+        id: 'skinner-lamp',
+        worldPos: [0.92, 1.12, 0.14],
+        label: schedule === 'EXT' ? '辨别灯转暗 · 消退期' : 'SD 辨别信号灯开启',
+        sublabel: schedule === 'EXT' ? '按压不再强化' : '允许获益时窗',
+        tone: schedule === 'EXT' ? 'crimson' : 'gold',
+        visible: activePartId === 'signal-lamp' || activePartId === 'grid-floor',
       },
-      onHoverPart: () => {},
-      onClickPart: (partId) => {
-        const part = PARTS.find((p) => p.id === partId);
-        if (!part) return;
-        setActivePartId(partId);
-        setTeachingNote({
-          title: `${part.label} · ${part.concept}`,
-          body: part.explanation,
-          nodeSlug: part.nodeSlug,
-        });
-        callbacksRef.current.onOpenNodeSlug(part.nodeSlug);
+      {
+        id: 'skinner-lever',
+        worldPos: [0.82, 0.52, 0.18],
+        label: `操作杠杆 · R = ${responses}`,
+        sublabel: '按压记录瞬时行为率',
+        tone: 'gold',
+        visible: true,
       },
-    };
-  }, [copperplateWorld]);
+      {
+        id: 'skinner-pellet',
+        worldPos: [1.12, 1.34, -0.22],
+        label: `S+ 食丸强化 ×${reinforcements}`,
+        sublabel: schedule === 'EXT' ? '已切断投丸' : SCHEDULE_META[schedule].label,
+        tone: schedule === 'EXT' ? 'crimson' : 'cyan',
+        visible: activePartId === 'pellet-chute' || activePartId === 'chamber' || activePartId === 'lever',
+      },
+      {
+        id: 'skinner-recorder',
+        worldPos: [-1.16, 1.22, -0.04],
+        label: '哈佛累积记录器',
+        sublabel: '实时描记累积反应斜率',
+        tone: 'cyan',
+        visible: activePartId === 'recorder' || activePartId === 'chamber' || activePartId === 'grid-floor',
+      },
+    ];
+  }, [activePartId, schedule, responses, reinforcements]);
 
   const viewportParams = useMemo(
     () => ({
       ...COPPERPLATE_DEFAULTS,
-      bloomStrength: 0.36,
+      bloomStrength: 0.34,
     }),
     [],
   );
@@ -701,7 +634,7 @@ export default function SkinnerBoxScene({
         <span className="text-[var(--accent-gold-light)]">
           累积记录曲线 · {SCHEDULE_META[schedule].label}
         </span>
-        <span className="num text-[var(--text-muted)]">
+        <span className="num text-[#9DE2DC]">
           反应 {responses} · 强化 {reinforcements}
         </span>
       </div>
@@ -713,14 +646,14 @@ export default function SkinnerBoxScene({
       >
         <line x1="14" y1="104" x2="296" y2="104" stroke="#E8C47A" strokeOpacity="0.3" strokeWidth="1" />
         <line x1="14" y1="14" x2="14" y2="104" stroke="#E8C47A" strokeOpacity="0.3" strokeWidth="1" />
-        <path d={chartPath.line} fill="none" stroke="#D9A441" strokeWidth="2" />
+        <path d={chartPath.line} fill="none" stroke="#9DE2DC" strokeWidth="2.2" />
         {chartPath.dots.map((d, i) => (
           <circle
             key={i}
             cx={d.x}
             cy={d.y}
             r="3.2"
-            fill="#F2DCA8"
+            fill="#F5C76A"
             stroke="#04141C"
             strokeWidth="1"
           />
@@ -746,11 +679,16 @@ export default function SkinnerBoxScene({
       fps={fps}
       teachingNote={teachingNote}
       linkedExperiment={{ id: 'pavlov', label: '前往巴甫洛夫条件反射实验' }}
+      stageTag={`${activePart.label} · ${SCHEDULE_META[schedule].label}`}
+      stageNotice={teachingNote.body}
+      soundEnabled={soundEnabled}
+      onToggleSound={() => setSoundEnabled((s) => !s)}
       onToggleExplode={() => setExploded((v) => !v)}
       onSelectPart={handleSelectPart}
       onResetView={() => {
-        sceneStateRef.current.pendingFlyTo = { pos: [4.4, 2.8, 4.6], target: [-0.3, 0.15, 0] };
         setExploded(false);
+        setActivePartId('chamber');
+        setCameraResetNonce((n) => n + 1);
         setRenderTrigger((k) => k + 1);
       }}
       onOpenNodeSlug={onOpenNodeSlug}
@@ -760,8 +698,10 @@ export default function SkinnerBoxScene({
         <CopperplateViewport
           world={copperplateWorld}
           params={viewportParams}
-          cameraPosition={[4.4, 2.8, 4.6]}
-          cameraTarget={[-0.3, 0.15, 0]}
+          cameraPosition={activePart.cameraPos}
+          cameraTarget={activePart.cameraTarget}
+          cameraResetNonce={cameraResetNonce}
+          annotations={annotations}
           renderTrigger={renderTrigger}
           ariaLabel="斯金纳箱与累积记录器 3D 思想装置"
           testId="installation-viewport"

@@ -106,4 +106,22 @@ export const experimentSfx = {
     if (!enabled) return;
     playTone({ freqStart: 1650, freqEnd: 520, durationSec: 0.028, gainPeak: 0.075, type: 'square' });
   },
+
+  leverSnap(enabled: boolean, reinforced: boolean): void {
+    if (!enabled) return;
+    playTone({ freqStart: 1120, freqEnd: 460, durationSec: 0.036, gainPeak: 0.07, type: 'triangle' });
+    if (reinforced) {
+      playTone({ freqStart: 780, freqEnd: 1320, durationSec: 0.07, gainPeak: 0.055, type: 'sine', delaySec: 0.045 });
+    }
+  },
+
+  coinBalance(enabled: boolean, balanced: boolean): void {
+    if (!enabled) return;
+    playTone({ freqStart: balanced ? 880 : 620, freqEnd: balanced ? 1170 : 510, durationSec: 0.08, gainPeak: 0.06, type: 'sine' });
+  },
+
+  chimePulse(enabled: boolean, freq = 528): void {
+    if (!enabled) return;
+    playTone({ freqStart: freq, freqEnd: freq * 1.12, durationSec: 0.14, gainPeak: 0.05, type: 'sine' });
+  },
 };

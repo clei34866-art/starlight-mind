@@ -2,14 +2,19 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import {
   COPPERPLATE_DEFAULTS,
+  setCopperplateDim,
+  setCopperplateEmissive,
   setCopperplateHighlight,
+  setCopperplateSignalColor,
 } from '../copperplate/copperplateShader';
 import {
   CopperplateViewport,
   type CopperplateSceneHooks,
   type CopperplateSceneSetupContext,
+  type SpatialAnnotation,
 } from '../copperplate/CopperplateViewport';
-import { createEngravedMesh, tagPart } from '../copperplate/copperplateHelpers';
+import { loadCopperplateModel } from '../copperplate/loadCopperplateModel';
+import { experimentSfx } from '../experiments/soundFx';
 import { InstallationFrame } from './InstallationFrame';
 import type {
   InstallationCommonProps,
@@ -61,8 +66,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '上帝已死与价值重估',
     explanation: '居中的四芒星核心从完整受热开裂，直观象征超验终极答案失效后意义基底出现的缝隙。',
     nodeSlug: 'death-of-god',
-    cameraPos: [3.2, 2.2, 3.6],
-    cameraTarget: [0, 0.4, 0],
+    cameraPos: [2.75, 1.85, 3.15],
+    cameraTarget: [0.0, 1.18, 0.0],
   },
   {
     id: 'shards-outer',
@@ -70,8 +75,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '积极虚无 vs 消极虚无',
     explanation: '同一批崩裂碎片在消极虚无中坠入停滞，而在积极虚无中转为重塑新秩序的材料。',
     nodeSlug: 'active-vs-passive-nihilism',
-    cameraPos: [4.2, 2.4, 4.4],
-    cameraTarget: [0, 0.45, 0],
+    cameraPos: [3.45, 2.05, 3.75],
+    cameraTarget: [0.0, 1.18, 0.0],
   },
   {
     id: 'recurrence-ring',
@@ -79,8 +84,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '永恒轮回与命运之爱',
     explanation: '演进末段所有碎片首尾相接聚成运转的金色循环之环，对应尼采「最大的重负」思想实验。',
     nodeSlug: 'eternal-recurrence',
-    cameraPos: [0.4, 3.6, 4.6],
-    cameraTarget: [0, 0.35, 0],
+    cameraPos: [0.55, 2.85, 3.85],
+    cameraTarget: [0.0, 1.18, 0.0],
   },
   {
     id: 'ember-plinth',
@@ -88,8 +93,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '弗里德里希·尼采',
     explanation: '深近黑虚无底座对照星体余烬，提示危机不只是破坏，也迫使创造者承担自身立法的重量。',
     nodeSlug: 'friedrich-nietzsche',
-    cameraPos: [3.5, 1.5, 4.2],
-    cameraTarget: [0, -0.75, 0],
+    cameraPos: [2.95, 1.45, 3.45],
+    cameraTarget: [0.0, 0.45, 0.0],
   },
 ];
 
@@ -98,35 +103,44 @@ const TOUR_STOPS: TourStop[] = [
     title: '完整四角星与裂纹萌生（上帝死了）',
     narration: '从星体裂出第一道缝隙出发：当既定价值体系不再自明，人第一次面对无底的虚空感。',
     partId: 'star-core',
-    cameraPos: [3.2, 2.2, 3.6],
-    cameraTarget: [0, 0.4, 0],
+    cameraPos: [2.75, 1.85, 3.15],
+    cameraTarget: [0.0, 1.18, 0.0],
     durationSec: 9,
   },
   {
     title: '中段崩塌与重估十字路口',
     narration: '碎片向外退散、余焰明暗交替，既可能滑向倦怠否定一切，也可成为价值重估的起点。',
     partId: 'shards-outer',
-    cameraPos: [4.2, 2.4, 4.4],
-    cameraTarget: [0, 0.45, 0],
+    cameraPos: [3.45, 2.05, 3.75],
+    cameraTarget: [0.0, 1.18, 0.0],
     durationSec: 9,
   },
   {
     title: '末段聚拢为永恒轮回循环环',
     narration: '进入第三阶段，所有碎块并入环形轨道缓慢自转——没有终局救赎，唯留反复肯定此生的勇气。',
     partId: 'recurrence-ring',
-    cameraPos: [0.4, 3.6, 4.6],
-    cameraTarget: [0, 0.35, 0],
+    cameraPos: [0.55, 2.85, 3.85],
+    cameraTarget: [0.0, 1.18, 0.0],
     durationSec: 9,
   },
   {
     title: '在深黑底色之上重新立标',
     narration: '暗色虚无底座托起金环：在意义并非先天赐予的地方，个人选择才有真正的创造分量。',
     partId: 'ember-plinth',
-    cameraPos: [3.5, 1.5, 4.2],
-    cameraTarget: [0, -0.75, 0],
+    cameraPos: [2.95, 1.45, 3.45],
+    cameraTarget: [0.0, 0.45, 0.0],
     durationSec: 9,
   },
 ];
+
+function tagObjectTree(obj: THREE.Object3D, partId: string, buckets: Map<string, THREE.Object3D[]>) {
+  obj.traverse((child) => {
+    child.userData.partId = partId;
+  });
+  const arr = buckets.get(partId) ?? [];
+  arr.push(obj);
+  buckets.set(partId, arr);
+}
 
 export default function ExtinguishedStarScene({
   ism,
@@ -138,7 +152,9 @@ export default function ExtinguishedStarScene({
 }: InstallationCommonProps) {
   const [exploded, setExploded] = useState(false);
   const [progress, setProgress] = useState(48);
-  const [activePartId, setActivePartId] = useState<string | null>('star-core');
+  const [activePartId, setActivePartId] = useState<string | null>('shards-outer');
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [cameraResetNonce, setCameraResetNonce] = useState(0);
   const [fps, setFps] = useState<number | null>(null);
   const [renderTrigger, setRenderTrigger] = useState(0);
   const [teachingNote, setTeachingNote] = useState<TeachingNote>({
@@ -147,11 +163,13 @@ export default function ExtinguishedStarScene({
     nodeSlug: PHASES[1].nodeSlug,
   });
 
+  const soundEnabledRef = useRef(false);
+  soundEnabledRef.current = soundEnabled;
+
   const sceneStateRef = useRef({
     exploded: false,
     progress: 48,
     activePartId: 'star-core' as string | null,
-    pendingFlyTo: null as { pos: [number, number, number]; target: [number, number, number] } | null,
   });
 
   sceneStateRef.current.exploded = exploded;
@@ -184,7 +202,6 @@ export default function ExtinguishedStarScene({
         body: part.explanation,
         nodeSlug: part.nodeSlug,
       });
-      sceneStateRef.current.pendingFlyTo = { pos: part.cameraPos, target: part.cameraTarget };
       if (openDrawer) onOpenNodeSlug(part.nodeSlug);
       setRenderTrigger((k) => k + 1);
     },
@@ -204,174 +221,192 @@ export default function ExtinguishedStarScene({
       body: stop.narration,
       nodeSlug: part?.nodeSlug ?? 'eternal-recurrence',
     });
-    sceneStateRef.current.pendingFlyTo = { pos: stop.cameraPos, target: stop.cameraTarget };
+    setRenderTrigger((k) => k + 1);
   }, []);
 
   const setupScene = useCallback(
-    ({ scene, flyTo }: CopperplateSceneSetupContext): CopperplateSceneHooks => {
-    const partGroups = new Map<string, THREE.Object3D[]>();
-    const reg = (id: string, obj: THREE.Object3D) => {
-      tagPart(obj, id);
-      const arr = partGroups.get(id) ?? [];
-      arr.push(obj);
-      partGroups.set(id, arr);
-    };
+    ({ scene, requestRender }: CopperplateSceneSetupContext): CopperplateSceneHooks => {
+      let disposed = false;
+      let loadedDispose: (() => void) | null = null;
+      const partGroups = new Map<string, THREE.Object3D[]>();
 
-    // Dark nihilism altar plinth
-    const plinth = createEngravedMesh(
-      new THREE.CylinderGeometry(1.75, 2.05, 0.24, 16),
-      copperplateWorld,
-      { partId: 'ember-plinth', toneBias: -0.2 },
-    );
-    plinth.position.set(0, -1.05, 0);
-    scene.add(plinth);
-    reg('ember-plinth', plinth);
+      let starCore: THREE.Object3D | undefined;
+      let coreGlow: THREE.Object3D | undefined;
+      let emberPlate: THREE.Object3D | undefined;
+      let ringOuter: THREE.Object3D | undefined;
+      let ringMid: THREE.Object3D | undefined;
+      let ringInner: THREE.Object3D | undefined;
 
-    // 16 fracture shards: 4 inner core blades + 12 outer star shards forming Eternal Recurrence ring at p=1
-    interface ShardInfo {
-      mesh: THREE.Mesh;
-      basePos: THREE.Vector3;
-      crackDir: THREE.Vector3;
-      ringAngle: number;
-      isCore: boolean;
-    }
+      const shards: Array<{
+        mesh: THREE.Object3D;
+        basePos: THREE.Vector3;
+        dir: THREE.Vector3;
+        index: number;
+      }> = [];
 
-    const shards: ShardInfo[] = [];
-    const shardGroup = new THREE.Group();
-    shardGroup.position.set(0, 0.35, 0);
-    scene.add(shardGroup);
+      const centerAnchor = new THREE.Vector3(0, 1.18, 0);
 
-    for (let i = 0; i < 16; i += 1) {
-      const isCore = i < 4;
-      const geo = isCore
-        ? new THREE.OctahedronGeometry(0.32, 0)
-        : new THREE.ConeGeometry(0.22, 0.68, 4);
-      const partId = isCore ? 'star-core' : 'shards-outer';
-      const mesh = createEngravedMesh(geo, copperplateWorld, {
-        partId,
-        toneBias: isCore ? 0.2 : 0.08,
-        emissiveBoost: isCore ? 0.2 : 0.12,
-      });
-
-      const angle = isCore ? (i * Math.PI) / 2 : ((i - 4) / 12) * Math.PI * 2;
-      const basePos = isCore
-        ? new THREE.Vector3(Math.cos(angle) * 0.24, Math.sin(angle) * 0.24, 0)
-        : new THREE.Vector3(Math.cos(angle) * 0.72, Math.sin(angle) * 0.72, ((i % 3) - 1) * 0.14);
-      if (!isCore) {
-        mesh.rotation.z = angle - Math.PI / 2;
-      }
-
-      const crackDir = new THREE.Vector3(
-        Math.cos(angle + 0.15),
-        Math.sin(angle + 0.15),
-        ((i % 2) * 2 - 1) * 0.45,
-      ).normalize();
-
-      mesh.position.copy(basePos);
-      shardGroup.add(mesh);
-      reg(partId, mesh);
-      shards.push({
-        mesh,
-        basePos,
-        crackDir,
-        ringAngle: (i / 16) * Math.PI * 2,
-        isCore,
-      });
-    }
-
-    // Eternal Recurrence orbital torus ring
-    const ringMesh = createEngravedMesh(
-      new THREE.TorusGeometry(1.75, 0.045, 10, 64),
-      copperplateWorld,
-      { partId: 'recurrence-ring', toneBias: 0.26, emissiveBoost: 0.22 },
-    );
-    ringMesh.position.set(0, 0.35, 0);
-    ringMesh.rotation.x = Math.PI * 0.34;
-    scene.add(ringMesh);
-    reg('recurrence-ring', ringMesh);
-
-    let explodeT = 0;
-
-    return {
-      update: (dt, elapsed) => {
-        const st = sceneStateRef.current;
-        if (st.pendingFlyTo) {
-          flyTo(st.pendingFlyTo.pos, st.pendingFlyTo.target);
-          st.pendingFlyTo = null;
-        }
-
-        const p = st.progress / 100;
-        const targetExp = st.exploded ? 1 : 0;
-        explodeT += (targetExp - explodeT) * Math.min(1, dt * 6);
-
-        // Phase weights: crack (0-0.34), scatter/burnout (0.34-0.67), eternal recurrence ring (0.67-1.0)
-        const crackAmt = Math.min(1, p / 0.34);
-        const scatterAmt = Math.sin(Math.min(1, Math.max(0, (p - 0.15) / 0.65)) * Math.PI);
-        const ringGather = Math.max(0, (p - 0.56) / 0.44);
-
-        ringMesh.scale.setScalar(0.68 + ringGather * 0.32);
-        ringMesh.rotation.z += dt * (0.12 + ringGather * 0.55);
-
-        const ringMat = ringMesh.material as THREE.ShaderMaterial;
-        if (ringMat.uniforms?.uEmissiveBoost) {
-          ringMat.uniforms.uEmissiveBoost.value = 0.04 + ringGather * 0.24;
-        }
-
-        for (let i = 0; i < shards.length; i += 1) {
-          const s = shards[i];
-          const cracked = s.basePos
-            .clone()
-            .addScaledVector(s.crackDir, crackAmt * 0.28 + scatterAmt * 0.92 + explodeT * 0.65);
-
-          // Target position along tilted recurrence orbit ring
-          const theta = s.ringAngle + elapsed * 0.38;
-          const r = 1.75;
-          const orb = new THREE.Vector3(
-            Math.cos(theta) * r,
-            Math.sin(theta) * r * Math.cos(Math.PI * 0.34),
-            Math.sin(theta) * r * Math.sin(Math.PI * 0.34),
-          );
-
-          s.mesh.position.lerpVectors(cracked, orb, ringGather);
-          s.mesh.rotation.x += dt * (0.25 + scatterAmt * 0.8);
-          s.mesh.rotation.y += dt * (0.35 + ringGather * 0.4);
-
-          const mat = s.mesh.material as THREE.ShaderMaterial;
-          if (mat.uniforms?.uEmissiveBoost) {
-            // Burn-out dim in phase 2, re-kindled in eternal recurrence phase 3
-            mat.uniforms.uEmissiveBoost.value =
-              s.isCore
-                ? 0.26 - scatterAmt * 0.2 + ringGather * 0.22
-                : 0.12 - scatterAmt * 0.08 + ringGather * 0.22;
+      void loadCopperplateModel('/models/inst-nihilism.glb', copperplateWorld)
+        .then((res) => {
+          if (disposed) {
+            res.dispose();
+            return;
           }
-        }
+          loadedDispose = res.dispose;
+          scene.add(res.root);
 
-        for (const [id, objs] of partGroups.entries()) {
-          const active = st.activePartId === id;
-          for (const o of objs) {
-            setCopperplateHighlight(o, active);
+          for (const [pid, list] of res.parts.entries()) {
+            partGroups.set(pid, [...list]);
           }
-        }
+
+          starCore = res.byName.get('anim_star_core');
+          coreGlow = res.byName.get('anim_core_glow_noedge');
+          emberPlate = res.byName.get('part_ember-plinth__ember_plate_noedge');
+          ringOuter = res.byName.get('anim_ring_outer');
+          ringMid = res.byName.get('anim_ring_mid');
+          ringInner = res.byName.get('anim_ring_inner');
+
+          if (starCore) tagObjectTree(starCore, 'star-core', partGroups);
+          if (coreGlow) tagObjectTree(coreGlow, 'star-core', partGroups);
+          if (ringOuter) tagObjectTree(ringOuter, 'recurrence-ring', partGroups);
+          if (ringMid) tagObjectTree(ringMid, 'recurrence-ring', partGroups);
+          if (ringInner) tagObjectTree(ringInner, 'recurrence-ring', partGroups);
+
+          for (let i = 0; i < 14; i += 1) {
+            const m = res.byName.get(`anim_shard_${i}`);
+            if (!m) continue;
+            tagObjectTree(m, 'shards-outer', partGroups);
+            const basePos = m.position.clone();
+            const dir = basePos.clone().sub(centerAnchor);
+            if (dir.lengthSq() < 1e-4) dir.set(0, 1, 0);
+            dir.normalize();
+            shards.push({ mesh: m, basePos, dir, index: i });
+          }
+
+          requestRender();
+        })
+        .catch(() => {});
+
+      let explodeT = 0;
+
+      return {
+        update: (dt, elapsed) => {
+          const st = sceneStateRef.current;
+
+          const targetExp = st.exploded ? 1 : 0;
+          explodeT += (targetExp - explodeT) * Math.min(1, dt * 6);
+
+          const p = st.progress / 100;
+          // scatterAmt peaks in phase 2 (~0.52), ringGather ramps smoothly 0 -> 1 across phase 3 (0.62 -> 0.92)
+          const scatterAmt =
+            p < 0.5 ? p * 1.45 : Math.max(0, 1 - (p - 0.5) / 0.34) * 0.72;
+          const ringGather = Math.max(0, Math.min(1, (p - 0.58) / 0.32));
+
+          // 1. Star core & inner ember heart transition: crimson burnout -> radiant eternal recurrence
+          if (starCore) {
+            starCore.rotation.y += dt * (0.2 + ringGather * 0.65);
+            const coreScale = 0.85 + (1 - scatterAmt) * 0.22;
+            starCore.scale.setScalar(coreScale);
+          }
+          if (coreGlow) {
+            setCopperplateSignalColor(
+              coreGlow,
+              p < 0.62 ? '#E0635A' : '#F5C76A',
+            );
+            const boost = p < 0.34 ? 0.85 : p < 0.67 ? 0.18 : 1.15;
+            setCopperplateEmissive(coreGlow, boost);
+            coreGlow.scale.setScalar(p < 0.67 && p >= 0.34 ? 0.65 : 1.05);
+          }
+          if (emberPlate) {
+            setCopperplateSignalColor(emberPlate, p < 0.65 ? '#7A2824' : '#D9A441');
+            setCopperplateEmissive(emberPlate, 0.18);
+          }
+
+          // 2. 14 Shards morph between cracked star -> outer chaotic drift -> aligned Eternal Recurrence orbital crown
+          for (const sh of shards) {
+            const chaosRadius = scatterAmt * 0.65 + explodeT * 0.48;
+            const scattered = sh.basePos.clone().addScaledVector(sh.dir, chaosRadius);
+
+            const orbAng = (sh.index / 14) * Math.PI * 2 + elapsed * 0.42;
+            const ringPos = new THREE.Vector3(
+              Math.cos(orbAng) * 0.94,
+              1.18 + Math.sin(orbAng * 2 + elapsed) * 0.06,
+              Math.sin(orbAng) * 0.94,
+            );
+            sh.mesh.position.lerpVectors(scattered, ringPos, ringGather);
+            sh.mesh.rotation.x = scatterAmt * (sh.index % 2 === 0 ? 0.55 : -0.45);
+            sh.mesh.rotation.y += dt * (0.18 + scatterAmt * 0.65);
+            setCopperplateDim(sh.mesh, p >= 0.34 && p < 0.67 ? 0.72 : 1.05);
+          }
+
+          // 3. 3-Axis Armillary Rings synchronize cleanly in Eternal Recurrence
+          if (ringOuter) {
+            ringOuter.rotation.y += dt * (0.16 + ringGather * 0.42);
+            ringOuter.rotation.z = Math.sin(elapsed * 0.4) * 0.08 * (1 - ringGather * 0.5);
+          }
+          if (ringMid) {
+            ringMid.rotation.x += dt * (0.14 + ringGather * 0.38);
+          }
+          if (ringInner) {
+            ringInner.rotation.z -= dt * (0.18 + ringGather * 0.45);
+          }
+
+          for (const [id, objs] of partGroups.entries()) {
+            const active = st.activePartId === id;
+            for (const o of objs) {
+              setCopperplateHighlight(o, active);
+            }
+          }
+        },
+        onHoverPart: () => {},
+        onClickPart: (partId) => {
+          const part = PARTS.find((p) => p.id === partId);
+          if (!part) return;
+          setActivePartId(partId);
+          setTeachingNote({
+            title: `${part.label} · ${part.concept}`,
+            body: part.explanation,
+            nodeSlug: part.nodeSlug,
+          });
+          callbacksRef.current.onOpenNodeSlug(part.nodeSlug);
+        },
+        dispose: () => {
+          disposed = true;
+          loadedDispose?.();
+        },
+      };
+    },
+    [copperplateWorld],
+  );
+
+  const activePhase = progress < 34 ? PHASES[0] : progress < 67 ? PHASES[1] : PHASES[2];
+  const activePart = PARTS.find((p) => p.id === activePartId) ?? PARTS[0];
+
+  const annotations = useMemo<SpatialAnnotation[]>(() => {
+    return [
+      {
+        id: 'nihil-core',
+        worldPos: [-0.36, 1.56, 0.0],
+        label: activePhase.id === 'god-dead' ? 'Ⅰ · 旧价值核心龟裂' : activePhase.id === 'revaluation' ? 'Ⅱ · 余烬冷却十字路口' : 'Ⅲ · 黄金核心重新立标',
+        sublabel: `演进进度 ${progress}%`,
+        tone: activePhase.id === 'recurrence' ? 'gold' : 'crimson',
+        visible: true,
       },
-      onHoverPart: () => {},
-      onClickPart: (partId) => {
-        const part = PARTS.find((p) => p.id === partId);
-        if (!part) return;
-        setActivePartId(partId);
-        setTeachingNote({
-          title: `${part.label} · ${part.concept}`,
-          body: part.explanation,
-          nodeSlug: part.nodeSlug,
-        });
-        callbacksRef.current.onOpenNodeSlug(part.nodeSlug);
+      {
+        id: 'nihil-shards',
+        worldPos: [1.10, 1.12, 0.0],
+        label: activePhase.id === 'recurrence' ? '14 枚星骸并入圆环' : '14 枚散射碎片',
+        sublabel: activePhase.id === 'recurrence' ? '永恒轮回轨道稳定自转' : '消极停滞 vs 积极重估',
+        tone: activePhase.id === 'recurrence' ? 'cyan' : 'muted',
+        visible: true,
       },
-    };
-  }, [copperplateWorld]);
+    ];
+  }, [activePhase.id, progress]);
 
   const viewportParams = useMemo(
     () => ({
       ...COPPERPLATE_DEFAULTS,
-      bloomStrength: 0.38,
+      bloomStrength: 0.36,
     }),
     [],
   );
@@ -390,11 +425,16 @@ export default function ExtinguishedStarScene({
       fps={fps}
       teachingNote={teachingNote}
       linkedExperiment={{ id: 'milgram', label: '前往米尔格拉姆权威服从实验' }}
+      stageTag={`${activePhase.label} · 进度 ${progress}%`}
+      stageNotice={activePhase.body}
+      soundEnabled={soundEnabled}
+      onToggleSound={() => setSoundEnabled((s) => !s)}
       onToggleExplode={() => setExploded((v) => !v)}
       onSelectPart={handleSelectPart}
       onResetView={() => {
-        sceneStateRef.current.pendingFlyTo = { pos: [3.8, 2.3, 4.4], target: [0, 0.25, 0] };
         setExploded(false);
+        setActivePartId('star-core');
+        setCameraResetNonce((n) => n + 1);
         setRenderTrigger((k) => k + 1);
       }}
       onOpenNodeSlug={onOpenNodeSlug}
@@ -404,8 +444,10 @@ export default function ExtinguishedStarScene({
         <CopperplateViewport
           world={copperplateWorld}
           params={viewportParams}
-          cameraPosition={[3.8, 2.3, 4.4]}
-          cameraTarget={[0, 0.25, 0]}
+          cameraPosition={activePart.cameraPos}
+          cameraTarget={activePart.cameraTarget}
+          cameraResetNonce={cameraResetNonce}
+          annotations={annotations}
           renderTrigger={renderTrigger}
           ariaLabel="虚无主义熄灭四角星 3D 思想装置"
           testId="installation-viewport"
@@ -433,7 +475,7 @@ export default function ExtinguishedStarScene({
             strokeWidth="1.5"
             strokeOpacity={Math.max(0.25, 1 - progress / 120)}
           />
-          <text x="180" y="104" textAnchor="middle" fill="#F2DCA8" fontSize="12">
+          <text x="180" y="104" textAnchor="middle" fill="#F2DCA8" fontSize="14">
             演进进度 {progress}%
           </text>
         </svg>
@@ -470,7 +512,13 @@ export default function ExtinguishedStarScene({
                 key={ph.id}
                 type="button"
                 data-testid={`nihilism-phase-${ph.id}`}
-                onClick={() => applyProgress(ph.targetProgress)}
+                onClick={() => {
+                  applyProgress(ph.targetProgress);
+                  experimentSfx.chimePulse(
+                    soundEnabledRef.current,
+                    ph.id === 'god-dead' ? 310 : ph.id === 'revaluation' ? 420 : 587,
+                  );
+                }}
                 className={`cursor-pointer rounded-[var(--radius-control)] border px-3 py-1.5 text-left text-[14px] transition ${
                   (ph.id === 'god-dead' && progress < 34) ||
                   (ph.id === 'revaluation' && progress >= 34 && progress < 67) ||

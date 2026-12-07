@@ -2,14 +2,19 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import {
   COPPERPLATE_DEFAULTS,
+  setCopperplateDim,
+  setCopperplateEmissive,
   setCopperplateHighlight,
+  setCopperplateSignalColor,
 } from '../copperplate/copperplateShader';
 import {
   CopperplateViewport,
   type CopperplateSceneHooks,
   type CopperplateSceneSetupContext,
+  type SpatialAnnotation,
 } from '../copperplate/CopperplateViewport';
-import { createEngravedMesh, tagPart } from '../copperplate/copperplateHelpers';
+import { loadCopperplateModel } from '../copperplate/loadCopperplateModel';
+import { experimentSfx } from '../experiments/soundFx';
 import { InstallationFrame } from './InstallationFrame';
 import type {
   InstallationCommonProps,
@@ -32,7 +37,7 @@ const PERMA_SPECS: Array<{
   {
     key: 'P',
     label: 'P · Positive Emotion（积极情绪）',
-    organ: '控制 L-system 主干分叉枝伸展',
+    organ: '控制主干分叉枝伸展',
     partId: 'tree-branches',
     nodeSlug: 'broaden-and-build',
     source: 'Fredrickson (2001) 拓展与建构理论',
@@ -59,7 +64,7 @@ const PERMA_SPECS: Array<{
   {
     key: 'M',
     label: 'M · Meaning（意义与归属）',
-    organ: '控制地下根系延展与锚定',
+    organ: '控制玻璃剖面根系延展与锚定',
     partId: 'tree-roots',
     nodeSlug: 'character-strengths',
     source: 'Peterson & Seligman (2004) VIA 品格优势',
@@ -79,12 +84,12 @@ const PERMA_SPECS: Array<{
 const PARTS: InstallationPartInfo[] = [
   {
     id: 'tree-branches',
-    label: 'P · L-system 主枝',
+    label: 'P · 主枝伸展',
     concept: '拓展与建构理论',
-    explanation: 'P 维度驱动递归分支结构不断生发次级枝条，体现积极情绪拓宽思路与复原储备的效应。',
+    explanation: 'P 维度驱动多级分支结构舒展，体现积极情绪拓宽思路与复原储备的效应。',
     nodeSlug: 'broaden-and-build',
-    cameraPos: [3.6, 2.0, 4.4],
-    cameraTarget: [0, 0.35, 0],
+    cameraPos: [3.15, 1.75, 3.85],
+    cameraTarget: [0.0, 1.02, 0.0],
   },
   {
     id: 'tree-leaves',
@@ -92,8 +97,8 @@ const PARTS: InstallationPartInfo[] = [
     concept: '心流（Flow）',
     explanation: '高投入带来时间感消失与认知吸收，化作层层向光伸展的多边形铜版叶片。',
     nodeSlug: 'flow',
-    cameraPos: [3.1, 2.5, 3.8],
-    cameraTarget: [0, 0.85, 0],
+    cameraPos: [2.65, 2.05, 3.15],
+    cameraTarget: [0.0, 1.56, 0.0],
   },
   {
     id: 'tree-blossoms',
@@ -101,79 +106,79 @@ const PARTS: InstallationPartInfo[] = [
     concept: 'PERMA 幸福模型',
     explanation: '关系维度（R）控制枝顶金花绽放比例，映照积极人际支持在持久繁荣中的关键权重。',
     nodeSlug: 'perma-model',
-    cameraPos: [2.8, 2.9, 3.6],
-    cameraTarget: [0, 1.15, 0],
+    cameraPos: [2.45, 2.15, 2.95],
+    cameraTarget: [0.0, 1.5, 0.0],
   },
   {
     id: 'tree-roots',
-    label: 'M · 意义深根',
+    label: 'M · 玻璃根箱',
     concept: '品格优势与美德',
-    explanation: '向下伸延的锚定根系对应意义感（M）与 VIA 品格根基，使树体在逆境波动下稳固。',
+    explanation: '透明植物培育缸下暴露的五条主根对应意义感（M）与 VIA 品格根基，向上输送养分光球。',
     nodeSlug: 'character-strengths',
-    cameraPos: [3.4, -0.4, 4.2],
-    cameraTarget: [0, -0.95, 0],
+    cameraPos: [2.45, 0.72, 2.85],
+    cameraTarget: [0.0, 0.28, 0.0],
   },
   {
     id: 'tree-aura',
     label: 'A · 成就光环',
     concept: '塞利格曼蓬勃理论',
-    explanation: '成就维度（A）驱动树冠上方金色圆环与光粒环绕，代表经过刻意练习积累的胜任体验。',
+    explanation: '成就维度（A）驱动树冠上方双层黄铜圆环扩张旋转，代表经过刻意练习积累的胜任体验。',
     nodeSlug: 'martin-seligman',
-    cameraPos: [3.2, 2.8, 4.0],
-    cameraTarget: [0, 1.35, 0],
+    cameraPos: [2.95, 2.45, 3.45],
+    cameraTarget: [0.0, 1.72, 0.0],
   },
 ];
 
 const TOUR_STOPS: TourStop[] = [
   {
-    title: '地下根系：M（意义）与品格根基',
-    narration: '一切生发先从可见水面/土表之下的意义深根出发（Peterson & Seligman, 2004）。',
+    title: '透明根箱：M（意义）与品格根基',
+    narration: '一切生发先从玻璃剖面土层之下的意义深根出发（Peterson & Seligman, 2004）。',
     partId: 'tree-roots',
-    cameraPos: [4.4, 0.8, 5.2],
-    cameraTarget: [0, 0.15, 0],
+    cameraPos: [2.45, 0.72, 2.85],
+    cameraTarget: [0.0, 0.28, 0.0],
     durationSec: 8,
   },
   {
-    title: '递归生长的主干：P（积极情绪）',
-    narration: 'L-system 程序化分支随积极情绪维度拉伸出更多探索通道与行动库存。',
+    title: '向上生长的树干：P（积极情绪）',
+    narration: '主干与分枝随积极情绪维度拉伸出更多探索通道与行动库存。',
     partId: 'tree-branches',
-    cameraPos: [3.6, 2.0, 4.4],
-    cameraTarget: [0, 0.35, 0],
+    cameraPos: [3.15, 1.75, 3.85],
+    cameraTarget: [0.0, 1.02, 0.0],
     durationSec: 8,
   },
   {
     title: '向光铺展之叶：E（心流与全情投入）',
-    narration: '提升投入滑杆，高密度多面叶片沿着分枝末梢密集生长（Csikszentmihalyi, 1990）。',
+    narration: '提升投入滑杆，10 枚多面铜版叶片沿着分枝末梢密集舒展（Csikszentmihalyi, 1990）。',
     partId: 'tree-leaves',
-    cameraPos: [3.1, 2.5, 3.8],
-    cameraTarget: [0, 0.85, 0],
+    cameraPos: [2.65, 2.05, 3.15],
+    cameraTarget: [0.0, 1.56, 0.0],
     durationSec: 8,
   },
   {
     title: '协同盛放：R（积极人际关系）',
-    narration: '关系（R）把零散细枝联结成舒展的花冠，让心理繁荣具有彼此托举的质感。',
+    narration: '关系（R）点亮枝梢 5 朵星花，让心理繁荣具有彼此托举的温暖质感。',
     partId: 'tree-blossoms',
-    cameraPos: [2.8, 2.9, 3.6],
-    cameraTarget: [0, 1.15, 0],
+    cameraPos: [2.45, 2.15, 2.95],
+    cameraTarget: [0.0, 1.5, 0.0],
     durationSec: 8,
   },
   {
     title: '金色光环：A（成就与持续幸福）',
     narration: '顶环光晕映照 Seligman (2011)《持续的幸福》五维全貌——幸福不是单一瞬间，而是生长中的系统。',
     partId: 'tree-aura',
-    cameraPos: [3.2, 2.8, 4.0],
-    cameraTarget: [0, 1.35, 0],
+    cameraPos: [2.95, 2.45, 3.45],
+    cameraTarget: [0.0, 1.72, 0.0],
     durationSec: 8,
   },
 ];
 
-// Deterministic L-system string expansion for branching morphology
-function buildLSystemBranches() {
-  let str = 'F';
-  for (let i = 0; i < 2; i += 1) {
-    str = str.replace(/F/g, 'F[+F][-F]');
-  }
-  return str;
+function tagObjectTree(obj: THREE.Object3D, partId: string, buckets: Map<string, THREE.Object3D[]>) {
+  obj.traverse((child) => {
+    child.userData.partId = partId;
+  });
+  const arr = buckets.get(partId) ?? [];
+  arr.push(obj);
+  buckets.set(partId, arr);
 }
 
 export default function PermaTreeScene({
@@ -193,19 +198,23 @@ export default function PermaTreeScene({
     A: 74,
   });
   const [activePartId, setActivePartId] = useState<string | null>('tree-branches');
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [cameraResetNonce, setCameraResetNonce] = useState(0);
   const [fps, setFps] = useState<number | null>(null);
   const [renderTrigger, setRenderTrigger] = useState(0);
   const [teachingNote, setTeachingNote] = useState<TeachingNote>({
     title: 'PERMA 生长之树 · 五维联动调节',
-    body: '拖动 P（枝）、E（叶）、R（花）、M（根）、A（光）五组滑杆，观察 L-system 程序化树体如何按真实心理学构念同步生长与丰盈。',
+    body: '拖动 P（枝）、E（叶）、R（花）、M（根）、A（光）五组滑杆，观察玻璃根箱与铜版树冠如何按心理学构念同步生长与输送养分。',
     nodeSlug: 'perma-model',
   });
+
+  const soundEnabledRef = useRef(false);
+  soundEnabledRef.current = soundEnabled;
 
   const sceneStateRef = useRef({
     exploded: false,
     perma: { P: 78, E: 72, R: 68, M: 76, A: 74 },
     activePartId: 'tree-branches' as string | null,
-    pendingFlyTo: null as { pos: [number, number, number]; target: [number, number, number] } | null,
   });
 
   sceneStateRef.current.exploded = exploded;
@@ -220,8 +229,8 @@ export default function PermaTreeScene({
     const spec = PERMA_SPECS.find((s) => s.key === key)!;
     setActivePartId(spec.partId);
     setTeachingNote({
-      title: `${spec.label} (${val}%)`,
-      body: `${spec.desc}（出处：${spec.source}）`,
+      title: `${spec.label} · ${val}%`,
+      body: `${spec.organ}。${spec.desc}（来源：${spec.source}）`,
       nodeSlug: spec.nodeSlug,
     });
     setRenderTrigger((k) => k + 1);
@@ -237,7 +246,6 @@ export default function PermaTreeScene({
         body: part.explanation,
         nodeSlug: part.nodeSlug,
       });
-      sceneStateRef.current.pendingFlyTo = { pos: part.cameraPos, target: part.cameraTarget };
       if (openDrawer) onOpenNodeSlug(part.nodeSlug);
       setRenderTrigger((k) => k + 1);
     },
@@ -253,242 +261,245 @@ export default function PermaTreeScene({
       body: stop.narration,
       nodeSlug: part?.nodeSlug ?? 'perma-model',
     });
-    sceneStateRef.current.pendingFlyTo = { pos: stop.cameraPos, target: stop.cameraTarget };
+    setRenderTrigger((k) => k + 1);
   }, []);
 
   const setupScene = useCallback(
-    ({ scene, flyTo }: CopperplateSceneSetupContext): CopperplateSceneHooks => {
-    const partGroups = new Map<string, THREE.Object3D[]>();
-    const reg = (id: string, obj: THREE.Object3D) => {
-      tagPart(obj, id);
-      const arr = partGroups.get(id) ?? [];
-      arr.push(obj);
-      partGroups.set(id, arr);
-    };
+    ({ scene, requestRender }: CopperplateSceneSetupContext): CopperplateSceneHooks => {
+      let disposed = false;
+      let loadedDispose: (() => void) | null = null;
+      const partGroups = new Map<string, THREE.Object3D[]>();
+      const stageObjs: THREE.Object3D[] = [];
 
-    const rootsGroup = new THREE.Group();
-    const branchesGroup = new THREE.Group();
-    const leavesGroup = new THREE.Group();
-    const blossomsGroup = new THREE.Group();
-    const auraGroup = new THREE.Group();
+      const roots: THREE.Object3D[] = [];
+      let trunk: THREE.Object3D | undefined;
+      const leaves: THREE.Object3D[] = [];
+      const blossoms: THREE.Object3D[] = [];
+      let aura0: THREE.Object3D | undefined;
+      let aura1: THREE.Object3D | undefined;
 
-    scene.add(rootsGroup, branchesGroup, leavesGroup, blossomsGroup, auraGroup);
+      // Ascending silver-cyan nutrient orbs traveling from 5 cutaway glass roots -> trunk -> crown
+      const nutrientCurves: THREE.CatmullRomCurve3[] = [];
+      const nutrientOrbs: Array<{ mesh: THREE.Mesh; curveIdx: number; offset: number }> = [];
+      for (let i = 0; i < 5; i += 1) {
+        const ang = i * ((Math.PI * 2) / 5) + 0.15;
+        const ca = Math.cos(ang);
+        const sa = Math.sin(ang);
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(ca * 0.65, 0.16, -sa * 0.65),
+          new THREE.Vector3(ca * 0.16, 0.44, -sa * 0.16),
+          new THREE.Vector3(0.0, 0.96, 0.0),
+          new THREE.Vector3(ca * 0.54, 1.52, -sa * 0.54),
+        ]);
+        nutrientCurves.push(curve);
 
-    // Base soil/waterline plinth
-    const groundPlate = createEngravedMesh(
-      new THREE.CylinderGeometry(1.5, 1.65, 0.14, 24),
-      copperplateWorld,
-      { partId: 'tree-roots', toneBias: -0.32, emissiveBoost: 0.02 },
-    );
-    groundPlate.position.set(0, -0.58, 0);
-    rootsGroup.add(groundPlate);
-    reg('tree-roots', groundPlate);
-
-    // Subterranean root veins (M)
-    for (let i = 0; i < 12; i += 1) {
-      const a = (i / 12) * Math.PI * 2;
-      const len = 0.55 + (i % 3) * 0.25;
-      const rootMesh = createEngravedMesh(
-        new THREE.ConeGeometry(0.055, len, 6),
-        copperplateWorld,
-        { partId: 'tree-roots', toneBias: -0.02 },
-      );
-      rootMesh.position.set(Math.cos(a) * 0.36, -0.78 - (i % 2) * 0.14, Math.sin(a) * 0.36);
-      rootMesh.rotation.z = Math.PI + Math.cos(a) * 0.55;
-      rootMesh.rotation.x = Math.sin(a) * 0.55;
-      rootsGroup.add(rootMesh);
-      reg('tree-roots', rootMesh);
-    }
-
-    // L-system procedural turtle interpreting expanded grammar across 3 azimuthal tiers
-    const program = buildLSystemBranches();
-    const tipAnchors: Array<{ pos: THREE.Vector3; depth: number }> = [];
-
-    for (let plane = 0; plane < 3; plane += 1) {
-      const yaw = (plane / 3) * Math.PI;
-      const stack: Array<{ pos: THREE.Vector3; dir: THREE.Vector3; depth: number }> = [];
-      let pos = new THREE.Vector3(0, -0.5, 0);
-      let dir = new THREE.Vector3(0, 1, 0);
-      let depth = 0;
-
-      for (let idx = 0; idx < program.length; idx += 1) {
-        const ch = program[idx];
-        if (ch === 'F') {
-          const segLen = depth === 0 ? 0.58 : depth === 1 ? 0.44 : 0.34;
-          const radius = Math.max(0.028, 0.095 - depth * 0.022);
-          const nextPos = pos.clone().addScaledVector(dir, segLen);
-          const mid = pos.clone().lerp(nextPos, 0.5);
-
-          const cyl = createEngravedMesh(
-            new THREE.CylinderGeometry(radius * 0.78, radius, segLen, 8),
-            copperplateWorld,
-            { partId: 'tree-branches', toneBias: 0.08 + depth * 0.04 },
-          );
-          cyl.position.copy(mid);
-          cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
-          cyl.userData.depth = depth;
-          branchesGroup.add(cyl);
-          reg('tree-branches', cyl);
-
-          pos = nextPos;
-          if (depth >= 1) {
-            tipAnchors.push({ pos: pos.clone(), depth });
-          }
-        } else if (ch === '+') {
-          const axis = new THREE.Vector3(Math.cos(yaw), 0, Math.sin(yaw)).normalize();
-          dir.applyAxisAngle(axis, 0.44);
-          dir.applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.42);
-        } else if (ch === '-') {
-          const axis = new THREE.Vector3(Math.cos(yaw), 0, Math.sin(yaw)).normalize();
-          dir.applyAxisAngle(axis, -0.44);
-          dir.applyAxisAngle(new THREE.Vector3(0, 1, 0), -0.38);
-        } else if (ch === '[') {
-          stack.push({ pos: pos.clone(), dir: dir.clone(), depth });
-          depth += 1;
-        } else if (ch === ']') {
-          const top = stack.pop();
-          if (top) {
-            pos = top.pos;
-            dir = top.dir;
-            depth = top.depth;
-          }
-        }
+        const oGeo = new THREE.SphereGeometry(0.025, 10, 8);
+        const oMat = new THREE.MeshBasicMaterial({
+          color: '#9DE2DC',
+          transparent: true,
+          opacity: 0.88,
+        });
+        const orb = new THREE.Mesh(oGeo, oMat);
+        scene.add(orb);
+        nutrientOrbs.push({ mesh: orb, curveIdx: i, offset: i * 0.2 });
       }
-    }
 
-    // Foliage leaves (E) & Blossoms (R) anchored at L-system tips
-    const leaves: THREE.Mesh[] = [];
-    const blossoms: THREE.Mesh[] = [];
-    tipAnchors.forEach((tip, i) => {
-      const leaf = createEngravedMesh(
-        new THREE.OctahedronGeometry(0.11, 0),
-        copperplateWorld,
-        { partId: 'tree-leaves', toneBias: 0.14, addEdges: false },
-      );
-      leaf.position.copy(tip.pos).add(new THREE.Vector3(0, 0.06, 0));
-      leaf.scale.set(1.2, 0.6, 0.85);
-      leaf.userData.threshold = (i / Math.max(1, tipAnchors.length)) * 0.88;
-      leavesGroup.add(leaf);
-      reg('tree-leaves', leaf);
-      leaves.push(leaf);
-
-      if (i % 2 === 0) {
-        const blossom = createEngravedMesh(
-          new THREE.IcosahedronGeometry(0.1, 0),
-          copperplateWorld,
-          { partId: 'tree-blossoms', toneBias: 0.28, emissiveBoost: 0.22 },
-        );
-        blossom.position.copy(tip.pos).add(new THREE.Vector3(0, 0.14, 0));
-        blossom.userData.threshold = (i / Math.max(1, tipAnchors.length)) * 0.9;
-        blossomsGroup.add(blossom);
-        reg('tree-blossoms', blossom);
-        blossoms.push(blossom);
-      }
-    });
-
-    // Aura rings & ascending accomplishment motes (A)
-    const haloOuter = createEngravedMesh(
-      new THREE.TorusGeometry(1.15, 0.028, 8, 48),
-      copperplateWorld,
-      { partId: 'tree-aura', toneBias: 0.28, emissiveBoost: 0.24 },
-    );
-    haloOuter.position.set(0, 1.48, 0);
-    haloOuter.rotation.x = Math.PI * 0.44;
-    auraGroup.add(haloOuter);
-    reg('tree-aura', haloOuter);
-
-    const motes: THREE.Mesh[] = [];
-    for (let i = 0; i < 16; i += 1) {
-      const a = (i / 16) * Math.PI * 2;
-      const mote = createEngravedMesh(new THREE.OctahedronGeometry(0.055, 0), copperplateWorld, {
-        partId: 'tree-aura',
-        toneBias: 0.32,
-        emissiveBoost: 0.26,
-        addEdges: false,
-      });
-      mote.position.set(Math.cos(a) * 1.15, 1.48 + (i % 3) * 0.18, Math.sin(a) * 1.15);
-      mote.userData.phase = i * 0.45;
-      auraGroup.add(mote);
-      reg('tree-aura', mote);
-      motes.push(mote);
-    }
-
-    let explodeT = 0;
-
-    return {
-      update: (dt, elapsed) => {
-        const st = sceneStateRef.current;
-        if (st.pendingFlyTo) {
-          flyTo(st.pendingFlyTo.pos, st.pendingFlyTo.target);
-          st.pendingFlyTo = null;
-        }
-
-        const targetExp = st.exploded ? 1 : 0;
-        explodeT += (targetExp - explodeT) * Math.min(1, dt * 6);
-
-        // 5-strata exploded view separation
-        rootsGroup.position.y = -explodeT * 0.34;
-        branchesGroup.position.y = 0;
-        leavesGroup.position.y = explodeT * 0.24;
-        blossomsGroup.position.y = explodeT * 0.44;
-        auraGroup.position.y = explodeT * 0.62;
-
-        const pNorm = st.perma.P / 100;
-        const eNorm = st.perma.E / 100;
-        const rNorm = st.perma.R / 100;
-        const mNorm = st.perma.M / 100;
-        const aNorm = st.perma.A / 100;
-
-        branchesGroup.scale.setScalar(0.58 + pNorm * 0.56);
-        rootsGroup.scale.set(0.6 + mNorm * 0.55, 0.55 + mNorm * 0.65, 0.6 + mNorm * 0.55);
-
-        leaves.forEach((leaf) => {
-          const active = eNorm >= (leaf.userData.threshold as number);
-          const targetS = active ? 0.4 + eNorm * 0.95 : 0.01;
-          leaf.scale.set(targetS * 1.25, targetS * 0.6, targetS * 0.9);
-        });
-
-        blossoms.forEach((blossom) => {
-          const active = rNorm >= (blossom.userData.threshold as number);
-          const s = active ? 0.45 + rNorm * 1.05 : 0.01;
-          blossom.scale.setScalar(s);
-          blossom.rotation.y += dt * 0.6;
-        });
-
-        haloOuter.scale.setScalar(0.45 + aNorm * 0.72);
-        haloOuter.rotation.z += dt * (0.25 + aNorm * 0.55);
-        motes.forEach((m, idx) => {
-          const vis = idx / motes.length <= aNorm;
-          m.visible = vis;
-          m.position.y = 1.48 + Math.sin(elapsed * 2 + (m.userData.phase as number)) * 0.22;
-        });
-
-        for (const [id, objs] of partGroups.entries()) {
-          const active = st.activePartId === id;
-          for (const o of objs) {
-            setCopperplateHighlight(o, active);
+      void loadCopperplateModel('/models/inst-positive-psychology.glb', copperplateWorld)
+        .then((res) => {
+          if (disposed) {
+            res.dispose();
+            return;
           }
-        }
+          loadedDispose = res.dispose;
+          scene.add(res.root);
+
+          for (const [pid, list] of res.parts.entries()) {
+            if (pid === 'stage') {
+              stageObjs.push(...list);
+              continue;
+            }
+            partGroups.set(pid, [...list]);
+          }
+
+          for (let i = 0; i < 5; i += 1) {
+            const r = res.byName.get(`anim_root_${i}`);
+            if (r) {
+              tagObjectTree(r, 'tree-roots', partGroups);
+              roots.push(r);
+            }
+            const bl = res.byName.get(`anim_blossom_${i}_noedge`);
+            if (bl) {
+              tagObjectTree(bl, 'tree-blossoms', partGroups);
+              setCopperplateSignalColor(bl, '#F5C76A');
+              blossoms.push(bl);
+            }
+          }
+
+          trunk = res.byName.get('anim_tree_trunk');
+          if (trunk) tagObjectTree(trunk, 'tree-branches', partGroups);
+
+          for (let i = 0; i < 10; i += 1) {
+            const lf = res.byName.get(`anim_leaf_${i}`);
+            if (lf) {
+              tagObjectTree(lf, 'tree-leaves', partGroups);
+              leaves.push(lf);
+            }
+          }
+
+          aura0 = res.byName.get('anim_aura_ring_0');
+          aura1 = res.byName.get('anim_aura_ring_1');
+          if (aura0) tagObjectTree(aura0, 'tree-aura', partGroups);
+          if (aura1) tagObjectTree(aura1, 'tree-aura', partGroups);
+
+          requestRender();
+        })
+        .catch(() => {});
+
+      let explodeT = 0;
+      const tmpOrbPos = new THREE.Vector3();
+
+      return {
+        update: (dt, elapsed) => {
+          const st = sceneStateRef.current;
+
+          stageObjs.forEach((o) => setCopperplateDim(o, 0.54));
+
+          const targetExp = st.exploded ? 1 : 0;
+          explodeT += (targetExp - explodeT) * Math.min(1, dt * 6);
+
+          const pNorm = st.perma.P / 100;
+          const eNorm = st.perma.E / 100;
+          const rNorm = st.perma.R / 100;
+          const mNorm = st.perma.M / 100;
+          const aNorm = st.perma.A / 100;
+
+          // M -> Root thickness & terracotta highlight inside cutaway glass soil cylinder
+          roots.forEach((rt, idx) => {
+            const s = 0.72 + mNorm * 0.44;
+            rt.scale.set(s, s, s);
+            setCopperplateHighlight(rt, mNorm > 0.55 || st.activePartId === 'tree-roots');
+            if (idx % 2 === 0) setCopperplateDim(rt, 0.8 + mNorm * 0.45);
+          });
+
+          // P -> Trunk & boughs expand organically (+ exploded strata lift)
+          if (trunk) {
+            const bs = 0.74 + pNorm * 0.38;
+            trunk.scale.setScalar(bs);
+            trunk.position.y = 0.44 + explodeT * 0.16;
+          }
+
+          // E -> 10 Copperplate Leaves scale, luminous emerald pop & gentle flow sway
+          leaves.forEach((lf, idx) => {
+            const ls = 0.52 + eNorm * 0.95;
+            lf.scale.setScalar(ls);
+            lf.rotation.y = Math.sin(elapsed * 1.4 + idx) * 0.08;
+            setCopperplateEmissive(lf, 0.24 + eNorm * 0.42);
+            if (explodeT > 0.01) {
+              lf.position.y = 1.66 + (idx % 2 === 0 ? 0.14 : 0) + explodeT * 0.32;
+            }
+          });
+
+          // R -> 5 Star Blossoms scale, rotate & beam golden warmth
+          blossoms.forEach((bl, idx) => {
+            const bs = 0.38 + rNorm * 0.92;
+            bl.scale.setScalar(bs);
+            bl.rotation.y += dt * (0.45 + idx * 0.06);
+            setCopperplateEmissive(bl, 0.35 + rNorm * 0.95);
+          });
+
+          // A -> Crown Dual Brass Flourishing Halos spin & expand
+          if (aura0) {
+            aura0.scale.setScalar(0.64 + aNorm * 0.52);
+            aura0.position.y = 1.84 + explodeT * 0.46;
+            aura0.rotation.y += dt * (0.28 + aNorm * 0.45);
+          }
+          if (aura1) {
+            aura1.scale.setScalar(0.62 + aNorm * 0.5);
+            aura1.position.y = 1.84 + explodeT * 0.58;
+            aura1.rotation.y -= dt * (0.34 + aNorm * 0.45);
+          }
+
+          // M + P ascending silver-cyan nutrient flow orbs inside glass roots -> blossoms
+          const flowSpeed = 0.28 + (mNorm + pNorm) * 0.34;
+          const tSafe = Math.max(0, elapsed);
+          for (const orb of nutrientOrbs) {
+            const t = (((tSafe * flowSpeed + orb.offset) % 1) + 1) % 1;
+            nutrientCurves[orb.curveIdx].getPointAt(t, tmpOrbPos);
+            orb.mesh.position.copy(tmpOrbPos);
+            const mat = orb.mesh.material as THREE.MeshBasicMaterial;
+            mat.opacity = mNorm > 0.2 ? Math.sin(t * Math.PI) * 0.85 : 0.15;
+          }
+
+          for (const [id, objs] of partGroups.entries()) {
+            const active =
+              st.activePartId === id ||
+              (id === 'tree-roots' && mNorm > 0.55) ||
+              (id === 'tree-canopy' && eNorm > 0.45);
+            for (const o of objs) {
+              setCopperplateHighlight(o, active);
+            }
+          }
+        },
+        onHoverPart: () => {},
+        onClickPart: (partId) => {
+          const part = PARTS.find((p) => p.id === partId);
+          if (!part) return;
+          setActivePartId(partId);
+          setTeachingNote({
+            title: `${part.label} · ${part.concept}`,
+            body: part.explanation,
+            nodeSlug: part.nodeSlug,
+          });
+          callbacksRef.current.onOpenNodeSlug(part.nodeSlug);
+        },
+        dispose: () => {
+          disposed = true;
+          loadedDispose?.();
+          for (const orb of nutrientOrbs) {
+            orb.mesh.geometry.dispose();
+            (orb.mesh.material as THREE.Material).dispose();
+          }
+        },
+      };
+    },
+    [copperplateWorld],
+  );
+
+  const activePart = PARTS.find((p) => p.id === activePartId) ?? PARTS[0];
+
+  const annotations = useMemo<SpatialAnnotation[]>(() => {
+    return [
+      {
+        id: 'perma-aura',
+        worldPos: [0.92, 2.08, -0.25],
+        label: `A 成就光环 ${perma.A}% · R 繁花 ${perma.R}%`,
+        sublabel: '胜任成就感与积极人际支持',
+        tone: 'gold',
+        visible: true,
       },
-      onHoverPart: () => {},
-      onClickPart: (partId) => {
-        const part = PARTS.find((p) => p.id === partId);
-        if (!part) return;
-        setActivePartId(partId);
-        setTeachingNote({
-          title: `${part.label} · ${part.concept}`,
-          body: part.explanation,
-          nodeSlug: part.nodeSlug,
-        });
-        callbacksRef.current.onOpenNodeSlug(part.nodeSlug);
+      {
+        id: 'perma-canopy',
+        worldPos: [-1.28, 1.46, 0.25],
+        label: `P 主枝 ${perma.P}% · E 叶片 ${perma.E}%`,
+        sublabel: '拓展行为库存 × 心流全身心投入',
+        tone: 'cyan',
+        visible: true,
       },
-    };
-  }, [copperplateWorld]);
+      {
+        id: 'perma-roots',
+        worldPos: [0.82, 0.28, 0.42],
+        label: `M 意义根系 ${perma.M}%`,
+        sublabel: '玻璃根箱：青色养分自地下根须上输',
+        tone: 'cyan',
+        visible: true,
+      },
+    ];
+  }, [perma]);
 
   const viewportParams = useMemo(
     () => ({
       ...COPPERPLATE_DEFAULTS,
-      bloomStrength: 0.36,
+      bloomStrength: 0.34,
     }),
     [],
   );
@@ -497,7 +508,7 @@ export default function PermaTreeScene({
     <InstallationFrame
       ism={ism}
       title="积极心理学 · PERMA 生长之树"
-      subtitle="L-system 程序化枝干与五维生长模型（枝 · 叶 · 花 · 根 · 光）"
+      subtitle="程序化枝干与玻璃剖面根箱（枝 · 叶 · 花 · 根 · 光）"
       sourceRef="Seligman (2011) / Csikszentmihalyi (1990) / Peterson & Seligman (2004)"
       parts={PARTS}
       tourStops={TOUR_STOPS}
@@ -507,11 +518,16 @@ export default function PermaTreeScene({
       fps={fps}
       teachingNote={teachingNote}
       linkedExperiment={{ id: 'hawthorne', label: '前往霍桑效应现场实验' }}
+      stageTag={`${activePart.label} · 综合繁荣度 ${Math.round((perma.P + perma.E + perma.R + perma.M + perma.A) / 5)}%`}
+      stageNotice={teachingNote.body}
+      soundEnabled={soundEnabled}
+      onToggleSound={() => setSoundEnabled((s) => !s)}
       onToggleExplode={() => setExploded((v) => !v)}
       onSelectPart={handleSelectPart}
       onResetView={() => {
-        sceneStateRef.current.pendingFlyTo = { pos: [4.5, 2.2, 5.2], target: [0, 0.3, 0] };
         setExploded(false);
+        setActivePartId('tree-branches');
+        setCameraResetNonce((n) => n + 1);
         setRenderTrigger((k) => k + 1);
       }}
       onOpenNodeSlug={onOpenNodeSlug}
@@ -521,8 +537,10 @@ export default function PermaTreeScene({
         <CopperplateViewport
           world={copperplateWorld}
           params={viewportParams}
-          cameraPosition={[4.5, 2.2, 5.2]}
-          cameraTarget={[0, 0.3, 0]}
+          cameraPosition={activePart.cameraPos}
+          cameraTarget={activePart.cameraTarget}
+          cameraResetNonce={cameraResetNonce}
+          annotations={annotations}
           renderTrigger={renderTrigger}
           ariaLabel="积极心理学 PERMA 生长之树 3D 思想装置"
           testId="installation-viewport"
@@ -546,9 +564,9 @@ export default function PermaTreeScene({
           <line x1="180" y1="158" x2="180" y2={130 - perma.P * 0.55} stroke="#D9A441" strokeWidth="4" />
           <line x1="180" y1="120" x2={135 - perma.P * 0.25} y2={84 - perma.P * 0.25} stroke="#D9A441" strokeWidth="2.5" />
           <line x1="180" y1="120" x2={225 + perma.P * 0.25} y2={84 - perma.P * 0.25} stroke="#D9A441" strokeWidth="2.5" />
-          <circle cx="180" cy="78" r={18 + perma.E * 0.35} fill="#0B3D44" fillOpacity="0.6" stroke="#8FE0DC" />
-          <circle cx="132" cy="72" r={6 + perma.R * 0.12} fill="#E8C47A" fillOpacity="0.55" />
-          <circle cx="228" cy="72" r={6 + perma.R * 0.12} fill="#E8C47A" fillOpacity="0.55" />
+          <circle cx="180" cy="78" r={18 + perma.E * 0.35} fill="#0B3D44" fillOpacity="0.6" stroke="#9DE2DC" />
+          <circle cx="132" cy="72" r={6 + perma.R * 0.12} fill="#F5C76A" fillOpacity="0.65" />
+          <circle cx="228" cy="72" r={6 + perma.R * 0.12} fill="#F5C76A" fillOpacity="0.65" />
           <path
             d={`M 180 158 L ${150 - perma.M * 0.25} ${186 + perma.M * 0.15} M 180 158 L ${210 + perma.M * 0.25} ${186 + perma.M * 0.15}`}
             stroke="#9A7432"
@@ -576,7 +594,11 @@ export default function PermaTreeScene({
                 min={10}
                 max={100}
                 value={perma[sp.key]}
-                onChange={(e) => updatePerma(sp.key, Number(e.target.value))}
+                onChange={(e) => {
+                  const val = Number(e.target.value);
+                  updatePerma(sp.key, val);
+                  experimentSfx.chimePulse(soundEnabledRef.current, 420 + val * 2.5);
+                }}
                 className="h-1.5 w-full cursor-pointer accent-[var(--accent-gold)]"
               />
             </div>
